@@ -39,12 +39,6 @@
     return JSON.parse(new TextDecoder().decode(out));
   }
 
-  function sealEdition(payload, id) {
-    const bytes = new TextEncoder().encode(JSON.stringify(payload));
-    const key = keystream(fnv1a(id + '|' + SALT), bytes.length);
-    return btoa(Array.from(bytes, (byte, i) => String.fromCharCode(byte ^ key[i])).join(''));
-  }
-
   // ---------- 本機儲存 ----------
   function loadStore() {
     try {
@@ -158,51 +152,11 @@
 
   function buildPaper() {
     if (state.retryWrong) return buildWrongPaper();
-    if (state.mode === 'edition') return buildEditionPaper();
     const sections = paperPlan().map(({ kind, title, grouped, entries, limit }) => {
       const picked = takeFresh(entries, limit);
       return { key: kind, title, [grouped ? 'groups' : 'items']: picked };
     });
     return { sections };
-  }
-
-  function editionScope() {
-    return state.single ? [state.single] : volsUpTo(state.vol).map(v => v.vol);
-  }
-
-  function nextEdition() {
-    if (state.requestedEdition) return state.requestedEdition;
-    const scope = editionScope();
-    for (let index = 0; index < EDITIONS.count; index++) {
-      const vol = scope.find(n => !store.editions[EDITIONS.code(n, index)]);
-      if (vol) return {vol, index};
-    }
-    return null;
-  }
-
-  function buildEditionPaper() {
-    const next = nextEdition();
-    if (!next) return { sections: [] };
-    const { code, vol, groups } = EDITIONS.make(next.vol, next.index);
-    state.requestedEdition = null;
-    const sections = ['cloze', 'reading'].map(kind => ({
-      key: kind,
-      title: SECTIONS[kind].title,
-      groups: groups.map((group, index) => ({group, index})).filter(x => x.group.kind === kind).map(({group, index}) => {
-        const i = `${code}-${index}`;
-        const b = group.items.map((item, n) => {
-          const qid = `${i}-${n}`;
-          const key = item.key;
-          const o = [key, ...item.other]
-            .map((value, p) => ({value, order: fnv1a(`${qid}/${p}/${value}`)}))
-            .sort((a, b) => a.order - b.order).map(option => option.value);
-          const s = sealEdition({a: o.indexOf(key), t: item.tag, w: item.why}, qid);
-          return {q: item.q, o, s};
-        });
-        return {i, vol, title: group.title, p: group.passage, gloss: group.gloss, b};
-      })
-    }));
-    return {sections, edition: {code, vol}};
   }
 
   function countRoundItems(entry) {
@@ -219,7 +173,6 @@
     const { picked } = roundCoverage(state.paper);
     const now = Date.now();
     picked.forEach(entry => { store.seen[entry.i] = now; });
-    if (state.paper.edition) store.editions[state.paper.edition.code] = true;
   }
 
   function buildWrongPaper() {
@@ -248,7 +201,6 @@
     `).join('');
     $$('.range-card', el).forEach(btn => btn.addEventListener('click', () => {
       state.vol = Number(btn.dataset.max);
-      state.requestedEdition = null;
       state.retryWrong = false;
       renderRangeGrid();
       updateStartNote();
@@ -260,7 +212,6 @@
       btn.setAttribute('aria-pressed', String(btn.dataset.mode === state.mode));
       btn.onclick = () => {
         state.mode = btn.dataset.mode;
-        state.requestedEdition = null;
         state.retryWrong = false;
         renderModeRow();
         updateStartNote();
@@ -297,14 +248,6 @@
   }
 
   function nextRoundText() {
-    if (state.mode === 'edition') {
-      const scope = editionScope();
-      const total = scope.length * EDITIONS.count;
-      const remaining = scope.reduce((sum, vol) => sum + Array.from({length: EDITIONS.count}, (_, index) => !store.editions[EDITIONS.code(vol, index)]).filter(Boolean).length, 0);
-      if (state.requestedEdition) return `固定版次 ${EDITIONS.code(state.requestedEdition.vol, state.requestedEdition.index)}。`;
-      if (!remaining) return '這個範圍的版次都已作答。可切換冊次，或用已分享的版次連結重做。';
-      return `尚有 ${remaining} / ${total} 版可做。交卷後可換同範圍的下一版。`;
-    }
     const plan = paperPlan();
     const fresh = plan.filter(({ entries }) => entries.some(entry => !store.seen[entry.i]));
     if (!fresh.length) return '這個範圍與題型已練過一輪。下一回合會重練較久沒做的題。';
@@ -320,11 +263,8 @@
   }
 
   function updateStartNote(refreshSizes = true) {
-    const generated = state.mode === 'edition';
-    $('#sizeBlock').hidden = generated;
-    if (refreshSizes && !generated) renderSizeRow();
-    $('#startBtn').disabled = generated && !nextEdition();
-    $('#startNote').textContent = generated ? '本回合 13 題。依冊次套用命題規則，可用版次連結重現同一份。' : '本回合 ' + roundSizeText(state.size) + '。交卷後可用同樣設定繼續。';
+    if (refreshSizes) renderSizeRow();
+    $('#startNote').textContent = '本回合 ' + roundSizeText(state.size) + '。交卷後可用同樣設定繼續。';
     $('#poolNote').textContent = nextRoundText().replaceAll('下一回合', '本回合');
   }
 
@@ -366,7 +306,7 @@
     block.hidden = false;
     $('#historyList').innerHTML = list.map(h => `
       <li>
-        <span>${escapeHtml(h.label)}<br><span class="h-meta">${escapeHtml(h.when)}${EDITIONS.parse(h.edition) ? ` · <a href="?edition=${escapeHtml(h.edition)}">${escapeHtml(h.edition)}</a>` : ''}</span></span>
+        <span>${escapeHtml(h.label)}<br><span class="h-meta">${escapeHtml(h.when)}</span></span>
         <span class="h-score">${h.score}<small style="font-size:.7em">/100</small></span>
       </li>
     `).join('');
@@ -687,15 +627,8 @@
     if (!state.retryWrong) rememberRound();
     $('#roundResultNote').hidden = state.retryWrong;
     $('#roundResultNote').textContent = state.retryWrong ? '' : nextRoundText();
-    const completedEditions = state.paper.edition && !nextEdition();
-    $('#againBtn').hidden = state.retryWrong || completedEditions;
-    $('#reviewAgainBtn').hidden = state.retryWrong || completedEditions;
-    const editionLink = $('#editionLink');
-    editionLink.hidden = !state.paper.edition;
-    if (state.paper.edition) {
-      editionLink.href = '?edition=' + state.paper.edition.code;
-      editionLink.textContent = '同卷連結 · ' + state.paper.edition.code;
-    }
+    $('#againBtn').hidden = state.retryWrong;
+    $('#reviewAgainBtn').hidden = state.retryWrong;
     $('#roundMix').textContent = state.retryWrong ? '' : `第 ${state.round} 回合 · 新題 ${fresh} 題 · 複習 ${g.total - fresh} 題`;
     const score = g.total ? Math.round((g.correct / g.total) * 100) : 0;
     $('#wrongReview').hidden = g.total === g.correct;
@@ -716,7 +649,6 @@
     const label = state.retryWrong ? '錯題重練' : `${(state.single ? '第' + state.single + '冊' : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}`;
     store.history.push({
       label, score,
-      ...(state.paper.edition ? {edition: state.paper.edition.code} : {}),
       when: new Date().toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
     });
     if (store.history.length > 30) store.history = store.history.slice(-30);
@@ -726,7 +658,7 @@
   }
 
   function modeLabel() {
-    return { mock: '混合模考', phrase: '片語單練', cloze: '克漏字單練', reading: '閱讀單練', grammar: '文法單練', edition: '生成練習' }[state.mode];
+    return { mock: '混合模考', phrase: '片語單練', cloze: '克漏字單練', reading: '閱讀單練', grammar: '文法單練' }[state.mode];
   }
 
   // ================= 視圖切換 =================
@@ -754,8 +686,7 @@
     $('#paper').classList.remove('compact');
     $('#nextGap').hidden = false;
     $('#reviewAgainBtn').hidden = true;
-    const edition = state.paper.edition;
-    $('#examTitle').textContent = state.retryWrong ? '錯題重練' : edition ? `第${edition.vol}冊・生成練習・${edition.code}` : `${(state.single ? '第' + state.single + '冊' : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}・第 ${state.round} 回合`;
+    $('#examTitle').textContent = state.retryWrong ? '錯題重練' : `${(state.single ? '第' + state.single + '冊' : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}・第 ${state.round} 回合`;
     $('#examSub').textContent = state.strict ? '全部作答完後交卷才能看解答' : state.auto ? '選完立即解析，無法改答' : '選好後按「看解答」，揭曉前可改答';
     state.reviewing = false;
     $('#submitBtn').hidden = false;
@@ -832,7 +763,7 @@
       $('#examSub').textContent = '逐題檢討（已交卷，解答全部開放）';
       $('#submitBtn').hidden = true;
       $('#quitBtn').textContent = '返回成績';
-      $('#reviewAgainBtn').hidden = $('#againBtn').hidden;
+      $('#reviewAgainBtn').hidden = state.retryWrong;
       $('#timer').hidden = true;
       applyFilters();
     }
@@ -843,7 +774,6 @@
     $('#toEnd').onclick = () => $('#quitBtn').scrollIntoView({block:'center'});
     $('#single').onchange = e => {
       state.single = Number(e.target.value);
-      state.requestedEdition = null;
       $('#rangeGrid').hidden = !!state.single;
       updateStartNote();
     };
@@ -890,14 +820,6 @@
     for (const v of BANK.vols) {
       for (const x of [...v.phrase,...v.grammar]) if (store.wrong[x.i]) store.wrong[x.i].item = {...x,vol:v.vol};
       for (const x of [...v.cloze,...v.reading]) if (store.wrongGroups[x.i]) store.wrongGroups[x.i].group = {...x,vol:v.vol};
-    }
-    const fixed = EDITIONS.parse(new URLSearchParams(window.location.search).get('edition'));
-    if (fixed) {
-      state.mode = 'edition';
-      state.single = fixed.vol;
-      state.requestedEdition = fixed;
-      $('#single').value = String(fixed.vol);
-      $('#rangeGrid').hidden = true;
     }
     renderRangeGrid();
     renderModeRow();

@@ -1208,3 +1208,42 @@ module.exports.grammar.push({
   "tag": "否定附和",
   "why": "兩人都不需要第一頁的幫忙，附和 didn't 用 neither did I。So did I 和 I did, too 是肯定附和；Neither have I 時態不同。"
 });
+
+module.exports.grammar.push({
+  "q": "Your sister works at the hospital, ___ she?",
+  "opts": [
+    "doesn't",
+    "isn't",
+    "won't",
+    "hasn't"
+  ],
+  "ans": 0,
+  "tag": "附加問句",
+  "why": "前句是一般動詞 works 的肯定句，附加問句要用否定，助動詞用 doesn't。句子裡沒有 be 動詞、will 或 have，所以其他三個都接不上。"
+});
+
+module.exports.grammar.push({
+  "q": "They haven't seen the new teacher yet, ___ they?",
+  "opts": [
+    "have",
+    "haven't",
+    "did",
+    "do"
+  ],
+  "ans": 0,
+  "tag": "附加問句",
+  "why": "前句是現在完成式的否定 haven't seen，附加問句要前否後肯，而且助動詞跟著前句用 have。"
+});
+
+module.exports.grammar.push({
+  "q": "There is nothing in the box, ___ there?",
+  "opts": [
+    "is",
+    "isn't",
+    "does",
+    "has"
+  ],
+  "ans": 0,
+  "tag": "附加問句",
+  "why": "nothing 本身就帶否定意味，整句視為否定句，所以附加問句要用肯定的 is。There is 句型的附加問句主詞仍然用 there。"
+});
