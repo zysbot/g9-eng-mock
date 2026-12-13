@@ -993,3 +993,247 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.cloze.push({
+  "title": "公車來了兩次",
+  "passage": "Last Sunday, Jo and her dad went to a park. They __1__ a bus at Main Street. Jo sat by the door and put her yellow hat on the seat next to her. At the park they got off. Jo looked in her bag and found __2__ hat in it. “I put it beside me on the bus,” she said.\n\nHer dad looked at the bus sign. The schedule shows that their bus goes from Main Street to the park and then goes back the same way. Dad finds the bus number on the schedule. “__3__,” Dad said. “Our driver can be here again at noon.”\n\nAt noon, Jo saw their bus. The driver opened the door. He had Jo's hat in his hand. “I saw it on the seat,” he said. Jo thanked him. “__4__,” she told her dad.",
+  "gloss": "stop 公車站；driver 司機",
+  "items": [
+    {
+      "opts": [
+        "took",
+        "take",
+        "takes",
+        "taking"
+      ],
+      "ans": 0,
+      "tag": "過去式不規則",
+      "why": "last Sunday 表過去，搭車用 take a bus 的過去式 took。take、takes 表現在，taking 缺助動詞。"
+    },
+    {
+      "opts": [
+        "no",
+        "many",
+        "any",
+        "few"
+      ],
+      "ans": 0,
+      "tag": "否定句數量",
+      "why": "Jo 在包裡沒找到帽子，found no hat 表一頂也沒有。many、few 接複數；any 不能在這句肯定形式直接表「沒有」。"
+    },
+    {
+      "opts": [
+        "The same bus can come back here",
+        "We need to walk home right away",
+        "Your hat is already in my bag",
+        "The bus stops here only at night"
+      ],
+      "ans": 0,
+      "tag": "前後文中的下一步",
+      "why": "看站牌知道同一輛車走原路，接著爸爸指明中午可能回來。沒要立刻走、帽子未找到、也不是只在夜間停。"
+    },
+    {
+      "opts": [
+        "Next time I will check my seat first",
+        "We should always leave our hats on the bus",
+        "I think my hat is still at Main Street",
+        "The driver did not know where the hat was"
+      ],
+      "ans": 0,
+      "tag": "整合結果",
+      "why": "帽子遺在座位，下次下車前先檢查可避免再發生。不是該把帽子留車上，帽已找回，司機也知道位置。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "多做的一份早餐",
+  "passage": "The cooking club meets every Saturday. Last week each pair made two cups of fruit salad, one for each student. Jen opened the box. “There aren't __1__ apples,” she said. The club had only bananas and oranges. Their teacher showed them a recipe for those two fruits. “First cut one banana into small pieces. Then add two __2__ of orange.”\n\nA new student, Ari, came in late. Every pair already had two people. Jen looked at her big bowl. There was enough for another cup. “__3__,” she told Ari. Ari got a clean cup from the teacher and joined them.\n\nAfter the meal, the teacher changed the note for the next meeting. “Every pair can make a little extra if there is enough fruit.” Jen said, “__4__.”",
+  "gloss": "recipe 食譜；serve 供應",
+  "items": [
+    {
+      "opts": [
+        "any",
+        "much",
+        "a little",
+        "one"
+      ],
+      "ans": 0,
+      "tag": "some / any",
+      "why": "apples 是複數，否定句用 any 表沒有。much 和 a little 配不可數名詞；one 不能直接修飾複數。"
+    },
+    {
+      "opts": [
+        "pieces",
+        "piece",
+        "a piece",
+        "piece's"
+      ],
+      "ans": 0,
+      "tag": "可數名詞複數",
+      "why": "two 後用 pieces 複數，pieces of orange 是兩小塊橘子。piece 是單數，a piece 又多一個數量，piece's 是所有格。"
+    },
+    {
+      "opts": [
+        "We can fill one more cup for you",
+        "You need to find another kind of fruit first",
+        "Only the teacher can have what is in this bowl",
+        "Everyone should leave their cups at home today"
+      ],
+      "ans": 0,
+      "tag": "用行動推斷提議",
+      "why": "Jen 看見碗裡還能裝一杯，Ari 拿乾淨杯加入。無須找水果，沙拉並非教師專用，也沒有不帶杯的要求。"
+    },
+    {
+      "opts": [
+        "That can help when another person joins in",
+        "That will stop anyone from coming to the next meal",
+        "We should use less fruit for every pair from now on",
+        "We can make extra food even when there is no fruit"
+      ],
+      "ans": 0,
+      "tag": "整合結果",
+      "why": "有多餘水果才多做，便可分給後加入的人。未要阻止加入或減量；沒水果也做不出。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "兩次敲門",
+  "passage": "Our classroom has two doors. We usually __1__ the door by the stairs. A sign on that door says “Knock twice.” Today we used the other door because the first one had a new coat of paint.\n\nAt noon, Lo came to bring us our class books. She knocked twice at the door by the stairs. We __2__ in the room, but we could not hear her over the music. Then she saw a note: “Use the other door today.” She went there and rang the bell. “__3__,” Ni said, and he opened it.\n\nLo gave us the books. “You can put a copy of the note at the bottom of the stairs,” she said. “__4__.”",
+  "gloss": "sign 標示；bell 鈴",
+  "items": [
+    {
+      "opts": [
+        "use",
+        "uses",
+        "using",
+        "to use"
+      ],
+      "ans": 0,
+      "tag": "現在式與習慣",
+      "why": "usually 表平常習慣，主詞 We 接原形 use。uses 配第三人稱單數；using 和 to use 都缺少能作為本句謂語的動詞。"
+    },
+    {
+      "opts": [
+        "were",
+        "was",
+        "are",
+        "be"
+      ],
+      "ans": 0,
+      "tag": "過去式 be 動詞",
+      "why": "當時已是過去，We 用 were。was 配單數，are 說現在，be 原形不能單獨當這句謂語。"
+    },
+    {
+      "opts": [
+        "Someone is at the other door now",
+        "The music is coming from the stairs",
+        "No one can bring the books to us",
+        "The door by the stairs is open again"
+      ],
+      "ans": 0,
+      "tag": "跨句核對內容",
+      "why": "Lo 改到另一扇門按鈴，Ni 才開門。音樂在教室，Lo 已送書來，樓梯門仍停用。"
+    },
+    {
+      "opts": [
+        "People can read it before they go upstairs",
+        "That will make the books easier to carry",
+        "The books will be ready before we hear the bell",
+        "We can play our music outside from now on"
+      ],
+      "ans": 0,
+      "tag": "找目的",
+      "why": "將同一告示放樓梯底，來客不用先上樓到停用的門才發現。所提做法與書重、備書或移放音樂無關。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "怎樣拿到四人份的熱茶？",
+  "passage": "TEA SHOP\nOne cup: NT$30\nOne pot: NT$90. It makes four cups.\nThe evening offer starts at six. From six until closing, a pot is NT$80. The price for one cup stays the same.\n\nAnnie and three friends get there at 5:45. Each friend wants one cup, and Annie does too. They have NT$100 together. “I don't want to wait,” says Annie. “We can drink tea now and still have some money.”",
+  "gloss": "pot 壺；order 點餐",
+  "items": [
+    {
+      "q": "Which order follows Annie's plan?",
+      "opts": [
+        "One pot at 5:45.",
+        "Four single cups at 5:45.",
+        "One pot after six.",
+        "Two single cups and one pot at 5:45."
+      ],
+      "ans": 0,
+      "tag": "同時核對價格和尺寸",
+      "why": "一壺可倒四杯，5:45 買 90 元，毋須等且有找。四杯 120；晚間才買要等；兩杯加一壺要 150。"
+    },
+    {
+      "q": "How much would they save by waiting until six to buy a pot?",
+      "opts": [
+        "NT$10.",
+        "NT$20.",
+        "NT$30.",
+        "NT$80."
+      ],
+      "ans": 0,
+      "tag": "整合計算",
+      "why": "同一壺原價 90，六點後 80，差 10。80 是晚間售價，不是省下的金額。"
+    },
+    {
+      "q": "What does Annie care about when she makes the plan?",
+      "opts": [
+        "Drinking before the evening price starts.",
+        "Getting the lowest price even if it takes time.",
+        "Making sure each person buys a pot.",
+        "Having exactly enough to buy four separate cups."
+      ],
+      "ans": 0,
+      "tag": "找目的",
+      "why": "她說不想等，方案需當下能喝且不超支。她沒要各買一壺或堅持四杯分開買。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "週末少拍的一張照片",
+  "passage": "On Saturday, the school photo group went to Lake Town. In the morning, Max took many pictures of ducks from a boat. After lunch, their teacher asked everyone to take a picture of a place they wanted to remember. Ana took one of the small train station. Max left his camera in his lunch bag. He only watched the people get on the train.\n\nOn Monday, the group chose pictures for a book. Ana gave Max a copy of her station photo. Max put it next to his duck photos. “This was my favorite part of the day,” he said, pointing to the station.",
+  "gloss": "cover 封面；boat ride 搭船行程",
+  "items": [
+    {
+      "q": "When did Ana take the station photo?",
+      "opts": [
+        "During the afternoon part of the trip.",
+        "On the boat that morning.",
+        "When the class chose the book photos.",
+        "Before the group went to Lake Town."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "午餐後才請大家拍想記得的地方，Ana 當時拍車站。船上是早上，選書圖在週一，出發前尚未到車站。"
+    },
+    {
+      "q": "Why did Max use Ana's photo in the book?",
+      "opts": [
+        "He did not take his own picture of the station.",
+        "His own picture of the station was too dark.",
+        "The teacher said duck photos could not be used.",
+        "Ana could not put her picture into the book."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "Max 的相機放在午餐袋，下午只看人上車，沒有拍到車站。無照片太暗、禁用鴨照或 Ana 不能用的規定。"
+    },
+    {
+      "q": "What can we tell about Max's favorite part?",
+      "opts": [
+        "He enjoyed it even though he did not take a photo then.",
+        "He could remember it because he took many pictures there.",
+        "It was the morning boat ride with the ducks.",
+        "He liked it only after he saw the book on Monday."
+      ],
+      "ans": 0,
+      "tag": "用兩項資訊推論",
+      "why": "他指向車站說最喜歡，而當時他沒拍照。最喜歡的不是早上的船，也沒說週一看到書才喜歡。"
+    }
+  ]
+});

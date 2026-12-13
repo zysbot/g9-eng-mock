@@ -976,3 +976,423 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.cloze.push({
+  "title": "推車旁留白的工作表",
+  "passage": "At a sports day practice, four volunteers had to carry equipment from the storage room to the field. The first plan put both tall students in front. It looked good on the duty sheet. Then they tried it. The long box was __1__ than the two students expected, and they had trouble with a turn in the stairs.\n\nThe teacher saw them __2__ at the corner. She asked everyone to stop and read the labels on the equipment. The long box could go through the back door on a cart. The shorter boxes could go up the stairs. “__3__,” she told the two tall students.\n\nAfter the practice, the students wrote down which path worked for each box. They left a space for any equipment that came the next day. “__4__,” the teacher said.",
+  "gloss": "duty 工作；sheet 紙張",
+  "items": [
+    {
+      "opts": [
+        "heavier",
+        "heavy",
+        "heaviest",
+        "heavily"
+      ],
+      "ans": 0,
+      "tag": "比較級",
+      "why": "than 比較實際重量與預期，be 後用比較級 heavier。heavy 是原級，heaviest 是最高級，heavily 是副詞。"
+    },
+    {
+      "opts": [
+        "stop",
+        "to stop",
+        "stopped",
+        "stops"
+      ],
+      "ans": 0,
+      "tag": "感官動詞",
+      "why": "see + 受詞 + 原形可表示看到完整動作，此處是看到兩人在轉角停下。其餘三個不能直接接在 saw them 後表這個動作。"
+    },
+    {
+      "opts": [
+        "Take the long box around through the back door",
+        "Leave the short boxes on the cart outside school",
+        "Put the long box back on the stairs for now",
+        "Keep all the boxes in the storage room today"
+      ],
+      "ans": 0,
+      "tag": "理解提議",
+      "why": "新安排特別讓長箱用推車走後門，短箱仍走樓梯。另三項會移走短箱、讓長箱回到受阻路線或不運器材。"
+    },
+    {
+      "opts": [
+        "We can choose a path when we see each new box",
+        "We can put down the same path for every new box",
+        "We should make the tallest students carry every box",
+        "We should fill every space with the names of the students"
+      ],
+      "ans": 0,
+      "tag": "從新條件推敲目的",
+      "why": "先前按個別箱子選路，留空讓新器材到場時再分配。不能預設同路、由最高的全搬或只填人名。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "誰站在溫度計旁邊？",
+  "passage": "Ivy and Ben wanted to find out which part of the school yard was cooler. They had two thermometers. Ivy put one under the tree and Ben put __1__ by the wall. They started at the same time. At noon the one by the wall showed 32°C. The one under the tree showed 29°C. “The tree keeps this area colder all day,” Ben said.\n\nIvy looked out again at three. The wall was in shade by then, but the tree was not. “__2__,” she said. “Let's take another reading now.” They found the wall was cooler that time.\n\nThey kept both sets of numbers. “__3__ we use both times in the report, people can see the change,” Ivy said. At the end they wrote, “__4__.”",
+  "gloss": "thermometer 溫度計；shade 陰影",
+  "items": [
+    {
+      "opts": [
+        "the other",
+        "others",
+        "both of them",
+        "all of them"
+      ],
+      "ans": 0,
+      "tag": "one … the other",
+      "why": "只有兩支，先介紹 one，再用 the other 指剩下的一支。others 及 all of them 指多支；both 指兩支一起。"
+    },
+    {
+      "opts": [
+        "The two places have changed since noon",
+        "The two thermometers show the same number all day",
+        "You should move both thermometers to the same tree",
+        "The wall has been in full sun all afternoon"
+      ],
+      "ans": 0,
+      "tag": "指出比較中的差異",
+      "why": "下午牆邊變陰影、樹下不再如此，情況已改。溫度不相同，沒有提議放一起，牆也不在全日照。"
+    },
+    {
+      "opts": [
+        "If",
+        "During",
+        "So",
+        "Despite"
+      ],
+      "ans": 0,
+      "tag": "if 條件句",
+      "why": "列出兩次資料是讀者能看出改變的條件，所以用 If。During 和 Despite 不能直接接這個完整子句；So 帶出結果，這裡需先交代條件。"
+    },
+    {
+      "opts": [
+        "Which place was cooler depended on the time we checked",
+        "A thermometer always works better when it is under a tree",
+        "The area by the wall was hot and sunny every hour",
+        "The two readings prove that trees always keep the air cool"
+      ],
+      "ans": 0,
+      "tag": "區分觀察與推論",
+      "why": "中午樹下較冷、下午牆邊較冷，所以結論限於兩次時間。不能由此判定測量工具優劣、牆總熱或樹總能降溫。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "畫上多出來的一條線",
+  "passage": "Lia was making a picture of a yellow bus. The color on one side was still wet. Her friend Gus wanted to use the other end of the table. Their teacher said, “Please keep the picture __1__ for five more minutes.”\n\nGus waited, but Lia told him to move his chair instead. When she turned around, she saw a blue line across her bus. She thought Gus had touched it. Gus pointed to the open window. A blue paper strip from his desk was lying across the wet paint. “__2__,” said Lia.\n\nThey let the paint __3__ before they took off the strip. The line was still there. Lia looked at the picture again. “It can be the street behind the bus,” she said. __4__.",
+  "gloss": "wet paint 未乾的顏料；move 移動",
+  "items": [
+    {
+      "opts": [
+        "flat",
+        "flatly",
+        "flatten",
+        "flattest"
+      ],
+      "ans": 0,
+      "tag": "keep + 受詞 + 形容詞",
+      "why": "keep + 受詞 + 形容詞表維持平放。flatly 是副詞，flatten 是動詞，flattest 是最高級且句中沒有比較對象。"
+    },
+    {
+      "opts": [
+        "The wind may have moved the paper onto my picture",
+        "You must have put blue paint on my picture on purpose",
+        "We were using the same blue paint for the whole bus",
+        "The picture was dry before I put it by the window"
+      ],
+      "ans": 0,
+      "tag": "前後句對照",
+      "why": "紙在未乾畫上、窗戶開著，Lia 修正原先對 Gus 的猜測。非故意塗色；公車是黃色，畫還沒乾。"
+    },
+    {
+      "opts": [
+        "dry",
+        "dried",
+        "to dry",
+        "dries"
+      ],
+      "ans": 0,
+      "tag": "使役動詞 let",
+      "why": "let + 受詞 + 原形動詞，用 dry。dried 是過去式，to dry 多了 to，dries 是第三人稱單數。"
+    },
+    {
+      "opts": [
+        "She kept the mark and changed how it fit the picture",
+        "She asked Gus to make the same picture on new paper",
+        "She painted over the whole street until it was yellow",
+        "She took the strip off at once while the paint was wet"
+      ],
+      "ans": 0,
+      "tag": "主旨",
+      "why": "把藍線看成公車後的街道，意外痕跡成了畫的一部分。她沒要求重畫、塗黃整條街或未乾就移開。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "同一條街的兩種指引",
+  "passage": "A school made two cards about how to get to its new sports field. Card A used street names. Card B showed a picture of a bakery at the corner where people must turn. A group of visitors from the next town tried Card A. Students from the school tried Card B. All the students found the field faster than the visitors.\n\nMing said, “Pictures work better than street names.” His teacher asked him to make both groups start at the same place and give half of each group each card. “Some of the students already know the way,” she said. “A card can look better just because of who used it.”",
+  "gloss": "route 路線；landmark 地標",
+  "items": [
+    {
+      "q": "What did Card B use to show where to turn?",
+      "opts": [
+        "A picture of a shop at the corner.",
+        "The street names written in big letters.",
+        "A map of every street in the next town.",
+        "A picture of the entrance to the sports field."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "B 卡的轉彎地標是轉角麵包店。街名是 A 卡；未畫鄰鎮所有街道或以運動場入口為地標。"
+    },
+    {
+      "q": "Why did the teacher question the first result?",
+      "opts": [
+        "One group might already know how to get there.",
+        "The students and visitors used exactly the same card.",
+        "The visitors were told to look for a different field.",
+        "The school changed the picture after the first group left."
+      ],
+      "ans": 0,
+      "tag": "區分結果與因果",
+      "why": "本校學生可能本就熟路，卡片與使用者同時不同，結果不能只歸因於圖片。兩組卡不同，並未去不同球場或事後換圖。"
+    },
+    {
+      "q": "Which new test best follows the teacher's idea?",
+      "opts": [
+        "In each group, give some people A and the rest B.",
+        "Have every student use both cards on the same trip.",
+        "Give all visitors A and all students B again.",
+        "Show the picture only to people who already got lost."
+      ],
+      "ans": 0,
+      "tag": "應用比較原則",
+      "why": "在兩種使用者內各分配 A、B，且由同一起點，較能拆開熟悉度與卡片的效果。另三種未正確分配，或把兩卡混用。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "為什麼店門前少了一張椅子？",
+  "passage": "A shop owner put three chairs near the entrance. People often waited there while a bus was late. One morning, the chair next to the door was gone. “The owner wants us to go away,” said Uma. A man beside her pointed to a new bench just past the window. Then a worker pushed a box on wheels through the door. Nothing was in his way.\n\nThe owner came out with a sign. “The bench is for people waiting for the bus,” it said. “Please keep the door clear.” Uma sat on the bench. There was room for three people.",
+  "gloss": "bench 長椅；entrance 入口",
+  "items": [
+    {
+      "q": "What made Uma think people were no longer welcome?",
+      "opts": [
+        "A chair had been removed from by the door.",
+        "The owner had already asked her to leave.",
+        "The bus had stopped coming to that street.",
+        "The worker said nobody could sit on the bench."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "Uma 看到門邊椅子不見就猜店主趕人；店主、司機或工人均沒說那些限制。"
+    },
+    {
+      "q": "What two things did the new arrangement do?",
+      "opts": [
+        "It kept space at the door and gave people a place to wait.",
+        "It brought the bus closer and gave the shop a new door.",
+        "It sold more chairs and moved the worker to another shop.",
+        "It gave the window more light and kept people off the street."
+      ],
+      "ans": 0,
+      "tag": "交叉比對",
+      "why": "推箱子無阻，候車的人可坐新長椅。沒有改站、增門、交易椅子、移工人或主張加採光。"
+    },
+    {
+      "q": "Why is Uma's first idea weak after the owner puts up the sign?",
+      "opts": [
+        "The owner gives people another place to wait for the bus.",
+        "The first chair is now back in exactly the same place.",
+        "The shop is already closed when the sign goes up.",
+        "The sign says the new bench is only for shop workers."
+      ],
+      "ans": 0,
+      "tag": "用資訊支持推論",
+      "why": "新告示指長椅是候車區，只要求門口暢通。那張椅子未放回，未說停業或限定員工。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "失去一段開頭的錄音",
+  "passage": "The history club made a recording of Ms. Chen talking about her first year at the school. On Friday, they sent a short part of it to the school radio team. The part began with “And that's why I came back.” The radio team asked what “that” meant. They could hear the words clearly, but they could not tell why she came back.\n\nThe club listened to the full recording. Just before the short part, Ms. Chen said, “My old teacher asked me to help with a class.” The club kept the same ending and added ten seconds at the beginning.",
+  "gloss": "recording 錄音；speaker 發言者",
+  "items": [
+    {
+      "q": "What was the problem with the first recording the radio team received?",
+      "opts": [
+        "It left out the reason for her return.",
+        "It ended before Ms. Chen said she came back.",
+        "It had too much noise to hear the speaker.",
+        "It told the story of the wrong school."
+      ],
+      "ans": 0,
+      "tag": "連結前文",
+      "why": "剪掉前句後，that 指什麼不清楚。她回來的句子仍在，聲音聽得清楚，也沒有錄錯學校。"
+    },
+    {
+      "q": "Why did Ms. Chen return to the school?",
+      "opts": [
+        "A teacher asked her to help in a classroom.",
+        "She wanted to learn how to make a radio show.",
+        "She had left her recording with the history club.",
+        "A student asked her to give back a classroom key."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "完整錄音的前一句交代以前的老師請她幫忙一個班。沒有做廣播、取回錄音或還鑰匙。"
+    },
+    {
+      "q": "Why did the club add time at the beginning?",
+      "opts": [
+        "The missing reason came before the part they had sent.",
+        "The end needed to be longer for the story to make sense.",
+        "They had to make the speaker's voice sound louder.",
+        "They wanted to add a second visit to another school."
+      ],
+      "ans": 0,
+      "tag": "用資訊支持推論",
+      "why": "前十秒補上被截掉的原因，結尾保留。調音量或另加一次拜訪均未發生。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "石頭上的新標籤",
+  "passage": "At a small science show, two students showed a stone with a clear leaf print on it. The first label read, “This tree lived at our school two hundred years ago.” Hana asked how they knew. The team showed her a note saying that the stone came from the school yard. The note did not give a date for the print. A teacher added that some stones in the yard had been brought in from other places.\n\nThe team changed its label to “A stone with a leaf print, found in our yard.” They kept the first label in their notebook and wrote down two questions to check later.",
+  "gloss": "print 印記；surface 表面",
+  "items": [
+    {
+      "q": "Which fact can the team support with what they have?",
+      "opts": [
+        "A leaf print is on the surface of the stone.",
+        "The stone's leaf came from a school tree.",
+        "The print is exactly two hundred years old.",
+        "A teacher brought this stone into the school yard."
+      ],
+      "ans": 0,
+      "tag": "結果與證據",
+      "why": "展品可直接看出葉印。發現地未必是來源；沒有定年；有些石頭外來也不能指這一塊。"
+    },
+    {
+      "q": "Why does it matter that some stones came from other places?",
+      "opts": [
+        "A stone can be found at school without coming from there.",
+        "It tells the students the school is over two hundred years old.",
+        "It proves that all the stones came from one tree.",
+        "It explains why the school yard has no trees today."
+      ],
+      "ans": 0,
+      "tag": "區分觀察與推論",
+      "why": "找到的地點不保證石頭起源於該處。沒有校齡證據，不能判定全數來源，也未說今日沒樹。"
+    },
+    {
+      "q": "Which question would best address one gap in the first label?",
+      "opts": [
+        "Is there evidence of how old the leaf print is?",
+        "Can we move the display closer to the school door?",
+        "What size should we cut for the next paper label?",
+        "Who has already read our notebook this afternoon?"
+      ],
+      "ans": 0,
+      "tag": "理解提議",
+      "why": "第一版用了「兩百年」，但資料未給印記年代，詢問如何確定年代可檢證主張。另三項談陳列、紙張或讀者，無法補證據。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "一面牆上三種字體",
+  "passage": "Two students tried to make signs for a school show. Pat printed Sign A in small, dark letters. Jo printed Sign B in large, dark letters. Both signs showed the same message. They hung both on the same wall. From four meters away, nine out of ten students could read B and only four could read A.\n\nThen they printed the same message on Sign C in large, light letters and put it next to B. At the same distance, only six of the same ten students could read C. Pat said, “Big letters helped in our first test, but I need to think about the color too.”",
+  "gloss": "font 字體；distance 距離",
+  "items": [
+    {
+      "q": "How are signs A and B different?",
+      "opts": [
+        "The size of the dark letters.",
+        "The wall the students put them on.",
+        "The distance from the students to each sign.",
+        "The color used for the printed words."
+      ],
+      "ans": 0,
+      "tag": "指出比較中的差異",
+      "why": "兩張同牆、觀察距離相同、都是深色字，唯一列出的差異是字體大小。"
+    },
+    {
+      "q": "Which pair gives the best evidence about letter color?",
+      "opts": [
+        "B and C, because their letters have the same size.",
+        "A and B, because their letters are both dark.",
+        "A and C, because they both use large letters.",
+        "All three, because all their results were the same."
+      ],
+      "ans": 0,
+      "tag": "控制變因",
+      "why": "B、C 都是大字，深淺不同，可比較顏色。A、B 顏色同；A 小、C 大；三張讀取人數不同。"
+    },
+    {
+      "q": "What conclusion matches both tests?",
+      "opts": [
+        "Letter size and letter color each made a difference here.",
+        "Small, light letters were the easiest to read from far away.",
+        "All large letters were read by the same number of people.",
+        "The distance from the wall changed between the two tests."
+      ],
+      "ans": 0,
+      "tag": "區分結果與因果",
+      "why": "A、B 分出字體大小，B、C 分出顏色，共同支持兩者在這次測試有影響。沒測小淺字；兩張大字成效不同；距離相同。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "午餐收據多了兩行",
+  "passage": "On Monday, the school kitchen added NT$20 to the price of lunch for students who borrowed a bowl. They got the NT$20 back when they returned it. A student who borrowed a bowl paid NT$75 and received a receipt that showed only the total. Her friend used a bowl from home and paid NT$55. “You paid more for the same lunch,” he told her.\n\nAt the end of lunch, she took the empty bowl to the kitchen and got NT$20 back. The kitchen added two lines to future receipts. One line showed the meal price; the other showed the money students could get back.",
+  "gloss": "receipt 收據；deposit 押金",
+  "items": [
+    {
+      "q": "What did the student pay when she first got lunch?",
+      "opts": [
+        "NT$75, including the deposit for the bowl.",
+        "NT$55, which already included the deposit.",
+        "NT$55 after she got the deposit back at that moment.",
+        "NT$20 for her lunch and NT$75 for the borrowed bowl."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "取餐付 75，其中 20 是借碗押金。55 是餐費本身；她餐後才拿回押金，沒有另外付 75 租碗。"
+    },
+    {
+      "q": "How much did the student spend on lunch after returning the bowl?",
+      "opts": [
+        "NT$55.",
+        "NT$20.",
+        "NT$75.",
+        "NT$95."
+      ],
+      "ans": 0,
+      "tag": "比較觀察數字",
+      "why": "付 75，再拿回 20，實際支出 55。20 是退回的押金，95 把退款加上。"
+    },
+    {
+      "q": "How did the new receipt address the confusion?",
+      "opts": [
+        "It showed which money was for lunch and which could be returned.",
+        "It let one student pay for two lunches at the same price.",
+        "It moved the meal price to a more expensive part of the receipt.",
+        "It told students that every lunch now came with a free bowl."
+      ],
+      "ans": 0,
+      "tag": "理解改良方案",
+      "why": "分列餐費與可退押金，讓總額不同的原因清楚。沒有買一送一、漲餐費或免費送碗。"
+    }
+  ]
+});

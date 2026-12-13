@@ -913,3 +913,247 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.cloze.push({
+  "title": "原本要給誰的節目單？",
+  "passage": "Our music class made twenty programs for a show. Lin offered to give them __1__ the visitors at the front entrance. I planned to help at the side entrance. We thought one person at each door would be enough.\n\nI was putting my bag under a chair __2__ the teacher called from the front. Twenty visitors had come from the bus stop together. More visitors were still outside. Lin had given out all twenty printed programs. “__3__,” the teacher said. The program was only one page, so I took the extra copy to the office and printed thirty more.\n\nTen minutes later, I brought the new programs to both doors. The last visitors came in just before the music started. After the show, we made a plan for next time. “__4__.”",
+  "gloss": "program 節目單；entrance 入口",
+  "items": [
+    {
+      "opts": [
+        "to",
+        "at",
+        "on",
+        "into"
+      ],
+      "ans": 0,
+      "tag": "授與動詞 + to",
+      "why": "give 先接物品 them，再用 to 接收件者。at、on、into 在這裡不能標示發給哪些人。"
+    },
+    {
+      "opts": [
+        "when",
+        "during",
+        "at",
+        "afterwards"
+      ],
+      "ans": 0,
+      "tag": "過去進行式 + when",
+      "why": "正在放包包時老師打來，when 接插入的事件。during 和 at 後接名詞等時間成分；afterwards 是副詞，不能連接這兩個子句。"
+    },
+    {
+      "opts": [
+        "We need enough copies for both entrances",
+        "We can put all the extra copies away now",
+        "We have to close the door to the office",
+        "Only five people will come to this show"
+      ],
+      "ans": 0,
+      "tag": "由前後句確認問題",
+      "why": "正門 20 張用完，外頭還有人，後來補印並送兩門。不是收起、關辦公室門或只來五人。"
+    },
+    {
+      "opts": [
+        "Let's keep some extra copies at each door",
+        "Let's wait until the music ends to hand them out",
+        "Let's only make enough for one person next time",
+        "Let's take all the programs home before the show"
+      ],
+      "ans": 0,
+      "tag": "結果與段落連貫",
+      "why": "兩門進場且原數量不足，多留一些在每扇門可預防重演。延後發、只做一人份或帶走都無法應付入場。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "借相機的人晚了一班車",
+  "passage": "Rita and Ken wanted __1__ a camera for a school trip. Rita booked it for 3:00. Ken was going to pick it up on his way home. The office lent cameras only until 3:20.\n\nAt 2:55 Ken called Rita. His bus was late, and he was still fifteen minutes away. “I can still get there,” he said. Then the office sent a message: “Today we close at three.” Rita was already at school. “__2__,” she told Ken.\n\nRita reached the office at 2:58. The worker asked her __3__ it on Monday morning. She took the camera to Ken at the bus stop. On the trip, the group used it to record a short interview. Later, Ken wrote in his notebook, “__4__.”",
+  "gloss": "camera 相機；borrow 借用",
+  "items": [
+    {
+      "opts": [
+        "to borrow",
+        "borrowing",
+        "borrowed",
+        "borrow"
+      ],
+      "ans": 0,
+      "tag": "want to V",
+      "why": "want 表這裡想採取的動作，接 to borrow。borrowing 是動名詞，borrowed 是過去式，borrow 少了 to。"
+    },
+    {
+      "opts": [
+        "I'll go to the office now because I'm close",
+        "Wait by the bus until the office opens at four",
+        "You need to take the same bus again on Monday",
+        "We can both wait until three twenty to get it"
+      ],
+      "ans": 0,
+      "tag": "套用後續通知",
+      "why": "今天提前到三點關門，人在校內的 Rita 能先領。沒有四點重開、週一重搭車或 3:20 仍能領。"
+    },
+    {
+      "opts": [
+        "to return",
+        "return",
+        "returning",
+        "returned"
+      ],
+      "ans": 0,
+      "tag": "不定詞",
+      "why": "ask someone to do something 表請某人做事，接 to return。原形、V-ing 和過去式在此不能直接接在 her 後。"
+    },
+    {
+      "opts": [
+        "We got it in time because we changed our plan",
+        "We took the camera home before Rita booked it",
+        "The late bus made us miss the interview on the trip",
+        "The office stayed open until three twenty after all"
+      ],
+      "ans": 0,
+      "tag": "跨段結果",
+      "why": "原本 Ken 領，因關門提前改由 Rita 領，結果相機照常使用。時間順序相反、不曾錯過訪問、實際是三點關門。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "橘色路線要看哪張圖？",
+  "passage": "Our hiking group had two maps. The map from May 2 showed an orange path by the river. The map from May 10 showed the orange path behind the trees instead. We decided __1__ the new map to the meeting.\n\nTwo things were happening at that moment: Jin was looking at a photo on his phone __2__ the leader was showing us the new map. When we left, he turned toward the river. “__3__,” I told him. He looked up and joined us on the path by the trees.\n\nAt the end, Jin asked for a photo of the new map. He took a close picture of the date in its corner, too. “__4__,” he said.",
+  "gloss": "route 路線；arrow 箭頭",
+  "items": [
+    {
+      "opts": [
+        "to bring",
+        "bringing",
+        "bring",
+        "brought"
+      ],
+      "ans": 0,
+      "tag": "decide to V",
+      "why": "decide 接不定詞表示決定要做的事。bringing、原形 bring 和過去式 brought 都不能直接接在 decided 後。"
+    },
+    {
+      "opts": [
+        "while",
+        "after",
+        "before",
+        "because"
+      ],
+      "ans": 0,
+      "tag": "while 表同步",
+      "why": "at that moment 把兩件事放在同時，用 while。after、before 把事件排成先後；沒證據顯示展示地圖是他看手機的原因。"
+    },
+    {
+      "opts": [
+        "Use today’s map and take the path by the trees",
+        "The river is where we need to wait for the leader",
+        "The old map is the one we have to follow today",
+        "You can take the river path to meet us by the water"
+      ],
+      "ans": 0,
+      "tag": "由前後句確認問題",
+      "why": "新圖橘線走樹後，Jin 卻往河走；提醒應照新版。沒有河邊集合或繼續走舊線的安排。"
+    },
+    {
+      "opts": [
+        "The date can help me tell the maps apart",
+        "The orange path must go back to the river now",
+        "I want to bring the old map to the next meeting",
+        "There is no way to put a date on a map"
+      ],
+      "ans": 0,
+      "tag": "結果與段落連貫",
+      "why": "兩張圖都有橘線但路徑不同，特別留下日期可辨版本。沒有改回河線、要用舊圖或不能標日期。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "走同一條路也要用一樣久嗎？",
+  "passage": "A class planned a walk to a museum. The first plan used the hill entrance. The walk from school to that entrance takes twenty minutes. The map also shows a river entrance, thirty minutes from school.\n\nTheir teacher walked to the hill entrance on Saturday. The museum opened it only for the first hour of the day. The class could leave school at 11:00, when that hour was already over. On Monday, the teacher drew a circle around the river entrance. She also changed the time on the lunch plan from 11:25 to 11:40.",
+  "gloss": "route 路線；entrance 入口",
+  "items": [
+    {
+      "q": "Why did the teacher stop using the hill entrance in the plan?",
+      "opts": [
+        "It would be closed when the class got there.",
+        "It took ten minutes longer to walk there.",
+        "It was not shown on the museum map.",
+        "It did not open until after their lunch."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "山丘入口只開當日第一小時，11 點出發時已過時。它較近且在地圖上，也不是午餐後才開。"
+    },
+    {
+      "q": "At about what time will they reach the river entrance?",
+      "opts": [
+        "11:30.",
+        "11:20.",
+        "11:25.",
+        "11:40."
+      ],
+      "ans": 0,
+      "tag": "時間計算",
+      "why": "11:00 出發，加河邊入口步行 30 分鐘是 11:30。11:20 是舊路線的走路時間，其他兩項是午餐計畫。"
+    },
+    {
+      "q": "What did the teacher use to change the lunch plan?",
+      "opts": [
+        "The opening hours and the length of the new walk.",
+        "The number of people and the price of their lunch.",
+        "The day of the trip and the size of each museum room.",
+        "The menu and the time the school bus arrived."
+      ],
+      "ans": 0,
+      "tag": "套用後續通知",
+      "why": "入口開放時間決定改走較久的路，午餐時間跟著調整。沒有使用人數、餐費、館內大小或到站時間。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "別急著丟掉那個空盒",
+  "passage": "The garden club had a box with six paper cups. A note in May said, “Keep the cups here so each class can pick up a seed.” By June, five cups were gone from the box. Only a cup with a hole was left. Eva said the box was no longer useful.\n\nJin showed her a second note. He had written on it each time someone took a cup: class number, date, and plant. “One class has not picked up its seed,” he said. He put a seed in a new cup for Class 803 and placed it inside and left the box beside the door. That class came for it the next morning.",
+  "gloss": "seed 種子；label 標籤",
+  "items": [
+    {
+      "q": "Why did Eva think the box could go?",
+      "opts": [
+        "She saw only one cup and it had a hole.",
+        "She knew all classes already had their seeds.",
+        "She saw a note saying that the box was broken.",
+        "She could not find any cups in the school."
+      ],
+      "ans": 0,
+      "tag": "推論",
+      "why": "Eva 看到盒裡只剩有洞的杯，才認為沒用。沒有證據顯示她已知全領完、盒破或校內無杯。"
+    },
+    {
+      "q": "How did Jin know Class 803 still needed a seed?",
+      "opts": [
+        "He checked his record of which groups had come.",
+        "He counted six new cups beside the classroom door.",
+        "He read the old note giving a date in May.",
+        "He recognized the plant growing in the cup."
+      ],
+      "ans": 0,
+      "tag": "是非判讀",
+      "why": "新紙條逐次記領取的班級，能辨 803 尚未領。只數杯子、讀原告示或認植物無法知道是誰。"
+    },
+    {
+      "q": "Why was a new cup put in the box?",
+      "opts": [
+        "The box still had a job for one of the classes.",
+        "The hole made the lid of the box hard to close.",
+        "The club wanted five more classes to take part.",
+        "It was a gift for students who came after lunch."
+      ],
+      "ans": 0,
+      "tag": "對話意圖",
+      "why": "第 803 班需要領種子，補杯後翌日領取。未提蓋子、招募更多班或午餐後送禮。"
+    }
+  ]
+});

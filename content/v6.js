@@ -43,7 +43,7 @@ module.exports = {
     { q: "Not only the students ___ also the teachers enjoyed the trip.", opts: ["but", "and", "or", "so"], ans: 0, tag: "not only...but also", why: "固定句型 not only A but also B，中間只能是 but。" },
     { q: "She is ___ young to drive a car.", opts: ["too", "so", "very", "such"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V，表示「太年輕以致於不能開車」。" },
     { q: "I like tea, and my sister does ___.", opts: ["too", "either", "neither", "so"], ans: 0, tag: "附和句（肯定句尾 too）", why: "肯定句的附和除了用 So + 助動詞 + 主詞的倒裝形式，也可以直接在句尾加 too，兩種都是「也是」的意思。" },
-    { q: "The library lends tablets to students, but it asks them to return ___ within a week.", opts: ["them", "it", "one", "those"], ans: 0, tag: "代名詞指涉", why: "要歸還的是借出去的 tablets，複數用 them。it 指的是圖書館本身；one 只指其中一台；those 單獨當受詞不完整。" },
+    { q: "The library lent six tablets to our class. The librarian asked us to return ___ together in one box.", opts: ["them", "it", "one", "ourselves"], ans: 0, tag: "代名詞指涉", why: "six tablets 是要一起歸還的六台平板，受格用 them。it 只能指單一事物，one 會變成僅還一台，ourselves 會把要歸還的物品變成我們自己。" },
     { q: "The reason ___ he was late is that his bike broke down.", opts: ["why", "because", "what", "for"], ans: 0, tag: "關係副詞 why", why: "先行詞是 the reason，後面接完整子句說明原因，用關係副詞 why。because 不能直接接在 the reason 後面修飾它。" },
     { q: "I ___ English for six years, and I still study it every day.", opts: ["have studied", "studied", "study", "am studying"], ans: 0, tag: "時態判斷", why: "for six years 加上 still study every day，表示從過去持續到現在，用現在完成式。studied 只講過去，和「現在還在學」衝突。" },
     { q: "Tell me ___ , and I will help you carry it.", opts: ["which bag is yours", "which is your bag?", "which bag yours is", "is which bag yours"], ans: 0, tag: "間接問句", why: "間接問句放進句子裡要用陳述語序：疑問詞 + 主詞 + 動詞，所以是 which bag is yours，而且不加問號。" },
@@ -728,10 +728,10 @@ module.exports.reading.push(...[
       },
       {
         "q": "What does the last paragraph suggest about the mother?",
-        "opts": ["She cares about seeing the bike ridden, not about the bike itself.", "She is disappointed that the bike is slower than it was.", "She thinks the writer paid too much for the repair.", "She wants to ride the bike around the block next."],
+        "opts": ["Seeing someone ride the bike matters to her.", "She is disappointed that the bike is slower than it was.", "She thinks the writer paid too much for the repair.", "She wants to ride the bike around the block next."],
         "ans": 0,
         "tag": "全文收束",
-        "why": "她對車子本身一句話都沒說，卻要求再騎一次好從另一邊看，在意的是有人騎著它的畫面。文章沒有寫她嫌車慢、嫌修太貴，也沒有說她想自己騎。"
+        "why": "她在門口看，還請孩子再騎一圈，好從另一邊看。這些動作顯示她想多看一會兒有人騎這輛車的樣子。文章沒有寫她嫌車慢、嫌修太貴，也沒有說她想自己騎。"
       }
     ]
   }

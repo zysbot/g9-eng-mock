@@ -945,3 +945,247 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.cloze.push({
+  "title": "誰手上的拼圖少一塊？",
+  "passage": "Two students are at the table. Nia has a boat puzzle. Bo has a bird puzzle. “My boat puzzle is almost done, but I need one more piece,” Nia says. “Can you help __1__?” Bo points to a white box __2__ the table. The box is on the floor. “Look down there. There are two pieces in it.”\n\nNia takes out a blue piece and a yellow piece. On the blue piece, she can see part of a boat. On the yellow piece, she can see a bird's foot. “__3__,” she says, and she gives Bo the yellow piece. Bo puts it in his puzzle. “Now my bird has two feet.” Nia looks at the empty place in her puzzle. “__4__.”",
+  "gloss": "puzzle 拼圖；piece 片",
+  "items": [
+    {
+      "opts": [
+        "me",
+        "I",
+        "my",
+        "mine"
+      ],
+      "ans": 0,
+      "tag": "代名詞受格",
+      "why": "Nia 直接請對方幫自己，help 後用受格 me。I 作主詞，my 後要有名詞，mine 表我的物品。"
+    },
+    {
+      "opts": [
+        "under",
+        "over",
+        "on",
+        "between"
+      ],
+      "ans": 0,
+      "tag": "位置介系詞",
+      "why": "Bo 指向地板上的盒子，又說往下看，盒在桌底下，用 under。over 和 on 都是較高的位置；between 需要兩個端點。"
+    },
+    {
+      "opts": [
+        "This yellow one is for your puzzle",
+        "My boat can use the piece with a foot",
+        "We only need one piece for both puzzles",
+        "The blue piece can give your bird its foot"
+      ],
+      "ans": 0,
+      "tag": "用後文排除",
+      "why": "黃片畫了鳥腳，Bo 的鳥因此有兩隻腳。藍片是船的一部分，不能補鳥腳；兩張拼圖各少一片，無法共用。"
+    },
+    {
+      "opts": [
+        "The blue one can finish my boat",
+        "Your bird still needs one more foot",
+        "I can see both pieces in the box now",
+        "The boat is in the white box under the table"
+      ],
+      "ans": 0,
+      "tag": "段落連貫",
+      "why": "Nia 開頭說船只少一片，找到帶船圖的藍片後可以拼完。鳥已有兩隻腳，兩片已取出，船的拼圖在桌上。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "週五的班級合照",
+  "passage": "It is Friday. Class 701 is on the playground for a class photo. Ms. Liu has six name cards. “Please __1__ your name card in both hands,” she says. “Keep it in front of you.” Bo is late. There __2__ five students in the line now. His name card is still in Ms. Liu's hand.\n\nKim is standing at the left end. She is very tall. She says, “I can stand at the back.” Ms. Liu says, “__3__. The back is for tall students, and the front is for short students.” Kim goes to the back. Then Bo comes with a red bag. He is the shortest student. Ms. Liu gives him his card and says, “__4__.”",
+  "gloss": "line 排成一列；class photo 班級合照",
+  "items": [
+    {
+      "opts": [
+        "hold",
+        "holds",
+        "holding",
+        "to hold"
+      ],
+      "ans": 0,
+      "tag": "祈使句",
+      "why": "老師用 please 請學生雙手拿好卡片，祈使句接原形 hold。其他是第三人稱變化、分詞或不定詞。"
+    },
+    {
+      "opts": [
+        "are",
+        "is",
+        "am",
+        "be"
+      ],
+      "ans": 0,
+      "tag": "There is / are",
+      "why": "five students 是複數，表示現場有五人用 there are。is 接單數，am 配 I，be 原形不能當這句謂語。"
+    },
+    {
+      "opts": [
+        "Yes, that is a good place for you",
+        "No, I need you to hold Bo's bag",
+        "No, the back is only for short students",
+        "Yes, you can take the photo for us"
+      ],
+      "ans": 0,
+      "tag": "依對話選整句",
+      "why": "Kim 很高，後排按規則給高的人。沒有請她拿包或拍照；說後排給矮的人和下一句矛盾。"
+    },
+    {
+      "opts": [
+        "Please stand in the front row",
+        "The back row is the place for you",
+        "Put your card back in my hand",
+        "Please take Kim out of the photo"
+      ],
+      "ans": 0,
+      "tag": "段落連貫",
+      "why": "Bo 最矮，按規則站前排。後排是高的人；名字卡要自己拿；沒有請 Kim 離開。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "耳機裡的鼓聲",
+  "passage": "Leo and his sister Amy are in their room. Leo has a small drum. Amy is at the desk, and she __1__ a picture for class now. “Please don't play here,” Amy says. “I need a quiet place.” Leo puts the drum on his bed.\n\n“Can I use these earphones?” Leo asks. Amy looks at __2__. “Yes. They are mine. You can listen to the drum song with them.” Leo puts them on and starts the song on his phone. Amy works on her picture. After a minute, she smiles. “__3__.”\n\nThen Leo takes off the earphones and gives them back. Amy says, “I am done. __4__.” Leo picks up his drum and they play together.",
+  "gloss": "earphones 耳機；draw 畫畫",
+  "items": [
+    {
+      "opts": [
+        "is drawing",
+        "are drawing",
+        "am drawing",
+        "be drawing"
+      ],
+      "ans": 0,
+      "tag": "現在進行式",
+      "why": "now 指正在畫，主詞 Amy 是第三人稱單數，用 is drawing。are 配複數或 you，am 配 I，單獨的 be 不能當這句謂語。"
+    },
+    {
+      "opts": [
+        "them",
+        "it",
+        "they",
+        "their"
+      ],
+      "ans": 0,
+      "tag": "代名詞受格",
+      "why": "前文 these earphones 是複數，在介系詞 at 後用受格 them。it 是單數，they 是主格，their 要接名詞。"
+    },
+    {
+      "opts": [
+        "I can work in a quiet room now",
+        "The drums are still very loud in here",
+        "There is a picture on your phone",
+        "You can draw my picture with the drum"
+      ],
+      "ans": 0,
+      "tag": "用後文排除",
+      "why": "Leo 用耳機聽，Amy 可以安靜完成作品。沒有鼓聲吵她、手機有圖或用鼓畫畫的線索。"
+    },
+    {
+      "opts": [
+        "We can play the drum together now",
+        "I still need you to be quiet here",
+        "You can put the drum away for today",
+        "I want my picture back from you"
+      ],
+      "ans": 0,
+      "tag": "段落連貫",
+      "why": "Amy 已畫完，下一句兩人一起打鼓。她不再要求安靜，沒請 Leo 收鼓，圖一直在她手邊。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "兩張看板要貼哪一張？",
+  "passage": "There are two doors at the school library. A big notice is by the front door. It says, “Open at nine on school days.” A small notice is by the side door. It says, “Friday only: come in here. The front door is closed today.”\n\nIt is Friday at nine. The front door is closed. Ben is outside with a new student. She sees the big notice and says, “Are we too early?” Ben takes her to the other door. Before he goes in, he puts a copy of the small notice next to the big one.",
+  "gloss": "notice 告示；side door 側門",
+  "items": [
+    {
+      "q": "Where can the students go in that morning?",
+      "opts": [
+        "Through the side door.",
+        "Through the front door.",
+        "Through both doors.",
+        "Through a classroom door."
+      ],
+      "ans": 0,
+      "tag": "套用例外條件",
+      "why": "星期五小告示明示側門可進、正門關閉。兩門都開不合，沒提教室門。"
+    },
+    {
+      "q": "Why does the new student think they are too early?",
+      "opts": [
+        "She sees the usual time but not the change of door.",
+        "She reads the small notice and sees that it says ten.",
+        "She knows today is not a school day.",
+        "She is waiting for Ben to bring a school card."
+      ],
+      "ans": 0,
+      "tag": "根據對話推論",
+      "why": "她在關閉的正門看到一般九點開放，以為時間太早。小告示沒寫十點，週五有上課，未提等證件。"
+    },
+    {
+      "q": "What does Ben's copy help people do?",
+      "opts": [
+        "Find the door to use before they walk away.",
+        "See that Friday is the first day of school.",
+        "Find out when the side door closes every day.",
+        "Read about things they can do inside the library."
+      ],
+      "ans": 0,
+      "tag": "對話目的",
+      "why": "把小告示移到正門附近，讓來客知道當天要去側門。告示沒有開學日、例行關門時間或館內活動。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "水壺上的兩個名字",
+  "passage": "A blue bottle is on a school bench. There is white tape on it. The tape says “Kim.” Kim looks at the bottle. “My bottle is green,” she says. “This one is not mine.” Her brother Dan has a blue bottle. He looks at the bottom. There is a small D on it. “This is my bottle,” he says.\n\nKim has a new name card on her desk. It is for her library book. She looks at it and says, “Oh! The tape on your bottle is just like the tape from my desk.” Dan puts the blue bottle in his bag and gives the tape back to Kim.",
+  "gloss": "bottle 水壺；tape 膠帶",
+  "items": [
+    {
+      "q": "Which detail helps Dan identify the bottle?",
+      "opts": [
+        "The small letter on its bottom.",
+        "The white tape with Kim's name.",
+        "The book on the school desk.",
+        "The place where Kim keeps her green bottle."
+      ],
+      "ans": 0,
+      "tag": "核對物件的位置",
+      "why": "Dan 查看底部的 D 後認出水壺。貼有 Kim 名字的膠帶會誤導；書和綠水壺位置不是證據。"
+    },
+    {
+      "q": "What can we tell about the name on the white tape?",
+      "opts": [
+        "It does not name the owner of this bottle.",
+        "It is the same letter Dan sees on the bottom.",
+        "It tells people the bottle is for the library.",
+        "It gives the name of Kim's brother."
+      ],
+      "ans": 0,
+      "tag": "整合兩項線索",
+      "why": "膠帶寫 Kim，但她的壺是綠色，藍壺由 Dan 認領。底部是 D，膠帶沒有說供圖書館使用，也不是 Dan 的名字。"
+    },
+    {
+      "q": "What does Dan do at the end?",
+      "opts": [
+        "He keeps his bottle and returns the tape.",
+        "He puts both bottles in his school bag.",
+        "He gives Kim the bottle from the bench.",
+        "He sticks the white tape over the letter D."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "Dan 把自己的藍壺放進包裡，把膠帶還 Kim。沒有把兩壺都放包、把壺給 Kim 或蓋住 D。"
+    }
+  ]
+});
