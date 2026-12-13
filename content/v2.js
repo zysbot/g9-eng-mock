@@ -507,3 +507,489 @@ module.exports.grammar.push({
   "tag": "be 動詞過去式",
   "why": "第一句談現在，第二句 an hour ago 改談一小時前。主詞 I 要用 was。"
 });
+
+module.exports.phrase.push({
+  "q": "Mia usually sleeps until seven, but her train leaves at six tomorrow. Before bed, she sets her alarm for five in the morning. That is when she needs to ___.",
+  "opts": [
+    "get up",
+    "get off",
+    "get back",
+    "get in"
+  ],
+  "ans": 0,
+  "tag": "get up",
+  "why": "火車六點開，她要在五點從床上起來。get off 是下車；get back 是返回；get in 是進入。"
+});
+
+module.exports.phrase.push({
+  "q": "Hank plays tennis on Tuesdays and Saturdays. He plays ___.",
+  "opts": [
+    "twice a week",
+    "once a month",
+    "twice a day",
+    "every other Saturday"
+  ],
+  "ans": 0,
+  "tag": "twice a week",
+  "why": "同一星期有週二與週六兩次，選 twice a week。其他分別是每月一次、每天兩次、隔週六一次。"
+});
+
+module.exports.phrase.push({
+  "q": "I can’t hear my little brother from the back of the room. Can you ask him to read the words more ___?",
+  "opts": [
+    "loudly",
+    "quickly",
+    "slowly",
+    "quietly"
+  ],
+  "ans": 0,
+  "tag": "副詞修飾",
+  "why": "說話者聽不到，需要更大的音量，用 more loudly。quickly 和 slowly 都是速度；more quietly 反而要求更小聲。"
+});
+
+module.exports.phrase.push({
+  "q": "Can you cut the cake into eight pieces? There are eight children, and each child needs one ___.",
+  "opts": [
+    "piece of cake",
+    "bowl of soup",
+    "glass of milk",
+    "bag of candy"
+  ],
+  "ans": 0,
+  "tag": "a piece of",
+  "why": "前面把蛋糕切成八塊，每人一塊用 one piece of cake。其他三個是湯、牛奶和糖果，並非前面的蛋糕。"
+});
+
+module.exports.phrase.push({
+  "q": "The library is only a two-minute walk from my home. I don’t need a ride. I can go there ___.",
+  "opts": [
+    "on foot",
+    "by train",
+    "by plane",
+    "by boat"
+  ],
+  "ans": 0,
+  "tag": "on foot",
+  "why": "離家兩分鐘步行即可到，on foot 表走路。其他是火車、飛機和船，和步行路程不符。"
+});
+
+module.exports.phrase.push({
+  "q": "The room gets dark at night. Please ___ the books ___ on the shelf before it gets dark.",
+  "opts": [
+    "put / back",
+    "take / off",
+    "turn / on",
+    "get / up"
+  ],
+  "ans": 0,
+  "tag": "put back",
+  "why": "書要回到書架，用 put the books back。take off 表移開而且接 on 不合；turn on 通常開啟電器；get up 表起身。"
+});
+
+module.exports.phrase.push({
+  "q": "Tourists come from many places to see the purple flowers. This small town is famous ___ them.",
+  "opts": [
+    "for",
+    "at",
+    "under",
+    "from"
+  ],
+  "ans": 0,
+  "tag": "be famous for",
+  "why": "花是城鎮出名的原因，用 for。at、under、from 都不能表這個固定搭配。"
+});
+
+module.exports.phrase.push({
+  "q": "A: ___ does the school team practice? B: On Monday, Wednesday, and Friday every week.",
+  "opts": [
+    "How often",
+    "How much",
+    "How old",
+    "How far"
+  ],
+  "ans": 0,
+  "tag": "How often",
+  "why": "列出每週三天是頻率答案。How much 問量或價格；How old 問年齡；How far 問距離。"
+});
+
+module.exports.phrase.push({
+  "q": "We had a test the next morning. Bo tried to fall asleep early, but the rain was so loud that he had to ___ until midnight.",
+  "opts": [
+    "stay up",
+    "give up",
+    "get on",
+    "look up"
+  ],
+  "ans": 0,
+  "tag": "stay up",
+  "why": "原要早睡卻到半夜還醒著，stay up 表保持清醒。give up 要看放棄什麼；get on 是上車等；look up 是查找或抬頭。"
+});
+
+module.exports.grammar.push({
+  "q": "The kitchen is empty this morning. We don’t have ___ eggs to make the cake.",
+  "opts": [
+    "any",
+    "a little",
+    "much",
+    "one of"
+  ],
+  "ans": 0,
+  "tag": "some / any",
+  "why": "否定句缺乏任一顆蛋，用 any。a little 和 much 接不可數名詞；one of 通常接 the 加複數名詞。"
+});
+
+module.exports.grammar.push({
+  "q": "Nina rides her bike to school every weekday. She ___ take the bus to school.",
+  "opts": [
+    "doesn’t",
+    "don’t",
+    "isn’t",
+    "aren’t"
+  ],
+  "ans": 0,
+  "tag": "三單否定",
+  "why": "主詞 She 是第三人稱單數，take 是一般動詞，用 doesn’t。don’t 不合主詞，isn’t 和 aren’t 不能直接接原形 take。"
+});
+
+module.exports.grammar.push({
+  "q": "A: ___ your uncle sell fruit here every Saturday? B: Yes, he does.",
+  "opts": [
+    "Does",
+    "Do",
+    "Is",
+    "Did"
+  ],
+  "ans": 0,
+  "tag": "三單問句",
+  "why": "every Saturday 和 does 表現在習慣，問單數 uncle 用 Does。Do 不配單數，Is 後不能接原形 sell，Did 問過去。"
+});
+
+module.exports.grammar.push({
+  "q": "The club met for the first time on July 3. A year later, it met again on the same date. When was the second meeting? It was on ___.",
+  "opts": [
+    "July 3",
+    "June 3",
+    "July 13",
+    "March 7"
+  ],
+  "ans": 0,
+  "tag": "日期問答",
+  "why": "date 一樣就保留 7 月 3 日，只改年份。June、July 13 和 March 7 都改掉了月或日。"
+});
+
+module.exports.grammar.push({
+  "q": "We found four little ___ by the window. Their mother came back soon.",
+  "opts": [
+    "birds",
+    "bird",
+    "a bird",
+    "the bird"
+  ],
+  "ans": 0,
+  "tag": "可數名詞複數",
+  "why": "four 後用可數名詞複數 birds。其他選項都只有一隻，且不能直接放在 four 後。"
+});
+
+module.exports.grammar.push({
+  "q": "I do not use the swimming pool every week. I go about once every two months, so I ___ go there.",
+  "opts": [
+    "seldom",
+    "always",
+    "usually",
+    "often"
+  ],
+  "ans": 0,
+  "tag": "頻率副詞",
+  "why": "每兩個月約一次是很不常，seldom 符合。always、usually、often 都表示較高頻率。"
+});
+
+module.exports.grammar.push({
+  "q": "Why did Jay ___ the door this morning? It is cold outside.",
+  "opts": [
+    "open",
+    "opens",
+    "opened",
+    "opening"
+  ],
+  "ans": 0,
+  "tag": "過去式問句",
+  "why": "助動詞 did 已標明過去，主要動詞用原形 open。opens 是現在三單；opened 又標一次過去；opening 是 V-ing。"
+});
+
+module.exports.cloze.push({
+  "title": "可以先去哪一攤？",
+  "passage": "At the school fair, each team got one small card to try two games. On the card, one circle was for the ring game and one was for the ball game. I usually __1__ the ring game first, but its line was long today.\n\nA boy at the ball game said, “You can play here first. __2__.” He marked only the circle next to the ball. I kept the card.\n\nAfter lunch I went back to the ring game. There were no people in line. The girl at the table looked at my card. The ring circle __3__. “You still have one game,” she said. I played and missed all three times. I got no prize, but I was happy. __4__.",
+  "gloss": "school fair 園遊會；mark 做記號",
+  "items": [
+    {
+      "opts": [
+        "play",
+        "plays",
+        "playing",
+        "am play"
+      ],
+      "ans": 0,
+      "tag": "現在式與習慣",
+      "why": "usually 表例行選擇，主詞 I 用原形。plays 是三單；playing 需要搭配助動詞；am play 無法組成時態。"
+    },
+    {
+      "opts": [
+        "You can use the other circle later",
+        "You must give me both circles now",
+        "You need to buy a new card for the ring game",
+        "We use the ring circle for every game today"
+      ],
+      "ans": 0,
+      "tag": "用行動推斷提議",
+      "why": "男生只在球類的圓圈做記號，作者保留卡片且能再玩。兩圈一次用掉、新買卡或每場都畫套圈的位置均與他的做法衝突。"
+    },
+    {
+      "opts": [
+        "was still empty",
+        "was already marked twice",
+        "showed my name",
+        "had the same mark as the ball circle"
+      ],
+      "ans": 0,
+      "tag": "跨句核對內容",
+      "why": "前面只畫球類那格，女生才說還有一場。雙記號或跟球格相同會讓它已用掉；沒有填名字。"
+    },
+    {
+      "opts": [
+        "I got to try both games before the fair ended",
+        "We lost the card before the first game",
+        "I still needed to go back to the ball game",
+        "The girl gave me the biggest prize at the fair"
+      ],
+      "ans": 0,
+      "tag": "整合結果",
+      "why": "作者先玩球再玩套圈，沒得獎也完成兩場。卡片一直保留；球類早已玩過；沒有拿獎。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "第一張車票去哪了？",
+  "passage": "I went to the town library with Aunt Lin last Thursday. We took a bus and bought two tickets. “Show me your tickets before you get off,” the driver said. I first put mine in my right pocket. Aunt Lin put hers in her bag.\n\nWhen the bus stopped, I __1__ my ticket, but my right pocket was empty. I looked under my seat. There were a few papers, but there was __2__ ticket there.\n\nAunt Lin said, “Did you have anything in your right pocket before the ride?” I remembered a hole in that pocket, so I __3__ my hand into the pocket on the other side. I found the ticket next to my keys. “Now I remember,” I said. “__4__.”",
+  "gloss": "pocket 口袋",
+  "items": [
+    {
+      "opts": [
+        "looked for",
+        "look for",
+        "looks for",
+        "looking for"
+      ],
+      "ans": 0,
+      "tag": "過去簡單式",
+      "why": "故事明示 last Thursday，找票是已完成的過去動作用 looked for。look for 說現在，looks for 也不合主詞，looking for 缺助動詞。"
+    },
+    {
+      "opts": [
+        "no",
+        "any",
+        "many",
+        "some"
+      ],
+      "ans": 0,
+      "tag": "否定句數量",
+      "why": "找到紙張卻沒找到票，後面是單數 ticket，there was no ticket 合適。any 不能在這個肯定語序表無；many 要接複數；some 會說有一張。"
+    },
+    {
+      "opts": [
+        "put",
+        "puts",
+        "putting",
+        "was put"
+      ],
+      "ans": 0,
+      "tag": "過去式",
+      "why": "接著我把手伸到另一邊口袋，put 的過去式和原形同形。puts 不合主詞；putting 缺助動詞；was put 會變被動且後接 my hand 不通。"
+    },
+    {
+      "opts": [
+        "I moved the ticket to the safer pocket",
+        "The driver kept my ticket at the front",
+        "My aunt gave her ticket to someone else",
+        "I bought another ticket under the seat"
+      ],
+      "ans": 0,
+      "tag": "用兩項資訊推論",
+      "why": "右口袋有洞，票在另一邊，合理重建是票移到更安全處。司機未代保管；阿姨票未轉送；座位底下沒有新買票的線索。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "誰還要再看一次通知？",
+  "passage": "SATURDAY SCHOOL CLEANUP\n\n8:30 · Meet by the gym.\n8:45 · Team One starts in the hall. Team Two starts in the garden.\n9:15 · Team One moves to the garden. Team Two moves to the hall.\n10:00 · Everyone puts the bags by the gate.\n\nAt 9:05, Ivy from Team Two sees a friend walk toward the hall. She says, “Come with me first. In ten minutes we can both go there.”",
+  "items": [
+    {
+      "q": "Where should Ivy and her friend be at 9:05 if both are in Team Two?",
+      "opts": [
+        "In the garden.",
+        "In the hall.",
+        "By the gym.",
+        "By the gate."
+      ],
+      "ans": 0,
+      "tag": "把公告規則用在情境",
+      "why": "9:05 在開始到換區之間，二隊先在花園。大廳這時屬一隊，體育館只是集合點，門口是最後集合垃圾袋處。"
+    },
+    {
+      "q": "Why does Ivy ask the friend to wait ten minutes before going to the hall?",
+      "opts": [
+        "Team Two changes places at 9:15.",
+        "The hall opens at 10:00.",
+        "The gym is ten minutes past the gate.",
+        "The friend needs a new bag by 9:05."
+      ],
+      "ans": 0,
+      "tag": "時間計算",
+      "why": "9:05 再過十分鐘是換區時間，大廳才輪到二隊。10:00 指放袋；沒說路程；也沒要求新袋。"
+    },
+    {
+      "q": "Where do both teams take their bags when they finish?",
+      "opts": [
+        "To the gate.",
+        "To the garden.",
+        "To the hall.",
+        "To the gym."
+      ],
+      "ans": 0,
+      "tag": "核對敘述",
+      "why": "10 點 everybody 共同行動是在門口放袋。其他地點分別是作業地點或早上集合地點。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "杯裡的刻度和兩張紙條",
+  "passage": "Before leaving home, Kai wrote on the kitchen board: “I put 500 ml of water in the plant cup. Do not add more today.” At noon, Aunt Sue wrote below it: “I used 200 ml from the cup for the plant. There is still some water in the cup.” At three o’clock, Dad saw both notes. He used another 100 ml from the cup for the plant. He wrote down how much was left.",
+  "gloss": "ml 毫升",
+  "items": [
+    {
+      "q": "How much water was left after Dad used some?",
+      "opts": [
+        "200 ml.",
+        "300 ml.",
+        "400 ml.",
+        "500 ml."
+      ],
+      "ans": 0,
+      "tag": "整合計算",
+      "why": "最早 500，午間用 200，下午用 100，剩 200。300 是第一次使用後，400 漏了第一次，500 是起始量。"
+    },
+    {
+      "q": "Why was Dad able to use water from the cup without adding more?",
+      "opts": [
+        "Aunt Sue used only part of the water.",
+        "Kai put more water into it at noon.",
+        "The cup was empty before Dad came home.",
+        "Dad got his water from a different cup."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "Sue 只用 200，還說杯有水，所以 Dad 可照舊用。Kai 沒有午間補水；杯未空；Dad 也是從 the cup 取用。"
+    },
+    {
+      "q": "What did Kai want people to do about the cup that day?",
+      "opts": [
+        "Use it without putting in more water.",
+        "Leave all the water in the cup.",
+        "Fill it to 500 ml at three o’clock.",
+        "Take the cup away from the plant."
+      ],
+      "ans": 0,
+      "tag": "套用公告規則",
+      "why": "不再加水仍可取出，兩人就是這樣做。沒有不許使用、要求補滿或移走杯。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "桌遊要在哪一天歸還？",
+  "passage": "GAME TABLE · Class 703\n\nTake a game on Monday → bring it back Wednesday.\nTake a game on Wednesday → bring it back Friday.\nThere are no game loans on Friday.\n\nBo took Card Race on Monday. On Wednesday he put it back and took Five Towers. Lee came on Friday and asked to take Card Race. The teacher pointed to the last line of the notice.",
+  "gloss": "game loan 遊戲外借",
+  "items": [
+    {
+      "q": "When does Bo need to return Five Towers?",
+      "opts": [
+        "Friday.",
+        "Wednesday.",
+        "Monday.",
+        "The next time he plays Card Race."
+      ],
+      "ans": 0,
+      "tag": "套用兩個條件",
+      "why": "Five Towers 週三借，所以週五還。週三是還 Card Race 的日期，週一是最早借第一款的日期。"
+    },
+    {
+      "q": "Why did the teacher point to the notice?",
+      "opts": [
+        "Lee chose a day when games cannot go out.",
+        "Card Race had no cards when it came back.",
+        "Lee had to return Five Towers first.",
+        "The class only lends one game each week."
+      ],
+      "ans": 0,
+      "tag": "套用公告規則",
+      "why": "最後一條說週五不外借，即使 Card Race 已還也不能借。沒有卡片缺件、Lee 借過 Five Towers 或全班只借一款的資訊。"
+    },
+    {
+      "q": "What can be learned about Bo on Wednesday?",
+      "opts": [
+        "He returned one game and borrowed another.",
+        "He could not take a game because it was Friday.",
+        "He kept Card Race for the rest of the week.",
+        "He put both games back on the table."
+      ],
+      "ans": 0,
+      "tag": "整合結果",
+      "why": "週三先還 Card Race，再借 Five Towers。不是週五、沒留著第一款、也沒還兩款。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "名字卡該放在哪一幅畫前？",
+  "passage": "At the art show, each student had a painting on a table. A card with the student’s name went in front of every painting. After lunch, three cards fell on the floor. Kim put back the card with “Lia” next to a picture of a boat. “Not there,” said Lia. “My picture has no boat. The biggest thing in it is a yellow house.” Kim looked at the other two paintings. One showed a house in the snow. The other showed a yellow house close to the sea.",
+  "items": [
+    {
+      "q": "Which painting should have Lia’s card?",
+      "opts": [
+        "A yellow house near the water.",
+        "A boat at the art show.",
+        "A house in the snow.",
+        "Any of the three paintings."
+      ],
+      "ans": 0,
+      "tag": "人物與物件",
+      "why": "Lia 說沒有船、最大物件是黃房子。海邊黃房子符合；船圖、雪中房屋或任一張均不符合已給的線索。"
+    },
+    {
+      "q": "Who first put Lia’s card in the wrong place?",
+      "opts": [
+        "Kim.",
+        "Lia.",
+        "The person who painted the snow.",
+        "A student who came after the show."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "Kim 把 Lia 的卡先放在船圖旁；Lia 是指出錯誤的人。沒說另外兩類的人移動卡片。"
+    },
+    {
+      "q": "What did “it” in Lia’s words refer to?",
+      "opts": [
+        "Her own painting.",
+        "Her name card.",
+        "The floor.",
+        "The boat."
+      ],
+      "ans": 0,
+      "tag": "代名詞指涉",
+      "why": "Lia 接著描述圖裡最大的東西，所以 it 指她自己的畫。名牌、地板和船不包含這幅畫的主景。"
+    }
+  ]
+});

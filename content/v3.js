@@ -517,3 +517,399 @@ module.exports.grammar.push({
   "tag": "過去進行式",
   "why": "at that moment 回到停電發生的過去時間，晚餐正在進行。主詞 we 用 were eating。"
 });
+
+module.exports.phrase.push({
+  "q": "Nia wants to get better at music, but she has only ten free minutes each morning. She uses those minutes to practice ___ the guitar.",
+  "opts": [
+    "playing",
+    "to play",
+    "play",
+    "played"
+  ],
+  "ans": 0,
+  "tag": "practice + V-ing",
+  "why": "每天練習演奏，用 practice 加 V-ing。to play 可跟 want；play 是原形，played 是過去式，都不能接在此處的 practice 後。"
+});
+
+module.exports.phrase.push({
+  "q": "I forgot the place of our meeting. The message says, “Wait ___ the west door,” so I will stand right there.",
+  "opts": [
+    "at",
+    "during",
+    "from",
+    "for"
+  ],
+  "ans": 0,
+  "tag": "地點介系詞",
+  "why": "門是明確等候地點，用 at。during 說時間；from 說起點；wait for 後接所等的人或事。"
+});
+
+module.exports.phrase.push({
+  "q": "There was no road name on the map. We asked for help when we realized we ___ in the hills.",
+  "opts": [
+    "got lost",
+    "got off",
+    "got back",
+    "got ready"
+  ],
+  "ans": 0,
+  "tag": "get lost",
+  "why": "沒有路名、需要向人問路，說明在山裡迷路。got off 指離開車輛等；got back 是回來；got ready 是準備好。"
+});
+
+module.exports.phrase.push({
+  "q": "To make the cake the same size as the one in class, please pay attention ___ the amount of water in the recipe.",
+  "opts": [
+    "to",
+    "for",
+    "with",
+    "off"
+  ],
+  "ans": 0,
+  "tag": "pay attention to",
+  "why": "要注意食譜中的用水量，pay attention to 後接要留意的事。for、with、off 都無法組成這個片語。"
+});
+
+module.exports.phrase.push({
+  "q": "My bike has a flat tire. It will take me forty minutes ___ to the park on foot.",
+  "opts": [
+    "to get",
+    "getting",
+    "get",
+    "got"
+  ],
+  "ans": 0,
+  "tag": "It takes + to V",
+  "why": "句型是 it takes 加人、時間及 to 加原形。getting、get、got 均缺了這個句型所需的不定詞。"
+});
+
+module.exports.phrase.push({
+  "q": "I enjoy ___ pictures on Sundays, but today I am helping clean the room instead.",
+  "opts": [
+    "taking",
+    "to take",
+    "takes",
+    "took"
+  ],
+  "ans": 0,
+  "tag": "enjoy + V-ing",
+  "why": "enjoy 描述平常享受拍照，後接 taking。to take 常跟 want；takes 是三單；took 是過去式。"
+});
+
+module.exports.phrase.push({
+  "q": "Mina is worried ___ Bob. He went to the mountains this morning and did not come back at the time he said.",
+  "opts": [
+    "about",
+    "in",
+    "through",
+    "into"
+  ],
+  "ans": 0,
+  "tag": "be worried about",
+  "why": "Bob 逾時未回，他是擔心的對象，be worried about 後接他。in、through 和 into 都無法在此標出擔心誰。"
+});
+
+module.exports.phrase.push({
+  "q": "We are looking forward to ___ our new friends at the school gate tomorrow.",
+  "opts": [
+    "meeting",
+    "meet",
+    "met",
+    "meets"
+  ],
+  "ans": 0,
+  "tag": "look forward to",
+  "why": "這裡的 to 是介系詞，後面可接動名詞 meeting。meet 是原形、met 是過去式、meets 是三單。"
+});
+
+module.exports.grammar.push({
+  "q": "I wanted to save money for a bike, ___ I walked to school all week.",
+  "opts": [
+    "so",
+    "or",
+    "because",
+    "while"
+  ],
+  "ans": 0,
+  "tag": "so / because",
+  "why": "前面是想省錢的理由，後面是因此採取的行動。because 會把兩者倒轉；or 不適合表二選一；while 沒有表達前因後果。"
+});
+
+module.exports.grammar.push({
+  "q": "The teacher gave a map ___ each team. Then the teams left the gym by different doors.",
+  "opts": [
+    "to",
+    "with",
+    "from",
+    "along"
+  ],
+  "ans": 0,
+  "tag": "授與動詞 + to",
+  "why": "give 先接物品 a map，再用 to 交代接收者。with 是一起；from 指來源；along 指沿著。"
+});
+
+module.exports.grammar.push({
+  "q": "___ you put the picture on the wall, check that it is right side up.",
+  "opts": [
+    "Before",
+    "So",
+    "During",
+    "Until"
+  ],
+  "ans": 0,
+  "tag": "副詞子句 before",
+  "why": "檢查畫面方向應在掛上前。So 沒有合適的因果前項；During 不能接這個完整句；Until 表示持續到某時，句意要求的是掛前做一次檢查。"
+});
+
+module.exports.grammar.push({
+  "q": "The band was about to start ___ the lights went out. No one could see the stage, so they had to wait.",
+  "opts": [
+    "when",
+    "during",
+    "because",
+    "at"
+  ],
+  "ans": 0,
+  "tag": "when",
+  "why": "熄燈發生在準備開始的那刻，when 接事件。during 和 at 不能接這個完整句；because 會說停電使樂團準備開始，和沒人能看舞台的情形相反。"
+});
+
+module.exports.grammar.push({
+  "q": "“We can meet either at the library or at the park,” said Tina. “The first one is fine with me,” said Bob. “I can study ___ while I wait for you.”",
+  "opts": [
+    "there",
+    "them",
+    "it",
+    "those"
+  ],
+  "ans": 0,
+  "tag": "代名詞指涉",
+  "why": "the first one 指先提的圖書館，後面用 there 表在那裡讀書。them、it、those 是事物或人的代詞，不能在 study 後表在某地。"
+});
+
+module.exports.cloze.push({
+  "title": "校園交換牆的第二天",
+  "passage": "Our class decided __1__ a book exchange wall. Students put a book on one side of a table. Then they could take a book from the other side. On the first day, we saw four students walk away without books.\n\nWhile we __2__ up after school, Lin asked, “Why did they leave so soon?” One student told her later, “I had no book to give, so I thought I could not take one.”\n\nThe next day we kept the exchange on the left but added a new box on the right. Its note said, “__3__.” By lunch two of the four students came back without books of their own and each took a book home from the box. Lin told me, “We did not change the exchange rule. __4__.”",
+  "gloss": "book exchange 書籍交換",
+  "items": [
+    {
+      "opts": [
+        "to start",
+        "starting",
+        "started",
+        "start"
+      ],
+      "ans": 0,
+      "tag": "decide to V",
+      "why": "decided 後接 to 加原形。starting 可以跟 enjoy；started 是過去式；沒有 to 的 start 不合此結構。"
+    },
+    {
+      "opts": [
+        "were cleaning",
+        "clean",
+        "will clean",
+        "are cleaning"
+      ],
+      "ans": 0,
+      "tag": "過去進行式",
+      "why": "Lin 發問是已發生的事，當時大家正清理，主詞 we 用 were cleaning。clean 說平常；will clean 指未來；are cleaning 指現在。"
+    },
+    {
+      "opts": [
+        "You can take one even with no book to give",
+        "Put the books here before taking one",
+        "This box is for books that no one may take",
+        "You can read these books here but cannot take them home"
+      ],
+      "ans": 0,
+      "tag": "解決段落中的疑問",
+      "why": "前一位學生以為沒書不能拿，後文兩人空手回來並拿到書，唯一符合的是新箱不要求先捐。第二種仍需先放，第三種說書不外借，第四種限制帶回，均和行動不合。"
+    },
+    {
+      "opts": [
+        "We added another way for students to get a book",
+        "We asked every student to give two books this time",
+        "We moved all the books back to the old side",
+        "We found that no student wanted to read at lunch"
+      ],
+      "ans": 0,
+      "tag": "跨段結果",
+      "why": "左邊交換規則沒變，右邊新增空手也可拿的途徑。沒要求兩本書；書沒移回；兩人午餐前來拿書。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "同一盆植物的兩張標籤",
+  "passage": "The class wanted to use the plants in the hall for an art show. Each plant had a label with its name. When there was no plant on the table, guests kept asking when they could see it. Hana added a second label by the door. It said that students took the plants outside from 10:00 to 11:00 for sunlight. After that, fewer people asked. A guest gave the class a new card: “Why not put that information by the empty table too?”",
+  "items": [
+    {
+      "q": "What caused guests to ask so many questions at first?",
+      "opts": [
+        "The labels did not say when guests could see the plants.",
+        "The labels gave the wrong plant names.",
+        "The guests could not find the hall door.",
+        "The sunlight was too strong for them to see the plants."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "原標籤有名字，但人到空桌時不知道何時能看到植物。沒說名字錯、沒找到門、太陽讓人看不見。"
+    },
+    {
+      "q": "Why did Hana put the second label by the door?",
+      "opts": [
+        "To tell people the hours when the plants were outside.",
+        "To mark which plants were inside the art room.",
+        "To explain how to grow a new plant at home.",
+        "To stop guests from using the hall after 11:00."
+      ],
+      "ans": 0,
+      "tag": "對話意圖",
+      "why": "第二張交代 10 至 11 點植物搬出去曬太陽。沒有標出教室植物、種植方法或停止入場的時間。"
+    },
+    {
+      "q": "What did the guest suggest changing?",
+      "opts": [
+        "Show the same schedule in one more place.",
+        "Keep the plants outside for another hour.",
+        "Move the names from the plants to the door.",
+        "Take away all the old labels in the hall."
+      ],
+      "ans": 0,
+      "tag": "理解對話中的提議",
+      "why": "that information 指搬出時間，too 表示空桌旁也放一份。時間不變、名稱不用搬走、也沒有要求撤原牌。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "社團門牌的箭頭",
+  "passage": "The music club moved from Room 3 to Room 8 on Friday. Its members put a sign on Room 3. It had an arrow pointing right. A student followed it to Room 8 but found that the door on the right was locked. Room 8 has a second door by the stairs. People may enter there after 4:00. The club put a new sign at the locked door: “Use the door by the stairs.” Then one guest asked, “Can you put both room and door information on the first sign?”",
+  "gloss": "arrow 箭頭；entrance 入口",
+  "items": [
+    {
+      "q": "Why did the student still have a problem after following the first sign?",
+      "opts": [
+        "It led to the right room but to a locked door.",
+        "It took the student to Room 3 again.",
+        "Room 8 had no other door.",
+        "The club had already moved back to Room 3."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "箭頭指向 Room 8，學生找到房間卻遇到鎖門，缺的是可用入口。沒繞回 Room 3；另有樓梯旁的門；也沒搬回去。"
+    },
+    {
+      "q": "What should a visitor do at 4:10 if they want to enter the club room?",
+      "opts": [
+        "Enter Room 8 by the stairs.",
+        "Go to the locked door to ask for a key.",
+        "Wait at Room 3 until 4:30.",
+        "Enter by the door on the right."
+      ],
+      "ans": 0,
+      "tag": "時間限制",
+      "why": "4:10 已過 4 點，樓梯旁入口可用。右門鎖著；沒有領鑰匙或等到 4:30 的規定。"
+    },
+    {
+      "q": "What information does the guest want the first sign to have?",
+      "opts": [
+        "The new room and the entrance to use.",
+        "The time the club will move back.",
+        "The name of the person with the key.",
+        "The number of students already inside."
+      ],
+      "ans": 0,
+      "tag": "套用後續通知",
+      "why": "訪客想把分放在兩張牌的房間號和入口一起寫在第一張。搬回時間、拿鑰匙者及人數都不是要求。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "樹下和池邊的鳥",
+  "passage": "On Tuesday, the garden club wanted to count the birds in two parts of the school garden. Roi waited quietly near the tall tree for fifteen minutes. During those same fifteen minutes, Jin counted near the pond while other students ran past him. Roi saw eight birds and Jin saw four. “Birds like the tree more,” said Roi. Jin drew two short lines on the map. One was a walking path close to the pond. The other was a path far from the tree. “Can we try again before the other classes come outside?” he asked.",
+  "gloss": "pond 池塘；path 步道",
+  "items": [
+    {
+      "q": "What did Roi’s and Jin’s counts show?",
+      "opts": [
+        "Roi saw four more birds during his count.",
+        "There were four times as many birds at the tree.",
+        "There were no birds near the pond.",
+        "The pond was farther from the path than the tree."
+      ],
+      "ans": 0,
+      "tag": "是非判讀",
+      "why": "八隻比四隻多四隻，指當下觀察。不是四倍；池邊有鳥；而且池邊更近步道。"
+    },
+    {
+      "q": "Why did Jin draw the paths on the map?",
+      "opts": [
+        "To show that people passed closer to one place.",
+        "To tell Roi how to get to the tree.",
+        "To prove birds always follow paths.",
+        "To ask students to walk past the pond again."
+      ],
+      "ans": 0,
+      "tag": "推論",
+      "why": "池邊貼近步道，樹離步道遠，顯示一邊更受行人干擾。Jin 沒有問路，不是在談鳥的走法，也沒要求別人再走一次。"
+    },
+    {
+      "q": "What does Jin suggest for the next count?",
+      "opts": [
+        "Count when students are still inside.",
+        "Count only the birds by the tree.",
+        "Count the pond birds for four more minutes.",
+        "Move the pond closer to the other path."
+      ],
+      "ans": 0,
+      "tag": "理解對話中的提議",
+      "why": "他說在其他班出來前再試，表示要避開路上學生。沒取消池邊、拉長特定點時間或移動池塘。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "在盒子裡留下完整的一套",
+  "passage": "Four students made cards for a class game. Every team in the game needed one blue card, one red card, and two green cards. Wen put two blue, three red, and four green cards in the box. Ben started to take out one blue, one red, and three green cards for Team A. “Take only what your team needs,” said Wen. “Team B needs a full set too.” Team C waited. It only needed a red card to finish the set it already had.",
+  "gloss": "full set 完整的一套",
+  "items": [
+    {
+      "q": "How many green cards should Team A take under the rule?",
+      "opts": [
+        "Two.",
+        "One.",
+        "Three.",
+        "Four."
+      ],
+      "ans": 0,
+      "tag": "規則的先後順序",
+      "why": "每組只需兩張綠卡。三張是 Ben 一開始要拿的數目，四張是箱裡總數，一張是其他兩色各需的數量。"
+    },
+    {
+      "q": "What can Team C take after both other teams get full sets?",
+      "opts": [
+        "A red card.",
+        "A blue card.",
+        "Two green cards.",
+        "A full extra set."
+      ],
+      "ans": 0,
+      "tag": "是非判讀",
+      "why": "兩組共拿完兩藍、用掉兩紅四綠，只剩一紅。C 要的紅卡還在；沒有藍卡、第二張綠卡或全套了。"
+    },
+    {
+      "q": "Why did Wen stop Ben from taking three green cards?",
+      "opts": [
+        "She was keeping enough cards for the other team.",
+        "She wanted Team A to have two red cards instead.",
+        "She planned to stop Team C from playing.",
+        "She thought the green cards were the wrong size."
+      ],
+      "ans": 0,
+      "tag": "對話意圖",
+      "why": "她直接提醒 B 也要完整一套。A 若拿三張綠卡，B 就只剩一張，會少一張。她沒改 A 的紅卡數、排斥 C 或談尺寸。"
+    }
+  ]
+});

@@ -486,3 +486,462 @@ module.exports.grammar.push({
   "tag": "星期與時間問答",
   "why": "答句 On Friday 提供星期幾，對應 What day。若問 What time，通常要回答幾點，比如 At two o’clock。題目中的 Friday 是星期的線索。"
 });
+
+module.exports.phrase.push({
+  "q": "I want to take a photo, but the room is too dark. Can you ___ the light, please?",
+  "opts": [
+    "turn on",
+    "turn off",
+    "look after",
+    "sit down"
+  ],
+  "ans": 0,
+  "tag": "turn on",
+  "why": "畫面太暗，需要打開燈。turn off 會關掉燈；look after 表照顧；sit down 表坐下。"
+});
+
+module.exports.phrase.push({
+  "q": "It is 7:20. The sign says, “Next bus: 7:30.” Let’s ___ it here.",
+  "opts": [
+    "wait for",
+    "look at",
+    "listen to",
+    "take care of"
+  ],
+  "ans": 0,
+  "tag": "wait for",
+  "why": "現在比下一班車早十分鐘，留在原地等車用 wait for。look at 是看；listen to 是聽；take care of 是照顧。"
+});
+
+module.exports.phrase.push({
+  "q": "Lia is at the school gate. Her father is at work. She holds her phone to her ear and says, “Hi, Dad.” How are they talking? They are talking ___.",
+  "opts": [
+    "on the phone",
+    "on a video call",
+    "in the same room",
+    "in class"
+  ],
+  "ans": 0,
+  "tag": "on the phone",
+  "why": "題目問兩人怎麼交談。Lia 把手機靠耳朵，人在校門口，爸爸人在工作，on the phone 表通電話。沒說兩人透過畫面見面，也沒有在同一間房或在上課。"
+});
+
+module.exports.phrase.push({
+  "q": "The hall is small. From left to right, I see the door, the table for drinks, and then the office. The table is ___ the door and the office.",
+  "opts": [
+    "between",
+    "under",
+    "behind",
+    "across from"
+  ],
+  "ans": 0,
+  "tag": "between A and B",
+  "why": "左邊與右邊當兩個端點，between 配 A and B。under 表在下方，behind 表在後面，across from 表在對面，均無法指兩者之間的位置。"
+});
+
+module.exports.phrase.push({
+  "q": "There is a big chair by the window. The photo is ___ the wall just over the chair.",
+  "opts": [
+    "on",
+    "between",
+    "under",
+    "into"
+  ],
+  "ans": 0,
+  "tag": "位置介系詞",
+  "why": "照片貼在牆面上，用 on the wall。between 需兩個對象；under 會在牆下；into 表往裡移動。"
+});
+
+module.exports.phrase.push({
+  "q": "Lia has a gift box. The card on it says “To Tom, from Lia.” The gift is ___ Tom.",
+  "opts": [
+    "for",
+    "from",
+    "under",
+    "near"
+  ],
+  "ans": 0,
+  "tag": "for 表示對象",
+  "why": "卡片的 To Tom 表示 Tom 是收件人，因此用 for。from 會指送出的人；under、near 則只說位置。"
+});
+
+module.exports.phrase.push({
+  "q": "The card is too far away. Can I come over and ___ at it?",
+  "opts": [
+    "take a look",
+    "take care",
+    "wait for",
+    "turn on"
+  ],
+  "ans": 0,
+  "tag": "take a look",
+  "why": "對方想看看卡片上的字，take a look at 是「看一下」。take care 配 of 表照顧；wait for 是等某人或事物；turn on 是開啟。"
+});
+
+module.exports.phrase.push({
+  "q": "Your little cat is alone in the house. I can ___ it while you are at work.",
+  "opts": [
+    "take care of",
+    "come from",
+    "sit down",
+    "hurry up"
+  ],
+  "ans": 0,
+  "tag": "take care of",
+  "why": "小貓獨處，可以幫忙照顧，接 it。come from 說來源，sit down 指坐下，hurry up 是催促，均無法表照料。"
+});
+
+module.exports.grammar.push({
+  "q": "A: Is this Ben’s hat? B: No. Ben’s is black. Look, your name is inside this one! It’s ___.",
+  "opts": [
+    "yours",
+    "your",
+    "you",
+    "his"
+  ],
+  "ans": 0,
+  "tag": "所有格代名詞",
+  "why": "帽子上寫的是 A 的名字。B 對 A 說話，用 yours 代替 your hat。your 後面要有名詞；you 指人；his 指他的。"
+});
+
+module.exports.grammar.push({
+  "q": "A: It is 9:40 now. The club starts in twenty minutes. B: So it starts at ___.",
+  "opts": [
+    "ten o’clock",
+    "nine forty",
+    "ten twenty",
+    "nine twenty"
+  ],
+  "ans": 0,
+  "tag": "時間問答",
+  "why": "九點四十分再加二十分鐘是十點。九點四十是現在，十點二十多加一次，九點二十是倒扣。"
+});
+
+module.exports.grammar.push({
+  "q": "My cousins are in the school band. There are four of ___ by the door.",
+  "opts": [
+    "them",
+    "they",
+    "their",
+    "theirs"
+  ],
+  "ans": 0,
+  "tag": "代名詞受格",
+  "why": "介系詞 of 後面用受格 them。they 是主格，their 要接名詞，theirs 表他們的東西。"
+});
+
+module.exports.grammar.push({
+  "q": "A: ___ is the man in the white shirt? B: He is our new art teacher.",
+  "opts": [
+    "Who",
+    "Where",
+    "When",
+    "How many"
+  ],
+  "ans": 0,
+  "tag": "問人",
+  "why": "答句說他身分是新美術老師，問人用 Who。其他用於地點、時間及數量。"
+});
+
+module.exports.grammar.push({
+  "q": "A: There are two chairs in this room and one in the hall. ___ chairs are there in all? B: Three.",
+  "opts": [
+    "How many",
+    "How much",
+    "How old",
+    "What time"
+  ],
+  "ans": 0,
+  "tag": "How many + 複數名詞",
+  "why": "three 回答可數椅子的總數，使用 How many。How much 問不可數數量或價錢；How old 問年紀；What time 問幾點。"
+});
+
+module.exports.grammar.push({
+  "q": "A: Today is Tuesday. The next meeting is the day after tomorrow. B: Then it is on ___.",
+  "opts": [
+    "Thursday",
+    "Wednesday",
+    "Friday",
+    "Monday"
+  ],
+  "ans": 0,
+  "tag": "星期與時間問答",
+  "why": "週二的明天是週三，後天是週四。週三只加一天；週五加三天；週一是前一天。"
+});
+
+module.exports.cloze.push({
+  "title": "你看的是哪張照片？",
+  "passage": "Ava and her dad are at a photo table. __1__ two photos by the window. One shows a boy in a yellow hat. The other shows a girl with a yellow bag. Ava points to the girl. “Dad, __2__ this one. Her bag is just like mine.”\n\nDad looks at the boy first. “Yes, yellow is a good color for a hat,” he says. Ava shakes her head. “__3__.” She puts her own yellow bag next to the photo of the girl.\n\nDad looks again. “Oh, now I see which bag you mean,” he says. “__4__.”",
+  "gloss": "shake one’s head 搖頭",
+  "items": [
+    {
+      "opts": [
+        "There are",
+        "There is",
+        "It is",
+        "They are"
+      ],
+      "ans": 0,
+      "tag": "There are",
+      "why": "在桌旁介紹有兩張照片，there are 接複數。There is 要接單數。It is 的主詞是單數；They are 沒有先出現的複數主詞可以指，也不能用來介紹窗邊有什麼。"
+    },
+    {
+      "opts": [
+        "look at",
+        "looks at",
+        "looking at",
+        "are looking at"
+      ],
+      "ans": 0,
+      "tag": "祈使句",
+      "why": "Ava 請爸爸看，祈使句用原形 look at。looks at 是三單；looking at 要與 be 搭；are looking at 不是指令。"
+    },
+    {
+      "opts": [
+        "I mean the bag, not the boy’s hat",
+        "I want a hat like the boy’s",
+        "I can see the boy’s bag on the table",
+        "I have no yellow things with me"
+      ],
+      "ans": 0,
+      "tag": "依對話選整句",
+      "why": "爸爸先看帽子，Ava 卻拿自己的包比女孩的，顯示她說的是女孩的物件。要帽子、男孩有包或自己沒黃東西，都缺證據或矛盾。"
+    },
+    {
+      "opts": [
+        "The two bags look the same",
+        "The boy is in both photos",
+        "The girl has no bag in her photo",
+        "Your hat is the same color as his"
+      ],
+      "ans": 0,
+      "tag": "用後文排除",
+      "why": "最後爸爸改看女孩的黃包，對照 Ava 自己的包確實相像。男孩未同時出現；女孩有包；Ava 只有拿包來比。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "四點的電話是給誰？",
+  "passage": "On the board the teacher writes, “Call Ms. Li at four o’clock. Ask her to come to our room when everyone is here.” There are three students in the room. Kim has the school phone. Her friend Bo’s phone is in his bag, but he __1__ only here to help with the number. The teacher says to use the school phone today.\n\nAt four, Kim picks up the phone. “What is the number?” she asks. Bo is holding a card __2__ his hand. He reads it. Kim listens. “That is Mr. Lee’s number,” she says. __3__.\n\nThe teacher shows Kim a different card. Now she has the right number. She calls. “Hello, Ms. Li. The students are here. __4__.”",
+  "items": [
+    {
+      "opts": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "ans": 0,
+      "tag": "be 動詞人稱變化",
+      "why": "he 指 Bo，是第三人稱單數，be 動詞用 is。are 會配複數或 you；am 配 I；單獨的 be 不能作這句的動詞。"
+    },
+    {
+      "opts": [
+        "in",
+        "under",
+        "behind",
+        "at"
+      ],
+      "ans": 0,
+      "tag": "位置介系詞",
+      "why": "手裡拿一張卡是 in his hand。under 放在手下；behind 指手的後方；at 不可表握在手中。"
+    },
+    {
+      "opts": [
+        "We need a different number",
+        "We can call him first for the meeting",
+        "I am reading from the right card now",
+        "You can leave the school phone on my chair"
+      ],
+      "ans": 0,
+      "tag": "前後變化",
+      "why": "白板寫打給 Ms. Li，但這個號碼屬 Mr. Lee，下句老師拿另一張，所以要換號碼。無先打 Lee 的安排，現在號碼不對，放電話也無法解決。"
+    },
+    {
+      "opts": [
+        "You can come to our room now",
+        "Mr. Lee is on the phone with me",
+        "I am not with any students",
+        "My next call is to the shop"
+      ],
+      "ans": 0,
+      "tag": "對話目的",
+      "why": "白板交代人到齊時打電話請 Ms. Li 過來，因此 Kim 請她來教室。對方是 Ms. Li，Kim 身邊有學生，沒有提到商店電話。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "餐盤要放到哪張桌子？",
+  "passage": "LUNCH ROOM · Three tables\n\nBlue table: clean plates\nGreen table: cups with no water in them\nRed table: used plates and bowls\n\nNora: My plate is clean. Is this the right table?\nLee: This is the red table. Look for the one with the same color as your bag.\nNora: My bag is blue. And where is the table for my cup?\nLee: Is there water in it?\nNora: No. It’s empty.",
+  "items": [
+    {
+      "q": "Where should Nora leave her plate?",
+      "opts": [
+        "On the blue table.",
+        "On the red table.",
+        "On the green table.",
+        "In her blue bag."
+      ],
+      "ans": 0,
+      "tag": "整合兩項線索",
+      "why": "盤是乾淨的，藍桌才收乾淨餐盤。紅桌收用過的，綠桌收空杯，藍書包只是顏色線索。"
+    },
+    {
+      "q": "Which table is right for Nora’s cup?",
+      "opts": [
+        "The green one.",
+        "The blue one.",
+        "The red one.",
+        "Any of the three."
+      ],
+      "ans": 0,
+      "tag": "定位規則",
+      "why": "杯內沒水，符合綠桌的空杯條件。藍、紅桌的標示都談盤碗，沒有任一桌都可放。"
+    },
+    {
+      "q": "Why does Lee ask about water?",
+      "opts": [
+        "The cup must be empty for the cup table.",
+        "The red table is for cups of water.",
+        "The plate needs more water to be clean.",
+        "The blue bag has water in it."
+      ],
+      "ans": 0,
+      "tag": "對話目的",
+      "why": "Lee 要確認空杯條件。紅桌收用過的盤碗，盤已乾淨，書包是否有水與規則無關。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "樂器盒旁邊的字卡",
+  "passage": "The music room has three black boxes. The box by the door has a white card. The one by the window has a yellow card. The one under the table has no card.\n\nIvy: Our new drum is in the box with no card. Can you get it?\nBo: Yes. Is it the box by the window?\nIvy: Look at the yellow card first. That box has our old drum.\nBo: Oh, I see it now. There is nothing on the box I want.",
+  "items": [
+    {
+      "q": "Where is the box Bo needs?",
+      "opts": [
+        "Under the table.",
+        "By the window.",
+        "By the door.",
+        "On top of the table."
+      ],
+      "ans": 0,
+      "tag": "核對物件的位置",
+      "why": "新鼓在無色卡盒，只有桌下的盒無卡。窗旁黃卡是舊鼓；門旁盒有白卡；桌上無盒。"
+    },
+    {
+      "q": "What does “That box” in Ivy’s last line refer to?",
+      "opts": [
+        "The one with a yellow card.",
+        "The one under the table.",
+        "The one next to the door.",
+        "The table by the window."
+      ],
+      "ans": 0,
+      "tag": "代名詞指涉",
+      "why": "前一句叫他先看黃卡，下一句的 That box 指黃卡的盒。桌下無卡盒裝新鼓；門旁的盒是白卡；That box 指盒子，與桌子無關。"
+    },
+    {
+      "q": "What is true about the two drums?",
+      "opts": [
+        "They are in separate boxes.",
+        "They are in the same box.",
+        "They both have white cards.",
+        "They are both by the window."
+      ],
+      "ans": 0,
+      "tag": "整合線索",
+      "why": "新鼓在桌下無卡盒，舊鼓在窗旁黃卡盒，必然是兩盒。只有門邊盒有白卡，並未裝這兩面鼓。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "午休前借不到球",
+  "passage": "SCHOOL GYM · BORROW A BALL\n\nBefore lunch: Open only for teachers.\n12:20–12:50: Open for students. Show your school card.\nPlease bring the ball back by 12:50.\n\nIt is 11:50. Ana has no school card with her. Her friend Lou has his own school card. They want to play at 12:30.",
+  "gloss": "borrow 借入；bring back 歸還",
+  "items": [
+    {
+      "q": "When can Lou first borrow a ball under the rules?",
+      "opts": [
+        "At 12:20.",
+        "At 11:50.",
+        "At 12:50.",
+        "Before lunch."
+      ],
+      "ans": 0,
+      "tag": "比對時間與條件",
+      "why": "有證的學生最早 12:20 開始可借，11:50 和午餐前只給老師。12:50 是結束時刻。"
+    },
+    {
+      "q": "Why can Ana not borrow a ball herself at 12:30?",
+      "opts": [
+        "She needs her school card.",
+        "The gym is for teachers at 12:30.",
+        "The gym closes before 12:30.",
+        "She must first return a ball at 11:50."
+      ],
+      "ans": 0,
+      "tag": "整合兩項線索",
+      "why": "12:30 在學生時間內，但規則明示帶學生證，Ana 沒證。其餘三項把時段或還球規則讀錯。"
+    },
+    {
+      "q": "Which plan follows all the rules?",
+      "opts": [
+        "Lou borrows at 12:30 and returns the ball at 12:45.",
+        "Lou borrows at 11:50 and returns the ball at noon.",
+        "Ana borrows at 12:30 and returns the ball at 12:40.",
+        "Lou borrows at 12:30 and returns the ball at 1:00."
+      ],
+      "ans": 0,
+      "tag": "套用例外條件",
+      "why": "Lou 有證，12:30 可借，12:45 前還符合 12:50 限制。11:50 不對學生開放；Ana 無卡；1 點已過還球時間。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "教室留言板的兩面",
+  "passage": "The classroom has a small message board. One side says “For Class 701.” The other side says “For the next class.”\n\nOn the first side: “Your book bags are by the door. Please take them home.”\nOn the other side: “Put your book bags under your chairs. Keep the door area clear.”\n\nMia comes in with Class 702. She reads the second side and moves her bag under her chair. One of her friends reads the first side, takes a bag by the door, and walks toward the hall. Mia says, “That message is for a different class.”",
+  "gloss": "area 區域；keep … clear 保持……暢通",
+  "items": [
+    {
+      "q": "Which message should Mia follow?",
+      "opts": [
+        "The one about placing bags under chairs.",
+        "The one about bringing the bags by the door home.",
+        "Both messages at once.",
+        "Neither message on the board."
+      ],
+      "ans": 0,
+      "tag": "定位規則",
+      "why": "她是下一班 702，適用第二面。拿門邊書包回家寫給 701，兩面分屬不同對象，並非都要做或都不用做。"
+    },
+    {
+      "q": "Why does Mia speak to her friend?",
+      "opts": [
+        "The friend is using directions for Class 701.",
+        "The friend is taking Mia’s bag out of her chair.",
+        "The friend needs a chair near the board.",
+        "The friend has no bag to take home."
+      ],
+      "ans": 0,
+      "tag": "根據對話推論",
+      "why": "朋友讀了第一面、拿門口的包，Mia 提醒那是別班的留言。她的包在椅下；沒有提到找椅，也沒有說朋友自己沒有包。"
+    },
+    {
+      "q": "What is the purpose of the second message?",
+      "opts": [
+        "To keep bags out of the doorway.",
+        "To ask students to leave class early.",
+        "To put two classes in the same room at once.",
+        "To tell everyone to put book bags by the door."
+      ],
+      "ans": 0,
+      "tag": "對話目的",
+      "why": "下一班把包放椅下，公告要讓門邊有空間。沒請人早退、兩班同時進，或把包放門邊。"
+    }
+  ]
+});

@@ -116,20 +116,24 @@
   // 單題按題號、題組按篇抽取。未做過的先出，再以最早做過的補足。
   function takeFresh(entries, limit) {
     const shuffled = shuffle(entries);
-    shuffled.sort((a, b) => (store.seen[a.i] || 0) - (store.seen[b.i] || 0));
-    // 同一回合內先避開已出現過的考點（h 是考點雜湊）；題數不夠時才允許重複。
+    const fresh = shuffled.filter(entry => !store.seen[entry.i]);
+    const review = shuffled.filter(entry => store.seen[entry.i])
+      .sort((a, b) => store.seen[a.i] - store.seen[b.i]);
+    // 先用足新題再取複習題。各批內優先選不同考點，缺額才用同考點的題。
     const picked = [];
     const usedTags = new Set();
-    const spare = [];
-    for (const entry of shuffled) {
-      if (picked.length >= limit) break;
-      if (entry.h !== undefined && usedTags.has(entry.h)) { spare.push(entry); continue; }
-      if (entry.h !== undefined) usedTags.add(entry.h);
-      picked.push(entry);
-    }
-    for (const entry of spare) {
-      if (picked.length >= limit) break;
-      picked.push(entry);
+    for (const batch of [fresh, review]) {
+      const spare = [];
+      for (const entry of batch) {
+        if (picked.length === limit) return picked;
+        if (entry.h !== undefined && usedTags.has(entry.h)) {
+          spare.push(entry);
+          continue;
+        }
+        if (entry.h !== undefined) usedTags.add(entry.h);
+        picked.push(entry);
+      }
+      picked.push(...spare.slice(0, limit - picked.length));
     }
     return picked;
   }

@@ -502,3 +502,477 @@ module.exports.grammar.push({
   "tag": "最高級",
   "why": "其他箱子都沒有綠箱那麼重，所以綠箱是最重的。as heavy as 比的是重量。"
 });
+
+module.exports.phrase.push({
+  "q": "When the three clocks rang, Ben woke up in ten seconds, Ann in twenty, and Lu in forty. Lu woke up ___.",
+  "opts": [
+    "the latest",
+    "the earliest",
+    "at the same time",
+    "in ten seconds"
+  ],
+  "ans": 0,
+  "tag": "副詞最高級",
+  "why": "三人中 Lu 花最久才醒來，所以是最晚醒。earliest 指最早；at the same time 不合不同秒數；十秒是 Ben 的時間。"
+});
+
+module.exports.phrase.push({
+  "q": "Your wet coat is making the floor wet. Please ___ and hang your coat by the door before you sit on the sofa.",
+  "opts": [
+    "take it off",
+    "put it on",
+    "turn it down",
+    "throw it out"
+  ],
+  "ans": 0,
+  "tag": "take off",
+  "why": "問題是身上的濕外套，先脫下即可。put it on 是穿上；turn it down 通常指降低音量或拒絕；throw it out 是把外套丟掉，超出語境的要求。"
+});
+
+module.exports.phrase.push({
+  "q": "I have two keys for the office, and I gave one to May. I still have ___.",
+  "opts": [
+    "the other",
+    "both of them",
+    "neither of them",
+    "all three"
+  ],
+  "ans": 0,
+  "tag": "one … the other",
+  "why": "只有兩把，交給 May 一把後留下另一把。both 指仍有兩把；neither 指一把也沒有；all three 把原有數量看錯。"
+});
+
+module.exports.phrase.push({
+  "q": "The label says a rider must be ___ 140 cm tall. Lu is exactly 140 cm tall, so he meets the height rule.",
+  "opts": [
+    "at least",
+    "more than",
+    "less than",
+    "far from"
+  ],
+  "ans": 0,
+  "tag": "at least",
+  "why": "剛好 140 就符合最低身高，表示 140 也包含在範圍內。more than 排除剛好相等；less than 是上限；far from 表示相差很遠。"
+});
+
+module.exports.phrase.push({
+  "q": "There are flies in the hall. I’ll open the cake box each time I take out a cake. Please keep ___ when I am not taking a cake out.",
+  "opts": [
+    "the box closed",
+    "the box wide open",
+    "the cakes off the plates",
+    "the window open"
+  ],
+  "ans": 0,
+  "tag": "keep + 受詞 + 形容詞",
+  "why": "有蒼蠅，分裝時要讓盒子保持關閉，保護剩下的蛋糕。打開盒子或窗會增加蒼蠅接近的機會；keep the cakes off the plates 與拿蛋糕出來裝盤的目的相反。"
+});
+
+module.exports.phrase.push({
+  "q": "We had ten posters at the beginning, but we ___ them before the last visitor arrived. Not one was left.",
+  "opts": [
+    "ran out of",
+    "put a price on",
+    "took a look at",
+    "took care of"
+  ],
+  "ans": 0,
+  "tag": "run out of",
+  "why": "一張都沒剩表示海報已用完或送完。put a price on 是標價；take a look at 是看一下；take care of 是照顧或處理。"
+});
+
+module.exports.phrase.push({
+  "q": "I put my dry shoes by the door, but these wet ones are ___ to mine. The only difference is a small red mark.",
+  "opts": [
+    "similar",
+    "the same",
+    "alike",
+    "like"
+  ],
+  "ans": 0,
+  "tag": "be similar to",
+  "why": "外表像但有一處不同，且空格後是 to，用 similar to。the same 通常配 as；alike 在此不接 to；like 本身可接名詞。"
+});
+
+module.exports.phrase.push({
+  "q": "It does not hurt to walk now, so I ___ need someone to carry my bag.",
+  "opts": [
+    "no longer",
+    "at least",
+    "once in a while",
+    "so far"
+  ],
+  "ans": 0,
+  "tag": "no longer",
+  "why": "now 與不再疼痛說明情況改變，no longer 是「不再」。at least 是至少；once in a while 是偶爾；so far 是到目前為止。"
+});
+
+module.exports.phrase.push({
+  "q": "Tom knows this door is noisy. He wanted to wake us, so he shut it hard ___.",
+  "opts": [
+    "on purpose",
+    "by mistake",
+    "for the first time",
+    "with his eyes closed"
+  ],
+  "ans": 0,
+  "tag": "on purpose",
+  "why": "他知道門會出聲，還想叫大家起床，顯示是故意用力關。by mistake 指不小心；首次關門及是否閉眼都沒有線索。"
+});
+
+module.exports.grammar.push({
+  "q": "Soup A tastes fine, but Soup B tastes even ___. Can I have more of B?",
+  "opts": [
+    "better",
+    "good",
+    "best",
+    "well"
+  ],
+  "ans": 0,
+  "tag": "連綴動詞 + 比較級",
+  "why": "說兩種湯的比較味道，even 後用 better。good 是原級；best 是最高級；well 作副詞時不能描述此處的味道。"
+});
+
+module.exports.grammar.push({
+  "q": "I bought a blue notebook yesterday. I’m keeping it for myself. My sister wants the same kind, so I’ll buy her ___.",
+  "opts": [
+    "another one",
+    "it",
+    "them",
+    "those"
+  ],
+  "ans": 0,
+  "tag": "one / it",
+  "why": "需要再買同類的一本，用 another one。it 會指已買的那一本，them 和 those 是複數。"
+});
+
+module.exports.grammar.push({
+  "q": "Ms. Lin let the students ___ their own partners for the game.",
+  "opts": [
+    "choose",
+    "to choose",
+    "choosing",
+    "chose"
+  ],
+  "ans": 0,
+  "tag": "使役動詞 let",
+  "why": "let 加人再接原形動詞。to choose、choosing 和過去式 chose 都不是此處所需的原形。"
+});
+
+module.exports.grammar.push({
+  "q": "Blue pencils are all gone. If you need a pencil, you can take a green ___.",
+  "opts": [
+    "one",
+    "it",
+    "ones",
+    "them"
+  ],
+  "ans": 0,
+  "tag": "one / ones",
+  "why": "a green 表單數，one 代替前面的 pencil。it 指特定的那一支，ones 和 them 都是複數。"
+});
+
+module.exports.grammar.push({
+  "q": "___ I was tired, I helped clean up. It took only ten minutes.",
+  "opts": [
+    "Although",
+    "So",
+    "During",
+    "Despite"
+  ],
+  "ans": 0,
+  "tag": "副詞子句 although",
+  "why": "累仍然幫忙，兩句形成讓步。So 不能寫出前置讓步子句；During 後通常接名詞；Despite 不能直接接 I was tired 這種完整子句。"
+});
+
+module.exports.grammar.push({
+  "q": "The art teacher had her students ___ their pictures by size before putting them up.",
+  "opts": [
+    "sort",
+    "sorted",
+    "to sort",
+    "sorts"
+  ],
+  "ans": 0,
+  "tag": "使役動詞 have",
+  "why": "老師要學生按大小分類，have 加人後接原形 sort。sorted 是過去式或過去分詞，to sort 多出 to，sorts 是三單。"
+});
+
+module.exports.cloze.push({
+  "title": "地板上的聲音",
+  "passage": "Our school band often practices in Room A. The class below us could hear every drumbeat. “Let’s use Room B,” said Ivy. It is __1__ than Room A, but the floor is the same kind of wood. The class below Room B could hear us too. The larger room did not help.\n\nWe moved back to Room A. This time we put a thick mat under the drum. The class used the same room downstairs, and I played the same song at the same level. A student downstairs said, “__2__.”\n\nWe wanted to check her answer, so we let her __3__ downstairs while I played twice, once with the mat and once without it. She could hear more without the mat. For this drum and these rooms, __4__.",
+  "gloss": "drumbeat 鼓聲；mat 墊子",
+  "items": [
+    {
+      "opts": [
+        "larger",
+        "large",
+        "the largest",
+        "more large"
+      ],
+      "ans": 0,
+      "tag": "比較級",
+      "why": "than Room A 明示兩間房的比較，large 的比較級是 larger。large 是原級；the largest 是最高級；more large 不是本題的標準變化。"
+    },
+    {
+      "opts": [
+        "I hear it, but it sounds much softer",
+        "Room B always sounds better",
+        "The drum is louder than it was before",
+        "Our class cannot use this room today"
+      ],
+      "ans": 0,
+      "tag": "比較資訊",
+      "why": "後段說不用墊子時她聽到的聲音更多，放墊子時聲音較小。她正坐在 Room A 下方，未評論 B 音質；更大聲與結果相反；無法使用房間也與她在樓下作答不合。"
+    },
+    {
+      "opts": [
+        "stay",
+        "stayed",
+        "to stay",
+        "stays"
+      ],
+      "ans": 0,
+      "tag": "使役動詞 let",
+      "why": "let her 後面接原形 stay。stayed 是過去式；to stay 多了 to；stays 是三單。"
+    },
+    {
+      "opts": [
+        "the mat helped make the drum less loud downstairs",
+        "everyone downstairs could hear nothing at all",
+        "a larger room was the only way to solve the problem",
+        "the mat stopped the drummer from playing the song"
+      ],
+      "ans": 0,
+      "tag": "結果與證據",
+      "why": "同首歌有墊時樓下較小聲，足以支持墊子有幫助。仍然聽得到，不能說完全無聲；換較大房間已試過沒有改善；鼓手兩次都演奏。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "留一把椅子給誰",
+  "passage": "The art class had six chairs. Two had very high seats. A boy with a hurt leg could not sit on either of those chairs. Mon and I both needed a chair to paint, too. I put two regular chairs by the window, one for the boy and __1__ for Mon. I used a high chair myself.\n\nLater I saw Mon move her chair away from the window. I thought she did not like sitting there. __2__. She put her chair by the door and helped the boy from the hallway to that chair. He could sit down at once.\n\n“__3__ we leave it here on Friday, he can sit down as soon as he comes in,” Mon said. I looked at the empty space by the window. I understood her plan. __4__.",
+  "gloss": "regular 一般的；hallway 走廊",
+  "items": [
+    {
+      "opts": [
+        "the other",
+        "others",
+        "another one of the high chairs",
+        "all of them"
+      ],
+      "ans": 0,
+      "tag": "one … the other",
+      "why": "放在窗邊的是兩把普通椅，one 是給男生的一把，the other 指餘下給 Mon 的那把。others 和 all of them 是複數；高椅並不在這兩把裡。"
+    },
+    {
+      "opts": [
+        "Then I saw what the chair was for",
+        "Then Mon asked me to close the window",
+        "Then the boy took a high chair for himself",
+        "Then I moved every chair back to the window"
+      ],
+      "ans": 0,
+      "tag": "前後句對照",
+      "why": "下一句 Mon 讓腿受傷的男生靠門坐下，作者才明白椅子用途。關窗未提；男生坐的是普通椅；椅子仍留在門邊。"
+    },
+    {
+      "opts": [
+        "If",
+        "Unless",
+        "During",
+        "So"
+      ],
+      "ans": 0,
+      "tag": "if 條件句",
+      "why": "星期五把椅子留在門口，是男生進門就能坐下的條件。Unless 會反轉條件；During 後面應接名詞；So 表結果，這裡前半句先假設把椅子留在原地。"
+    },
+    {
+      "opts": [
+        "She was making it easier for him to enter the room",
+        "She wanted to stop him from coming to the next class",
+        "She needed space to put the high chairs by the door",
+        "She moved away because she could not see her paper"
+      ],
+      "ans": 0,
+      "tag": "從新條件推敲目的",
+      "why": "Mon 把可用椅放到入口，以便他少走路。她歡迎男生進來，沒阻止他；高椅不是她移動的椅子；文章沒有看不見畫紙的線索。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "失物招領的兩條路",
+  "passage": "The school office tries two ways to return lost umbrellas.\n\nPlan A: Look at the photos online. Send the office a message before 12:00. Pick up the umbrella after 3:30.\nPlan B: Go to the office between 12:10 and 12:30. Show your name card. You can take your umbrella with you.\n\nLeo has no phone at school. He has his name card and a lunch break at 12:15. He leaves the school gate at 3:10 each day.",
+  "gloss": "pick up 領取",
+  "items": [
+    {
+      "q": "Which plan can Leo use today?",
+      "opts": [
+        "Plan B.",
+        "Plan A.",
+        "Both of them.",
+        "Neither of them."
+      ],
+      "ans": 0,
+      "tag": "條件篩選",
+      "why": "12:15 在 B 的開放區間，Leo 也有名牌。A 須事前傳訊且 3:30 之後取件，他沒有手機且已離校。這也排除兩種皆可及兩種皆不可。"
+    },
+    {
+      "q": "What must a student do first for Plan A?",
+      "opts": [
+        "Check the photos and send a message.",
+        "Show a name card after school.",
+        "Go to the office before the lunch break.",
+        "Wait at the school gate until 3:10."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "A 先在網頁看照片、通知辦公室，之後才取件。名牌屬 B；午休前不用到場；3:10 是 Leo 的離校時間。"
+    },
+    {
+      "q": "What is true about both plans?",
+      "opts": [
+        "They help students get their umbrellas back.",
+        "They let students take umbrellas home at lunch.",
+        "They require a name card and a phone.",
+        "They stop students from leaving before 3:30."
+      ],
+      "ans": 0,
+      "tag": "主旨",
+      "why": "兩個流程都讓學生領回雨傘。只有 B 當場可取；兩者條件不同；3:30 只限制 A 的取件。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "紙飛機飛得遠就算贏嗎？",
+  "passage": "Two classes held a paper plane contest in the hall. The first rule said, “The longest flight wins.” Only Ray and Nia flew planes in the first contest. Ray’s plane flew 12 meters and hit a door. Nia’s plane flew 10 meters and landed inside a circle on the floor.\n\nMs. Liu asked, “What if the plane is carrying a message to someone?” The class changed the rule. In the second contest, a plane had to land in the circle. If more than one did, the longer flight won. Nia’s plane flew 10 meters and landed in it again. Ray’s flew 13 meters but missed the circle. Ian’s flew 9 meters and landed in it.",
+  "gloss": "flight 飛行；land 降落",
+  "items": [
+    {
+      "q": "Who won the first contest?",
+      "opts": [
+        "Ray.",
+        "Nia.",
+        "Ian.",
+        "Ms. Liu."
+      ],
+      "ans": 0,
+      "tag": "比較觀察數字",
+      "why": "第一輪只比最遠，Ray 12 公尺勝過 Nia 的 10 公尺。Ian 只出現在第二輪；老師不是參賽者。"
+    },
+    {
+      "q": "Why did Ray lose the second contest?",
+      "opts": [
+        "His plane did not reach the required landing area.",
+        "Another plane went farther than his.",
+        "He flew his first plane through the door.",
+        "He had to carry a real message in the plane."
+      ],
+      "ans": 0,
+      "tag": "應用比較原則",
+      "why": "第二輪先看有沒有落在圈內。Ray 飛最遠卻錯過圈，因此無資格比距離。撞門是第一輪；傳訊息是老師用的情境。"
+    },
+    {
+      "q": "How did Ms. Liu’s question change the contest?",
+      "opts": [
+        "It made the landing place matter.",
+        "It let everyone move the circle closer.",
+        "It gave shorter flights more points.",
+        "It made the distance the only thing to check."
+      ],
+      "ans": 0,
+      "tag": "理解改良方案",
+      "why": "假定要送訊息，落點變得重要，後來明訂圈內才算。沒有移動圈；同樣落在圈內仍以更遠者勝；距離不再是唯一條件。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "白紙通知的背面",
+  "passage": "A shop near school offered free tea to students who brought their own cups. It put a sign outside. One side said, “Free tea for students.” The other side said, “Bring your own cup.” Students walking from school saw only the first side. Three came in with empty hands.\n\nThe owner did not want to stop the offer. She made a new sign. Both sides now read, “Free tea for students with their own cups.” She put a picture of a cup next to the words.",
+  "items": [
+    {
+      "q": "Why did the three students come without cups?",
+      "opts": [
+        "They saw the offer but missed the condition.",
+        "They wanted to buy cups from the owner.",
+        "They had left their cups inside the shop.",
+        "They read both sides and did not want tea."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "從學校來的學生只看到免費，沒看到要自帶杯。沒有買杯、杯留在店內或不想喝的資訊。"
+    },
+    {
+      "q": "What stayed the same after the owner changed the sign?",
+      "opts": [
+        "Students still got free tea with their own cups.",
+        "The cup rule was written on only one side.",
+        "Both sides had words without a picture of a cup.",
+        "Students had to buy cups at the shop to get tea."
+      ],
+      "ans": 0,
+      "tag": "指出比較中的差異",
+      "why": "優惠本身仍保留，條件跟原先一樣。兩面都有條件，新牌也加圖；沒有新增買杯規則。"
+    },
+    {
+      "q": "What problem did making both sides the same solve?",
+      "opts": [
+        "Students from either direction could see the full rule.",
+        "The owner could have more cups without paying.",
+        "Students could get tea when the shop was closed.",
+        "People from school would read the sign later than others."
+      ],
+      "ans": 0,
+      "tag": "理解改良方案",
+      "why": "原先方向不同看到的內容不同，兩面寫同樣完整資訊便消除視角問題。它不改變杯子成本、營業時段或閱讀速度。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "一樓的讀書會幫手",
+  "passage": "Zoe’s school has no elevator in its old building. On Monday, the book club moved its meeting from Room 101 to Room 301 because of a wet floor. Max could not use the stairs that week. He sent Zoe a note: “I can still choose the books. Tell me what the group needs.”\n\nAt 4:00, Zoe went to Room 301. First she asked the group to write three titles on a sheet. Then she took it to Max, who was waiting outside Room 101. Ten minutes later, he handed Zoe a short list and a note about where to find each book. She brought them back upstairs.",
+  "gloss": "elevator 電梯；title 書名",
+  "items": [
+    {
+      "q": "What did Max mean by “I can still choose the books”?",
+      "opts": [
+        "He could help without going to the new meeting room.",
+        "He could walk to Room 301 if someone came with him.",
+        "He wanted Zoe to choose the titles before the group met.",
+        "He could carry the books upstairs by himself."
+      ],
+      "ans": 0,
+      "tag": "用資訊支持推論",
+      "why": "他不能走樓梯，仍可根據樓上的需求在一樓選書。文中沒說有人陪便能上樓，Zoe 是先請群組列題目，他也未搬書。"
+    },
+    {
+      "q": "What does “it” refer to in the last paragraph?",
+      "opts": [
+        "The sheet of titles.",
+        "The school elevator.",
+        "The old meeting room.",
+        "The water on the floor."
+      ],
+      "ans": 0,
+      "tag": "連結前文",
+      "why": "Zoe 請大家把三個書名寫在紙上，接著把 it 帶給 Max。電梯並不存在；房間和地板上的水也不是她帶去的物件。"
+    },
+    {
+      "q": "Which action helped the group include Max?",
+      "opts": [
+        "Taking written requests to the place he could reach.",
+        "Keeping the meeting in Room 101 despite the wet floor.",
+        "Asking him to pick books without the group’s input.",
+        "Moving every book out of the old building."
+      ],
+      "ans": 0,
+      "tag": "交叉比對",
+      "why": "Zoe 把大家的需求帶到他可到的一樓，讓 Max 有資訊可以做決定。會議確實移到樓上；他先收到需求；書也沒有全部搬出建物。"
+    }
+  ]
+});
