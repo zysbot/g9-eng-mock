@@ -521,3 +521,218 @@ module.exports.grammar.push({
   "tag": "否定附和",
   "why": "兩組都沒有足夠顏料。否定句尾用 either 表示「也不」。too 通常用在肯定句。"
 });
+
+// ---- 新增一批（補足長回合題量）：5 片語、3 文法 ----
+module.exports.phrase.push(...[
+  {
+    "q": "We ran ___ of paper halfway through printing, so the last ten copies are missing.",
+    "opts": ["out", "off", "over", "away"],
+    "ans": 0,
+    "tag": "run out of",
+    "why": "印到一半紙不夠了，後面十份才印不出來，run out of 是把存量用完。run off 是跑開，run over 是輾過，都不能表示東西用光。"
+  },
+  {
+    "q": "Eight people said they would come, but only three ___ up, so we moved to a smaller room.",
+    "opts": ["showed", "took", "looked", "put"],
+    "ans": 0,
+    "tag": "show up",
+    "why": "說要來的有八個，實際到場只有三個，show up 就是現身、出席。take up 是占用，look up 是查找，put up 是張貼，主詞都不會是「人出現」。"
+  },
+  {
+    "q": "The train was canceled, so we ___ up taking a bus for five hours.",
+    "opts": ["ended", "gave", "made", "held"],
+    "ans": 0,
+    "tag": "end up V-ing",
+    "why": "火車停駛是原因，最後落得坐五小時客運，end up + V-ing 說的是最後變成什麼結果。give up 後面接的是被放棄的事，不是最後的下場。"
+  },
+  {
+    "q": "The note had no name on it, but from the handwriting we figured ___ who wrote it.",
+    "opts": ["out", "on", "over", "along"],
+    "ans": 0,
+    "tag": "figure out",
+    "why": "沒有署名，是靠筆跡推敲出作者，figure out 是想通、弄清楚。figure on 是事先預計，和這裡事後推出來的意思相反。"
+  },
+  {
+    "q": "I had read the sentence ten times, and my sister still had to ___ out the missing word.",
+    "opts": ["point", "take", "turn", "leave"],
+    "ans": 0,
+    "tag": "point out",
+    "why": "自己看了十次都沒發現，要靠姊姊指出漏掉的字，point out 是把某處指給人看。leave out 正好是「漏掉」這個被指出的動作本身，放進來句意會重複又不通。"
+  }
+]);
+
+module.exports.grammar.push(...[
+  {
+    "q": "It was ___ a long speech that half of the audience fell asleep.",
+    "opts": ["such", "so", "very", "too"],
+    "ans": 0,
+    "tag": "such...that",
+    "why": "後面接的是 a long speech 這組「冠詞 + 形容詞 + 名詞」，要用 such...that。so 得直接接形容詞，very 和 too 都不能引導 that 子句。"
+  },
+  {
+    "q": "Either the twins or their father ___ going to pick you up at the station.",
+    "opts": ["is", "are", "be", "were"],
+    "ans": 0,
+    "tag": "either...or 的動詞",
+    "why": "either A or B 的動詞跟最靠近的那個主詞一致，離動詞最近的是單數的 their father，所以用 is。如果順序改成 Either their father or the twins，才要改用 are。"
+  },
+  {
+    "q": "The old sign cannot be read from the road, so it ___ next month.",
+    "opts": ["will be replaced", "will replace", "is replacing", "has replaced"],
+    "ans": 0,
+    "tag": "助動詞 + 被動",
+    "why": "招牌是被換掉的一方，助動詞後面要接 be + 過去分詞：will be replaced。will replace 會變成招牌自己去換別的東西，和前半句的 be read 被動語氣也不一致。"
+  }
+]);
+
+module.exports.cloze.push(...[
+  {
+    "title": "社辦鑰匙誰在保管",
+    "passage": "The club room key used to sit in the office drawer, and it __1__ out by anyone who signed the card on the door.\n\nLast term two members lost the key on the same day, __2__ the teacher started keeping it herself. Some members say this is too slow; others say it is safer.\n\nNeither side has changed its mind, __3__ both agree on one thing: the old card told us nothing about who had the key last.\n\nThis term we will try a photo log. __4__ it works, we will keep it; if not, the drawer comes back.",
+    "gloss": "log 紀錄簿",
+    "items": [
+      {
+        "opts": ["could be taken", "could take", "was taking", "has taken"],
+        "ans": 0,
+        "tag": "助動詞 + 被動",
+        "why": "鑰匙是被拿走的一方，不會自己拿自己，助動詞後面要接 be + 過去分詞：could be taken。could take 會變成鑰匙去拿別的東西。"
+      },
+      {
+        "opts": ["so", "because", "though", "unless"],
+        "ans": 0,
+        "tag": "因果連接詞",
+        "why": "前半是同一天掉了兩次鑰匙這個原因，後半是老師改為自己保管這個結果，用 so 接。換成 because 會把因果顛倒，變成老師先保管才害他們弄丟。"
+      },
+      {
+        "opts": ["but", "and", "so", "or"],
+        "ans": 0,
+        "tag": "前後線索",
+        "why": "前半說兩邊立場都沒變，後半卻說有一件事有共識，方向相反，要用 but。用 and 會讀成兩件同方向的事，看不出「雖然沒共識，但在這點上一致」。"
+      },
+      {
+        "opts": ["If", "Unless", "Although", "Because"],
+        "ans": 0,
+        "tag": "條件推論",
+        "why": "後半句用 if not 接相反的情況，可見這一格要開出條件，用 If。Unless 本身已經含否定，和後面的 if not 會互相打架。"
+      }
+    ]
+  },
+  {
+    "title": "停在校門口的那箱書",
+    "passage": "A box of old books was left by the school gate on Monday. There was no name on it, __1__ a short note: \"For the reading corner.\"\n\nThe library has asked for picture books for months, so at first we thought the box came from a parent. But these are all novels, and they are __2__ difficult for the younger students to read.\n\nOn Wednesday a graduate came back for her certificate. She asked whether the box had been opened. She did not say it was hers, __3__ she knew exactly how many books were inside.\n\nWe have written to her. If she says yes, the novels will go to the ninth-grade shelf __4__ the reading corner.",
+    "gloss": "novel 小說；certificate 證書；graduate 畢業生",
+    "items": [
+      {
+        "opts": ["only", "also", "still", "even"],
+        "ans": 0,
+        "tag": "辨別資訊的有無",
+        "why": "前半說箱子上沒有署名，後半接的是「就只有一張紙條」，用 only。also 會變成除了名字之外還有紙條，和「沒有署名」互相矛盾。"
+      },
+      {
+        "opts": ["too", "so", "very", "such"],
+        "ans": 0,
+        "tag": "too…to",
+        "why": "句尾是 to read，和空格搭成 too...to 的「太難以致讀不了」。so difficult 後面要接 that 子句，very 和 such 都不能帶這個 to V 結構。"
+      },
+      {
+        "opts": ["but", "and", "because", "so"],
+        "ans": 0,
+        "tag": "連結指涉與因果",
+        "why": "她沒承認箱子是她的，卻清楚知道裡面有幾本，兩件事方向相反，用 but 才讀得出可疑之處。because 會變成「因為知道數量所以不承認」，文章沒有這個意思。"
+      },
+      {
+        "opts": ["instead of", "as well as", "because of", "in spite of"],
+        "ans": 0,
+        "tag": "段落因果",
+        "why": "小說對低年級太難，所以會改放九年級書架，而不是紙條指定的閱讀角，用 instead of 表示取代。as well as 會變成兩邊都放，和「太難」這個理由衝突。"
+      }
+    ]
+  }
+]);
+
+module.exports.reading.push(...[
+  {
+    "title": "兩班的回收量",
+    "passage": "RECYCLING MONTH - FINAL COUNT\n\nClass 901: 96 kg, 32 students\nClass 902: 72 kg, 18 students\nClass 903: 80 kg, 40 students\n\nClass 901 was named the winner at Monday's assembly because it collected the most.\n\nLetter from Class 902:\n\"We do not want 901's prize. We want the rule written down. If the winner is the class with the biggest pile, say so. If it is the class where each person did the most, the count should be divided by the number of students. One more thing: our class includes the eight students who carry the bins every week, and the paper from their own homes is counted in our total.\"",
+    "gloss": "assembly 朝會；divide 除；bin 回收桶",
+    "items": [
+      {
+        "q": "Under the rule Class 902 asks about, which class comes first?",
+        "opts": ["Class 902, with four kilograms for each student.", "Class 901, with the largest total of 96 kilograms.", "Class 903, with the most students in the count.", "Class 901, because it was named at the assembly."],
+        "ans": 0,
+        "tag": "統一比較指標",
+        "why": "按每人平均算：902 是 72 除以 18 等於 4 公斤，901 是 96 除以 32 等於 3 公斤，903 是 80 除以 40 等於 2 公斤。總量最多的確實是 901，但那是另一套規則，不是這一題問的。"
+      },
+      {
+        "q": "Why does Class 902 mention the eight students who carry the bins?",
+        "opts": ["Their homes add paper that the other classes do not have.", "They should be given the prize instead of the whole class.", "They were absent on the day the bins were weighed.", "They want to stop carrying the bins next month."],
+        "ans": 0,
+        "tag": "評估證據的限制",
+        "why": "這八個人每週搬桶子，他們自己家裡的紙也被算進 902 的總數，等於 902 的數字混進了別班沒有的來源，所以連總量也不是乾淨的比較。文章沒有寫他們缺席或想退出。"
+      },
+      {
+        "q": "What does Class 902 actually ask the school to do?",
+        "opts": ["Write down which rule decides the winner.", "Give this year's prize to Class 902.", "Weigh all three classes' bins a second time.", "Count each class's bins on separate days."],
+        "ans": 0,
+        "tag": "理解目的",
+        "why": "信的第一句就說不要 901 的獎品，要的是把規則寫清楚。說要把獎頒給 902，正好和那一句相反；重新過磅或分天計算，文章都沒有提。"
+      }
+    ]
+  },
+  {
+    "title": "學長的回答",
+    "passage": "At the club's question hour, a seventh grader asked the three ninth graders how many hours a week they practice.\n\nKai: \"Six. I wrote it on the board so nobody has to ask again.\"\n\nMei: \"Six if you count only Room 3. Do the songs I play at home count? Does the bus ride where I read the music count?\"\n\nJun: \"I used to answer this question too. Then I noticed that the people who asked it never came back the next term. The ones who stayed asked me which part was hard.\"",
+    "gloss": "question hour 提問時間",
+    "items": [
+      {
+        "q": "Why does Mei ask two questions instead of giving one number?",
+        "opts": ["She thinks the number depends on what counts as practice.", "She cannot remember how many hours she practiced.", "She wants the seventh grader to practice at home too.", "She disagrees with the six hours that Kai wrote down."],
+        "ans": 0,
+        "tag": "理解反問",
+        "why": "她先說「只算第三教室的話是六小時」，再反問在家彈琴和在公車上看譜算不算，問的是練習的範圍怎麼界定。她自己也給了六小時，所以不是忘了，也沒有否定 Kai。"
+      },
+      {
+        "q": "What is Jun suggesting to the seventh grader?",
+        "opts": ["Asking about hours is less useful than asking about difficulties.", "Seventh graders should not come to the question hour.", "Six hours a week is not enough to stay in the club.", "Students who practice at home usually leave the club."],
+        "ans": 0,
+        "tag": "推敲話中用意",
+        "why": "他把「問時數的人後來都沒再回來」和「留下來的人問哪一段難」擺在一起，等於暗示該問的是內容而不是時數。他沒有說七年級不該發問，也沒有談時數夠不夠。"
+      },
+      {
+        "q": "How is Kai's answer different from the other two?",
+        "opts": ["He gives a number and treats the question as settled.", "He is the only one who practices outside Room 3.", "He refuses to answer the seventh grader's question.", "He asks the seventh grader a question in return."],
+        "ans": 0,
+        "tag": "比較觀點",
+        "why": "Kai 直接給六小時，還說寫在板子上免得再被問，是把問題當成已經解決。反問的是 Mei，在教室外練習的也是 Mei，兩件事都不是 Kai。"
+      }
+    ]
+  },
+  {
+    "title": "修好的那台腳踏車",
+    "passage": "My grandfather's bike broke down three winters ago. Nobody has ridden it since, though my mother oiled the chain every spring.\n\nLast month I took it to a shop near the market. The owner looked at it for a long time and said the frame was fine but the wheels would cost more than a new bike. I said I wanted it fixed anyway. He did not argue. He only asked whether I had ever ridden it.\n\nI had not. I was eight when my grandfather stopped riding.\n\nThe bike came back on a Friday. I rode it around the block twice, and it was heavier and slower than my own. My mother came out and watched from the gate. She did not say anything about the bike. She asked me to ride it once more so she could see it from the other side.",
+    "gloss": "frame 車架；chain 鏈條；oil 上油",
+    "items": [
+      {
+        "q": "Why does the writer mention that the mother oiled the chain every spring?",
+        "opts": ["To show the family kept the bike ready even when no one rode it.", "To explain why the wheels were still in good condition.", "To show that the mother wanted to ride the bike herself.", "To give the reason the bike broke down three winters ago."],
+        "ans": 0,
+        "tag": "讓步語氣",
+        "why": "三年沒人騎，母親卻年年上油，這個 though 帶出的對比顯示家人一直在維持這台車。輪子後來是要花大錢換掉的部分，可見上油並沒有保住輪子。"
+      },
+      {
+        "q": "What does the shop owner's question show?",
+        "opts": ["He guessed the bike mattered for a reason other than riding.", "He thought the writer was too young to ride the bike.", "He wanted to buy the old bike from the writer.", "He believed the writer had ridden it many times before."],
+        "ans": 0,
+        "tag": "由說明推敲目的",
+        "why": "他已經算過修輪子比買新車還貴，對方仍堅持要修，於是他問有沒有騎過，是在確認理由不在騎乘本身。他沒有爭辯，也沒有提出要買下來。"
+      },
+      {
+        "q": "What does the last paragraph suggest about the mother?",
+        "opts": ["She cares about seeing the bike ridden, not about the bike itself.", "She is disappointed that the bike is slower than it was.", "She thinks the writer paid too much for the repair.", "She wants to ride the bike around the block next."],
+        "ans": 0,
+        "tag": "全文收束",
+        "why": "她對車子本身一句話都沒說，卻要求再騎一次好從另一邊看，在意的是有人騎著它的畫面。文章沒有寫她嫌車慢、嫌修太貴，也沒有說她想自己騎。"
+      }
+    ]
+  }
+]);
