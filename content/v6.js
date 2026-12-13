@@ -124,3 +124,128 @@ module.exports = {
     }
   ]
 };
+
+module.exports.phrase.push(...[
+  {
+    "opts": [
+      "away",
+      "apart",
+      "around",
+      "along"
+    ],
+    "ans": 1,
+    "tag": "tell apart",
+    "why": "連聲音都一樣，所以很難分辨兩人。tell A and B apart 就是分清誰是誰。",
+    "q": "I can't tell these twins ___. Even their voices sound the same."
+  },
+  {
+    "opts": [
+      "away from",
+      "up with",
+      "down with",
+      "out of"
+    ],
+    "ans": 1,
+    "tag": "come up with",
+    "why": "原來的地點不能用了，得想出新計畫。come up with 後面常接 idea 或 plan。",
+    "q": "We have to come ___ a new plan. The park is closed, so we can't have our picnic there."
+  }
+]);
+
+module.exports.cloze.push(...[
+  {
+    "title": "一分鐘的空白",
+    "passage": "Our class made a sound map of the city. Each team could send in __1__ a photo or a short note with its recording, but not both. We chose a note. At the station, it was __2__ noisy that we could hardly hear the birds above us. We tried again at five the next morning. As soon as we pressed the red button, the birds began to sing.\nBack at school, we played the recording. Nothing. The microphone wasn't connected. “Let's leave that minute on the map,” said Jo. “__3__ we explain what happened, people will think the station is always quiet.” So we added a note: “The birds sang. Our machine didn't listen.” Now visitors often stop at our spot __4__ they hear nothing at all.",
+    "items": [
+      {
+        "opts": [
+          "both",
+          "not only",
+          "either",
+          "neither"
+        ],
+        "ans": 2,
+        "tag": "either…or",
+        "why": "照片和短文只能二選一。後面有 or，搭配 either。neither 要配 nor，意思是兩個都不要。"
+      },
+      {
+        "opts": [
+          "such",
+          "very",
+          "so",
+          "too"
+        ],
+        "ans": 2,
+        "tag": "so…that",
+        "why": "空格後是形容詞 noisy，接著交代吵到什麼程度，用 so noisy that。too 常搭配 to 加原形。"
+      },
+      {
+        "opts": [
+          "Unless",
+          "Because",
+          "Even though",
+          "As soon as"
+        ],
+        "ans": 0,
+        "tag": "條件推論",
+        "why": "補上「如果我們沒解釋」，才會導致訪客誤會車站很安靜。Unless 在這裡等於 If we don't。"
+      },
+      {
+        "opts": [
+          "despite",
+          "because of",
+          "even though",
+          "in order to"
+        ],
+        "ans": 2,
+        "tag": "讓步語氣",
+        "why": "什麼都聽不到，訪客卻常停下來。even though 表達這個出乎意料的反差。"
+      }
+    ]
+  }
+]);
+
+module.exports.reading.push(...[
+  {
+    "title": "借傘計畫",
+    "passage": "A ROOF FOR THE WALK HOME\nAt East School, you can borrow an umbrella by the gate. Just bring it back the next school day. In May, the student team tried two ways to get more umbrellas back on time.\n\nWeek 1: A sign by the gate said, “Please return your umbrella tomorrow.” Of the 50 umbrellas borrowed, 30 came back on time.\nWeek 2: The team took down the sign and tied a small reminder to each umbrella handle. Of the 20 umbrellas borrowed, 16 came back on time.\n\nKai: The sign worked better. We got 30 back on time that week and only 16 the next.\nMay: But how many went out each week? Also, in Week 2, only ninth graders were at school. The other grades were away on trips. Let's try both ideas again.",
+    "items": [
+      {
+        "opts": [
+          "She wants to find out how much each umbrella cost.",
+          "She wants to compare the share returned on time.",
+          "She wants to buy more umbrellas.",
+          "She thinks no one borrowed an umbrella in Week 2."
+        ],
+        "ans": 1,
+        "tag": "理解反問",
+        "why": "May 提醒大家先看各借出幾把。30 把看似多，但 30／50 是六成，16／20 是八成。",
+        "q": "Why does May ask how many umbrellas went out?"
+      },
+      {
+        "opts": [
+          "Every ninth grader borrowed an umbrella.",
+          "More umbrellas went out in Week 2.",
+          "Four umbrellas from Week 2 were not back on time.",
+          "Twenty umbrellas from Week 1 were lost forever."
+        ],
+        "ans": 2,
+        "tag": "證據界線",
+        "why": "第二週借出 20 把，準時還 16 把，差 4 把。逾時有可能後來才還，不能說永久遺失。",
+        "q": "Which statement is supported by the records?"
+      },
+      {
+        "opts": [
+          "On the same day, give every other borrower an umbrella with a reminder and compare the two groups.",
+          "Use reminders only on days with heavy rain and signs only on sunny days.",
+          "Compare the price of the signs with the price of the umbrellas.",
+          "Ask only students who returned umbrellas on time."
+        ],
+        "ans": 0,
+        "tag": "設計公平比較",
+        "why": "同一天輪流發有提醒卡和沒提醒卡的傘，兩組面對相近的天氣與年級組成。只問準時還的人會漏掉逾期者。",
+        "q": "What would help the team find out whether the reminders made a difference?"
+      }
+    ]
+  }
+]);

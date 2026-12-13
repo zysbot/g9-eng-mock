@@ -120,3 +120,128 @@ module.exports = {
     }
   ]
 };
+
+module.exports.phrase.push(...[
+  {
+    "opts": [
+      "into",
+      "up",
+      "off",
+      "along"
+    ],
+    "ans": 2,
+    "tag": "get off",
+    "why": "接著走路回家，可見在市政府站下車。公車下車用 get off。",
+    "q": "We got ___ the bus at City Hall and walked home from there."
+  },
+  {
+    "opts": [
+      "on",
+      "at",
+      "in",
+      "to"
+    ],
+    "ans": 3,
+    "tag": "get to",
+    "why": "到車站說 get to the station。arrive 才會搭配 at the station。",
+    "q": "It took us ten minutes to get ___ the station from school."
+  }
+]);
+
+module.exports.cloze.push(...[
+  {
+    "title": "消失的聲音",
+    "passage": "We decided __1__ a short video about our street. While I __2__ the camera, my sister talked to a fruit seller. At home, we could see his mouth moving, __3__ we could hear only buses. We went back the next day. This time we asked him to come inside the shop __4__ the street was too noisy.",
+    "items": [
+      {
+        "opts": [
+          "making",
+          "to make",
+          "made",
+          "make"
+        ],
+        "ans": 1,
+        "tag": "decide to",
+        "why": "決定要做某件事，用 decide to 加原形動詞。拍影片用 make a video。"
+      },
+      {
+        "opts": [
+          "will hold",
+          "am holding",
+          "hold",
+          "was holding"
+        ],
+        "ans": 3,
+        "tag": "過去進行式",
+        "why": "妹妹訪問時，我一直拿著攝影機。過去持續進行的動作用 was holding。"
+      },
+      {
+        "opts": [
+          "or",
+          "but",
+          "so",
+          "if"
+        ],
+        "ans": 1,
+        "tag": "轉折",
+        "why": "看見嘴巴在動，照理說會聽見人聲，結果只有車聲。這個落差用 but。"
+      },
+      {
+        "opts": [
+          "because",
+          "until",
+          "so",
+          "although"
+        ],
+        "ans": 0,
+        "tag": "原因",
+        "why": "街上太吵是請他進店裡的原因。若用 so，要先講街上太吵，再講怎麼做。"
+      }
+    ]
+  }
+]);
+
+module.exports.reading.push(...[
+  {
+    "title": "校刊小記者",
+    "passage": "Two ways to get to the museum from school\nBus 6 leaves at 8:20 and 8:50. The ride takes 25 minutes. The stop is right at the museum door.\nBus 9 leaves at 8:30 and 8:45. The ride takes 15 minutes. From the stop, walk for 10 minutes to the museum.\n\n8:25 Amy: I'm at school now. Can I get there before nine?\nJay: Yes. I'll meet you at the bus stop near the museum and walk there with you.",
+    "items": [
+      {
+        "opts": [
+          "Bus 9 at 8:30.",
+          "Bus 6 at 8:50.",
+          "Bus 6 at 8:20.",
+          "Bus 9 at 8:45."
+        ],
+        "ans": 0,
+        "tag": "時間限制",
+        "why": "8:20 的車已經走了。8:30 搭九號，車程加步行共 25 分鐘，8:55 到。",
+        "q": "Which bus can Amy take to get there before nine?"
+      },
+      {
+        "opts": [
+          "8:30.",
+          "8:55.",
+          "8:45.",
+          "9:00."
+        ],
+        "ans": 2,
+        "tag": "區分終點",
+        "why": "Jay 在站牌等，從 8:30 只加車程 15 分鐘。再走十分鐘才到博物館。",
+        "q": "What time should Jay be at the stop for the 8:30 bus?"
+      },
+      {
+        "opts": [
+          "Bus 9 stops at the door.",
+          "Bus 6 takes ten minutes less in all.",
+          "Both take 25 minutes after the bus leaves.",
+          "Both end with a ten-minute walk."
+        ],
+        "ans": 2,
+        "tag": "比較行程",
+        "why": "六號坐 25 分鐘，九號坐 15 分鐘再走 10 分鐘。比全程要把走路也算進去。",
+        "q": "What is true about the two trips from school to the museum door?"
+      }
+    ]
+  }
+]);

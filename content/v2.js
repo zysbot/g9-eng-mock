@@ -119,3 +119,128 @@ module.exports = {
     }
   ]
 };
+
+module.exports.phrase.push(...[
+  {
+    "opts": [
+      "with",
+      "on",
+      "in",
+      "by"
+    ],
+    "ans": 1,
+    "tag": "on foot",
+    "why": "走路上學說 on foot。別把 by bus 的 by 搬過來。",
+    "q": "My sister goes to school ___ foot every day."
+  },
+  {
+    "opts": [
+      "back",
+      "through",
+      "off",
+      "up"
+    ],
+    "ans": 0,
+    "tag": "put back",
+    "why": "牌玩完了，要放回原來的盒子。back 帶出「回到原處」的意思。",
+    "q": "The game is over. Please put the cards ___ in their box."
+  }
+]);
+
+module.exports.cloze.push(...[
+  {
+    "title": "早餐小店",
+    "passage": "My uncle __1__ a breakfast shop near our school. He opens it at six every morning. Yesterday I __2__ him there for the first time. At seven, a girl asked for two sandwiches and a little __3__. I gave her two sandwiches and a big cup of milk. “Oh, that's too __4__!” she said. “Can I have a small cup?”",
+    "items": [
+      {
+        "opts": [
+          "to have",
+          "having",
+          "has",
+          "have"
+        ],
+        "ans": 2,
+        "tag": "現在簡單式",
+        "why": "舅舅平常經營這家店。My uncle 是一個人，have 要變成 has。"
+      },
+      {
+        "opts": [
+          "helped",
+          "help",
+          "helping",
+          "helps"
+        ],
+        "ans": 0,
+        "tag": "過去式",
+        "why": "Yesterday 把故事拉到昨天，help 要加 ed。"
+      },
+      {
+        "opts": [
+          "apples",
+          "cookies",
+          "milk",
+          "eggs"
+        ],
+        "ans": 2,
+        "tag": "數量與語境",
+        "why": "a little 接不可數名詞。再看下一句端來一杯牛奶，就能確認。"
+      },
+      {
+        "opts": [
+          "short",
+          "many",
+          "few",
+          "much"
+        ],
+        "ans": 3,
+        "tag": "不可數名詞",
+        "why": "女孩要換小杯，嫌牛奶太多。牛奶用 much，數杯子才用 many。"
+      }
+    ]
+  }
+]);
+
+module.exports.reading.push(...[
+  {
+    "title": "班級點餐單",
+    "passage": "FRIDAY LUNCH • Class 702\nRice box $60 / Sandwich $40 / Tea $15\nFree tea with every rice box.\n\n10:00 Ben: Two sandwiches and two teas, please.\n10:05 Ben: Sorry! One rice box and one sandwich for us, please. We still want two teas in all.\n10:06 Lily: OK. I have your new order.",
+    "items": [
+      {
+        "opts": [
+          "A rice box and a sandwich.",
+          "Two rice boxes.",
+          "Two sandwiches.",
+          "A sandwich only."
+        ],
+        "ans": 0,
+        "tag": "更新資訊",
+        "why": "10:05 的訊息修改了餐點，不能把兩次的餐點加起來。",
+        "q": "What food did Ben order in his last message?"
+      },
+      {
+        "opts": [
+          "Three.",
+          "One.",
+          "None.",
+          "Two."
+        ],
+        "ans": 1,
+        "tag": "優惠條件",
+        "why": "兩杯是總數。飯盒送一杯，剩下一杯要付錢。",
+        "q": "How many teas does Ben need to pay for?"
+      },
+      {
+        "opts": [
+          "$100.",
+          "$110.",
+          "$130.",
+          "$115."
+        ],
+        "ans": 3,
+        "tag": "整合計算",
+        "why": "飯盒 60 元、三明治 40 元，另付一杯茶 15 元。130 元會多算免費的那杯。",
+        "q": "How much is Ben's new order?"
+      }
+    ]
+  }
+]);

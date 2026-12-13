@@ -119,3 +119,128 @@ module.exports = {
     }
   ]
 };
+
+module.exports.phrase.push(...[
+  {
+    "opts": [
+      "up",
+      "on",
+      "down",
+      "off"
+    ],
+    "ans": 2,
+    "tag": "turn down",
+    "why": "還想聽，所以只調小音量。turn off 會把音樂關掉。",
+    "q": "Please turn ___ the music. I still want to hear it, but it's too loud."
+  },
+  {
+    "opts": [
+      "by",
+      "of",
+      "at",
+      "to"
+    ],
+    "ans": 1,
+    "tag": "run out of",
+    "why": "改用舊報紙是因為紙用完了。run out of 後面接用光的東西。",
+    "q": "We ran out ___ paper halfway through art class, so we used old newspapers."
+  }
+]);
+
+module.exports.cloze.push(...[
+  {
+    "title": "不一樣的比賽",
+    "passage": "Our class held a paper boat race. My boat was __1__ than Ken's, but it had a hole. I watched water __2__ into it little by little. “Let me __3__ you,” Ken said. He gave me some tape. In the end, his boat won. Mine came in last, but I still felt __4__. I had a new friend.",
+    "items": [
+      {
+        "opts": [
+          "bigger",
+          "biggest",
+          "the biggest",
+          "big"
+        ],
+        "ans": 0,
+        "tag": "比較級",
+        "why": "兩艘船比大小，than 提醒你用比較級。big 要重複 g 再加 er。"
+      },
+      {
+        "opts": [
+          "to run",
+          "running",
+          "ran",
+          "runs"
+        ],
+        "ans": 1,
+        "tag": "感官動詞",
+        "why": "我看著水一點點流進去，watch 加受詞後可接 running。原形 run 也可以，但選項裡沒有。"
+      },
+      {
+        "opts": [
+          "to help",
+          "helped",
+          "helping",
+          "help"
+        ],
+        "ans": 3,
+        "tag": "使役動詞",
+        "why": "let me 後面直接接原形 help。把 Let me help you 整句記起來。"
+      },
+      {
+        "opts": [
+          "happy",
+          "happily",
+          "happiness",
+          "more happily"
+        ],
+        "ans": 0,
+        "tag": "連綴動詞",
+        "why": "最後一句說交到朋友，作者很開心。felt 後面描述心情要用形容詞 happy。"
+      }
+    ]
+  }
+]);
+
+module.exports.reading.push(...[
+  {
+    "title": "誰的海報最清楚？",
+    "passage": "We put three posters at the end of the hall. Each poster had the same words. We asked 30 students to read each poster from five meters away.\n\nPoster / Colors / Students who read every word correctly\nA / yellow on white / 8\nB / black on white / 27\nC / white on black / 24\n\nThe letters on A and B were the same size. The letters on C were twice as big as those on B.\n\nNina: Let's try a fourth poster before we decide.",
+    "items": [
+      {
+        "opts": [
+          "All three had the same score.",
+          "A.",
+          "B.",
+          "C."
+        ],
+        "ans": 2,
+        "tag": "讀表",
+        "why": "看讀對的人數，27 比 24 和 8 都多。字最大的是 C，讀對人數最多的是 B。",
+        "q": "Which poster did the most students read correctly?"
+      },
+      {
+        "opts": [
+          "Both had black letters.",
+          "C had smaller letters and a lower score.",
+          "Three more students read C correctly.",
+          "B had smaller letters but a higher score."
+        ],
+        "ans": 3,
+        "tag": "交叉比對",
+        "why": "C 的字是 B 的兩倍大，但 B 多了三人讀對。注意題目是從 B 的角度比較。",
+        "q": "What can we learn from B and C?"
+      },
+      {
+        "opts": [
+          "Bigger black letters on white.",
+          "Black letters of the same size on yellow.",
+          "Bigger white letters on black.",
+          "Yellow letters of the same size on white."
+        ],
+        "ans": 0,
+        "tag": "控制變因",
+        "why": "只想測字體大小，就得保留 B 的白底黑字。若連顏色也換了，就分不出是哪個改動造成差異。",
+        "q": "Nina wants to test only the size of the letters against B. What should she try?"
+      }
+    ]
+  }
+]);

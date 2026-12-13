@@ -143,3 +143,128 @@ module.exports = {
     }
   ]
 };
+
+module.exports.phrase.push(...[
+  {
+    "opts": [
+      "off",
+      "on",
+      "up",
+      "out"
+    ],
+    "ans": 0,
+    "tag": "put off",
+    "why": "原定行程延到星期五，put off 是延期。這裡用被動語態 was put off。",
+    "q": "The school trip was put ___ until Friday because of the heavy rain."
+  },
+  {
+    "opts": [
+      "by",
+      "in",
+      "at",
+      "on"
+    ],
+    "ans": 1,
+    "tag": "keep in touch with",
+    "why": "搬走後仍有聯絡，說 keep in touch with。in 放在 touch 前面，with 後面才接人。",
+    "q": "I have kept ___ touch with my old classmates since I moved away."
+  }
+]);
+
+module.exports.cloze.push(...[
+  {
+    "title": "圖書館裡的紙條",
+    "passage": "For three weeks now, small notes __1__ inside our library books. Each note gives a hint about the story. Yesterday I found one in a book about a boy __2__ lives on a boat. “Don't trust the map,” it said. I was so __3__ that I read the whole book that night. Today I asked the librarian __4__. She smiled and gave me a blank piece of paper. “Why don't you write the next one?”",
+    "items": [
+      {
+        "opts": [
+          "have found",
+          "have been found",
+          "will find",
+          "are finding"
+        ],
+        "ans": 1,
+        "tag": "完成式與被動",
+        "why": "三週來陸續有人發現紙條。主詞是被找到的紙條，用 have been found。"
+      },
+      {
+        "opts": [
+          "who",
+          "what",
+          "whose",
+          "which"
+        ],
+        "ans": 0,
+        "tag": "關係代名詞",
+        "why": "住在船上的是男孩。空格要代替男孩當 lives 的主詞，所以選 who。"
+      },
+      {
+        "opts": [
+          "interested",
+          "interesting",
+          "interests",
+          "interest"
+        ],
+        "ans": 0,
+        "tag": "分詞形容詞",
+        "why": "看到提示後「我」很感興趣，用 interested。讓人感興趣的紙條才是 interesting。"
+      },
+      {
+        "opts": [
+          "who writing the notes",
+          "who wrote the notes",
+          "who the notes wrote",
+          "whose notes wrote"
+        ],
+        "ans": 1,
+        "tag": "名詞子句",
+        "why": "問的是「誰寫紙條」，who 自己就是主詞，後面直接接 wrote。the notes 是被寫的東西。"
+      }
+    ]
+  }
+]);
+
+module.exports.reading.push(...[
+  {
+    "title": "校園新聞更正",
+    "passage": "SCHOOL NEWS • Monday\n“Since the school opened a second bike parking area in March, the number of students who ride to school has doubled. In February we counted 40 bikes in the old area. In April we counted 80 in the new one.”\n\nTuesday • A letter from Lin\nI helped with both counts. In February, another 35 bikes were parked by the gym. In April, the old area was empty and five bikes were still by the gym. We counted all three places at noon on each of the two days. Every bike belonged to a different student.\n\nWednesday • Editor's note\nThank you, Lin. We'll change our headline.",
+    "items": [
+      {
+        "opts": [
+          "40.",
+          "80.",
+          "85.",
+          "75."
+        ],
+        "ans": 3,
+        "tag": "補足遺漏",
+        "why": "二月舊區 40 輛，體育館旁還有 35 輛。原報導只算了其中一處。",
+        "q": "How many student bikes were there in February in all?"
+      },
+      {
+        "opts": [
+          "Lin counted the same students twice.",
+          "The new area opened in April.",
+          "The report compared only part of each day's count.",
+          "The two counts took place at different times of day."
+        ],
+        "ans": 2,
+        "tag": "評估證據",
+        "why": "兩天都是中午清點，問題出在只拿舊區的 40 和新區的 80 比，漏掉體育館旁的車。",
+        "q": "Why did the editor agree to change the headline?"
+      },
+      {
+        "opts": [
+          "Ten More Student Bikes in April Than in February",
+          "New Parking Area Brings 40 New Riders",
+          "Only Five Students Still Ride to School",
+          "School Loses Half Its Bikes in Two Months"
+        ],
+        "ans": 0,
+        "tag": "選擇標題",
+        "why": "四月共 80＋5＝85 輛，二月 75 輛，相差 10 輛。光看數量也無法確定增加的原因。",
+        "q": "Which new headline best fits the two counts?"
+      }
+    ]
+  }
+]);

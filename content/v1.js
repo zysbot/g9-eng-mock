@@ -120,3 +120,128 @@ module.exports = {
     }
   ]
 };
+
+module.exports.phrase.push(...[
+  {
+    "opts": [
+      "across",
+      "between",
+      "under",
+      "behind"
+    ],
+    "ans": 1,
+    "tag": "between A and B",
+    "why": "看到兩個地點用 and 串起來，想像銀行夾在中間。across from 才是「在對面」。",
+    "q": "The bank is ___ the post office and the park."
+  },
+  {
+    "opts": [
+      "of",
+      "to",
+      "at",
+      "for"
+    ],
+    "ans": 0,
+    "tag": "take care of",
+    "why": "把 take care of 當一整組記，後面接需要照顧的人。",
+    "q": "Mom is busy. Can you take care ___ the baby?"
+  }
+]);
+
+module.exports.cloze.push(...[
+  {
+    "title": "窗邊的訪客",
+    "passage": "Dad: Mia, come here! There __1__ two birds at our window.\nMia: Where? I can see only one.\nDad: Look at the little brown box. A small bird is __2__ out of it now.\nMia: Oh, I can see __3__ now! Can I open the window?\nDad: No. Please __4__ quiet. The birds are eating.",
+    "items": [
+      {
+        "opts": [
+          "am",
+          "are",
+          "is",
+          "be"
+        ],
+        "ans": 1,
+        "tag": "There are",
+        "why": "先找數量。窗邊有兩隻鳥，two birds 要配 are。"
+      },
+      {
+        "opts": [
+          "looking",
+          "to look",
+          "look",
+          "looks"
+        ],
+        "ans": 0,
+        "tag": "現在進行式",
+        "why": "鳥正從盒子裡往外看。前面有 is，接 looking 就能畫出正在發生的動作。"
+      },
+      {
+        "opts": [
+          "no birds",
+          "only one bird",
+          "both birds",
+          "only the box"
+        ],
+        "ans": 2,
+        "tag": "前後變化",
+        "why": "原本看見一隻，現在又看見盒子裡的小鳥，合起來就是兩隻。"
+      },
+      {
+        "opts": [
+          "be",
+          "is",
+          "are",
+          "being"
+        ],
+        "ans": 0,
+        "tag": "祈使句",
+        "why": "quiet 是形容詞。請人保持安靜要說 Please be quiet，please 後面用原形。"
+      }
+    ]
+  }
+]);
+
+module.exports.reading.push(...[
+  {
+    "title": "戲服間",
+    "passage": "SCHOOL PLAY • ROOM 8\nRed box: two black hats, one white hat\nBlue box: two white shirts, one black shirt\nGreen box: three red bags\n\nJo: My hat and shirt are the same color.\nKim: My shirt is black.\nJo: Oh! There is only one black shirt. It's yours.",
+    "items": [
+      {
+        "opts": [
+          "Black.",
+          "Red.",
+          "Blue.",
+          "White."
+        ],
+        "ans": 3,
+        "tag": "整合線索",
+        "why": "唯一的黑上衣是 Kim 的，Jo 只能穿白上衣。帽子和上衣同色，所以也是白色。",
+        "q": "What color is Jo's hat?"
+      },
+      {
+        "opts": [
+          "In a red bag.",
+          "In the blue box.",
+          "In the green box.",
+          "In the red box."
+        ],
+        "ans": 1,
+        "tag": "分類定位",
+        "why": "先找 shirt，再看箱子顏色。黑色是衣服的顏色，裝衣服的箱子是藍色。",
+        "q": "Where is Kim's shirt?"
+      },
+      {
+        "opts": [
+          "A red bag and a black shirt.",
+          "A white hat and a black hat.",
+          "A white shirt and a white hat.",
+          "A black shirt and a black hat."
+        ],
+        "ans": 1,
+        "tag": "比對清單",
+        "why": "紅箱裡有黑帽也有白帽。顏色相同的帽子和上衣反而分裝在兩個箱子。",
+        "q": "Which two things are in the same box?"
+      }
+    ]
+  }
+]);
