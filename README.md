@@ -114,3 +114,5 @@ papers/<年度>/pNN.webp  # 歷屆題本頁面圖
 [第一到第四冊篇章擴編](docs/early-volume-passages.md)記錄本批新題與前一回試作後的修訂。
 
 [歷屆數值與 48 題擴編對照](docs/varied-items-calibration.md)區分真題已公布的統計、新題編輯檢查和本機試測工具。
+
+[生成練習版次](docs/generated-editions.md)說明如何依冊次產生題目、用同卷連結重現，以及建置時的逐版檢查。

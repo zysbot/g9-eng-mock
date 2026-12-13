@@ -4,6 +4,6 @@
   "version": "1.0.0",
   "description": "國三英文模擬考題網站：依冊次範圍出卷，強調克漏字、片語與閱讀測驗",
   "scripts": {
-    "build": "node tools/build.js"
+    "build": "node tools/build.js && node tools/check-editions.js"
   }
 }
