@@ -43,8 +43,8 @@
   function loadStore() {
     try {
       const s = JSON.parse(localStorage.getItem(LS_KEY)) || {};
-      return { wrong: s.wrong || {}, wrongGroups: s.wrongGroups || {}, history: s.history || [], seen: s.seen || {} };
-    } catch (e) { return { wrong: {}, wrongGroups: {}, history: [], seen: {} }; }
+      return { wrong: s.wrong || {}, wrongGroups: s.wrongGroups || {}, history: s.history || [], seen: s.seen || {}, flagged: s.flagged || {} };
+    } catch (e) { return { wrong: {}, wrongGroups: {}, history: [], seen: {}, flagged: {} }; }
   }
   function saveStore(s) {
     try { localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch (e) { /* 存不了就算了 */ }
@@ -272,6 +272,25 @@
     $('#wrongBookInfo').textContent = `目前累積 ${totalQ} 題錯題（含 ${groups.length} 篇克漏字／閱讀），涵蓋 ${vols.size} 個冊次。`;
   }
 
+  function renderFlagged() {
+    const block = $('#flaggedBlock');
+    if (!block) return;
+    const ids = Object.keys(store.flagged);
+    if (!ids.length) { block.hidden = true; return; }
+    block.hidden = false;
+    $('#flaggedInfo').textContent = `有 ${ids.length} 題被標記為可能有問題。把下面的清單複製給出題的人，就能逐題重新檢查。`;
+    $('#flaggedList').innerHTML = ids.map(id => {
+      const f = store.flagged[id];
+      return `<li><code>${escapeHtml(id)}</code>　<span class="h-meta">${escapeHtml(f.tag || '')}</span><br><span class="h-meta">${escapeHtml(f.q || '')}</span></li>`;
+    }).join('');
+  }
+
+  function flaggedAsText() {
+    return Object.entries(store.flagged)
+      .map(([id, f]) => `${id}\t${f.tag || ''}\t${f.q || ''}`)
+      .join('\n');
+  }
+
   function renderHistory() {
     const block = $('#historyBlock');
     const list = store.history.slice(-6).reverse();
@@ -481,8 +500,22 @@
         </div>
         <p>正解是 <span class="ex-ans">${optionLetter(payload.a)}. ${escapeHtml(found.item.o[payload.a])}</span></p>
         <p>${escapeHtml(payload.w)}</p>
+        <p class="ex-flag">${store.flagged[qid]
+          ? '<span class="flagged-note">已回報，謝謝。這題會重新檢查。</span>'
+          : `<button type="button" class="flag-btn" data-flag="${qid}">這題怪怪的</button>`}</p>
       </div>
     `;
+    const flagBtn = $('[data-flag]', slot);
+    if (flagBtn) flagBtn.addEventListener('click', () => {
+      store.flagged[qid] = {
+        tag: payload.t,
+        q: (found.item.q || (found.group && found.group.title) || '').slice(0, 60),
+        at: new Date().toISOString().slice(0, 10)
+      };
+      saveStore(store);
+      showExplain(qid, card);
+      toast('已記下這題，回首頁可以看到清單');
+    });
   }
 
   function refreshBlankPreview(qid) {
@@ -681,7 +714,7 @@
 
   function bindStaticEvents() {
     $('#startBtn').addEventListener('click', () => { state.retryWrong = false; startExam(); });
-    $('#homeBtn').addEventListener('click', () => { if (!$('#examView').hidden && !state.reviewing && !confirm('離開會放棄本次作答，確定回首頁？')) return; stopTimer(); switchView('setupView'); renderWrongBook(); renderHistory(); });
+    $('#homeBtn').addEventListener('click', () => { if (!$('#examView').hidden && !state.reviewing && !confirm('離開會放棄本次作答，確定回首頁？')) return; stopTimer(); switchView('setupView'); renderWrongBook(); renderHistory(); renderFlagged(); });
     $('#submitBtn').addEventListener('click', () => {
       const ids = allQids();
       const unanswered = ids.filter(id => state.answers[id] == null).length;
@@ -728,8 +761,29 @@
     };
     $('#total').textContent = BANK.total;
     $('#againBtn').addEventListener('click', () => { state.retryWrong = false; startExam(); });
-    $('#backHomeBtn').addEventListener('click', () => { switchView('setupView'); renderWrongBook(); renderHistory(); });
+    $('#backHomeBtn').addEventListener('click', () => { switchView('setupView'); renderWrongBook(); renderHistory(); renderFlagged(); });
     $('#retryWrongBtn').addEventListener('click', () => { state.retryWrong = true; startExam(); });
+    $('#copyFlaggedBtn').addEventListener('click', async () => {
+      const text = flaggedAsText();
+      try {
+        await navigator.clipboard.writeText(text);
+        toast('已複製到剪貼簿');
+      } catch (e) {
+        // 某些瀏覽器不給剪貼簿權限，就改成選取讓使用者自己複製
+        const box = document.createElement('textarea');
+        box.value = text;
+        box.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;height:8rem;z-index:99';
+        document.body.appendChild(box);
+        box.select();
+        toast('請手動複製，點一下畫面關閉');
+        document.addEventListener('click', () => box.remove(), { once: true });
+      }
+    });
+    $('#clearFlaggedBtn').addEventListener('click', () => {
+      if (confirm('清空回報清單？已回報過的題目會變回可再回報的狀態。')) {
+        store.flagged = {}; saveStore(store); renderFlagged();
+      }
+    });
     $('#clearWrongBtn').addEventListener('click', () => {
       if (confirm('清空整個錯題本？')) { store.wrong = {}; store.wrongGroups = {}; saveStore(store); renderWrongBook(); }
     });
@@ -754,6 +808,7 @@
     updateStartNote();
     renderWrongBook();
     renderHistory();
+    renderFlagged();
     bindStaticEvents();
     // 恢復「交卷後才能看」為預設；quitBtn 文案在非 review 模式下要還原
     $('#quitBtn').textContent = '放棄這份考卷';

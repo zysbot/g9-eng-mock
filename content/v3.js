@@ -37,7 +37,11 @@ module.exports = {
     { q: "I was taking a shower ___ the earthquake happened.", opts: ["when","during","so","because"], ans: 0, tag: "when", why: "長動作（過去進行式 was taking）被突然發生的短動作打斷，短動作那邊用 when。" },
     { q: "I always finish my homework first. ___ I finish it, I watch TV.", opts: ["After","Before","While","Although"], ans: 0, tag: "時間順序", why: "first 告訴你先寫功課。after 子句把寫完功課放在看電視之前。" },
     { q: "My father gave a new bike ___ me for my birthday.", opts: ["to", "for", "at", "of"], ans: 0, tag: "授與動詞 + to", why: "先寫物、後寫人時，give 要加 to：give + 物 + to + 人。跟 give + 人 + 物 是同一個動詞的兩種寫法。" },
-    { q: "Before you ___ the exam, read the instructions carefully.", opts: ["start", "started", "starts", "starting"], ans: 0, tag: "從屬連接詞 before", why: "before 子句用現在式代替未來式，主詞 you 的現在式動詞不加 s，用原形 start。" }
+    { q: "Before you ___ the exam, read the instructions carefully.", opts: ["start", "started", "starts", "starting"], ans: 0, tag: "從屬連接詞 before", why: "before 子句用現在式代替未來式，主詞 you 的現在式動詞不加 s，用原形 start。" },
+    { q: "A: Did you finish your homework? B: Not yet. I ___ it after dinner.", opts: ["will do", "did", "do", "was doing"], ans: 0, tag: "時態判斷", why: "Not yet 表示還沒做，而且是晚餐後才要做，指向未來，用 will do。did 和 was doing 都是過去。" },
+    { q: "When Mom came home, I ___ the dishes, so I did not hear her.", opts: ["was washing", "washed", "wash", "have washed"], ans: 0, tag: "時態判斷", why: "媽媽回家是一瞬間的短動作，洗碗是當時正在持續的長動作，用過去進行式 was washing，才解釋得了為什麼沒聽到。" },
+    { q: "___ you leave, please turn off the lights and lock the door.", opts: ["Before", "After", "Because", "So"], ans: 0, tag: "副詞子句 before", why: "關燈鎖門是離開之前要做的事，用 Before。選 After 會變成人走了以後才關燈，不合理。" },
+    { q: "I borrowed a book and a magazine. I read ___ on the bus.", opts: ["them", "it", "they", "that"], ans: 0, tag: "代名詞指涉", why: "一本書加一本雜誌共兩樣，當 read 的受詞要用受格複數 them。they 是主格，it 和 that 是單數。" },
   ],
   cloze: [
     {

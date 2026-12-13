@@ -60,8 +60,18 @@ function shuffleOpts(opts, ans, seedStr) {
   return { opts: idx.map(i => opts[i]), ans: idx.indexOf(ans) };
 }
 
+// ---------- 考點白名單：擋下越冊的文法 ----------
+const TAG_SCOPE = JSON.parse(fs.readFileSync(path.join(__dirname, 'tag-scope.json'), 'utf8')).scope;
+
 // ---------- 驗證 ----------
 const problems = [];
+function checkTagScope(vol, id, tag) {
+  const allowed = TAG_SCOPE['v' + vol];
+  if (!allowed) return;
+  if (!allowed.includes(tag)) {
+    problems.push(`${id}: 考點「${tag}」不在第${vol}冊的白名單上。確認這個考點真的屬於第${vol}冊（對照三版本進度表）後，再把它加進 tools/tag-scope.json 的 v${vol}。`);
+  }
+}
 function checkItem(id, it, needQ) {
   if (needQ && (!it.q || !/_{3,}/.test(it.q))) problems.push(`${id}: 題幹缺少 ___ 空格`);
   if (!Array.isArray(it.opts) || it.opts.length !== 4) problems.push(`${id}: 選項必須 4 個`);
@@ -82,6 +92,7 @@ for (let v = 1; v <= 6; v++) {
     src[kind].forEach((it, i) => {
       const id = `v${v}-${kind[0]}${i}`;
       checkItem(id, it, true);
+      checkTagScope(v, id, it.tag);
       const sh = shuffleOpts(it.opts, it.ans, id);
       out[kind].push({ i: id, q: it.q, o: sh.opts, s: seal({ a: sh.ans, w: it.why, t: it.tag }, id) });
       total++;
@@ -99,6 +110,7 @@ for (let v = 1; v <= 6; v++) {
     const items = p.items.map((it, i) => {
       const id = `v${v}-c${pi}-${i}`;
       checkItem(id, it, false);
+      checkTagScope(v, id, it.tag);
       const sh = shuffleOpts(it.opts, it.ans, id);
       total++;
       return { o: sh.opts, s: seal({ a: sh.ans, w: it.why, t: it.tag }, id) };
@@ -111,6 +123,7 @@ for (let v = 1; v <= 6; v++) {
     const items = p.items.map((it, i) => {
       const id = `v${v}-r${pi}-${i}`;
       checkItem(id, it, false);
+      checkTagScope(v, id, it.tag);
       if (!it.q) problems.push(`${id}: 缺少問句`);
       const sh = shuffleOpts(it.opts, it.ans, id);
       total++;

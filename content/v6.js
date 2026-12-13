@@ -25,7 +25,8 @@ module.exports = {
     { q: "The teacher pointed ___ three mistakes in my writing.", opts: ["out","up","away","off"], ans: 0, tag: "point out", why: "point out 是「指出」。" },
     { q: "Only half of the class showed ___ for the extra class on Saturday.", opts: ["up", "off", "out", "over"], ans: 0, tag: "show up", why: "show up 是「出現、現身」。" },
     { q: "My computer broke ___ right before the deadline.", opts: ["down", "off", "out", "up"], ans: 0, tag: "break down", why: "break down 是「（機器）故障」。" },
-    { q: "Study hard this week so you can catch ___ with the class.", opts: ["up", "on", "off", "out"], ans: 0, tag: "catch up with", why: "catch up with 是「趕上」。" }
+    { q: "Study hard this week so you can catch ___ with the class.", opts: ["up", "on", "off", "out"], ans: 0, tag: "catch up with", why: "catch up with 是「趕上」。" },
+    { q: "I don't ___ waiting a few more minutes; we're not in a hurry.", opts: ["mind", "mean", "miss", "matter"], ans: 0, tag: "一字多義 mind", why: "mind 在這裡是「介意」，don't mind + V-ing 是不介意做某事。mean 是意思或打算，miss 是錯過或想念，matter 當動詞的主詞要是事情（It doesn't matter）。" },
   ],
   grammar: [
     { q: "Moai statues ___ by people all over the world for many years.", opts: ["have been visited", "have visited", "were visiting", "visit"], ans: 0, tag: "現在完成被動", why: "for many years 要用現在完成式，而雕像是被參觀的，所以是 have been + 過去分詞。" },
@@ -41,7 +42,11 @@ module.exports = {
     { q: "The hall was so full ___ we had to stand outside.", opts: ["that","to","as","than"], ans: 0, tag: "so…that", why: "大廳擠到大家只好站在外面。後面是完整句子，用 so 加形容詞再接 that。" },
     { q: "Not only the students ___ also the teachers enjoyed the trip.", opts: ["but", "and", "or", "so"], ans: 0, tag: "not only...but also", why: "固定句型 not only A but also B，中間只能是 but。" },
     { q: "She is ___ young to drive a car.", opts: ["too", "so", "very", "such"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V，表示「太年輕以致於不能開車」。" },
-    { q: "I like tea, and my sister does ___.", opts: ["too", "either", "neither", "so"], ans: 0, tag: "附和句（肯定句尾 too）", why: "肯定句的附和除了用 So + 助動詞 + 主詞的倒裝形式，也可以直接在句尾加 too，兩種都是「也是」的意思。" }
+    { q: "I like tea, and my sister does ___.", opts: ["too", "either", "neither", "so"], ans: 0, tag: "附和句（肯定句尾 too）", why: "肯定句的附和除了用 So + 助動詞 + 主詞的倒裝形式，也可以直接在句尾加 too，兩種都是「也是」的意思。" },
+    { q: "The library lends tablets to students, but it asks them to return ___ within a week.", opts: ["them", "it", "one", "those"], ans: 0, tag: "代名詞指涉", why: "要歸還的是借出去的 tablets，複數用 them。it 指的是圖書館本身；one 只指其中一台；those 單獨當受詞不完整。" },
+    { q: "The reason ___ he was late is that his bike broke down.", opts: ["why", "because", "what", "for"], ans: 0, tag: "關係副詞 why", why: "先行詞是 the reason，後面接完整子句說明原因，用關係副詞 why。because 不能直接接在 the reason 後面修飾它。" },
+    { q: "I ___ English for six years, and I still study it every day.", opts: ["have studied", "studied", "study", "am studying"], ans: 0, tag: "時態判斷", why: "for six years 加上 still study every day，表示從過去持續到現在，用現在完成式。studied 只講過去，和「現在還在學」衝突。" },
+    { q: "Tell me ___ , and I will help you carry it.", opts: ["which bag is yours", "which is your bag?", "which bag yours is", "is which bag yours"], ans: 0, tag: "間接問句", why: "間接問句放進句子裡要用陳述語序：疑問詞 + 主詞 + 動詞，所以是 which bag is yours，而且不加問號。" },
   ],
   cloze: [
     {

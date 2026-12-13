@@ -36,7 +36,9 @@ module.exports = {
     { q: "How many ___ does your sister have?", opts: ["cats", "cat", "a cat", "cats's"], ans: 0, tag: "可數名詞複數", why: "How many 後面要接可數名詞的複數形 cats。" },
     { q: "They ___ hiking last weekend because it rained all day.", opts: ["didn't go", "doesn't go", "don't go", "not went"], ans: 0, tag: "過去式否定", why: "last weekend 是過去時間，否定句用 didn't + 原形動詞 go。" },
     { q: "Does your brother ___ breakfast every morning?", opts: ["eat", "eats", "ate", "eating"], ans: 0, tag: "三單問句還原動詞", why: "助動詞 Does 已經表示第三人稱單數，後面動詞要還原成原形 eat，不能再加 s。" },
-    { q: "My parents ___ married in 1998.", opts: ["got", "get", "gets", "were get"], ans: 0, tag: "get married 過去式", why: "get married 是「結婚」，in 1998 是過去時間，用過去式 got married。" }
+    { q: "My parents ___ married in 1998.", opts: ["got", "get", "gets", "were get"], ans: 0, tag: "get married 過去式", why: "get married 是「結婚」，in 1998 是過去時間，用過去式 got married。" },
+    { q: "My sister bought two dresses, but she returned ___ because they were too small.", opts: ["them", "it", "one", "her"], ans: 0, tag: "代名詞指涉", why: "後面寫 they were too small，表示退掉的是兩件，受格複數用 them。it 是單數，one 只指其中一件。" },
+    { q: "Nick usually walks to school, but yesterday it rained, so he ___ the bus.", opts: ["took", "takes", "is taking", "will take"], ans: 0, tag: "時態判斷", why: "yesterday 指明是昨天的事，用過去式 took。前半句的 usually walks 講的是平常習慣，同一句裡兩個時態不同是正常的。" },
   ],
   cloze: [
     {

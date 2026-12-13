@@ -37,7 +37,10 @@ module.exports = {
     { q: "Whose bag is this on the floor? — It's ___.", opts: ["mine", "my", "I", "me"], ans: 0, tag: "所有格代名詞", why: "回答「這是誰的」要用所有格代名詞 mine（= my bag），單獨使用時不能說 my，因為 my 一定要接名詞。" },
     { q: "How many ___ are there in your classroom?", opts: ["windows", "window", "a window", "the window"], ans: 0, tag: "How many + 複數名詞", why: "How many 後面要接可數名詞的複數形 windows。問數量的句型常跟 There is / are 一起考。" },
     { q: "Don't ___ noise in the library, please.", opts: ["make", "making", "makes", "to make"], ans: 0, tag: "否定祈使句", why: "否定祈使句是 Don't + 原形動詞，make noise 是「發出噪音」的固定說法。" },
-    { q: "My brother and I ___ good friends. We play basketball together every day.", opts: ["are", "is", "am", "be"], ans: 0, tag: "be 動詞人稱變化", why: "My brother and I 等於 we，是複數主詞，be 動詞要用 are。" }
+    { q: "My brother and I ___ good friends. We play basketball together every day.", opts: ["are", "is", "am", "be"], ans: 0, tag: "be 動詞人稱變化", why: "My brother and I 等於 we，是複數主詞，be 動詞要用 are。" },
+    { q: "My cousins are from Japan. ___ can speak Chinese very well.", opts: ["They", "He", "It", "She"], ans: 0, tag: "代名詞指涉", why: "前一句的 My cousins 是複數的人，第二句要用複數主格 They。He 和 She 是單數，It 用在事物。" },
+    { q: "I have a new bike. ___ is blue and very light.", opts: ["It", "They", "He", "She"], ans: 0, tag: "代名詞指涉", why: "指的是前一句的 a new bike，單數的事物用 It。They 是複數，He 和 She 用在人。" },
+    { q: "Look! The cat ___ the fish on the table.", opts: ["is watching", "watches", "watch", "watched"], ans: 0, tag: "時態判斷", why: "句首的 Look! 表示此刻正在發生，用現在進行式 is watching。watches 講的是平常的習慣，watched 是過去。" },
   ],
   cloze: [
     {

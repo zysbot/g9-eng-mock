@@ -36,7 +36,10 @@ module.exports = {
     { q: "I finished problem A in one minute. Problem B took me ten minutes, and I still needed help. For me, problem B was ___.", opts: ["more difficult","easier","just as easy","too easy"], ans: 0, tag: "比較級與語意", why: "A 一分鐘就做完，B 十分鐘還需要幫忙。所以對同一個人來說 B 比 A 難。more difficult 是 difficult 的比較級。" },
     { q: "If she ___ hard, she will pass the exam.", opts: ["studies", "study", "studied", "will study"], ans: 0, tag: "if 條件句", why: "if 子句用現在式，主詞 she 是第三人稱單數，動詞加 s → studies。" },
     { q: "The coffee smells ___ , but it tastes bitter.", opts: ["good", "well", "nicely", "badly"], ans: 0, tag: "連綴動詞", why: "smell 是連綴動詞，後面要接形容詞 good，不能接副詞 well。" },
-    { q: "Let the children ___ in the yard for a while.", opts: ["play", "to play", "playing", "played"], ans: 0, tag: "使役動詞 let", why: "let someone + 原形動詞，表示「讓某人做某事」。" }
+    { q: "Let the children ___ in the yard for a while.", opts: ["play", "to play", "playing", "played"], ans: 0, tag: "使役動詞 let", why: "let someone + 原形動詞，表示「讓某人做某事」。" },
+    { q: "This pen does not write well. Do you have a better ___ ?", opts: ["one", "it", "them", "ones"], ans: 0, tag: "one / it", why: "指「同類的另一支筆」用 one；it 專指前面提到的那一支，會變成要同一支筆。a better 後面接單數，所以不是 ones。" },
+    { q: "I do not like these shoes. Can I try the black ___ ?", opts: ["ones", "one", "it", "them"], ans: 0, tag: "one / ones", why: "shoes 是複數，同類的另一雙用 ones。one 是單數；it 和 them 不能接在 the black 後面當名詞。" },
+    { q: "___ it was raining hard, the game went on.", opts: ["Although", "Because", "If", "So"], ans: 0, tag: "副詞子句 although", why: "下大雨卻還是繼續比賽，前後語意相反，用 Although。選 Because 會變成因為下大雨所以比賽照常，邏輯不通。" },
   ],
   cloze: [
     {

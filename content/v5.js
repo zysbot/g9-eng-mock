@@ -25,7 +25,9 @@ module.exports = {
     { q: "I was surprised ___ the news that our team won.", opts: ["at", "in", "to", "with"], ans: 0, tag: "be surprised at", why: "be surprised at 是「對…感到驚訝」，at 後面接讓人驚訝的事。" },
     { q: "___ the weather report, it will rain this weekend.", opts: ["According to","Based on what","Based at","Relying to"], ans: 0, tag: "according to", why: "according to 是「根據」，常用來說明資訊的來源。" },
     { q: "He didn't study at all; ___ , he failed every subject.", opts: ["as a result", "as a reason", "by result", "in reason"], ans: 0, tag: "as a result", why: "as a result 是「因此、結果」，用來連接前面的原因和後面的結果。" },
-    { q: "The school fair will ___ place next Friday afternoon.", opts: ["take", "have", "do", "make"], ans: 0, tag: "take place", why: "take place 是「舉行、發生」的固定說法。" }
+    { q: "The school fair will ___ place next Friday afternoon.", opts: ["take", "have", "do", "make"], ans: 0, tag: "take place", why: "take place 是「舉行、發生」的固定說法。" },
+    { q: "My aunt ___ a small bookstore near the station.", opts: ["runs", "goes", "drives", "makes"], ans: 0, tag: "一字多義 run", why: "run 除了「跑」，也有「經營」的意思，run a bookstore 就是開一家書店。go、drive、make 都不能這樣接 a bookstore。" },
+    { q: "The medicine didn't ___ , so the doctor gave me another one.", opts: ["work", "play", "run", "do"], ans: 0, tag: "一字多義 work", why: "work 除了「工作」，也有「有效、見效」的意思，didn't work 就是沒效。這是會考常考的一字多義。" },
   ],
   grammar: [
     { q: "I ___ this movie three times. It's still my favorite.", opts: ["have seen","have saw","see","am seeing"], ans: 0, tag: "現在完成式經驗", why: "three times 和後面 It’s still my favorite 把過去的觀影經驗和現在連起來。have seen 是 have 加過去分詞。" },
@@ -41,7 +43,13 @@ module.exports = {
     { q: "The letter ___ by my grandmother last week.", opts: ["was written", "wrote", "has written", "writes"], ans: 0, tag: "過去式被動", why: "信是被寫的，last week 是過去時間，用 was written。" },
     { q: "This is the house ___ my grandfather built.", opts: ["that","who","whose","where"], ans: 0, tag: "關係代名詞受格", why: "built 需要受詞，這裡指前面的 house。that 是關係代名詞。若用 where，後面需要完整句子。" },
     { q: "They haven't decided ___ for their trip yet.", opts: ["where to go", "where go", "where going", "where they going"], ans: 0, tag: "疑問詞 + to V", why: "疑問詞 + to + 原形動詞 可以用來代替完整的子句，where to go 等於 where they should go。" },
-    { q: "The man ___ bike was stolen called the police.", opts: ["whose","who","which","that"], ans: 0, tag: "關係代名詞 whose", why: "bike 是那名男子的。whose 放在名詞 bike 前面表示所屬。" }
+    { q: "The man ___ bike was stolen called the police.", opts: ["whose","who","which","that"], ans: 0, tag: "關係代名詞 whose", why: "bike 是那名男子的。whose 放在名詞 bike 前面表示所屬。" },
+    { q: "Your sister works at the hospital, ___ she?", opts: ["doesn't", "isn't", "won't", "hasn't"], ans: 0, tag: "附加問句", why: "前句是一般動詞 works 的肯定句，附加問句要用否定，助動詞用 doesn't。句子裡沒有 be 動詞、will 或 have，所以其他三個都接不上。" },
+    { q: "They haven't seen the new teacher yet, ___ they?", opts: ["have", "haven't", "did", "do"], ans: 0, tag: "附加問句", why: "前句是現在完成式的否定 haven't seen，附加問句要前否後肯，而且助動詞跟著前句用 have。" },
+    { q: "There is nothing in the box, ___ there?", opts: ["is", "isn't", "does", "has"], ans: 0, tag: "附加問句", why: "nothing 本身就帶否定意味，整句視為否定句，所以附加問句要用肯定的 is。There is 句型的附加問句主詞仍然用 there。" },
+    { q: "Lisa gave her old guitar to her cousin because ___ was too big for her hands.", opts: ["it", "she", "they", "one"], ans: 0, tag: "代名詞指涉", why: "太大的是那把吉他，單數的物用 it。選 she 會變成「她對自己的手來說太大」；they 是複數；one 指的是另一把，不是這一把。" },
+    { q: "A: Is your mother home? B: No, she ___ to the market. She isn't back yet.", opts: ["has gone", "has been", "goes", "have gone"], ans: 0, tag: "現在完成式 gone / been", why: "人去了還沒回來用 has gone to。has been to 是「去過而且已經回來」，和 isn't back yet 直接矛盾；goes 講的是習慣；have gone 主詞不一致。" },
+    { q: "I ___ my aunt last Sunday, and I will see her again this Friday.", opts: ["visited", "have visited", "visit", "will visit"], ans: 0, tag: "時態判斷", why: "last Sunday 是明確的過去時間點，用過去式 visited。句中出現明確的過去時間時，不能用現在完成式。" },
   ],
   cloze: [
     {

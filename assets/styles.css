@@ -377,3 +377,16 @@ input{accent-color:var(--accent)}
 .past-jumps{display:flex;gap:1rem;margin-bottom:.6rem}
 #pastAnswerHeading,#paperPanel{scroll-margin-top:5rem}
 @media(min-width:60rem){.past-jumps{display:none}}
+
+/* ── 題目回報 ── */
+.ex-flag{margin:.5rem 0 0 !important}
+.flag-btn{
+  border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
+  border-radius:8px; padding:.3rem .7rem; font:600 .8rem var(--sans); cursor:pointer;
+}
+.flag-btn:active{transform:translateY(1px)}
+.flagged-note{font:600 .8rem var(--sans); color:var(--accent)}
+#flaggedList code{
+  font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:var(--paper); border:1px solid var(--line); border-radius:5px; padding:.1rem .35rem;
+}
