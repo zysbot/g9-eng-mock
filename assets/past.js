@@ -49,7 +49,8 @@
   function updateMeta() {
     const entry = selectedExam();
     if (modeSelect.value === "listening") {
-      byId("pastMeta").textContent = `西元 ${entry.year + 1911} 年 · 聽力 ${entry.listening.answers.length} 題`;
+      const l = entry.listening;
+      byId("pastMeta").textContent = `西元 ${entry.year + 1911} 年 · 聽力 ${l.answers.length} 題 · 全國平均答對 ${l.natAvg} 題 · 基礎門檻 ${l.cut} 題`;
       return;
     }
     const parts = [
@@ -139,13 +140,13 @@
     exam = listening
       ? { ...entry, credit: [], items: entry.listening.answers.length, answers: entry.listening.answers }
       : entry;
-    stats = listening ? {} : pastStats[exam.year] || {};
+    stats = (listening ? pastListenStats[exam.year] : pastStats[exam.year]) || {};
     hideListeningFiles();
     byId('pastListeningTools').hidden = !listening;
-    byId('pastOnlyHardLabel').hidden = listening;
+    byId('pastOnlyHardLabel').hidden = false;
     byId('readingResultNote').hidden = listening;
-    byId('pastGrade').hidden = listening;
-    byId('pastCompare').hidden = listening;
+    byId('pastGrade').hidden = false;
+    byId('pastCompare').hidden = false;
     picks = readDraft();
     resetResult();
     byId('pastWork').hidden = false;
@@ -260,7 +261,14 @@
       stat.hidden = !text;
     });
     byId('pastScore').textContent = `答對 ${correct} / ${picks.length} 題`;
-    if (!listening) {
+    if (listening) {
+      const l = exam.listening;
+      const level = correct >= l.cut ? '基礎' : '待加強';
+      byId('pastGrade').textContent = `依 ${exam.year} 年官方聽力切點，這個成績落在「${level}」（基礎 ≥ ${l.cut} 題）。會考聽力只分基礎與待加強兩級。`;
+      const diff = correct - l.natAvg;
+      const wording = diff >= 0 ? `高於全國平均 ${diff.toFixed(1)} 題` : `低於全國平均 ${Math.abs(diff).toFixed(1)} 題`;
+      byId('pastCompare').textContent = `當年度全國平均答對 ${l.natAvg} 題，你${wording}。當年度聽力基礎 ${l.grade['基礎']}%、待加強 ${l.grade['待加強']}%。`;
+    } else {
       byId('pastGrade').textContent = `依 ${exam.year} 年官方閱讀切點，這個成績落在「${readingGrade(correct)}」（精熟 ≥ ${exam.cut[0]} 題，待加強 ≤ ${exam.cut[1]} 題）。`;
       const diff = correct - exam.natAvg;
       const wording = diff >= 0 ? `高於全國平均 ${diff.toFixed(1)} 題` : `低於全國平均 ${Math.abs(diff).toFixed(1)} 題`;

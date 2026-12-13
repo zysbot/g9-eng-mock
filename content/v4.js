@@ -108,7 +108,7 @@ module.exports = {
       passage: "Dear Mr. Huang,\n\nI am writing to say sorry. Yesterday afternoon, my friends and I were playing baseball behind the school. I hit the ball too hard, and it broke the window of your car. I didn't tell you right away because I was afraid. My mother said that running away makes a small problem bigger, and she was right.\n\nI will pay for the window myself. I have three thousand dollars from Chinese New Year. If it is not enough, I will wash cars on weekends until I pay it all back.\n\nI am also sorry about playing so close to the parking lot. We will move to the far side of the playground from now on.\n\nYours truly,\nChen Wei",
       items: [
         { q: "Why didn't Chen Wei tell Mr. Huang at once?", opts: ["He was afraid.", "He didn't know whose car it was.", "His mother told him not to.", "He didn't see the window break."], ans: 0, tag: "理解原因", why: "信裡寫 I didn't tell you right away because I was afraid。媽媽其實是叫他不要逃避。" },
-        { q: "What will Chen Wei do if his money is not enough?", opts: ["Wash cars on weekends.", "Ask his mother to pay.", "Sell his baseball glove.", "Move to another school."], ans: 0, tag: "找細節", why: "If it is not enough, I will wash cars on weekends。注意 if 條件句後面才是他的做法。" },
+        { q: "When will Chen Wei start washing cars?", opts: ["Only if his own three thousand dollars does not cover the window.", "Every weekend from now on, whatever the window costs.", "As soon as Mr. Huang asks him to pay for the window.", "After the games move to the far side of the playground."], ans: 0, tag: "if 條件句", why: "信裡是 If it is not enough, I will wash cars on weekends——洗車是「錢不夠才會發生」的備案，不是已經決定要做的事。黃先生沒有要求他，球賽改地點也和賠錢無關。" },
         { q: "What is Chen Wei's main purpose in this letter?", opts: ["To say sorry and offer to pay.", "To ask for money.", "To invite Mr. Huang to a game.", "To explain the rules of baseball."], ans: 0, tag: "主旨", why: "全信兩個重點：道歉與賠錢。問 main purpose 要看整體，不是只看某一句。" }
       ]
     },
@@ -119,7 +119,7 @@ module.exports = {
       items: [
         { q: "What happened to the little brother?", opts: ["He hurt himself on a rock.", "He got lost in the mountains.", "He fell into the river.", "He caught a cold."], ans: 0, tag: "找細節", why: "文章寫 my little brother hurt himself on a sharp rock。" },
         { q: "What did the family learn from this trip?", opts: ["It's safer to wear shoes at the campsite.", "It's better to camp in summer.", "Sandals keep feet warmer.", "Tents are too heavy to carry."], ans: 0, tag: "理解原因", why: "文章說 it's smarter to wear shoes, not sandals, around the campsite。" },
-        { q: "How did the little brother feel the next morning?", opts: ["Much happier than the night before.", "Still in pain.", "Angry at his father.", "Afraid to go camping again."], ans: 0, tag: "情緒判讀", why: "文章直接寫 my brother looked much happier than the night before，而且他說還想再去露營。" }
+        { q: "What does the brother's last sentence show?", opts: ["He still wants to camp, even after getting hurt.", "He has decided not to camp with his family again.", "He thinks his father should have helped him sooner.", "He will only camp when the weather is warmer."], ans: 0, tag: "情緒判讀", why: "他說 I will be more careful next time, but I still want to come camping again。but 前面是檢討，後面才是他真正的意思：受了傷仍想再來。文中沒有他怪爸爸或挑季節的內容。" }
       ]
     }
   ]
@@ -415,14 +415,14 @@ module.exports.reading.push({
     {
       "q": "Why did Jia first want to help at the gym?",
       "opts": [
-        "Her friend is on the team.",
-        "It is closer to her home.",
-        "The library opens too late.",
-        "She can read there with younger students."
+        "Someone she knows is taking part in the race.",
+        "The gym is closer to her home than the library.",
+        "She did not want to read with younger students.",
+        "She can walk to the gym in five minutes."
       ],
       "ans": 0,
       "tag": "區分意願與條件",
-      "why": "文章說她朋友在隊上，所以一開始想去體育館。圖書館才是較近的地方。"
+      "why": "她想去體育館的理由是朋友也在那場比賽裡。五分鐘路程和較近的地方都是圖書館；文中沒有說她不想陪低年級讀書。"
     },
     {
       "q": "What change would let Jia help at the gym and still get home by 11:35?",

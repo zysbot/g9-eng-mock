@@ -212,13 +212,13 @@ module.exports.reading.push(...[
       {
         "opts": [
           "A rice box and a sandwich.",
-          "Two rice boxes.",
-          "Two sandwiches.",
-          "A sandwich only."
+          "Two sandwiches and no rice box.",
+          "Two rice boxes and no sandwich.",
+          "A rice box and two sandwiches."
         ],
         "ans": 0,
         "tag": "更新資訊",
-        "why": "10:05 的訊息修改了餐點，不能把兩次的餐點加起來。",
+        "why": "10:05 的訊息把餐點整個換掉，改成一個飯盒加一份三明治。兩份三明治是 10:00 那則舊訊息，已經作廢；把兩則加起來就會變成一個飯盒配兩份三明治。",
         "q": "What food did Ben order in his last message?"
       },
       {
