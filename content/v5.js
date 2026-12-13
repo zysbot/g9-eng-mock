@@ -547,3 +547,166 @@ module.exports.grammar.push({
   "tag": "過去分詞修飾名詞",
   "why": "the one 指其中一張照片。照片被拍，用過去分詞 taken 修飾它；完整寫法是 the one that was taken last winter。"
 });
+
+// ---- 新增一批（補足長回合題量）：4 片語、1 文法 ----
+module.exports.phrase.push(...[
+  {
+    "q": "We all thought the box was empty, so we were surprised ___ how heavy it was.",
+    "opts": ["at", "with", "for", "to"],
+    "ans": 0,
+    "tag": "be surprised at",
+    "why": "搬起來才發現和原本以為的不一樣，讓人意外的是「箱子有多重」這件事，be surprised at 後面接使人意外的內容。with 是 be pleased with 的搭配，for 用在 be sorry for，to 是 be used to 的用法。"
+  },
+  {
+    "q": "Ms. Ho moved to Tainan last year, but we still keep in ___ with her by email.",
+    "opts": ["touch", "mind", "hand", "time"],
+    "ans": 0,
+    "tag": "keep in touch with",
+    "why": "她人已經搬走，但雙方還用 email 往來，keep in touch with 就是保持聯絡。keep in mind 是把事情記在心裡，講的不是人與人的往來。"
+  },
+  {
+    "q": "The sports meet was moved indoors, so it will take ___ in the gym this Saturday.",
+    "opts": ["place", "part", "care", "turns"],
+    "ans": 0,
+    "tag": "take place",
+    "why": "主詞 it 指運動會這個活動本身，活動「舉行」用 take place，後面接地點。take part in 的主詞是參加的人，不是活動，所以不能用在這裡。"
+  },
+  {
+    "q": "Ken got up at five every morning last summer, so he is used ___ early now.",
+    "opts": ["to getting up", "to get up", "getting up", "get up"],
+    "ans": 0,
+    "tag": "be used to V-ing",
+    "why": "整個夏天每天五點起床，所以他現在已經「習慣」早起，be used to 後面接 V-ing。used to + 原形是以前常做、現在不做了，和句子說的 now 相反。"
+  }
+]);
+
+module.exports.grammar.push(...[
+  {
+    "q": "Ben has never used this machine before, so he asked the teacher ___ it on.",
+    "opts": ["how to turn", "how he turns", "how does he turn", "how turning"],
+    "ans": 0,
+    "tag": "疑問詞 + to V",
+    "why": "他沒用過，要問的是操作的方法，疑問詞 + to V 可以把「該怎麼做」當成一個受詞：how to turn it on。how does he turn 是直接問句的語序，接在 asked 後面不合文法。"
+  }
+]);
+
+module.exports.cloze.push(...[
+  {
+    "title": "換了位置的回收桶",
+    "passage": "For two years the paper bin __1__ next to the back door. Last month it was moved to the hallway, and since then it has been full every Friday.\n\nSome students say the hallway bin is used more because it is easier to find. Our teacher is more careful. She asked us __2__ the move was really the reason.\n\nIn October the art class started a poster project, __3__ uses a lot of paper. That class ends this week.\n\nIf the bin is still full next Friday, the new place is probably the reason. __4__, the posters were the reason.",
+    "gloss": "hallway 走廊；project 專題",
+    "items": [
+      {
+        "opts": ["stood", "has stood", "stands", "is standing"],
+        "ans": 0,
+        "tag": "時態判斷",
+        "why": "下一句說上個月已經被搬到走廊，所以「在後門旁邊」是結束了的狀態，用過去式 stood。has stood 表示到現在都還在那裡，和被搬走互相矛盾。"
+      },
+      {
+        "opts": ["whether", "that", "what", "because"],
+        "ans": 0,
+        "tag": "間接問句與情境",
+        "why": "老師沒有下結論，而是要大家去確認是不是這個原因，這種「是不是」用 whether 引導間接問句，後面維持主詞在前的語序。ask 後面不能直接接 that 子句來表達這個疑問。"
+      },
+      {
+        "opts": ["which", "who", "whose", "what"],
+        "ans": 0,
+        "tag": "關係代名詞主格",
+        "why": "先行詞是前面的海報專題，這裡接著補充它「很耗紙」的性質，用關係代名詞 which 當主格。who 用在人，whose 表所有，what 不能接在名詞後面當關係代名詞。"
+      },
+      {
+        "opts": ["If not", "If so", "Even so", "So far"],
+        "ans": 0,
+        "tag": "條件判讀",
+        "why": "前一句說「如果下週五還是滿的，新位置大概就是原因」，這一格要接相反的情況：如果沒有滿，原因就是海報專題。If so 等於「如果是這樣」，會和後半句互相矛盾。"
+      }
+    ]
+  }
+]);
+
+module.exports.reading.push(...[
+  {
+    "title": "澆水實驗的結論",
+    "passage": "CLASS SCIENCE BOARD\n\nMei's report: \"Plant B grew taller because I gave it more water.\"\n\nWhat Mei did:\nPlant A - 100 ml of water a day, on the shelf by the window\nPlant B - 200 ml of water a day, on the shelf by the window\nBoth plants were bought on the same day and were put in the same kind of soil.\nTwo weeks later: Plant A is 12 cm tall. Plant B is 19 cm tall.\n\nTeacher's note: \"Your record is clear, and the two plants were kept in the same place. One thing still worries me. You watered Plant B in the morning and Plant A at night, and plants use water differently at those two times. The amount is not the only difference between them.\"",
+    "gloss": "soil 土壤；amount 分量",
+    "items": [
+      {
+        "q": "How much taller is Plant B than Plant A after two weeks?",
+        "opts": ["Seven centimeters.", "Five centimeters.", "Twelve centimeters.", "Nineteen centimeters."],
+        "ans": 0,
+        "tag": "數字細節",
+        "why": "兩週後 A 是 12 公分、B 是 19 公分，差距要自己相減，19 減 12 等於 7。12 和 19 是兩盆各自的高度，不是兩盆的差距。"
+      },
+      {
+        "q": "According to the teacher, why can't Mei be sure about her reason yet?",
+        "opts": ["The two plants were not watered at the same time of day.", "The two plants were kept in different places.", "The two plants were bought on different days.", "Mei did not write down the two heights clearly."],
+        "ans": 0,
+        "tag": "評估證據",
+        "why": "老師明講紀錄清楚、兩盆放在同一個地方，文章也寫同一天買、用同一種土，所以其他三個說法都被文章否定。她指出的問題只有一個：澆水的時間不同，水量不是唯一的差別。"
+      },
+      {
+        "q": "What should Mei change so that her next report tests the water amount only?",
+        "opts": ["Water both plants at the same time of day.", "Move one of the plants away from the window.", "Give both plants exactly the same amount of water.", "Buy the two new plants on different days."],
+        "ans": 0,
+        "tag": "理解原因",
+        "why": "要證明差別來自水量，就得讓其他條件一致，所以先把澆水時間統一。給一樣的水量反而測不出水量的影響；把一盆移走或改成不同天買，都是多製造一個新的差別。"
+      }
+    ]
+  },
+  {
+    "title": "同一張照片，三種看法",
+    "passage": "The yearbook team put one photo on the class board: the back row of the choir, taken from behind the stage.\n\nAnn: \"Finally. People always shoot us from the front, and from there the back row is just a line of heads. In this one you can see our faces.\"\n\nBen: \"I stood in the front row that day, so I am not in this photo at all. Is there another one from that afternoon?\"\n\nCho: \"The angle is good, but the light comes from behind the choir, so the left half is too dark to print. The one taken from the side is brighter.\"",
+    "gloss": "yearbook 畢業紀念冊；choir 合唱團；angle 角度",
+    "items": [
+      {
+        "q": "Why is Ann pleased with this photo?",
+        "opts": ["It shows the faces of the students in the back row.", "It was taken from the front of the stage.", "It is brighter than the other photos.", "It shows every member of the choir."],
+        "ans": 0,
+        "tag": "綜合兩項線索",
+        "why": "要合併 Ann 的兩句話：平常從正面拍，後排只看得到一排後腦勺；這一張才看得到臉。從正面拍正是她抱怨的拍法，亮度是 Cho 提的，而 Ben 說他不在照片裡，可見沒有全員入鏡。"
+      },
+      {
+        "q": "What does Ben's question show that he believes?",
+        "opts": ["More photos were taken that afternoon.", "He was standing in the back row that day.", "The team left him out of the photo on purpose.", "The photo on the board is too dark to print."],
+        "ans": 0,
+        "tag": "辨識人物假設",
+        "why": "他問「那天下午還有沒有別張」，表示他認為當天不只拍了這一張，才會有別張可找。他自己說站在前排；文章沒有任何刻意排除他的說法；太暗是 Cho 的意見。"
+      },
+      {
+        "q": "Ann and Cho write about the same photo. How are their comments different?",
+        "opts": ["Ann is happy with the angle, while Cho says the light spoils it.", "Ann wants a bigger print, while Cho wants a new photo.", "Ann talks about the light, while Cho talks about the angle.", "Ann and Cho both ask for the side photo to be used."],
+        "ans": 0,
+        "tag": "統整不同反應",
+        "why": "兩人都認可這個角度，但 Cho 多指出逆光讓左半邊太暗。選項把兩人談的項目對調的說法不對；Ann 從頭到尾沒有要求放大，也沒有要求換照片。"
+      }
+    ]
+  },
+  {
+    "title": "最後一次練習",
+    "passage": "Our band has practiced in Room 12 for three years. Last week we were told that the room will be used for storage, so Friday was our last practice there.\n\nWe thought it would be a sad evening. Someone brought a camera. We played the first song we ever learned, and it sounded terrible. We had not played it since we were in the seventh grade.\n\nThen Mr. Ko, who has taught in that room since it opened, came in with a box. Inside were the name cards of every band that had used Room 12. He asked us to add ours.\n\nWalking home, I noticed that I was not thinking about the room at all. I was thinking about who would be in next year's band.",
+    "gloss": "storage 倉庫、置物；name card 名牌",
+    "items": [
+      {
+        "q": "Why did the first song sound terrible?",
+        "opts": ["The band had not played it for years.", "The camera made the players nervous.", "The room was already full of storage boxes.", "Mr. Ko walked in while they were playing it."],
+        "ans": 0,
+        "tag": "完成式與期間",
+        "why": "文章說他們從七年級以後就沒再彈過這首，隔了這麼久當然生疏。相機只是有人帶來，沒說影響演奏；雜物是之後才要搬進來；Mr. Ko 是他們彈完才進來。"
+      },
+      {
+        "q": "What does the last paragraph show about the writer?",
+        "opts": ["The writer has started to care more about the band than the room.", "The writer has decided to leave the band next year.", "The writer is angry that the room was taken away.", "The writer wants to practice in Room 12 one more time."],
+        "ans": 0,
+        "tag": "概括作者的新理解",
+        "why": "走路回家時他發現自己完全沒在想那個房間，想的是明年樂團會有誰，重心已經從場地移到人。文章沒有提到要退團，也沒有寫他生氣或想再借一次教室。"
+      },
+      {
+        "q": "Which is the best title for this passage?",
+        "opts": ["Not the Room, but the People in It", "The Best Song We Ever Played", "How to Keep a Practice Room Open", "Why Room 12 Was Closed for Storage"],
+        "ans": 0,
+        "tag": "用中心主旨選標題",
+        "why": "名片盒和最後一段都指向同一個重點：真正留下來的是人，不是那個房間。那首歌彈得很糟，不是最好的一次；文章沒有討論怎麼保住教室；房間為什麼改成倉庫只是開頭的背景。"
+      }
+    ]
+  }
+]);
