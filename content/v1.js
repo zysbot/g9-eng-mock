@@ -334,19 +334,14 @@ module.exports.reading.push({
 
 module.exports.cloze.push({
   "title": "白板上的烏龜",
-  "passage": "Ms. Wu is at the whiteboard. “Look at my picture. __1__ a turtle in a box,” she says. “What color is the box?”\n\nIan: I can see a green turtle, but I cannot see a box.\nMs. Wu: It is white. The white board is the box. Now please __2__ a line under the turtle.\n\nIan draws a line over the turtle. Ms. Wu smiles. “Look again. __3__.” Ian puts the line in the right place.\n\n“Now the turtle is __4__ the line,” says Ian. “The line is the floor!”",
+  "passage": "Ms. Wu is at the whiteboard. She draws a box. “Look! __1__ a green turtle in the box. Now please __2__ a black line under its feet.”\n\nIan draws the line over the turtle. Ms. Wu says, “Look at its feet again. __3__.” Ian moves the line. This time the turtle’s feet touch it.\n\n“Now the turtle is standing __4__ the line,” says Ian. “The line is the floor!”",
   "gloss": "whiteboard 白板；line 線",
   "items": [
     {
-      "opts": [
-        "There is",
-        "There are",
-        "They are",
-        "It has"
-      ],
+      "opts": ["There is","There are","They are","There am"],
       "ans": 0,
       "tag": "There is / are",
-      "why": "老師在介紹圖上有一隻烏龜，後面是單數 a turtle，所以用 There is。"
+      "why": "老師用 Look! 引導大家看新畫出的東西。後面的 a green turtle 是單數，用 There is；There are 要接複數。"
     },
     {
       "opts": [
@@ -360,15 +355,10 @@ module.exports.cloze.push({
       "why": "老師用 Please 提出要求。請人畫線用 Please draw，動詞用原形。"
     },
     {
-      "opts": [
-        "The line goes below the turtle",
-        "Put the line over the turtle",
-        "The turtle is in the green box",
-        "Draw another turtle on the board"
-      ],
+      "opts": ["Put the line below the turtle","Keep the line over the turtle","Draw another turtle by the box","Move the box to the door"],
       "ans": 0,
       "tag": "依前文找不一致",
-      "why": "老師原本說 under，Ian 卻畫在 over 的位置。請他再看一次，是在提醒線應畫在烏龜下方。"
+      "why": "老師原先說黑線要在龜腳下方。Ian 卻畫在上方，後來又移到龜腳碰得到的地方，因此選把線移到烏龜下方。"
     },
     {
       "opts": [
@@ -379,7 +369,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "方位與情境",
-      "why": "正確的線在烏龜下方，而 Ian 把線當作地板。因此烏龜站在線上，用 on。"
+      "why": "龜的腳碰到線，Ian 又把線叫作地板。站在地板上用 on。如果選 under，就成了地板在龜的上面。"
     }
   ]
 });
@@ -429,7 +419,7 @@ module.exports.reading.push({
 
 module.exports.reading.push({
   "title": "班級合照要站哪裡？",
-  "passage": "PHOTO DAY · STAND HERE\n\nFront row, left to right: Bo | Ana | Li\nBack row, left to right: Sam | Ivy | Ray\n\nTeacher: Can Ivy and Ana change places? Ana is tall. Please keep everyone else in the same place.\nSam: Sure. I am still in the back row.\nLi: And I am still in the front row.",
+  "passage": "PHOTO DAY · STAND HERE\n\nFront row, left to right: Bo | Ana | Li\nBack row, left to right: Sam | Ivy | Ray\n\nTeacher: Can Ivy and Ana change places? Please keep everyone else in the same place.\nAna and Ivy change places.\nSam: I am still in the back row.\nLi: And I am still in the front row.",
   "gloss": "row 一排；change places 交換位置",
   "items": [
     {
@@ -494,5 +484,5 @@ module.exports.grammar.push({
   ],
   "ans": 0,
   "tag": "星期與時間問答",
-  "why": "答話先說星期五，再補兩點。提問首先問星期幾，所以是 What day。"
+  "why": "答句 On Friday 提供星期幾，對應 What day。若問 What time，通常要回答幾點，比如 At two o’clock。題目中的 Friday 是星期的線索。"
 });

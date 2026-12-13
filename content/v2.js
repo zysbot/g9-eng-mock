@@ -345,7 +345,7 @@ module.exports.reading.push({
 
 module.exports.cloze.push({
   "title": "不是我的袋子",
-  "passage": "I help at my father’s fruit shop every Sunday. I usually __1__ the fruit on the table before we open. Last Sunday, two people left with the wrong bags. Both bags looked the same.\n\nOne woman came back at ten. “This bag has two pears and __2__ grapes,” she said. “But I bought three apples.” Dad looked at the other white bag. It was still by the door. __3__.\n\nThe woman took the apples. At noon, a man came back and asked for his fruit. “Two pears and some grapes?” Dad asked. The man smiled. “Yes. __4__.”",
+  "passage": "I help at my father’s fruit shop every Sunday. I usually __1__ the fruit on the table before we open. Last Sunday, Dad put two orders in white bags. One customer took the wrong bag. The other bag was still in the shop.\n\nA woman came back at ten. “This bag has two pears and __2__ grapes,” she said. “But I bought three apples.” Dad opened the white bag by the door. __3__.\n\nThe woman took the apples. At noon, a man came back to get his order. “Two pears and some grapes?” Dad asked. The man smiled. “Yes. __4__.”",
   "items": [
     {
       "opts": [
@@ -378,7 +378,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "跨句核對內容",
-      "why": "女士回來找買的三顆蘋果，下一句她拿走了蘋果。門邊另一個袋子裡有蘋果才能把前後接起來。"
+      "why": "女士買了三顆蘋果，卻拿到梨與葡萄。下一句說她拿走蘋果，所以爸爸打開的另一袋裡有三顆蘋果。"
     },
     {
       "opts": [
@@ -400,7 +400,7 @@ module.exports.reading.push({
   "gloss": "order 點餐；free 免費的",
   "items": [
     {
-      "q": "Who got the same lunch as Lin?",
+      "q": "Who finally ordered the same lunch as Lin?",
       "opts": [
         "Bo.",
         "Yi.",
@@ -444,7 +444,7 @@ module.exports.reading.push({
   "gloss": "NT$100 off 打折少 100 元",
   "items": [
     {
-      "q": "Which shoes can Nora buy?",
+      "q": "Which pair is Nora’s size and costs no more than NT$600?",
       "opts": [
         "Pair B.",
         "Pair A.",
@@ -468,7 +468,7 @@ module.exports.reading.push({
       "why": "折扣只在週五，姐姐週四去，B 是 650 元。550 元是週五出示證件後的價格。"
     },
     {
-      "q": "What can Nora’s sister buy with NT$550?",
+      "q": "Which pair fits Nora’s sister and is within her NT$550 budget?",
       "opts": [
         "Pair A.",
         "Pair B.",

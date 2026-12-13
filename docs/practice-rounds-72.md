@@ -36,3 +36,5 @@
 | v6-r8 | 新聞稿的兩種寫法 | 3 | 區分陳述與推論、目的、取捨 |
 | v6-p27 | come up with | 1 | 原本的交通安排失敗，因此得想出另一個方法。come up with 後可接 a plan 或 another way。 |
 | v6-g20 | 否定附和 | 1 | 兩組都沒有足夠顏料。否定句尾用 either 表示「也不」。too 通常用在肯定句。 |
+
+這一批後續已依官方例題及參考答案做 [72 題逐題回審](practice-rounds-72-audit.md)。

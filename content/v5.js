@@ -396,7 +396,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "間接問句與情境",
-      "why": "第一天只寫留言者姓名，所以畫家不知道各張紙條在說哪幅圖。下句三張都有影子，特別說明這個辨識問題。"
+      "why": "紙條有姓名和留言，卻沒有照片編號。三張照片都出現影子，只看 the shadow on the wall 無法知道是哪一張。"
     },
     {
       "opts": [
@@ -418,7 +418,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "跨段比較",
-      "why": "下句說紙條上有 12 號，攝影師知道留言是在說自己的作品。第一天只寫名字，沒有這項線索。"
+      "why": "這張短紙條有照片編號 12，攝影師可以把留言對回自己的照片。第一天的紙條雖有姓名和留言，但沒有照片編號。"
     },
     {
       "opts": [
@@ -440,7 +440,7 @@ module.exports.reading.push({
   "gloss": "session 場次；chapter 章節",
   "items": [
     {
-      "q": "Which sessions fit Jen’s schedule and reading progress?",
+      "q": "Which sessions can Jen choose if she finishes Chapter 2 on Tuesday night and can only listen?",
       "opts": [
         "A and C.",
         "Only B.",
@@ -480,7 +480,7 @@ module.exports.reading.push({
 
 module.exports.reading.push({
   "title": "錯貼的海報 QR 碼",
-  "passage": "MONDAY POSTER\n“See the new play on May 20. Scan the square code for seats.”\n\nTUESDAY MESSAGE FROM THE SCHOOL\n“The code on Monday’s posters opens the page for an older play. There are two shows on May 20. The first one, at 1:00, is full. The second one starts at 3:00. There are still seats for that show.”\n\nWEDNESDAY UPDATE\n“New codes are on all posters by the office. The posters in the gym still have Monday’s code. If you booked for the older play by mistake, write to us with the email you used.”",
+  "passage": "MONDAY POSTER\n“See the new play on May 20. Scan the square code for seats.”\n\nTUESDAY MESSAGE FROM THE SCHOOL\n“The code on Monday’s posters opens the page for an older play. There are two shows of the new play on May 20. The first one, at 1:00, is full. The second one starts at 3:00. There are still seats for that show.”\n\nWEDNESDAY UPDATE\n“New codes are on all posters by the office. The posters in the gym still have Monday’s code. If you booked for the older play by mistake, write to us with the email you used.”",
   "gloss": "scan 掃描；book 預訂",
   "items": [
     {

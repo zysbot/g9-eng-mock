@@ -346,7 +346,7 @@ module.exports.reading.push({
 
 module.exports.cloze.push({
   "title": "會漏水的紙杯",
-  "passage": "The science club made cups from two kinds of paper. Mia’s first cup was __1__ than Ben’s, so she poured more water into it. A minute later, Mia’s cup began to leak. Ben’s cup was still dry on the outside.\n\n“Your paper must be weaker,” Ben said. Mia shook her head. “__2__. We changed two things.”\n\nThey made two new cups of the same size and put the same amount of water in each one. This time both stayed dry for a full minute.\n\nMia said, “Good. If we __3__ a fair test next time, we will keep the amount the same again. We can wait five minutes, too. __4__.”",
+  "passage": "The science club made cups from two kinds of paper. Mia’s first cup was __1__ than Ben’s, so she poured more water into it. A minute later, Mia’s cup began to leak. Ben’s cup was still dry on the outside.\n\n“Your paper must be weaker,” Ben said. Mia shook her head. “__2__. The cups did not have the same size or amount of water.”\n\nThey made two new cups of the same size and put the same amount of water in each one. This time both stayed dry for a full minute.\n\nMia said, “Good. If we __3__ a fair test next time, we will keep the amount the same again. We can wait five minutes, too. __4__.”",
   "gloss": "leak 漏水；amount 量",
   "items": [
     {
@@ -369,7 +369,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "辨識混在一起的條件",
-      "why": "文首說 Mia 倒得較多。一開始同時換了紙和水量，所以光看一杯漏水無法把結果歸給紙。文字的 But 接的是這個質疑。"
+      "why": "Mia 的杯子較大，又裝了較多水，兩人用的紙也不同。因此只看這次誰漏水，不能判定原因一定是紙。But my cup held more water 提醒其中一項差異。"
     },
     {
       "opts": [
@@ -398,7 +398,7 @@ module.exports.cloze.push({
 
 module.exports.reading.push({
   "title": "同一天的兩份邀請",
-  "passage": "Jia has two invitations for Saturday.\n\nLibrary: Help younger students read at 10:00. It is a five-minute walk from Jia’s home. She must stay until 11:30.\nGym: Help with a race at 10:00. It is twenty minutes away. She can leave at 11:20.\n\nJia has to be home by 11:35. She wanted to help with the race because her friend is on the team. After reading both invitations again, she calls the library.",
+  "passage": "Jia has two invitations for Saturday.\n\nLibrary: Help younger students read at 10:00. It is a five-minute walk from Jia’s home. She must stay until 11:30.\nGym: Help with a race at 10:00. It is twenty minutes away. She must stay until 11:20.\n\nJia has to be home by 11:35. She wanted to help with the race because her friend is on the team. After reading both invitations again, she calls the library.",
   "items": [
     {
       "q": "Which plan lets Jia reach home on time?",
@@ -425,23 +425,18 @@ module.exports.reading.push({
       "why": "文章說她朋友在隊上，所以一開始想去體育館。圖書館才是較近的地方。"
     },
     {
-      "q": "Why does she most likely call the library?",
-      "opts": [
-        "Only the library plan lets her be home by 11:35.",
-        "The race team meets at the library.",
-        "She needs a ride from the library to the gym.",
-        "She no longer has to go home before noon."
-      ],
+      "q": "What change would let Jia help at the gym and still get home by 11:35?",
+      "opts": ["She can leave the gym by 11:15.","She leaves the gym at 11:25.","The gym is a twenty-five-minute walk from home.","She must be home five minutes earlier."],
       "ans": 0,
       "tag": "用資訊支持推論",
-      "why": "她得在 11:35 前回家，圖書館方案剛好符合。開頭雖然比較想去體育館，後來的回家時間限制讓她只能選另一個。"
+      "why": "體育館到家需要二十分鐘，從 11:35 倒推，最遲要在 11:15 離開。晚離開、走更久或提早到家，都會讓原本的時間限制更難達成。"
     }
   ]
 });
 
 module.exports.reading.push({
   "title": "兩張說明牌誰更好懂？",
-  "passage": "The school garden has two signs. Sign A has words only. Sign B has the same words and a picture. To see which sign works better, Ivy gives each sign to ten new students. She asks them to find the garden gate.\n\nWith sign A: 6 students find the gate.\nWith sign B: 9 students find the gate.\n\nIvy: B is easier to use.\nMo: Maybe. But the students with sign B started at the gate next to the garden. The students with sign A started far away.\nIvy: Then let’s test again tomorrow.",
+  "passage": "The school garden has two signs. Sign A has words only. Sign B has the same words and a picture. To see which sign works better, Ivy gives each sign to ten new students. She asks them to find the garden gate.\n\nWith sign A: 6 students find the gate.\nWith sign B: 9 students find the gate.\n\nIvy: B is easier to use.\nMo: Maybe. But the students with sign B started outside the art room near the garden. The students with sign A started far away.\nIvy: Then let’s test again tomorrow.",
   "items": [
     {
       "q": "What does Mo point out about the test?",

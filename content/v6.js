@@ -412,7 +412,7 @@ module.exports.cloze.push({
 
 module.exports.reading.push({
   "title": "免費導覽之後少了哪些人？",
-  "passage": "A local museum tried a free guided tour on Sunday and asked people to sign up online. Forty people signed up. Twenty came. All twenty stayed until the end.\n\nLater, the museum offered another tour. It cost NT$50. People signed up at the front desk just before it started. Twenty-four people signed up, and twenty stayed until the end.\n\n“Free tours make more people stay,” said the guide. “Everyone stayed on Sunday.”\n\nThe new manager answered, “How did we count people who never came? The sign-up rules were different, too. Let’s keep better records next month.”",
+  "passage": "A local museum tried a free guided tour on Sunday and asked people to sign up online. Forty people signed up. Twenty came. All twenty stayed until the end.\n\nLater, the museum offered another tour. It cost NT$50. People signed up at the front desk just before it started. Twenty-four people signed up and joined the tour. Twenty stayed until the end.\n\n“Free tours make more people stay,” said the guide. “Everyone stayed on Sunday.”\n\nThe new manager answered, “How did we count people who never came? The sign-up rules were different, too. Let’s keep better records next month.”",
   "items": [
     {
       "q": "What does “everyone” mean in the guide’s remark about Sunday?",
@@ -448,14 +448,14 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "評估證據的限制",
-      "why": "第一場先線上報名，第二場在出發前才現場登記。用不同方式產生的報名人數比較，不能判斷是不是免費造成差異。"
+      "why": "免費場是先線上報名，有 40 人報名、20 人到場；付費場現場報名的 24 人都到了。若要解釋免費是否讓人比較願意留到最後，兩場要用相同的起算方式，並排除其他條件差異。"
     }
   ]
 });
 
 module.exports.reading.push({
   "title": "新聞稿的兩種寫法",
-  "passage": "For the school paper, Nao wrote: “Our new garden saved water. In June the garden used 40 liters less than in May.”\n\nKen checked the records. “In May it hardly rained. In June it rained on six garden days,” he said. “The numbers tell us how much tap water we used. They do not tell us why we used less.”\n\nNao asked whether they should leave the numbers out. Ken said, “Keep them. Change the words around them.” The final story said: “The garden used less tap water in June. We will record the rain next month as well.”",
+  "passage": "For the school paper, Nao wrote: “Our new garden saved water. In June the garden used 40 liters less than in May.”\n\nKen checked the records. “In May it hardly rained. In June it rained on six garden days,” he said. “The numbers tell us how much tap water we used. They do not tell us why we used less.”\n\nNao asked whether they should leave the numbers out. Ken said, “Keep them. Change the words around them.” The final story said: “The garden used 40 liters less tap water in June than in May. We will record the rain next month as well.”",
   "items": [
     {
       "q": "What does Ken accept from Nao’s first story?",

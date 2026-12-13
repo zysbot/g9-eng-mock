@@ -360,7 +360,7 @@ module.exports.reading.push({
 
 module.exports.cloze.push({
   "title": "收音機裡的校名",
-  "passage": "Our school wanted __1__ a short message for new students. Ava read it in a quiet room. While she __2__ the message, a cleaner came in to close the window. Ava did not stop.\n\nWhen we played the message, its first part was clear. But just when Ava said the school name, we heard the window close. __3__.\n\n“We don’t need to read it all again,” said Ava. “I can read the last line one more time.” We put the new last line after the good part. __4__.",
+  "passage": "Our school wanted __1__ a short message for new students. Ava read it in a quiet room. While she __2__ the message, a cleaner came in to close the window. Ava did not stop.\n\nWhen we played the message, its first part was clear. As Ava said the school name, we heard a loud bang. The sound of the window covered her last words. __3__.\n\n“We don’t need to read it all again,” said Ava. “I can read the last line one more time.” We put the new last line after the good part. We listened again, and could hear the school name this time. __4__.",
   "items": [
     {
       "opts": [
@@ -385,15 +385,10 @@ module.exports.cloze.push({
       "why": "清潔人員走進來時她正在念稿。while 引導背景動作，使用 was reading。"
     },
     {
-      "opts": [
-        "No one could hear the name clearly",
-        "The room became too warm to sit in",
-        "Ava read the first line twice",
-        "The cleaner asked Ava to open the window"
-      ],
+      "opts": ["We could not hear the name clearly","The room became too warm to sit in","Ava read the first line twice","The cleaner asked Ava to open the window"],
       "ans": 0,
       "tag": "由前後句確認問題",
-      "why": "關窗聲正好蓋住校名，因此聽不清楚。後面只補錄最後一句，沒有重錄第一句或處理溫度。"
+      "why": "作者聽見關窗的聲響蓋過最後幾個字，而校名正好在那裡。後來只重錄最後一句，也顯示問題在當時聽不到校名。"
     },
     {
       "opts": [
@@ -404,7 +399,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "結果與段落連貫",
-      "why": "開頭清楚的部分保留，後段換成重錄的清楚一句。合起來整段可聽懂。"
+      "why": "初段本來就清楚，最後一句重錄後也確定聽得出校名，所以整段訊息現在可聽懂。"
     }
   ]
 });
@@ -415,7 +410,7 @@ module.exports.reading.push({
   "gloss": "name card 名牌；put up 掛起、張貼",
   "items": [
     {
-      "q": "Where did Kai need to go before showing his work?",
+      "q": "Which room does Kai need to visit to get what he must show at Room 4?",
       "opts": [
         "Room 2.",
         "Room 4.",
@@ -455,7 +450,7 @@ module.exports.reading.push({
 
 module.exports.reading.push({
   "title": "兩個採訪時間",
-  "passage": "The school newspaper wants to talk to a baker and a bus driver. Tina can leave school at 3:30. Ben can leave at 4:00. They want to go together.\n\nBaker: I can meet you at 4:20. It takes 10 minutes to walk here from school.\nBus driver: I can meet you at 5:00. The bus station is 15 minutes on foot from the bake shop.\n\nLater the baker sends a new message: “I can still start at 4:20, but I need to stop at 4:35. I have to put bread in the oven then.”\n\nTina: Let’s talk to the baker for fifteen minutes. Then we can walk to the station.",
+  "passage": "The school newspaper wants to talk to a baker and a bus driver. Tina can leave school from 3:30 on. Ben cannot leave before 4:00. They want to go together.\n\nBaker: I can meet you at 4:20. It takes 10 minutes to walk here from school.\nBus driver: I can meet you at 5:00. The bus station is 15 minutes on foot from the bake shop.\n\nLater the baker sends a new message: “I can still start at 4:20, but I need to stop at 4:35. I have to put bread in the oven then.”\n\nTina: Let’s talk to the baker for fifteen minutes. Then we can walk to the station.",
   "gloss": "baker 麵包師；oven 烤箱",
   "items": [
     {
