@@ -115,6 +115,7 @@
           </label>`).join('')}
         </div>
         <p class="past-correction" hidden></p>
+        <p class="past-explanation" hidden></p>
         <p class="past-stat" hidden></p>
       </fieldset>`;
     }).join('');
@@ -254,6 +255,10 @@
         ? `一律給分 · 你的答案 ${picks[index]} · 公告正解 ${key}`
         : `${ok ? '答對' : '答錯'} · 你的答案 ${picks[index]} · 正解 ${key}`;
       correction.hidden = false;
+      const note = listening ? '' : pastReadingExplanations[exam.year]?.[index];
+      const explanation = row.querySelector('.past-explanation');
+      explanation.textContent = note ? '本站解說　' + note : '';
+      explanation.hidden = !note;
       const stat = row.querySelector('.past-stat');
       const text = statLine(index, ok);
       stat.textContent = text;

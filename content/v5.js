@@ -710,3 +710,423 @@ module.exports.reading.push(...[
     ]
   }
 ]);
+
+module.exports.cloze.push({
+  "title": "一分鐘的雨聲",
+  "passage": "The science club has collected short recordings of rain __1__ we first met in September. We want to know why the same rain sounds different in different places. Last Friday we used two phones of the same kind. At 2:10, one phone __2__ under the roof by the gate. The other was left in the open, at the same height. They recorded the same minute of rain.\n\nThe rain sounded louder in the recording made under the roof. Eva said, “It must have rained harder near that phone.” Then she saw the video. Water was falling from the edge of the roof onto the ground beside the phone. “__3__,” she said. “Let's try again. This time both phones should be under the same kind of cover.”\n\nWe kept the first two recordings, but we changed the name of the file from “Which place had more rain?” to “__4__” The file still showed us something worth hearing.",
+  "gloss": "recording 錄音；roof 屋頂",
+  "items": [
+    {
+      "opts": [
+        "since",
+        "for",
+        "during",
+        "ago"
+      ],
+      "ans": 0,
+      "tag": "since 子句",
+      "why": "從九月第一次聚會到現在一直有錄音，since 可接描述起點的完整子句。for 接時間長度表期間，during 接名詞，ago 放在時間長度之後。"
+    },
+    {
+      "opts": [
+        "was placed",
+        "was placing",
+        "has placed",
+        "places"
+      ],
+      "ans": 0,
+      "tag": "過去式被動",
+      "why": "語境明示上週五 2:10，手機是被放置的物件，用 was placed。其餘讓手機自己執行動作，has placed 和 places 的時間也不合。"
+    },
+    {
+      "opts": [
+        "I need to think about what was near the phone",
+        "The phones must have stopped at different times",
+        "Now I know it rained harder all over the school",
+        "This video proves that the second phone was broken"
+      ],
+      "ans": 0,
+      "tag": "用下文判斷反應",
+      "why": "屋簷集中落水，音量可能受錄音位置影響，因此 Eva 要重看手機周圍。兩台錄同一分鐘，沒證明全校雨變大，也沒有手機故障的證據。"
+    },
+    {
+      "opts": [
+        "How the place changed the sound",
+        "Why the second phone recorded no rain",
+        "Where the stronger rain always falls",
+        "How to keep rain out of both phones"
+      ],
+      "ans": 0,
+      "tag": "文章結尾",
+      "why": "錄音能呈現同一分鐘在不同位置的聲音差別。兩台都有錄到，聲音大不能證明雨總下得較大，重命名也不是在教人保護手機。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "退回來的訪問單",
+  "passage": "Our class sent a short survey about the new bus stop. We asked students whether they liked it and gave them only “yes” and “no.” It __1__ by 42 students. Thirty of them marked “yes.” We were ready to report that the new stop worked well for most students.\n\nThen we spoke to a student __2__ walks from the bus stop to school with her little sister. Her name was Uma. She liked the stop in the morning, when she could see all the cars. In the evening, the street was dark. She chose “yes” because she used the stop more often in the morning. __3__.\n\nWe sent a shorter second survey. It asked about the morning and evening in two separate questions. The report now showed both sets of answers. “__4__,” our teacher said. “But we can describe what happens at each time.”",
+  "gloss": "survey 問卷；choice 選項",
+  "items": [
+    {
+      "opts": [
+        "was completed",
+        "has completed",
+        "was completing",
+        "completes"
+      ],
+      "ans": 0,
+      "tag": "過去式被動",
+      "why": "完成問卷的人在 by 後。問卷是受詞轉主詞，過去已完成，用 was completed。其他形式把問卷寫成自行完成工作。"
+    },
+    {
+      "opts": [
+        "who",
+        "whom",
+        "where",
+        "whose"
+      ],
+      "ans": 0,
+      "tag": "關係代名詞主格",
+      "why": "a student 是人，空格同時在關係子句裡作 walks 的主詞，用 who。whom 是受格；where 指地點；whose 後須接名詞。"
+    },
+    {
+      "opts": [
+        "One answer did not show how she felt at both times",
+        "She thought the street was always too dark to walk on",
+        "Our first survey had asked exactly the right questions",
+        "She had chosen “no” because of her morning visits"
+      ],
+      "ans": 0,
+      "tag": "前後段落連貫",
+      "why": "Uma 依使用較頻繁的早上回答，但晚上評價不同，單一答案藏掉了差異。她早上看得見車，第一次沒分時段，而且她勾的是 yes。"
+    },
+    {
+      "opts": [
+        "We still should not speak for every student at the school",
+        "Now the morning and evening answers must be the same",
+        "The first result still tells us exactly what happens at night",
+        "We can remove the bus stop as soon as school ends"
+      ],
+      "ans": 0,
+      "tag": "文章結尾",
+      "why": "第二次能呈現受訪者早晚的差別，能否代表全校仍有限。兩組答案不必相同；第一份無法分出晚上；也沒決定要拆站。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "紙圓與缺了一角的展牌",
+  "passage": "The art room has a display made of paper circles. Each circle was cut from a note left by a visitor. Last Tuesday, the art teacher asked us __1__ the display could stay up for another week. “Read the labels before you decide,” she said.\n\nI wanted to make a new sign. I thought the missing corner on the old sign was a mistake. Then I met Mr. Kang, the person __2__ had helped put up the first display. He showed me a photo from the opening day. The corner was already missing. The matching piece was on a nearby table. It let visitors try the first cut themselves. __3__.\n\nIn the end, we left the old sign up. We put a small card by the table to explain what the loose piece was for. __4__.",
+  "gloss": "edge 邊緣；display 展示品",
+  "items": [
+    {
+      "opts": [
+        "whether",
+        "what",
+        "who",
+        "which"
+      ],
+      "ans": 0,
+      "tag": "間接問句",
+      "why": "老師要問是否能多留一週。後面主詞和述語齊全、答案是 yes/no，用 whether。what、who、which 都要對應句內缺的對象。"
+    },
+    {
+      "opts": [
+        "who",
+        "whom",
+        "when",
+        "whose"
+      ],
+      "ans": 0,
+      "tag": "關係代名詞主格",
+      "why": "the person 是人，也是 had helped 的行動者。who 能當主詞；whom 是受格，when 指時間，whose 需接名詞。"
+    },
+    {
+      "opts": [
+        "The missing corner was meant to invite people to try",
+        "Someone had broken it after the display opened",
+        "The old sign had been taken from a different room",
+        "The picture showed that it was too late to add a label"
+      ],
+      "ans": 0,
+      "tag": "用下文判斷反應",
+      "why": "第一天就有缺角，另外的紙片供參觀者練剪，能推得原設計是讓人參與。不是後來破損，也沒說標牌來源或不能加標示。"
+    },
+    {
+      "opts": [
+        "We made its purpose easier for people to see",
+        "We tried to make the old paper look new again",
+        "We moved the whole display to a larger table",
+        "We asked visitors to stop touching the extra piece"
+      ],
+      "ans": 0,
+      "tag": "文章結尾",
+      "why": "小卡補足原設計用意。原牌保留，沒翻新或搬展品，額外紙片仍供參與。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "午休電台的兩份播放表",
+  "passage": "A school lunch radio show used to play two songs with words and one short instrumental piece. In March the school added a “quiet first five minutes” rule. The radio team kept the same three pieces but moved the one with no words to the beginning. A listener wrote, “I miss the old songs.” The host made a note of both dates and checked the list.\n\nIn April another rule cut the show from fifteen minutes to ten. The team kept the quiet opening but took out the last song. The same listener wrote again, “Now I really do miss one of the songs.”",
+  "gloss": "playlist 播放清單；instrumental 純樂器演奏的",
+  "items": [
+    {
+      "q": "What had changed by the time the listener wrote in March?",
+      "opts": [
+        "The songs were played in a different order.",
+        "The team had cut the running time.",
+        "The last song had been taken off the list.",
+        "The team had added a second quiet piece."
+      ],
+      "ans": 0,
+      "tag": "規則改變與判斷",
+      "why": "三首在三月都保留，只把無歌詞的移到第一。縮短和取掉末曲發生於四月，也沒有第二首安靜曲。"
+    },
+    {
+      "q": "Why did the host check the list after the first message?",
+      "opts": [
+        "To see whether something was gone or just moved.",
+        "To decide which song to take out in April.",
+        "To check whether the show had begun at noon.",
+        "To find out who had written the same thing twice."
+      ],
+      "ans": 0,
+      "tag": "辨識人物假設",
+      "why": "三月呈現順序改變但曲目沒少，檢查可分辨聽眾的兩種理解。當時還沒縮短，也無需用曲目表查時間或辨識留言者。"
+    },
+    {
+      "q": "What explains the difference between the two messages?",
+      "opts": [
+        "The second change removed something the first had kept.",
+        "The first change left no quiet part at the start.",
+        "The same set of songs was still played after both changes.",
+        "The listener wanted the show to play for only five minutes."
+      ],
+      "ans": 0,
+      "tag": "跨段比較",
+      "why": "三月只改順序且留下全部，四月少一首。兩次都保留安靜開場，五分鐘是開場規定，不是留言者要的總長度。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "書信放在自己的名字前面",
+  "passage": "The school put together a set of letters for students at another school. Each letter had the writer's first name at the top. Jen saw six letters from people named Lee and thought there were six versions of the same person’s letter. On the back of each letter, however, she found a class number and a different picture.\n\n“You can leave the writers’ names as they are,” Dev said. “What we need is one address for each letter.” Jen asked the other school for a list of the students who were waiting for a reply. That list used class numbers and the same pictures. Jen matched the letters to the replies without dropping any names.",
+  "gloss": "address 收件地址",
+  "items": [
+    {
+      "q": "What led Jen to her first idea about the letters?",
+      "opts": [
+        "She saw one first name on several letters.",
+        "She found that every letter had the same picture.",
+        "She received a list before seeing the letters.",
+        "She had been told that Lee was one class’s name."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "她看到六封信開頭都叫 Lee，才以為同一人。圖案不同，名單較晚才收到，也沒有人說 Lee 是班級名。"
+    },
+    {
+      "q": "How did Jen solve the problem?",
+      "opts": [
+        "She compared the class and picture on two sets of information.",
+        "She changed the names to make every letter look different.",
+        "She kept one letter and put all of the others away.",
+        "She sent all six letters to the same place for one person."
+      ],
+      "ans": 0,
+      "tag": "綜合兩項線索",
+      "why": "信背面的班級與圖和對校名單相互配對。她保留每封信和名字，每封分別對到回覆，沒有合寄給一人。"
+    },
+    {
+      "q": "What does the passage suggest about the first names?",
+      "opts": [
+        "They can stay even if other details are needed for matching.",
+        "They should be removed before the next letters are written.",
+        "They can be used to tell every writer apart on their own.",
+        "They are enough to show what each letter is about."
+      ],
+      "ans": 0,
+      "tag": "結尾主旨",
+      "why": "首名相同但不必更改，配對需搭配班級及圖案。其餘主張刪名稱、僅用首名或從姓名知信件內容，都無證據。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "冰塊告示上的兩個溫度",
+  "passage": "For a science show, groups had to keep one ice cube from melting. In Round One, Room M was 20°C and Room N was 28°C. Group M wrapped its ice in cloth, and Group N used paper. After ten minutes, M's cube was larger. One visitor wrote, “Cloth is better than paper.”\n\nThe next day both rooms were 20°C. The groups used the same kinds of cloth and paper as before, on pieces of ice of the same size. After ten minutes both cubes were nearly the same size. The students added the room temperatures to the show card and kept both sets of results.",
+  "gloss": "temperature 溫度；melt 融化",
+  "items": [
+    {
+      "q": "Which detail made Round One an unfair test of the materials?",
+      "opts": [
+        "The groups worked at different temperatures.",
+        "The students checked the ice at the same time.",
+        "One group covered its ice and the other left it bare.",
+        "The teams used different kinds of ice in Round One."
+      ],
+      "ans": 0,
+      "tag": "評估證據",
+      "why": "比較材料同時改變室溫。檢查時間相同有助控制，兩組都包冰，沒有用不同種冰的描述。"
+    },
+    {
+      "q": "What can the students say about the second round?",
+      "opts": [
+        "The two cubes ended up almost equal in size.",
+        "The cloth protected the ice much better in a warm room.",
+        "Both rooms became warmer after ten minutes.",
+        "Both cubes completely melted during the test."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "室溫相同時兩塊冰最後大小接近。沒在高溫再測；沒說室溫後續上升；仍能比較冰塊大小，並非都融光。"
+    },
+    {
+      "q": "Why did they put both temperatures on the show card?",
+      "opts": [
+        "To help readers see why the first result had limited value.",
+        "To show that using cloth had made Room M much cooler.",
+        "To help readers find the room with the first group's ice.",
+        "To record a new rule about how warm a classroom can be."
+      ],
+      "ans": 0,
+      "tag": "從事件推論行為目的",
+      "why": "標出室溫才知道第一回同時變了條件，結果不能單歸因於材料。未說布降溫、方便找冰或制定規則。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "剩下兩張座位卡",
+  "passage": "For a class show, Tom and Val made a list of people who needed special seats. The list next to the door said “Keep two front seats open.” Bo stood at the front and did not let anyone use them. Val later found the earlier request. One guest needed a front seat to see well. Another needed space beside a seat for a walker. The only space wide enough for the walker was at the back. Val put one card at the front and another at the back. She then asked that all seat cards give a reason or show the person’s name.",
+  "gloss": "row 排；accessible 可通行的",
+  "items": [
+    {
+      "q": "What did Bo know when he stopped people from sitting down?",
+      "opts": [
+        "The location stated on the note by the door.",
+        "The different seating needs of the two guests.",
+        "The only place wide enough for the walker.",
+        "The reason that one guest needed to sit near the show."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "Bo 根據門旁紙條保留前方座位，沒有資訊顯示他已知道兩人的不同需求或走路輔具的位置。"
+    },
+    {
+      "q": "Why was one seat card moved to the back?",
+      "opts": [
+        "That part of the room could fit the guest’s walker.",
+        "The guest there wanted to watch the show from farther away.",
+        "No one at the show needed a front seat anymore.",
+        "The front seat cards had been given to two different classes."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "後排唯一有足夠寬度可放助行器。不是偏好坐遠；一人仍需前排；也沒提到班級。"
+    },
+    {
+      "q": "What was Val trying to prevent by asking for clearer cards?",
+      "opts": [
+        "Holding seats that do not meet people’s actual needs.",
+        "Guests being asked to show a card at the door.",
+        "People from different classes sitting in one row.",
+        "A guest missing the show because it started early."
+      ],
+      "ans": 0,
+      "tag": "理解規則的目的",
+      "why": "紙條只給前排座位總數，造成兩個人需求被當成一樣。補上原因或使用者名稱才易安排；沒有門口驗卡、混班或提前開場問題。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "寫在信封外的時間",
+  "passage": "The library asked people to vote for a new reading room name. It promised to count votes mailed on or before June 5. Mei's letter reached the library on June 7. An assistant marked it “late” because of the arrival date. The librarian checked the mark left by the post office. It said June 4. She put Mei's letter in the box to be counted.\n\nAnother letter reached the library on June 6, earlier than Mei's. Its post office mark was June 6. The librarian left it out. The assistant wrote a new note at the top of the box.",
+  "gloss": "post office 郵局",
+  "items": [
+    {
+      "q": "Why did the assistant first mark Mei’s letter “late”?",
+      "opts": [
+        "It got there after the date on the notice.",
+        "It had been sent after the last day to vote.",
+        "It had no date from the post office.",
+        "It did not give a name for the new room."
+      ],
+      "ans": 0,
+      "tag": "辨識人物假設",
+      "why": "助理用 6/7 到達日對照 6/5，以為超時。信是 6/4 寄，郵戳清楚，沒有選項內容不合的資訊。"
+    },
+    {
+      "q": "What is the best note for the top of the box?",
+      "opts": [
+        "Use the date the post office marked on the letter.",
+        "Read the names in order from the date they arrive.",
+        "Count the letters only if they came before June 5.",
+        "Check which library room each letter was sent to."
+      ],
+      "ans": 0,
+      "tag": "理解規則的目的",
+      "why": "規則看寄出日，以郵戳為據。抵達順序和抵達日不決定合格，也不是查哪間圖書室收件。"
+    },
+    {
+      "q": "What do the two letters show together?",
+      "opts": [
+        "Getting there first does not always make a vote count.",
+        "The last letters to arrive were treated in the same way.",
+        "Two letters sent on the same day can arrive a day apart.",
+        "Votes mailed after the last day could still enter the count."
+      ],
+      "ans": 0,
+      "tag": "跨段比較",
+      "why": "6/6 先抵達的那封不合格，6/7 後抵達的反而合格。兩信處置不同、寄出日不同、超過寄送期限仍不計。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "那個本來有問號的句子",
+  "passage": "An oral history team asked a retired cook about the first lunch served at their school. Ken's notes said “200 bowls on the first day.” He wanted to print that number in the school magazine. Yu played the recording again. The cook had said, “Two hundred? Maybe. I remember using every bowl we had.”\n\nThe team found an old list of kitchen tools. It said the school owned 200 bowls at the end of that year. The list did not say how many bowls the school owned in September. They printed: “The cook remembers using every bowl on the first day.” They added a question for readers who might have a list from September.",
+  "gloss": "oral history 口述歷史",
+  "items": [
+    {
+      "q": "What was the main problem with Ken’s proposed sentence?",
+      "opts": [
+        "It made a guess sound like a known number.",
+        "It used the number of cooks to count the bowls.",
+        "It claimed fewer than a hundred bowls were served.",
+        "It said the school had never served lunch before."
+      ],
+      "ans": 0,
+      "tag": "評估證據",
+      "why": "廚師把數量當作猜測，Ken 卻要寫成確定的 200。其他三項與他的句子內容不同。"
+    },
+    {
+      "q": "What does the old list establish?",
+      "opts": [
+        "The number of bowls at one later point in the year.",
+        "The number of bowls used on the first day of school.",
+        "The number of students who ate that first lunch.",
+        "The names of people who carried bowls in September."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "清單只寫當年年末有 200 個碗，沒有首日使用量、學生人數或搬碗的人名。"
+    },
+    {
+      "q": "Why did the team ask readers for a September list?",
+      "opts": [
+        "It might provide evidence that the year-end list cannot.",
+        "It would make the cook’s recording easier to hear.",
+        "It would let them remove the cook’s words from the story.",
+        "It could show when the magazine first went on sale."
+      ],
+      "ans": 0,
+      "tag": "從事件推論行為目的",
+      "why": "九月清單能提供接近首日的物品數，補足年末清單的時點缺口。聽錄音、刪引述和刊物販售日期均與此無關。"
+    }
+  ]
+});

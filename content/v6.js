@@ -736,3 +736,423 @@ module.exports.reading.push(...[
     ]
   }
 ]);
+
+module.exports.cloze.push({
+  "title": "午後公車改在哪一站停",
+  "passage": "After a storm, workers closed the bridge next to the bookshop. The town put a notice on the bridge: “The 4:15 bus will now stop at the fruit market. This change will last __1__ the bridge is ready to use.”\n\nOn Tuesday, Aki waited outside the bookshop at four. She could not see the notice from there. She called her brother at the market. He said, “I can see your bus turning this way. I’ll send you a message __2__ I know which market entrance it stops at.” The new stop was too far away __3__ the bus before it left. She took a later one.\n\nThe next day the town put a copy of the notice at the old stop. It also put one at the new stop. “__4__,” Aki told her brother. “I needed to see that when I was still at the bookshop.”",
+  "gloss": "bridge 橋；stop 公車站",
+  "items": [
+    {
+      "opts": [
+        "until",
+        "during",
+        "as soon as",
+        "as if"
+      ],
+      "ans": 0,
+      "tag": "時間子句",
+      "why": "改站維持到橋能通行為止，用 until。during 接名詞；as soon as 說事情一發生就採取動作；as if 是彷彿。"
+    },
+    {
+      "opts": [
+        "as soon as",
+        "even if",
+        "until",
+        "while"
+      ],
+      "ans": 0,
+      "tag": "as soon as",
+      "why": "哥哥要一知道確切站點就傳訊息。even if 表即使，會變成還沒確認也要傳；until 會把傳送當成持續動作；while 表同時，這裡要指出發訊息的起點。"
+    },
+    {
+      "opts": [
+        "for Aki to reach",
+        "that Aki could reach",
+        "as Aki would reach",
+        "before Aki could reach"
+      ],
+      "ans": 0,
+      "tag": "too...to",
+      "why": "too far away 表示太遠，用 for Aki to reach the bus 表示 Aki 因而趕不上。that 可接在 so far away 後，as 和 before 都無法完成此句型。"
+    },
+    {
+      "opts": [
+        "I’m glad they added the notice where people used to wait",
+        "They really needed to take the new notice down at once",
+        "I think the fruit market should become the only bus stop",
+        "I want them to wait until the bridge is already open"
+      ],
+      "ans": 0,
+      "tag": "全文收束",
+      "why": "早看到改站資訊就有機會走到新站，補貼在原站能避免重演。無證據顯示她反對公告、要求永久改站或晚點公告。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "兩支溫度計少了一個數",
+  "passage": "Our science teacher gave both teams the same job: find out how quickly two tanks of water get warm outside. Group A took a first reading. When Group B came out, its thermometer was still in the classroom. By the time the group found it, its tank had already been in the sun for ten minutes. __1__.\n\nAt the end of the hour, the water was 27°C in each tank. Hao had not written down the first temperature for Group B. “Neither __2__,” said Rin. She added a blank on their record where the number should have been. “We can say that the tanks ended at the same temperature, __3__.”\n\nThey left the blank on the sheet. On the back they wrote what should change the next time. In the next test, __4__.",
+  "gloss": "thermometer 溫度計；tank 容器",
+  "items": [
+    {
+      "opts": [
+        "The group had missed the starting measurement",
+        "Its water was already warmer than A’s at the end",
+        "The two tanks could not be placed in the same room",
+        "The teacher had asked the group to leave its tank inside"
+      ],
+      "ans": 0,
+      "tag": "前後線索",
+      "why": "B 取回工具時水已曬十分鐘，漏了開始讀值。結束兩者同溫，沒有房間限制或老師叫留在室內的描述。"
+    },
+    {
+      "opts": [
+        "had I",
+        "did I",
+        "have I",
+        "do I"
+      ],
+      "ans": 0,
+      "tag": "否定附和",
+      "why": "Hao 那時沒有先記下，前句用 had not written down，Rin 在過去敘事中附和用 Neither had I。did 對應簡單過去；have 和 do 都是現在視點。"
+    },
+    {
+      "opts": [
+        "but we cannot tell whether they warmed by the same amount",
+        "so we can tell that both tanks had exactly the same start",
+        "because Hao found the missing number at the end",
+        "although A was clearly warmer every minute of the test"
+      ],
+      "ans": 0,
+      "tag": "證據界線",
+      "why": "相同終點無法補上 B 未知的起點，所以不能比較升溫幅度。沒有找到遺漏數值，也不知道全程哪一桶較暖。"
+    },
+    {
+      "opts": [
+        "we should read both thermometers before putting the tanks outside",
+        "one team should only record the temperature at the end",
+        "the tanks should be left outside until all water is gone",
+        "both tanks should be given the same final number again"
+      ],
+      "ans": 0,
+      "tag": "把修訂理由用於未來",
+      "why": "缺的是陽光曝曬前的基準，兩桶都該先量。只記終點無法改善，曬到水乾也偏題，不能預設終值。"
+    }
+  ]
+});
+
+module.exports.cloze.push({
+  "title": "借來的掌聲",
+  "passage": "The school chose two dance groups to perform at an open house. Neither group had performed in the hall before. Yuki had practiced on the stage once as a member of another group, and __1__ her classmate Ben. They offered to show both groups where to enter and where to leave the stage.\n\nOn the first practice day the hall was empty. One group could not tell when its final step was finished because in class the teacher always clapped. Yuki played a short recording of applause. The dancers remembered to bow. “That worked,” said one of them. “But the real audience may clap at a different time.” __2__.\n\nThen Ben put a white mark on the stage. It was __3__ small that people in the seats could hardly see it, but the dancers could see it when they finished their steps. They used it to remember when to bow. On the day of the show, __4__.",
+  "gloss": "applause 掌聲；recorded 錄下的",
+  "items": [
+    {
+      "opts": [
+        "so had",
+        "neither had",
+        "so did",
+        "so has"
+      ],
+      "ans": 0,
+      "tag": "肯定附和",
+      "why": "Yuki 和 Ben 都練過，前句是過去完成式 had practiced，附和用 so had。neither 是否定附和；did 對應簡單過去；has 是現在完成。"
+    },
+    {
+      "opts": [
+        "They needed a sign they could use even if nobody clapped",
+        "They needed a new audience to clap before the music began",
+        "They had to leave the stage as soon as the hall was empty",
+        "They decided to bow before they did any of their steps"
+      ],
+      "ans": 0,
+      "tag": "全文收束",
+      "why": "掌聲未必恰好在正確時點，舞者需要不依賴觀眾的線索。沒有提到先行鼓掌、空場即離開或舞前鞠躬。"
+    },
+    {
+      "opts": [
+        "so",
+        "such",
+        "too",
+        "as"
+      ],
+      "ans": 0,
+      "tag": "so...that",
+      "why": "small 是形容詞，後面接結果子句，用 so small that。such 配名詞；too 通常接不定詞；as 在此不能接成結果。"
+    },
+    {
+      "opts": [
+        "the dancers could bow without listening for the audience",
+        "Ben made the mark bigger so everyone could watch it",
+        "the dancers had to wait until someone played the recording",
+        "the teacher asked the audience to stay out of the hall"
+      ],
+      "ans": 0,
+      "tag": "全文收束",
+      "why": "新標記讓舞者依自己位置決定鞠躬，不再靠掌聲。沒有放大給觀眾看、繼續依賴錄音或禁止入場。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "一張紙兩種摺法",
+  "passage": "At the school science day, two teams had to make a paper bridge across the same twelve-centimeter space. The rule gave each team one sheet of paper and told them to add one block at a time. The bridge built by Team Red held four blocks. Team Blue's bridge held six. A visitor noticed that Blue had folded the paper into a shape like the letter W. Red had left the paper flat.\n\nA student wrote, “This shape always makes paper stronger.” His partner placed the two bridges in a box labelled “Across 12 cm.” On a card next to it she wrote, “What happens when the space is 20 cm?”",
+  "gloss": "fold 摺疊；weight 重量",
+  "items": [
+    {
+      "q": "Which detail did the two teams change between their bridges?",
+      "opts": [
+        "The way they used the sheet of paper.",
+        "The distance that each bridge had to cross.",
+        "The size of the blocks placed on the bridges.",
+        "The number of sheets they were each allowed to use."
+      ],
+      "ans": 0,
+      "tag": "設計公平比較",
+      "why": "兩隊用紙差在藍隊折出形狀、紅隊保持平面。比較的跨度、紙張數相同，沒有方塊尺寸不同的資訊。"
+    },
+    {
+      "q": "What can the teams claim from this test?",
+      "opts": [
+        "One bridge carried two more blocks under the stated setup.",
+        "Paper shaped like a W can hold exactly six blocks anywhere.",
+        "A flat sheet will carry nothing over any open space.",
+        "Each extra centimeter changes the result by one block."
+      ],
+      "ans": 0,
+      "tag": "證據界線",
+      "why": "這次配置藍 6、紅 4，差兩塊。不能由一次跨度推所有跨度，紅橋也不是完全撐不住，文中沒有每公分的數據。"
+    },
+    {
+      "q": "Why did the partner add a question to the card?",
+      "opts": [
+        "She wanted to test the claim when a condition changed.",
+        "She wanted readers to forget how far the bridges went.",
+        "She thought the first test had used a twenty-centimeter space.",
+        "She needed to find out which bridge was made of paper."
+      ],
+      "ans": 0,
+      "tag": "把建議應用到新情境",
+      "why": "第一次跨 12 公分，她問跨 20 是檢驗結論能否延伸。第一次的數字仍標著，兩座也都是紙橋。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "從兩封回信看同一個提議",
+  "passage": "The town asked for ideas about a path to the library. A student wrote, “If the path goes around the playground, young children can stay away from the busy road.” A librarian replied, “I see why. But for people coming from the bus stop, that adds ten minutes and makes the last corner hard to see.”\n\nA shop owner suggested two signs on the map. “Keep the shorter route from the bus stop, and show a second route for families starting near the playground.” The town agreed to try the two routes. It said it would ask visitors where they had started before asking which path worked better.",
+  "gloss": "route 路線；corner 轉角",
+  "items": [
+    {
+      "q": "What part of the student’s idea did the librarian recognize?",
+      "opts": [
+        "It aimed to keep children away from traffic.",
+        "It would shorten the walk from the bus stop.",
+        "It would let the shop put up more signs.",
+        "It would give the library a second entrance."
+      ],
+      "ans": 0,
+      "tag": "找觀點",
+      "why": "「I see why」回應的是不走繁忙道路對小孩的好處。她接著說從公車站變遠，商店標牌與入口不是她同意的點。"
+    },
+    {
+      "q": "How does the shop owner’s idea address the two concerns?",
+      "opts": [
+        "It offers a route suited to each of two starting places.",
+        "It makes every visitor use the longer path around the playground.",
+        "It lets people avoid the road by closing the bus stop.",
+        "It directs all families to the shorter walk from the bus stop."
+      ],
+      "ans": 0,
+      "tag": "比較觀點",
+      "why": "店主為公車站和遊樂場附近兩起點保留不同指引。未統一路線，也未關公車站，家庭不全從同一處出發。"
+    },
+    {
+      "q": "Why would the town ask where a visitor started?",
+      "opts": [
+        "The usefulness of a path depends on where the trip begins.",
+        "The town needs each visitor’s home address for its records.",
+        "Only visitors who used the bus can judge either route.",
+        "The two paths are used in different months of the year."
+      ],
+      "ans": 0,
+      "tag": "理解目的",
+      "why": "不同起點使哪條更合用的答案不同。起點並非地址，也沒限定搭車者或分月份。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "那段錄音可以公開放嗎？",
+  "passage": "Three students were preparing a short show about the history of their town. A neighbor, Ms. Lai, had agreed to let them record her story so they could practice writing notes. Later the principal asked for a recording to play at the school fair. Jun handed over the file. Lin stopped him. “She said we could record the interview. She did not say we could play it for others.”\n\nMs. Lai listened to the file and gave them permission to use the first two minutes. She asked them to leave out a name she had mentioned later. The students kept the original file in class and made a shorter one for the fair.",
+  "gloss": "permission 許可",
+  "items": [
+    {
+      "q": "What did Ms. Lai first agree to?",
+      "opts": [
+        "Having her story recorded for class practice.",
+        "Having her whole interview played at the fair.",
+        "Giving the principal a copy of all the class notes.",
+        "Changing the names in every interview before recording."
+      ],
+      "ans": 0,
+      "tag": "過去的許可",
+      "why": "最初只供練筆記而錄音。校慶播放後來才提出，沒有同意交出筆記或所有訪談先改名。"
+    },
+    {
+      "q": "Why did Lin stop Jun?",
+      "opts": [
+        "The new use had not been agreed to.",
+        "Jun needed to label the time of the recording.",
+        "Ms. Lai had already asked to remove every name.",
+        "The principal wanted a different town story."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "Lin 區分可錄和可對外播放，當下缺後者許可。不是標註時間，去名的要求後來才來，校長並未換故事。"
+    },
+    {
+      "q": "Which version was ready for the fair at the end?",
+      "opts": [
+        "The part Ms. Lai agreed could be shared.",
+        "Every minute the class had heard before.",
+        "A new interview from a different neighbor.",
+        "A recording made after the school fair was over."
+      ],
+      "ans": 0,
+      "tag": "條件推論",
+      "why": "只獲許可使用開頭兩分鐘，故另做短版。完整版留班級，也沒有換人或在校慶後才錄。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "跑步比賽的兩張成績表",
+  "passage": "Four runners from each class ran the same distance one at a time. The sports club gave a prize to the class with the lowest total time. Its first list showed only the fastest runner in each class. Class 901's best time was fourteen seconds. Class 902's best was fifteen. “901 has won,” said one student.\n\nThe teacher showed the full list. The other times for 901 were 19, 20, and 21 seconds. The other times for 902 were 16, 17, and 18. The club put the names of both the fastest runner and the winning class on the board.",
+  "gloss": "total 總和",
+  "items": [
+    {
+      "q": "What information was missing from the first list?",
+      "opts": [
+        "The times of the other runners in each class.",
+        "The class of the quickest runner in the race.",
+        "The time of the quickest runner from 902.",
+        "The names of the classes that were in the race."
+      ],
+      "ans": 0,
+      "tag": "辨別資訊的有無",
+      "why": "顯示各班最快者及其秒數，沒有其他跑者的時間。兩班與 902 最快 15 秒原本就可辨。"
+    },
+    {
+      "q": "Which result follows the rule for the class prize?",
+      "opts": [
+        "902 wins with a total of 66 seconds.",
+        "901 wins with a total of 74 seconds.",
+        "901 wins because fourteen is the fastest time.",
+        "902 wins because its best time was more than fourteen seconds."
+      ],
+      "ans": 0,
+      "tag": "區分子集合與總數",
+      "why": "901 總和 74 秒，902 總和 66 秒，規則比總和短。單一最快是另一個成績；best time 大於 14 不是得獎理由。"
+    },
+    {
+      "q": "Why did the club show two kinds of results?",
+      "opts": [
+        "The quickest person and the winning class could be different.",
+        "Each class needed two more chances to run on the track.",
+        "The shortest time of the day could not be checked on paper.",
+        "The teacher wanted the two classes to have the same prize."
+      ],
+      "ans": 0,
+      "tag": "統一比較指標",
+      "why": "個人成績是 901 的 14 秒，班級冠軍是 902。兩者規則不同，不是加賽、不能驗證或同獎。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "同一幅牆畫的兩段回憶",
+  "passage": "A wall painting showed a river, a row of small houses, and a tall tree. During repairs, the tall tree had to be painted again. Mr. Lo said it should be green. He had passed it on his way to school for years. Mrs. Im remembered it as blue. She had taken a photo of it on her first day in town.\n\nA worker found an earlier photo with a date. It showed the tree in green. A note on the back said, “After the first repainting.” Mrs. Im's later photo showed blue. The team decided to put both pictures by the wall before choosing a color.",
+  "gloss": "mural 牆畫；restore 修復",
+  "items": [
+    {
+      "q": "What makes it possible that both people remembered the color correctly?",
+      "opts": [
+        "The artist's work had looked different at different times.",
+        "The tall tree grew next to two walls with similar paintings.",
+        "The new worker had already painted half the tree blue.",
+        "The two people had seen the painting on the same day."
+      ],
+      "ans": 0,
+      "tag": "比較觀點",
+      "why": "有日期的早期照呈綠色，較晚照片呈藍，可知不同點看到的顏色不同。沒有兩幅畫、工人先動手或同一天看的線索。"
+    },
+    {
+      "q": "Why did the team want to put both pictures by the wall?",
+      "opts": [
+        "Readers could see which version each memory fit.",
+        "Readers could decide which person owned the tall tree.",
+        "The team could check who took the first school photo.",
+        "The workers could show that the wall had never changed."
+      ],
+      "ans": 0,
+      "tag": "理解新增資料的目的",
+      "why": "兩張一起展示可說明兩種記憶的根據。樹是畫的，不涉及所有權，也無查拍攝者或證明未變的目的。"
+    },
+    {
+      "q": "What question can the photos still not answer?",
+      "opts": [
+        "What color the tree had before the first repainting.",
+        "Whether the later picture showed the tree in blue.",
+        "Whether the wall already showed a tall tree in the earlier picture.",
+        "Which photo was taken closer to the time of the repairs."
+      ],
+      "ans": 0,
+      "tag": "證據界線",
+      "why": "最早現有照片也在重新上色之後，無法得知原色。圖可看見樹和後期藍色，日期相對順序明示。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "打開的紙箱與三件物品",
+  "passage": "A class moved its art supplies on Friday. Lee checked the brushes, cups, and tape against a list and closed the box with a blue seal. On Monday the seal was open. There were still twelve brushes and six cups, but only two rolls of tape. The Friday list showed three.\n\n“Someone took all our things,” said Pak. Lee wrote three separate notes: “The seal was open,” “One roll of tape was missing,” and “We don't know who opened it.” He asked anyone who had used the box to speak with the teacher.",
+  "gloss": "inventory 物品清單；seal 封條",
+  "items": [
+    {
+      "q": "What did Lee learn by checking the box on Monday?",
+      "opts": [
+        "The number of tape rolls differed from the list.",
+        "The box had lost every item put in on Friday.",
+        "Somebody had replaced six of the twelve brushes.",
+        "The Friday list had already recorded only two rolls of tape."
+      ],
+      "ans": 0,
+      "tag": "直接細節與相近數字",
+      "why": "膠帶從清單的三捲變兩捲，刷子和杯子仍在。沒證據顯示更換刷子，週五清單是三捲。"
+    },
+    {
+      "q": "Why did Lee write three separate notes?",
+      "opts": [
+        "To distinguish what he knew from what was still unclear.",
+        "To show that three students had been seen near the box.",
+        "To suggest that the broken seal also proved who took the tape.",
+        "To list different kinds of tape that the students should buy."
+      ],
+      "ans": 0,
+      "tag": "分離觀察與解釋",
+      "why": "封條開、少一捲是查得到的，人是誰仍未知。沒有目擊三人，封條不能識別人，也沒開購物清單。"
+    },
+    {
+      "q": "Which message would fit the evidence if the teacher asked for a summary?",
+      "opts": [
+        "A part of the supply was missing when the box was checked.",
+        "The box was empty because someone had taken all the items.",
+        "The person who opened it was known to the whole class.",
+        "The art room had never had more than two rolls of tape."
+      ],
+      "ans": 0,
+      "tag": "找出符合證據的摘要",
+      "why": "只能確定檢查時少一捲。其他物品仍在，開啟者不明，週五曾記三捲。"
+    }
+  ]
+});

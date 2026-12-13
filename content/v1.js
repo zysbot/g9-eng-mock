@@ -723,7 +723,7 @@ module.exports.cloze.push({
 
 module.exports.cloze.push({
   "title": "四點的電話是給誰？",
-  "passage": "On the board the teacher writes, “Call Ms. Li at four o’clock. Ask her to come to our room when everyone is here.” There are three students in the room. Kim has the school phone. Her friend Bo’s phone is in his bag, but he __1__ only here to help with the number. The teacher says to use the school phone today.\n\nAt four, Kim picks up the phone. “What is the number?” she asks. Bo is holding a card __2__ his hand. He reads it. Kim listens. “That is Mr. Lee’s number,” she says. __3__.\n\nThe teacher shows Kim a different card. Now she has the right number. She calls. “Hello, Ms. Li. The students are here. __4__.”",
+  "passage": "On the board the teacher writes, “Call Ms. Li at four o’clock. Ask her to come to our room when everyone is here.” There are three students in the group. Kim has the school phone. Her friend Bo’s phone is in his bag, but he __1__ only here to help with the number. The teacher says to use the school phone today.\n\nAt four, Kim picks up the phone. “What is the number?” she asks. Bo is holding a card __2__ his hand. He reads it. Kim listens. “That is Mr. Lee’s number,” she says. __3__.\n\nThe teacher shows Kim a different card. Now she has the right number. She calls. “Hello, Ms. Li. All three of us are here. __4__.”",
   "items": [
     {
       "opts": [
@@ -767,7 +767,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "對話目的",
-      "why": "白板交代人到齊時打電話請 Ms. Li 過來，因此 Kim 請她來教室。對方是 Ms. Li，Kim 身邊有學生，沒有提到商店電話。"
+      "why": "白板交代人到齊時打電話請 Ms. Li 過來，Kim 確認小組三人到齊，因此請她來教室。對方是 Ms. Li，Kim 身邊有其他學生，沒有提到商店電話。"
     }
   ]
 });
@@ -860,7 +860,7 @@ module.exports.reading.push({
 
 module.exports.reading.push({
   "title": "午休前借不到球",
-  "passage": "SCHOOL GYM · BORROW A BALL\n\nBefore lunch: Open only for teachers.\n12:20–12:50: Open for students. Show your school card.\nPlease bring the ball back by 12:50.\n\nIt is 11:50. Ana has no school card with her. Her friend Lou has his own school card. They want to play at 12:30.",
+  "passage": "SCHOOL GYM · BORROW A BALL\n\nBefore 12:20: Borrowing is for teachers only.\n12:20–12:50: Students may borrow a ball. Show your school card.\nPlease bring the ball back by 12:50.\n\nIt is 11:50. Ana has no school card with her. Her friend Lou has his own school card. Both are students. They want to play at 12:30.",
   "gloss": "borrow 借入；bring back 歸還",
   "items": [
     {
@@ -869,11 +869,11 @@ module.exports.reading.push({
         "At 12:20.",
         "At 11:50.",
         "At 12:50.",
-        "Before lunch."
+        "At 12:05."
       ],
       "ans": 0,
       "tag": "比對時間與條件",
-      "why": "有證的學生最早 12:20 開始可借，11:50 和午餐前只給老師。12:50 是結束時刻。"
+      "why": "有證的學生最早 12:20 開始可借，11:50 和 12:05 都只給老師。12:50 是結束時刻。"
     },
     {
       "q": "Why can Ana not borrow a ball herself at 12:30?",

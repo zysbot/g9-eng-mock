@@ -389,6 +389,7 @@ input{accent-color:var(--accent)}
 .past-rowhead{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.1rem 0 .35rem}
 .past-tag{color:var(--ink-faint);font-size:.8rem}
 .linkish{background:none;border:0;padding:.2rem 0;color:var(--accent);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}
+.past-explanation{margin:.4rem 0 0;font-size:.92rem;line-height:1.65}
 .past-stat{margin:.3rem 0 0;color:var(--ink-soft);font-size:.86rem;line-height:1.6}
 .past-hard .past-tag::after{content:" · 全國偏難";color:var(--mark)}
 .past-filters{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.9rem}
