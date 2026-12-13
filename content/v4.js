@@ -343,3 +343,167 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.cloze.push({
+  "title": "會漏水的紙杯",
+  "passage": "The science club made cups from two kinds of paper. Mia’s first cup was __1__ than Ben’s, so she poured more water into it. A minute later, Mia’s cup began to leak. Ben’s cup was still dry on the outside.\n\n“Your paper must be weaker,” Ben said. Mia shook her head. “__2__. We changed two things.”\n\nThey made two new cups of the same size and put the same amount of water in each one. This time both stayed dry for a full minute.\n\nMia said, “Good. If we __3__ a fair test next time, we will keep the amount the same again. We can wait five minutes, too. __4__.”",
+  "gloss": "leak 漏水；amount 量",
+  "items": [
+    {
+      "opts": [
+        "larger",
+        "large",
+        "largest",
+        "the largest"
+      ],
+      "ans": 0,
+      "tag": "形容詞比較級",
+      "why": "兩個杯子對照，後面有 than，所以選 larger。杯子較大是第一輪裝比較多水的原因。"
+    },
+    {
+      "opts": [
+        "But my cup held more water",
+        "Both cups were made from the same paper",
+        "And your cup leaked before mine",
+        "So a minute is enough to know everything"
+      ],
+      "ans": 0,
+      "tag": "辨識混在一起的條件",
+      "why": "文首說 Mia 倒得較多。一開始同時換了紙和水量，所以光看一杯漏水無法把結果歸給紙。文字的 But 接的是這個質疑。"
+    },
+    {
+      "opts": [
+        "want",
+        "will want",
+        "wanted",
+        "wanting"
+      ],
+      "ans": 0,
+      "tag": "if 條件句",
+      "why": "這裡是下次的計畫。主句用 will keep，if 子句用現在式 want。"
+    },
+    {
+      "opts": [
+        "That will tell us if they stay dry longer",
+        "That will change the kind of water we use",
+        "That will make one of the cups bigger",
+        "That will show who made the cups first"
+      ],
+      "ans": 0,
+      "tag": "從新條件推敲目的",
+      "why": "把等待從一分鐘改成五分鐘，是要看兩杯是否能撐得更久。它不改變水的種類、杯子大小或誰先做好。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "同一天的兩份邀請",
+  "passage": "Jia has two invitations for Saturday.\n\nLibrary: Help younger students read at 10:00. It is a five-minute walk from Jia’s home. She must stay until 11:30.\nGym: Help with a race at 10:00. It is twenty minutes away. She can leave at 11:20.\n\nJia has to be home by 11:35. She wanted to help with the race because her friend is on the team. After reading both invitations again, she calls the library.",
+  "items": [
+    {
+      "q": "Which plan lets Jia reach home on time?",
+      "opts": [
+        "Helping at the library.",
+        "Helping at the gym.",
+        "Both plans.",
+        "Neither plan."
+      ],
+      "ans": 0,
+      "tag": "計算符合時限的安排",
+      "why": "圖書館 11:30 結束再走五分鐘，11:35 到家。體育館 11:20 可走，再走二十分鐘是 11:40，已過時限。"
+    },
+    {
+      "q": "Why did Jia first want to help at the gym?",
+      "opts": [
+        "Her friend is on the team.",
+        "It is closer to her home.",
+        "The library opens too late.",
+        "She can read there with younger students."
+      ],
+      "ans": 0,
+      "tag": "區分意願與條件",
+      "why": "文章說她朋友在隊上，所以一開始想去體育館。圖書館才是較近的地方。"
+    },
+    {
+      "q": "Why does she most likely call the library?",
+      "opts": [
+        "Only the library plan lets her be home by 11:35.",
+        "The race team meets at the library.",
+        "She needs a ride from the library to the gym.",
+        "She no longer has to go home before noon."
+      ],
+      "ans": 0,
+      "tag": "用資訊支持推論",
+      "why": "她得在 11:35 前回家，圖書館方案剛好符合。開頭雖然比較想去體育館，後來的回家時間限制讓她只能選另一個。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "兩張說明牌誰更好懂？",
+  "passage": "The school garden has two signs. Sign A has words only. Sign B has the same words and a picture. To see which sign works better, Ivy gives each sign to ten new students. She asks them to find the garden gate.\n\nWith sign A: 6 students find the gate.\nWith sign B: 9 students find the gate.\n\nIvy: B is easier to use.\nMo: Maybe. But the students with sign B started at the gate next to the garden. The students with sign A started far away.\nIvy: Then let’s test again tomorrow.",
+  "items": [
+    {
+      "q": "What does Mo point out about the test?",
+      "opts": [
+        "The two groups did not start in the same place.",
+        "More students used sign B.",
+        "Sign A had different words from sign B.",
+        "No students with sign A found the gate."
+      ],
+      "ans": 0,
+      "tag": "指出比較中的差異",
+      "why": "兩組都是十人、兩牌文字一樣。Mo 指出不同的是出發點的遠近，近的一組可能原本就較容易成功。"
+    },
+    {
+      "q": "Which conclusion is supported by the first test?",
+      "opts": [
+        "Three more students with B found the gate.",
+        "The picture alone caused the difference.",
+        "Every student with A got lost.",
+        "Going from farther away is easier."
+      ],
+      "ans": 0,
+      "tag": "區分結果與因果",
+      "why": "B 有九人、A 有六人，差三人。出發點不同，因此不能只把差異歸給圖片。"
+    },
+    {
+      "q": "What should Ivy keep the same in the next test?",
+      "opts": [
+        "The place where both groups start.",
+        "The number of pictures on both signs.",
+        "Which students see both signs at once.",
+        "How many people in each group find the gate."
+      ],
+      "ans": 0,
+      "tag": "應用比較原則",
+      "why": "要測圖片有沒有幫忙，兩組就要在同一地點出發。若把圖片數也設成一樣，就失去想比較的差別。"
+    }
+  ]
+});
+
+module.exports.phrase.push({
+  "q": "I’m listening to the weather report on the radio, but the TV is too loud. Please ___ the volume a little. Don’t turn the TV off.",
+  "opts": [
+    "turn down",
+    "turn up",
+    "turn on",
+    "put away"
+  ],
+  "ans": 0,
+  "tag": "turn down",
+  "why": "要求聲音小一點，而且明說不用關電視。turn down the volume 就是把音量調低。"
+});
+
+module.exports.grammar.push({
+  "q": "None of these boxes are as heavy as the green one. The green box is ___.",
+  "opts": [
+    "the heaviest",
+    "the lightest",
+    "lighter than the others",
+    "the same weight as every other box"
+  ],
+  "ans": 0,
+  "tag": "最高級",
+  "why": "其他箱子都沒有綠箱那麼重，所以綠箱是最重的。as heavy as 比的是重量。"
+});

@@ -357,3 +357,167 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.cloze.push({
+  "title": "一張地圖的第二版",
+  "passage": "To welcome exchange students, the school made a map that showed the names of every building. It looked clear to us __1__ we already knew the school. On the first day, two visitors followed the map to the gym but stopped at a locked door. They called the office for help.\n\n“I can mark the gym in a bigger font,” Tom said. “__2__,” said Jia. “They found the building. They need to know which door is open.”\n\nThe second map showed one open door and a path from the gate. Tom added a picture of the entrance. A third visitor reached the gym without calling.\n\nJia says the first map told people __3__. The new one also tells them how to get in. “Next month the entrance may change,” Tom says. “__4__.”",
+  "gloss": "entrance 入口；font 字體",
+  "items": [
+    {
+      "opts": [
+        "because",
+        "unless",
+        "even though",
+        "as soon as"
+      ],
+      "ans": 0,
+      "tag": "因果連接詞",
+      "why": "對熟悉校園的人，地圖看起來清楚，原因是他們已經知道環境。because 引原因；even though 會製造文中沒有的反差。"
+    },
+    {
+      "opts": [
+        "That will not solve their problem",
+        "Then they can find out which door was locked",
+        "The visitors could not read the gym name",
+        "We should draw fewer buildings next time"
+      ],
+      "ans": 0,
+      "tag": "依對話定位問題",
+      "why": "兩位訪客確實找到了體育館，所以放大校名無法解決問題。接著 Jia 指出關鍵是可用入口。"
+    },
+    {
+      "opts": [
+        "where the gym was",
+        "how to open the locked door",
+        "why the entrance would change",
+        "when a visitor should call home"
+      ],
+      "ans": 0,
+      "tag": "辨別資訊的有無",
+      "why": "第一版已標出建築名稱和位置，訪客才找得到體育館。開哪扇門及怎麼走是第二版新增的。"
+    },
+    {
+      "opts": [
+        "Then we’ll need to update the path and entrance picture",
+        "Then we should remove all the building names",
+        "Then the third visitor will never find any building",
+        "Then no visitor will need a map again"
+      ],
+      "ans": 0,
+      "tag": "把修訂理由用於未來",
+      "why": "如果入口更換，舊指示可能又把人帶錯門，路線和入口照片都應更新。第一版留下的建築資訊仍有用途。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "免費導覽之後少了哪些人？",
+  "passage": "A local museum tried a free guided tour on Sunday and asked people to sign up online. Forty people signed up. Twenty came. All twenty stayed until the end.\n\nLater, the museum offered another tour. It cost NT$50. People signed up at the front desk just before it started. Twenty-four people signed up, and twenty stayed until the end.\n\n“Free tours make more people stay,” said the guide. “Everyone stayed on Sunday.”\n\nThe new manager answered, “How did we count people who never came? The sign-up rules were different, too. Let’s keep better records next month.”",
+  "items": [
+    {
+      "q": "What does “everyone” mean in the guide’s remark about Sunday?",
+      "opts": [
+        "The twenty people who came on Sunday.",
+        "All forty people who signed up online.",
+        "The twenty people who finished the second tour.",
+        "Everyone who visited the museum that week."
+      ],
+      "ans": 0,
+      "tag": "限定指涉對象",
+      "why": "導覽員說大家都留到最後，前段明說週日實際出現的是 20 人。線上報名的 40 人之中，另有 20 人未到。"
+    },
+    {
+      "q": "What is true about the two tours?",
+      "opts": [
+        "Both had twenty people at the end.",
+        "Both had forty people sign up.",
+        "Twenty-four people finished the paid tour.",
+        "More people finished the free tour."
+      ],
+      "ans": 0,
+      "tag": "統一比較指標",
+      "why": "免費場 20 人到並都留到最後；付費場有 24 人報名、20 人留到最後。兩場的最終人數一樣。"
+    },
+    {
+      "q": "Why does the manager question the guide’s idea?",
+      "opts": [
+        "The different sign-up methods make the groups hard to compare.",
+        "The museum did not count anyone on Sunday.",
+        "People who pay always stay longer.",
+        "The guide did not attend either tour."
+      ],
+      "ans": 0,
+      "tag": "評估證據的限制",
+      "why": "第一場先線上報名，第二場在出發前才現場登記。用不同方式產生的報名人數比較，不能判斷是不是免費造成差異。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "新聞稿的兩種寫法",
+  "passage": "For the school paper, Nao wrote: “Our new garden saved water. In June the garden used 40 liters less than in May.”\n\nKen checked the records. “In May it hardly rained. In June it rained on six garden days,” he said. “The numbers tell us how much tap water we used. They do not tell us why we used less.”\n\nNao asked whether they should leave the numbers out. Ken said, “Keep them. Change the words around them.” The final story said: “The garden used less tap water in June. We will record the rain next month as well.”",
+  "items": [
+    {
+      "q": "What does Ken accept from Nao’s first story?",
+      "opts": [
+        "The difference in the recorded use of tap water.",
+        "The idea that the garden design caused the difference.",
+        "The claim that it rained more in May.",
+        "The idea that the records already explain the reason."
+      ],
+      "ans": 0,
+      "tag": "分離觀察與解釋",
+      "why": "Ken 要保留數字，表示他接受測得的用量差。反對的是把差距直接歸功於新花園。"
+    },
+    {
+      "q": "Why did the final story mention recording rain next month?",
+      "opts": [
+        "Rain may help explain changes in tap water use.",
+        "The school plans to stop caring for the garden.",
+        "They need to check whether May comes before June.",
+        "The students want to use more tap water on rainy days."
+      ],
+      "ans": 0,
+      "tag": "理解新增資料的目的",
+      "why": "六月比五月更多雨天，降雨可能是少用自來水的原因。之後同時記雨量與用水，才有更多線索。"
+    },
+    {
+      "q": "Which title fits the final story best?",
+      "opts": [
+        "Less Tap Water in June, With the Reason Still Open",
+        "Why Our New Garden Always Saves Water",
+        "The Month When No Rain Fell at School",
+        "Why We Stopped Keeping Water Records"
+      ],
+      "ans": 0,
+      "tag": "找出符合證據的摘要",
+      "why": "最終稿保留六月用水較少，並說下月要記錄降雨。只有第一個標題同時保留觀察與原因仍待釐清的狀態。"
+    }
+  ]
+});
+
+module.exports.phrase.push({
+  "q": "The children’s bus never arrived. We had to ___ another way to get them to the game.",
+  "opts": [
+    "come up with",
+    "get away from",
+    "look up to",
+    "run out of"
+  ],
+  "ans": 0,
+  "tag": "come up with",
+  "why": "原本的交通安排失敗，因此得想出另一個方法。come up with 後可接 a plan 或 another way。"
+});
+
+module.exports.grammar.push({
+  "q": "The younger group didn’t have enough paint. The older group didn’t have enough, ___.",
+  "opts": [
+    "either",
+    "too",
+    "neither",
+    "so"
+  ],
+  "ans": 0,
+  "tag": "否定附和",
+  "why": "兩組都沒有足夠顏料。否定句尾用 either 表示「也不」。too 通常用在肯定句。"
+});

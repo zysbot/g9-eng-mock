@@ -342,3 +342,168 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.cloze.push({
+  "title": "不是我的袋子",
+  "passage": "I help at my father’s fruit shop every Sunday. I usually __1__ the fruit on the table before we open. Last Sunday, two people left with the wrong bags. Both bags looked the same.\n\nOne woman came back at ten. “This bag has two pears and __2__ grapes,” she said. “But I bought three apples.” Dad looked at the other white bag. It was still by the door. __3__.\n\nThe woman took the apples. At noon, a man came back and asked for his fruit. “Two pears and some grapes?” Dad asked. The man smiled. “Yes. __4__.”",
+  "items": [
+    {
+      "opts": [
+        "put",
+        "puts",
+        "putting",
+        "am put"
+      ],
+      "ans": 0,
+      "tag": "現在簡單式",
+      "why": "every Sunday 和 usually 說的是例行工作，主詞 I 用原形 put。"
+    },
+    {
+      "opts": [
+        "some",
+        "much",
+        "a little",
+        "a"
+      ],
+      "ans": 0,
+      "tag": "可數複數量詞",
+      "why": "grapes 是可數複數，some grapes 表示一些葡萄。a little 和 much 接不可數的量。"
+    },
+    {
+      "opts": [
+        "There were three apples inside",
+        "The woman’s pears were in it",
+        "The bag was full of grapes",
+        "There was nothing in it"
+      ],
+      "ans": 0,
+      "tag": "跨句核對內容",
+      "why": "女士回來找買的三顆蘋果，下一句她拿走了蘋果。門邊另一個袋子裡有蘋果才能把前後接起來。"
+    },
+    {
+      "opts": [
+        "That is my bag",
+        "I bought three apples",
+        "I work at this shop on Sundays",
+        "The shop is not open now"
+      ],
+      "ans": 0,
+      "tag": "人物與物件",
+      "why": "爸爸問的是兩顆梨加葡萄。男子回答 Yes，表示這袋正是他的。三顆蘋果是上一位顧客的。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "便當晚到十分鐘",
+  "passage": "LUNCH BOX ORDER · Room 706\n\nOrders on the board at 11:00\nLin: rice and chicken\nBo: noodles\nYi: rice and fish\n\n11:15 · Bo: Sorry. Rice and fish for me, please. No noodles.\n11:20 · Shop: Fish is all gone. We have chicken or eggs with rice.\n11:22 · Yi: Eggs, please.\n11:23 · Bo: Chicken for me, then.\n11:30 · Shop: We are ten minutes late. Free tea for everyone who ordered a box.",
+  "gloss": "order 點餐；free 免費的",
+  "items": [
+    {
+      "q": "Who got the same lunch as Lin?",
+      "opts": [
+        "Bo.",
+        "Yi.",
+        "No one.",
+        "Both Bo and Yi."
+      ],
+      "ans": 0,
+      "tag": "合併變動訊息",
+      "why": "Lin 原先點雞肉飯且沒有更改。Bo 最後選雞肉，Yi 選蛋，只有 Bo 和 Lin 一樣。"
+    },
+    {
+      "q": "Why didn’t Bo get rice and fish?",
+      "opts": [
+        "The shop had no fish left.",
+        "He kept his first order.",
+        "He did not want rice.",
+        "The shop did not see his messages."
+      ],
+      "ans": 0,
+      "tag": "讀取更新原因",
+      "why": "Bo 11:15 確實要魚飯，但店家 11:20 說魚賣完了。他才改選雞肉。"
+    },
+    {
+      "q": "Who gets free tea?",
+      "opts": [
+        "All three students.",
+        "Only the students with chicken.",
+        "Only the students with fish.",
+        "Only Bo, because he changed his order."
+      ],
+      "ans": 0,
+      "tag": "套用補償規則",
+      "why": "11:30 的條件是有訂餐盒就送茶。三人都有訂，和有沒有改單、點什麼都無關。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "跑鞋的兩個價錢",
+  "passage": "BLUE SHOES · School Sale\n\nPair A: NT$500, size 22 only\nPair B: NT$650, sizes 22 and 24\nPair C: NT$800, size 24 only\nFriday: NT$100 off Pair B only, with a school card.\n\nNora wears size 24. She went to the sale on Friday. She had NT$600 and her school card. Her sister wears size 22 but went on Thursday with NT$550.",
+  "gloss": "NT$100 off 打折少 100 元",
+  "items": [
+    {
+      "q": "Which shoes can Nora buy?",
+      "opts": [
+        "Pair B.",
+        "Pair A.",
+        "Pair C.",
+        "Both Pair B and Pair C."
+      ],
+      "ans": 0,
+      "tag": "同時核對價格和尺寸",
+      "why": "Nora 需要 24 號。B 原價 650 元，週五出示學生證後是 550 元，符合預算。A 尺寸不合，C 太貴。"
+    },
+    {
+      "q": "How much is Pair B for Nora’s sister on Thursday?",
+      "opts": [
+        "NT$650.",
+        "NT$550.",
+        "NT$500.",
+        "NT$800."
+      ],
+      "ans": 0,
+      "tag": "分辨折扣日期",
+      "why": "折扣只在週五，姐姐週四去，B 是 650 元。550 元是週五出示證件後的價格。"
+    },
+    {
+      "q": "What can Nora’s sister buy with NT$550?",
+      "opts": [
+        "Pair A.",
+        "Pair B.",
+        "Pair C.",
+        "Any pair at the sale."
+      ],
+      "ans": 0,
+      "tag": "套用兩個條件",
+      "why": "A 是 22 號、500 元，兩條件都符合。B 週四仍是 650 元；C 尺寸與預算都不合。"
+    }
+  ]
+});
+
+module.exports.phrase.push({
+  "q": "Jay ___ two stops too early. He had to wait for another bus.",
+  "opts": [
+    "got off",
+    "got up",
+    "stayed up",
+    "took off"
+  ],
+  "ans": 0,
+  "tag": "get off",
+  "why": "他提早兩站下車，所以得等下一班公車。get off 是下車，get up 是起床。"
+});
+
+module.exports.grammar.push({
+  "q": "I know the library is open now. I ___ there an hour ago.",
+  "opts": [
+    "was",
+    "am",
+    "were",
+    "are"
+  ],
+  "ans": 0,
+  "tag": "be 動詞過去式",
+  "why": "第一句談現在，第二句 an hour ago 改談一小時前。主詞 I 要用 was。"
+});

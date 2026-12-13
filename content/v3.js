@@ -357,3 +357,168 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.cloze.push({
+  "title": "收音機裡的校名",
+  "passage": "Our school wanted __1__ a short message for new students. Ava read it in a quiet room. While she __2__ the message, a cleaner came in to close the window. Ava did not stop.\n\nWhen we played the message, its first part was clear. But just when Ava said the school name, we heard the window close. __3__.\n\n“We don’t need to read it all again,” said Ava. “I can read the last line one more time.” We put the new last line after the good part. __4__.",
+  "items": [
+    {
+      "opts": [
+        "to make",
+        "making",
+        "made",
+        "makes"
+      ],
+      "ans": 0,
+      "tag": "不定詞",
+      "why": "want 後用 to 加原形動詞。這裡是學校想做一則給新生的訊息。"
+    },
+    {
+      "opts": [
+        "was reading",
+        "reads",
+        "will read",
+        "is reading"
+      ],
+      "ans": 0,
+      "tag": "過去進行式",
+      "why": "清潔人員走進來時她正在念稿。while 引導背景動作，使用 was reading。"
+    },
+    {
+      "opts": [
+        "No one could hear the name clearly",
+        "The room became too warm to sit in",
+        "Ava read the first line twice",
+        "The cleaner asked Ava to open the window"
+      ],
+      "ans": 0,
+      "tag": "由前後句確認問題",
+      "why": "關窗聲正好蓋住校名，因此聽不清楚。後面只補錄最後一句，沒有重錄第一句或處理溫度。"
+    },
+    {
+      "opts": [
+        "Now the whole message was clear",
+        "Now we heard only the window again",
+        "Now the first part was gone",
+        "Now Ava had to make a new message about a different school"
+      ],
+      "ans": 0,
+      "tag": "結果與段落連貫",
+      "why": "開頭清楚的部分保留，後段換成重錄的清楚一句。合起來整段可聽懂。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "展板先送去哪一間？",
+  "passage": "ART FAIR · SATURDAY\n\n9:00–9:15: Get your name card in Room 2.\n9:15–9:40: Put up your work in Room 4. Show your name card at the door.\n9:45: Visitors can come in.\n\n8:50 · Kai: My big picture is in the car. I will bring it straight to Room 4.\n8:52 · Lee: You need the card first. I can wait with your picture outside Room 4 while you get it.\n9:10 · Kai: I have the card. I’ll be at Room 4 in five minutes.",
+  "gloss": "name card 名牌；put up 掛起、張貼",
+  "items": [
+    {
+      "q": "Where did Kai need to go before showing his work?",
+      "opts": [
+        "Room 2.",
+        "Room 4.",
+        "The front gate.",
+        "The car park."
+      ],
+      "ans": 0,
+      "tag": "規則的先後順序",
+      "why": "Room 4 門口要看名牌，名牌在 Room 2 領。所以就算畫已拿好，還是要先去二號教室。"
+    },
+    {
+      "q": "When will Kai reach Room 4, according to his last message?",
+      "opts": [
+        "At 9:15.",
+        "At 9:05.",
+        "At 9:40.",
+        "At 9:45."
+      ],
+      "ans": 0,
+      "tag": "從訊息計算抵達時間",
+      "why": "9:10 再過五分鐘即 9:15。9:40 是佈展截止，9:45 是觀眾入場。"
+    },
+    {
+      "q": "What does Lee offer to do?",
+      "opts": [
+        "Wait with Kai’s picture while Kai gets the card.",
+        "Get both name cards in Room 2.",
+        "Show visitors the picture at 9:00.",
+        "Drive the picture back to Kai’s home."
+      ],
+      "ans": 0,
+      "tag": "理解代辦任務",
+      "why": "Lee 提議帶著畫在 Room 4 外等。領名牌是 Kai 要做的，訊息沒說 Lee 會代領。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "兩個採訪時間",
+  "passage": "The school newspaper wants to talk to a baker and a bus driver. Tina can leave school at 3:30. Ben can leave at 4:00. They want to go together.\n\nBaker: I can meet you at 4:20. It takes 10 minutes to walk here from school.\nBus driver: I can meet you at 5:00. The bus station is 15 minutes on foot from the bake shop.\n\nLater the baker sends a new message: “I can still start at 4:20, but I need to stop at 4:35. I have to put bread in the oven then.”\n\nTina: Let’s talk to the baker for fifteen minutes. Then we can walk to the station.",
+  "gloss": "baker 麵包師；oven 烤箱",
+  "items": [
+    {
+      "q": "When is the earliest time both students can leave school together?",
+      "opts": [
+        "4:00.",
+        "3:30.",
+        "4:20.",
+        "4:35."
+      ],
+      "ans": 0,
+      "tag": "同步限制",
+      "why": "兩人要一起出發，須等到能較晚離開的 Ben 在 4:00 離校。3:30 只有 Tina 可以。"
+    },
+    {
+      "q": "Why will their first interview be only fifteen minutes?",
+      "opts": [
+        "The baker needs to work again at 4:35.",
+        "It takes fifteen minutes to walk to the bake shop.",
+        "The bus driver can meet them at 4:35.",
+        "Tina has to return to school after fifteen minutes."
+      ],
+      "ans": 0,
+      "tag": "套用後續通知",
+      "why": "新的訊息指出仍從 4:20 開始，但 4:35 要去烤麵包，所以只剩十五分鐘。"
+    },
+    {
+      "q": "If they leave the shop at 4:35, how early can they reach the station?",
+      "opts": [
+        "Ten minutes before the meeting.",
+        "Five minutes before the meeting.",
+        "At the meeting time.",
+        "Five minutes after the meeting."
+      ],
+      "ans": 0,
+      "tag": "連結兩段行程",
+      "why": "從店走十五分鐘到站，抵達 4:50。離約好的 5:00 還有十分鐘。"
+    }
+  ]
+});
+
+module.exports.phrase.push({
+  "q": "I paid NT$80 ___ the notebook, and the shop gave me a free pen.",
+  "opts": [
+    "for",
+    "at",
+    "to",
+    "by"
+  ],
+  "ans": 0,
+  "tag": "pay for",
+  "why": "notebook 是付錢買到的東西，放在 for 後面。NT$80 是付出的金額。"
+});
+
+module.exports.grammar.push({
+  "q": "The trees were moving in the wind when the light went out. At that moment, we ___ dinner by the window.",
+  "opts": [
+    "were eating",
+    "eat",
+    "will eat",
+    "are eating"
+  ],
+  "ans": 0,
+  "tag": "過去進行式",
+  "why": "at that moment 回到停電發生的過去時間，晚餐正在進行。主詞 we 用 were eating。"
+});

@@ -57,6 +57,7 @@
     mode: 'mock',
     size: 'mid',
     strict: true,
+    round: 0,
     paper: null,     // 本次出的題目物件
     answers: {},      // qid -> 選擇的索引（打亂後的索引）
     revealed: {},     // qid -> bool
@@ -65,12 +66,20 @@
     retryWrong: false
   };
 
-  const SIZE_OPTIONS = {
-    mock:    [{ v: 'short', l: '短卷 · 14 題' }, { v: 'mid', l: '中卷 · 18 題' }, { v: 'full', l: '長卷 · 30 題' }],
-    phrase:  [{ v: 'short', l: '10 題' }, { v: 'mid', l: '20 題' }, { v: 'full', l: '全部' }],
-    grammar: [{ v: 'short', l: '8 題' }, { v: 'mid', l: '16 題' }, { v: 'full', l: '全部' }],
-    cloze:   [{ v: 'short', l: '1 篇' }, { v: 'mid', l: '2 篇' }, { v: 'full', l: '全部' }],
-    reading: [{ v: 'short', l: '1 篇' }, { v: 'mid', l: '2 篇' }, { v: 'full', l: '全部' }]
+  const ROUND_SIZES = {
+    mock:    [[3, 1, 1, 1], [5, 3, 1, 2], [7, 4, 2, 2]],
+    phrase:  [6, 10, 14],
+    grammar: [6, 10, 14],
+    cloze:   [1, 2, 3],
+    reading: [1, 2, 3]
+  };
+  const ROUND_LABELS = ['短回合', '標準回合', '長回合'];
+  const ROUND_KEYS = ['short', 'mid', 'full'];
+  const SECTIONS = {
+    phrase: { title: '片語與介系詞', grouped: false },
+    grammar: { title: '文法句型', grouped: false },
+    cloze: { title: '克漏字', grouped: true },
+    reading: { title: '閱讀測驗', grouped: true }
   };
 
   const RANGE_LABELS = [
@@ -102,78 +111,48 @@
     }
     return a;
   }
-  function take(arr, n) { return shuffle(arr).slice(0, Math.min(n, arr.length)); }
-
-  // 優先出「沒考過」或「最久以前考過」的題目／篇章，抽完一輪池子才會重新循環。
-  // idFn 決定抽取的最小單位：單題（phrase/grammar）用題目 id，克漏字／閱讀用整篇 id。
-  function takeFresh(arr, n, idFn) {
-    const shuffled = shuffle(arr); // 先洗牌，讓同樣「新鮮度」的題目之間順序隨機
-    shuffled.sort((a, b) => (store.seen[idFn(a)] || 0) - (store.seen[idFn(b)] || 0));
-    const picked = shuffled.slice(0, Math.min(n, shuffled.length));
-    const now = Date.now();
-    picked.forEach(x => { store.seen[idFn(x)] = now; });
-    saveStore(store);
-    return picked;
+  // 單題按題號、題組按篇抽取。未做過的先出，再以最早做過的補足。
+  function takeFresh(entries, limit) {
+    const shuffled = shuffle(entries);
+    shuffled.sort((a, b) => (store.seen[a.i] || 0) - (store.seen[b.i] || 0));
+    return shuffled.slice(0, limit);
   }
-  const idOfItem = it => it.i;
-  const idOfGroup = g => g.i;
 
-  // ================= 出卷 =================
-  // 依目前範圍／題型／份量，算出各區塊「要抽幾題或幾篇」，純算數、不觸碰題庫，也不會更動
-  // 出題紀錄。buildPaper() 與 buildPaperPreviewCount() 共用這份邏輯，確保預覽數字跟實際出的一致。
-  function paperPlan() {
-    const max = state.vol;
-    if (state.mode === 'mock') {
-      const sizeMap = { short: 0.4, mid: 0.65, full: 1 };
-      const ratio = sizeMap[state.size];
-      return {
-        kind: 'mock',
-        phraseN: Math.ceil(10 * ratio),
-        grammarN: Math.ceil(6 * ratio),
-        clozeN: Math.max(1, Math.round(2 * ratio)),
-        readingN: Math.max(1, Math.round(2 * ratio))
-      };
-    }
-    if (state.mode === 'phrase' || state.mode === 'grammar') {
-      const countMap = { short: state.mode === 'phrase' ? 10 : 8, mid: state.mode === 'phrase' ? 20 : 16, full: 9999 };
-      return { kind: state.mode, n: countMap[state.size] };
-    }
-    if (state.mode === 'cloze' || state.mode === 'reading') {
-      const countMap = { short: 1, mid: 2, full: 9999 };
-      return { kind: state.mode, n: countMap[state.size] };
-    }
+  function paperPlan(size = state.size) {
+    const index = ROUND_KEYS.indexOf(size);
+    const sizes = ROUND_SIZES[state.mode][index];
+    const kinds = state.mode === 'mock' ? Object.keys(SECTIONS) : [state.mode];
+    return kinds.map((kind, i) => ({
+      kind,
+      ...SECTIONS[kind],
+      limit: state.mode === 'mock' ? sizes[i] : sizes,
+      entries: pool(state.vol, kind)
+    }));
   }
 
   function buildPaper() {
-    const max = state.vol;
     if (state.retryWrong) return buildWrongPaper();
+    const sections = paperPlan().map(({ kind, title, grouped, entries, limit }) => {
+      const picked = takeFresh(entries, limit);
+      return { key: kind, title, [grouped ? 'groups' : 'items']: picked };
+    });
+    return { sections };
+  }
 
-    const plan = paperPlan();
+  function countRoundItems(entry) {
+    return entry.b?.length ?? 1;
+  }
 
-    if (plan.kind === 'mock') {
-      const phrase = takeFresh(pool(max, 'phrase'), plan.phraseN, idOfItem);
-      const grammar = takeFresh(pool(max, 'grammar'), plan.grammarN, idOfItem);
-      const cloze = takeFresh(pool(max, 'cloze'), plan.clozeN, idOfGroup);
-      const reading = takeFresh(pool(max, 'reading'), plan.readingN, idOfGroup);
-      return { sections: [
-        { key: 'phrase', title: '一、片語與介系詞', items: phrase },
-        { key: 'grammar', title: '二、文法句型', items: grammar },
-        { key: 'cloze', title: '三、克漏字', groups: cloze },
-        { key: 'reading', title: '四、閱讀測驗', groups: reading }
-      ] };
-    }
+  function roundCoverage(paper) {
+    const picked = paper.sections.flatMap(section => section.items ?? section.groups ?? []);
+    const fresh = picked.filter(entry => !store.seen[entry.i]);
+    return { picked, fresh: fresh.reduce((n, entry) => n + countRoundItems(entry), 0) };
+  }
 
-    if (plan.kind === 'phrase' || plan.kind === 'grammar') {
-      const items = takeFresh(pool(max, plan.kind), plan.n, idOfItem);
-      const title = plan.kind === 'phrase' ? '片語與介系詞練習' : '文法句型練習';
-      return { sections: [{ key: plan.kind, title, items }] };
-    }
-
-    if (plan.kind === 'cloze' || plan.kind === 'reading') {
-      const groups = takeFresh(pool(max, plan.kind), plan.n, idOfGroup);
-      const title = plan.kind === 'cloze' ? '克漏字測驗' : '閱讀測驗';
-      return { sections: [{ key: plan.kind, title, groups }] };
-    }
+  function rememberRound() {
+    const { picked } = roundCoverage(state.paper);
+    const now = Date.now();
+    picked.forEach(entry => { store.seen[entry.i] = now; });
   }
 
   function buildWrongPaper() {
@@ -215,49 +194,58 @@
         state.mode = btn.dataset.mode;
         state.retryWrong = false;
         renderModeRow();
-        renderSizeRow();
         updateStartNote();
       };
     });
   }
 
+  function roundSizeText(size) {
+    const plan = paperPlan(size);
+    if (plan.length === 1 && plan[0].grouped) {
+      return Math.min(plan[0].limit, plan[0].entries.length) + ' 篇';
+    }
+    let min = 0;
+    let max = 0;
+    for (const { entries, limit } of plan) {
+      const counts = entries.map(countRoundItems).sort((a, b) => a - b);
+      const count = Math.min(limit, counts.length);
+      min += counts.slice(0, count).reduce((a, b) => a + b, 0);
+      max += counts.slice(counts.length - count).reduce((a, b) => a + b, 0);
+    }
+    return (min === max ? min : min + '–' + max) + ' 題';
+  }
+
   function renderSizeRow() {
     const el = $('#sizeRow');
-    const opts = SIZE_OPTIONS[state.mode] || [];
-    if (!opts.some(o => o.v === state.size)) state.size = opts[1] ? opts[1].v : 'mid';
-    el.innerHTML = opts.map(o => `<button class="chip" data-size="${o.v}" aria-pressed="${state.size === o.v}"><strong>${o.l}</strong></button>`).join('');
+    el.innerHTML = ROUND_KEYS.map((key, index) =>
+      `<button type="button" class="chip" data-size="${key}" aria-pressed="${state.size === key}"><strong>${ROUND_LABELS[index]} · ${roundSizeText(key)}</strong></button>`
+    ).join('');
     $$('.chip', el).forEach(btn => btn.addEventListener('click', () => {
       state.size = btn.dataset.size;
-      renderSizeRow();
-      updateStartNote();
+      $$('.chip', el).forEach(option => option.setAttribute('aria-pressed', String(option === btn)));
+      updateStartNote(false);
     }));
   }
 
-  function updateStartNote() {
-    const p = buildPaperPreviewCount();
-    $('#startNote').textContent = `本次約 ${p} 題。選好範圍與題型後按「開始作答」。`;
+  function nextRoundText() {
+    const plan = paperPlan();
+    const fresh = plan.filter(({ entries }) => entries.some(entry => !store.seen[entry.i]));
+    if (!fresh.length) return '這個範圍與題型已練過一輪。下一回合會重練較久沒做的題。';
+    const needsReview = plan.some(({ entries, limit }) =>
+      entries.filter(entry => !store.seen[entry.i]).length < Math.min(limit, entries.length)
+    );
+    const levels = fresh.map(({ title, grouped, entries }) => {
+      const remaining = entries.filter(entry => !store.seen[entry.i]).length;
+      return title + ' ' + remaining + (grouped ? ' 篇' : ' 題');
+    });
+    const suffix = needsReview ? '。下一回合會以較久沒做的題補足份量。' : '。';
+    return '尚未做過：' + levels.join('、') + suffix;
   }
-  // 跟 buildPaper() 用同一份 paperPlan()，但只算數量、不抽題，所以使用者在設定頁切換選項
-  // 看預覽題數時，不會誤觸「不重複出題」的紀錄。
-  function buildPaperPreviewCount() {
-    try {
-      const max = state.vol;
-      const plan = paperPlan();
-      const capLen = (kind, n) => Math.min(n, pool(max, kind).length);
-      if (plan.kind === 'mock') {
-        return capLen('phrase', plan.phraseN) + capLen('grammar', plan.grammarN)
-          + poolItemCount('cloze', max, plan.clozeN) + poolItemCount('reading', max, plan.readingN);
-      }
-      if (plan.kind === 'phrase' || plan.kind === 'grammar') return capLen(plan.kind, plan.n);
-      if (plan.kind === 'cloze' || plan.kind === 'reading') return poolItemCount(plan.kind, max, plan.n);
-      return 0;
-    } catch (e) { return '?'; }
-  }
-  // cloze/reading 是整篇抽，每篇底下有好幾小題，預覽題數要把小題數加總
-  function poolItemCount(kind, max, n) {
-    const groups = pool(max, kind);
-    const take = groups.slice(0, Math.min(n, groups.length));
-    return take.reduce((a, g) => a + g.b.length, 0);
+
+  function updateStartNote(refreshSizes = true) {
+    if (refreshSizes) renderSizeRow();
+    $('#startNote').textContent = '本回合 ' + roundSizeText(state.size) + '。交卷後可用同樣設定繼續。';
+    $('#poolNote').textContent = nextRoundText().replaceAll('下一回合', '本回合');
   }
 
   function renderWrongBook() {
@@ -615,6 +603,13 @@
   function showResult() {
     stopTimer();
     const g = gradePaper();
+    const { fresh } = roundCoverage(state.paper);
+    if (!state.retryWrong) rememberRound();
+    $('#roundResultNote').hidden = state.retryWrong;
+    $('#roundResultNote').textContent = state.retryWrong ? '' : nextRoundText();
+    $('#againBtn').hidden = state.retryWrong;
+    $('#reviewAgainBtn').hidden = state.retryWrong;
+    $('#roundMix').textContent = state.retryWrong ? '' : `第 ${state.round} 回合 · 新題 ${fresh} 題 · 複習 ${g.total - fresh} 題`;
     const score = g.total ? Math.round((g.correct / g.total) * 100) : 0;
     $('#wrongReview').hidden = g.total === g.correct;
     $('#scoreNum').textContent = score;
@@ -663,13 +658,15 @@
       toast('這個範圍目前沒有符合的題目，換個題型試試');
       return;
     }
+    if (!state.retryWrong) state.round++;
     const reveal = $('input[name="strict"]:checked').value;
     state.strict = reveal === '1';
     state.auto = reveal === 'auto';
     $('#filters').hidden = true;
     $('#paper').classList.remove('compact');
     $('#nextGap').hidden = false;
-    $('#examTitle').textContent = state.retryWrong ? '錯題重練' : `${(state.single ? '第' + state.single + '冊' : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}`;
+    $('#reviewAgainBtn').hidden = true;
+    $('#examTitle').textContent = state.retryWrong ? '錯題重練' : `${(state.single ? '第' + state.single + '冊' : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}・第 ${state.round} 回合`;
     $('#examSub').textContent = state.strict ? '全部作答完後交卷才能看解答' : state.auto ? '選完立即解析，無法改答' : '選好後按「看解答」，揭曉前可改答';
     state.reviewing = false;
     $('#submitBtn').hidden = false;
@@ -713,8 +710,8 @@
   }
 
   function bindStaticEvents() {
-    $('#startBtn').addEventListener('click', () => { state.retryWrong = false; startExam(); });
-    $('#homeBtn').addEventListener('click', () => { if (!$('#examView').hidden && !state.reviewing && !confirm('離開會放棄本次作答，確定回首頁？')) return; stopTimer(); switchView('setupView'); renderWrongBook(); renderHistory(); renderFlagged(); });
+    $('#startBtn').addEventListener('click', () => { state.round = 0; state.retryWrong = false; startExam(); });
+    $('#homeBtn').addEventListener('click', () => { if (!$('#examView').hidden && !state.reviewing && !confirm('離開會放棄本次作答，確定回首頁？')) return; stopTimer(); switchView('setupView'); updateStartNote(); renderWrongBook(); renderHistory(); renderFlagged(); });
     $('#submitBtn').addEventListener('click', () => {
       const ids = allQids();
       const unanswered = ids.filter(id => state.answers[id] == null).length;
@@ -746,6 +743,7 @@
       $('#examSub').textContent = '逐題檢討（已交卷，解答全部開放）';
       $('#submitBtn').hidden = true;
       $('#quitBtn').textContent = '返回成績';
+      $('#reviewAgainBtn').hidden = state.retryWrong;
       $('#timer').hidden = true;
       applyFilters();
     }
@@ -760,8 +758,9 @@
       updateStartNote();
     };
     $('#total').textContent = BANK.total;
-    $('#againBtn').addEventListener('click', () => { state.retryWrong = false; startExam(); });
-    $('#backHomeBtn').addEventListener('click', () => { switchView('setupView'); renderWrongBook(); renderHistory(); renderFlagged(); });
+    $('#againBtn').addEventListener('click', startExam);
+    $('#reviewAgainBtn').addEventListener('click', startExam);
+    $('#backHomeBtn').addEventListener('click', () => { switchView('setupView'); updateStartNote(); renderWrongBook(); renderHistory(); renderFlagged(); });
     $('#retryWrongBtn').addEventListener('click', () => { state.retryWrong = true; startExam(); });
     $('#copyFlaggedBtn').addEventListener('click', async () => {
       const text = flaggedAsText();
@@ -804,7 +803,6 @@
     }
     renderRangeGrid();
     renderModeRow();
-    renderSizeRow();
     updateStartNote();
     renderWrongBook();
     renderHistory();

@@ -382,3 +382,168 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.cloze.push({
+  "title": "留言寫的是哪張照片？",
+  "passage": "At our school’s photo show, visitors could leave notes about the pictures. At first we only asked them to write their names and a comment. Many people wrote kind words, but the artists did not know __1__. One note said, “The shadow on the wall is my favorite part.” We had three pictures with shadows.\n\nThe next morning, each picture __2__ a number by the art teacher. The notes now had a short line at the top: “Picture number: ____.” We left the rest of the note blank so people could write as much as they wanted.\n\nLater, we gave a note to a photographer. It simply said, “I like the light.” Unlike on the first day, __3__. The note had the number 12 at the top. The photographer knew it was about the lamp in her picture. __4__.",
+  "items": [
+    {
+      "opts": [
+        "which picture each note was about",
+        "when the show was open",
+        "how many names were on the wall",
+        "why the art teacher gave every picture a number"
+      ],
+      "ans": 0,
+      "tag": "間接問句與情境",
+      "why": "第一天只寫留言者姓名，所以畫家不知道各張紙條在說哪幅圖。下句三張都有影子，特別說明這個辨識問題。"
+    },
+    {
+      "opts": [
+        "was given",
+        "gave",
+        "has given",
+        "gives"
+      ],
+      "ans": 0,
+      "tag": "過去式被動",
+      "why": "號碼是老師替每張照片編的。each picture 是接受號碼的一方，且事情發生在隔天早上，用 was given。"
+    },
+    {
+      "opts": [
+        "the artist could connect the note to one picture",
+        "the artists had to guess who wrote the words",
+        "the note talked about all three shadows",
+        "the teacher took the numbers down before lunch"
+      ],
+      "ans": 0,
+      "tag": "跨段比較",
+      "why": "下句說紙條上有 12 號，攝影師知道留言是在說自己的作品。第一天只寫名字，沒有這項線索。"
+    },
+    {
+      "opts": [
+        "One small piece of information made a short note more useful",
+        "Visitors stopped writing short notes after that",
+        "The art teacher had to change the pictures for the next show",
+        "The number made the lamp brighter in the picture"
+      ],
+      "ans": 0,
+      "tag": "結尾主旨",
+      "why": "留言本身仍很短，但有照片號碼就可以對回是哪張。重要的是補了一項能辨認作品的資訊。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "哪一場線上讀書會可以加入？",
+  "passage": "THE BOOK CLUB · Choose one session.\n\nA · Monday, 6:00–6:30 · You may listen without speaking. Finish Chapter 1 first.\nB · Tuesday, 7:00–7:40 · Bring one question and expect to speak. Finish Chapters 1 and 2.\nC · Wednesday, 6:30–7:00 · You may listen without speaking. Finish Chapters 1 and 2.\n\nA student can change sessions only before the session they chose starts.\n\nJen: I’ve finished Chapter 1. I can read Chapter 2 on Tuesday night. I can join on Monday or Wednesday, but I cannot speak during the meeting.",
+  "gloss": "session 場次；chapter 章節",
+  "items": [
+    {
+      "q": "Which sessions fit Jen’s schedule and reading progress?",
+      "opts": [
+        "A and C.",
+        "Only B.",
+        "Only C.",
+        "All three."
+      ],
+      "ans": 0,
+      "tag": "合併閱讀進度、日期與口頭參與",
+      "why": "週一已讀完第 1 章，可旁聽 A。週二晚讀完第 2 章後，週三也可旁聽 C。B 要週二出席並發言，兩項都不合。"
+    },
+    {
+      "q": "Jen chooses A and joins it. What can she do afterward?",
+      "opts": [
+        "She can keep A as her only session.",
+        "She can switch to C on Tuesday night.",
+        "She must join B if she reads Chapter 2.",
+        "She can join any two sessions in the same week."
+      ],
+      "ans": 0,
+      "tag": "使用時限規則",
+      "why": "一人只能選一場，且最多在原先選的場次開始前更換。已經加入 A 就留在 A。"
+    },
+    {
+      "q": "What is the difference between B and C?",
+      "opts": [
+        "Only B asks students to speak.",
+        "Only C requires Chapter 2.",
+        "Only B is in the evening.",
+        "Only C asks students to finish Chapter 1."
+      ],
+      "ans": 0,
+      "tag": "比較相同與不同欄位",
+      "why": "B、C 都需要讀完前兩章，也是晚上。差別在 B 要準備問題並講話，C 可以只聽。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "錯貼的海報 QR 碼",
+  "passage": "MONDAY POSTER\n“See the new play on May 20. Scan the square code for seats.”\n\nTUESDAY MESSAGE FROM THE SCHOOL\n“The code on Monday’s posters opens the page for an older play. There are two shows on May 20. The first one, at 1:00, is full. The second one starts at 3:00. There are still seats for that show.”\n\nWEDNESDAY UPDATE\n“New codes are on all posters by the office. The posters in the gym still have Monday’s code. If you booked for the older play by mistake, write to us with the email you used.”",
+  "gloss": "scan 掃描；book 預訂",
+  "items": [
+    {
+      "q": "What happens if a student scans a poster in the gym on Wednesday?",
+      "opts": [
+        "It opens the page for an older play.",
+        "It books a seat at 3:00.",
+        "It shows only the 1:00 show.",
+        "It sends an email to the office."
+      ],
+      "ans": 0,
+      "tag": "追蹤更新影響範圍",
+      "why": "週三說辦公室旁已換碼，但體育館還留著週一的碼。週二說明該碼會通往較舊的劇場頁面。"
+    },
+    {
+      "q": "What should someone do if they booked the older play by mistake?",
+      "opts": [
+        "Write to the school with the email used to book.",
+        "Try to book the 1:00 show again.",
+        "Take down the posters in the gym.",
+        "Send a photo of their seats."
+      ],
+      "ans": 0,
+      "tag": "把公告規則用在個案",
+      "why": "最後一段明說寫信給校方，並附上訂位時用的電郵。沒有要求照片或重新訂滿場的場次。"
+    },
+    {
+      "q": "Which statement is supported by the messages?",
+      "opts": [
+        "On Tuesday, a new-play seat was still available at 3:00.",
+        "Both new-play shows were full on Tuesday.",
+        "On Wednesday, every poster had already been fixed.",
+        "The older play also takes place on May 20."
+      ],
+      "ans": 0,
+      "tag": "區分日期、場次與更正狀態",
+      "why": "週二明說 3:00 還有位置。週三體育館的舊碼仍未換，至於舊劇演出日期，公告沒有提供。"
+    }
+  ]
+});
+
+module.exports.phrase.push({
+  "q": "A: Did the science fair happen today? B: No. It was ___ until next Wednesday. Too many teams were still getting ready.",
+  "opts": [
+    "put off",
+    "put away",
+    "cut up",
+    "filled in"
+  ],
+  "ans": 0,
+  "tag": "put off",
+  "why": "活動改到下週三，是「延期」。put away 是收起物件，不能表達改期。"
+});
+
+module.exports.grammar.push({
+  "q": "Two photos are on the wall. The one ___ last winter shows a river with ice on it.",
+  "opts": [
+    "taken",
+    "taking",
+    "took",
+    "takes"
+  ],
+  "ans": 0,
+  "tag": "過去分詞修飾名詞",
+  "why": "the one 指其中一張照片。照片被拍，用過去分詞 taken 修飾它；完整寫法是 the one that was taken last winter。"
+});

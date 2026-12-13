@@ -62,7 +62,7 @@
   </section>
 
   <section class="block" id="sizeBlock">
-    <h2 class="block-title">三、份量</h2>
+    <h2 class="block-title">三、每回合份量</h2>
     <div class="chip-row small" id="sizeRow"></div>
   </section>
 
@@ -90,6 +90,7 @@
   <div class="start-bar">
     <label class="setting"><input type="checkbox" id="timed" checked> 顯示計時</label><button class="primary-btn" id="startBtn" type="button">開始作答</button>
     <p class="start-note" id="startNote"></p>
+    <p class="start-note" id="poolNote"></p>
   </div>
 
   <section class="block" id="wrongBookBlock" hidden>
@@ -138,6 +139,7 @@
   <div id="paper" class="paper"></div>
   <div class="submit-bar">
     <button class="primary-btn" id="submitBtn" type="button">交卷看成績</button>
+    <button class="primary-btn" id="reviewAgainBtn" type="button" hidden>下一回合</button>
     <button class="ghost-btn" id="quitBtn" type="button">放棄這份考卷</button>
   </div>
 </main>
@@ -148,16 +150,19 @@
     <p class="score-label">得分</p>
     <p class="score-num"><span id="scoreNum">0</span><small>分</small></p>
     <p class="score-detail" id="scoreDetail"></p>
+    <p class="score-detail" id="roundMix"></p>
   </section>
   <section class="block">
     <h2 class="block-title">分項表現</h2>
     <div id="breakdown" class="breakdown"></div>
   </section>
   <div class="btn-row wide">
-    <button class="ghost-btn" id="wrongReview">只看本次錯題</button><button class="primary-btn" id="reviewBtn" type="button">逐題看解答</button>
-    <button class="ghost-btn" id="againBtn" type="button">再出一份同範圍</button>
+    <button class="primary-btn" id="againBtn" type="button">下一回合 · 同範圍與題型</button>
+    <button class="ghost-btn" id="reviewBtn" type="button">逐題看解答</button>
+    <button class="ghost-btn" id="wrongReview" type="button">只看本次錯題</button>
     <button class="ghost-btn" id="backHomeBtn" type="button">回首頁</button>
   </div>
+  <p class="muted start-note" id="roundResultNote" role="status"></p>
 </main>
 
 <div class="sticky-progress" id="progressBar" hidden>
@@ -165,7 +170,7 @@
   <button id="nextGap">找漏答</button><span class="sticky-progress-text" id="progressText" aria-live="polite"></span><button id="toEnd">到卷末 ↓</button>
 </div>
 
-<script src="data/bank.js?v=525"></script>
-<script src="assets/app.js?v=cap-standard"></script>
+<script src="data/bank.js?v=rounds"></script>
+<script src="assets/app.js?v=rounds"></script>
 </body>
 </html>

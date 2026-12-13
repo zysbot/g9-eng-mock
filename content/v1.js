@@ -331,3 +331,168 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.cloze.push({
+  "title": "白板上的烏龜",
+  "passage": "Ms. Wu is at the whiteboard. “Look at my picture. __1__ a turtle in a box,” she says. “What color is the box?”\n\nIan: I can see a green turtle, but I cannot see a box.\nMs. Wu: It is white. The white board is the box. Now please __2__ a line under the turtle.\n\nIan draws a line over the turtle. Ms. Wu smiles. “Look again. __3__.” Ian puts the line in the right place.\n\n“Now the turtle is __4__ the line,” says Ian. “The line is the floor!”",
+  "gloss": "whiteboard 白板；line 線",
+  "items": [
+    {
+      "opts": [
+        "There is",
+        "There are",
+        "They are",
+        "It has"
+      ],
+      "ans": 0,
+      "tag": "There is / are",
+      "why": "老師在介紹圖上有一隻烏龜，後面是單數 a turtle，所以用 There is。"
+    },
+    {
+      "opts": [
+        "draw",
+        "draws",
+        "drawing",
+        "is drawing"
+      ],
+      "ans": 0,
+      "tag": "祈使句",
+      "why": "老師用 Please 提出要求。請人畫線用 Please draw，動詞用原形。"
+    },
+    {
+      "opts": [
+        "The line goes below the turtle",
+        "Put the line over the turtle",
+        "The turtle is in the green box",
+        "Draw another turtle on the board"
+      ],
+      "ans": 0,
+      "tag": "依前文找不一致",
+      "why": "老師原本說 under，Ian 卻畫在 over 的位置。請他再看一次，是在提醒線應畫在烏龜下方。"
+    },
+    {
+      "opts": [
+        "on",
+        "under",
+        "behind",
+        "next to"
+      ],
+      "ans": 0,
+      "tag": "方位與情境",
+      "why": "正確的線在烏龜下方，而 Ian 把線當作地板。因此烏龜站在線上，用 on。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "黑板擦去哪裡了？",
+  "passage": "Lia: Where is the eraser? It is not by the board.\nTom: Is it in the red box?\nLia: No. There are two pens in the red box.\nTom: What is that under your book?\nLia: Oh! That is my pencil case. But look here. The eraser is under it.\nTom: Good. Please clean the board now. The next class is at ten.",
+  "items": [
+    {
+      "q": "What is “it” in Lia’s last line?",
+      "opts": [
+        "Her pencil case.",
+        "The eraser.",
+        "The red box.",
+        "The board."
+      ],
+      "ans": 0,
+      "tag": "代名詞指涉",
+      "why": "Lia 先指出那是鉛筆盒，再說板擦在它下面。it 回指前一句的鉛筆盒。"
+    },
+    {
+      "q": "What is in the red box?",
+      "opts": [
+        "Two pens.",
+        "A book and a pen.",
+        "A pencil case.",
+        "The eraser."
+      ],
+      "ans": 0,
+      "tag": "核對物件的位置",
+      "why": "Lia 回答盒裡的是兩支筆；鉛筆盒和板擦是在書附近找到的。"
+    },
+    {
+      "q": "What does Tom want Lia to do next?",
+      "opts": [
+        "Clean the board.",
+        "Put the pens in her book.",
+        "Go to the next class now.",
+        "Look for another eraser."
+      ],
+      "ans": 0,
+      "tag": "對話目的",
+      "why": "找到板擦後 Tom 說 Please clean the board now。十點要上下一堂課是他催促的理由。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "班級合照要站哪裡？",
+  "passage": "PHOTO DAY · STAND HERE\n\nFront row, left to right: Bo | Ana | Li\nBack row, left to right: Sam | Ivy | Ray\n\nTeacher: Can Ivy and Ana change places? Ana is tall. Please keep everyone else in the same place.\nSam: Sure. I am still in the back row.\nLi: And I am still in the front row.",
+  "gloss": "row 一排；change places 交換位置",
+  "items": [
+    {
+      "q": "Who is in the middle of the front row after the change?",
+      "opts": [
+        "Ivy.",
+        "Ana.",
+        "Bo.",
+        "Sam."
+      ],
+      "ans": 0,
+      "tag": "更新位置資料",
+      "why": "原先前排中間是 Ana。Ana 跟後排中間的 Ivy 換位置，所以 Ivy 到前排中間。"
+    },
+    {
+      "q": "Which two people are still in the same row as each other?",
+      "opts": [
+        "Bo and Li.",
+        "Bo and Ana.",
+        "Sam and Ivy.",
+        "Ray and Ivy."
+      ],
+      "ans": 0,
+      "tag": "套用例外條件",
+      "why": "Bo 和 Li 都在前排，老師只換 Ivy 和 Ana，兩人未移動。Ivy 換到前排，Ana 換到後排。"
+    },
+    {
+      "q": "Where is Ana after the change?",
+      "opts": [
+        "In the middle of the back row.",
+        "On the left in the front row.",
+        "On the right in the back row.",
+        "In the middle of the front row."
+      ],
+      "ans": 0,
+      "tag": "交換位置的另一端",
+      "why": "Ana 走到 Ivy 原先的位置，也就是後排中間。前排中間是她原先站的地方。"
+    }
+  ]
+});
+
+module.exports.phrase.push({
+  "q": "A: Can you hear me? B: Yes, but the music is very loud here. Please ___ the radio.",
+  "opts": [
+    "turn off",
+    "look at",
+    "wait for",
+    "sit by"
+  ],
+  "ans": 0,
+  "tag": "turn off",
+  "why": "現在要聽對方講話，問題是收音機太吵。turn off 是關掉，look at 只是看收音機。"
+});
+
+module.exports.grammar.push({
+  "q": "A: ___ is your school show? B: On Friday.",
+  "opts": [
+    "What day",
+    "What time",
+    "How many",
+    "Where"
+  ],
+  "ans": 0,
+  "tag": "星期與時間問答",
+  "why": "答話先說星期五，再補兩點。提問首先問星期幾，所以是 What day。"
+});
