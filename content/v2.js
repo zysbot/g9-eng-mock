@@ -1237,3 +1237,179 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.reading.push({
+  "title": "早餐攤的兩欄紀錄",
+  "passage": "At the school fair, Class 702 had a toast stand. There was only one tray of each kind. The class wrote down when each kind went on sale and when it sold out.\n\nFOOD / ON SALE FROM / SOLD OUT AT\nCheese toast / 8:00 / 8:40\nEgg toast / 8:20 / 8:55\nApple toast / 8:30 / 9:10\n\nSam came at nine. He wanted cheese toast. “We sold it all before you got here,” said Jen.",
+  "gloss": "tray 托盤；sell out 賣完",
+  "items": [
+    {
+      "q": "What was the first kind to go on sale?",
+      "opts": [
+        "Cheese toast.",
+        "Egg toast.",
+        "Apple toast.",
+        "All three at the same time."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "首盤時間依序 8:00、8:20、8:30，只有起司最早，三種並非同時開賣。"
+    },
+    {
+      "q": "Which toast was still on sale at nine?",
+      "opts": [
+        "Apple toast.",
+        "Egg toast.",
+        "Cheese toast.",
+        "None of the three kinds."
+      ],
+      "ans": 0,
+      "tag": "套用兩個條件",
+      "why": "九點須在首盤與最後販售之間；蘋果到 9:10，起司與蛋都早已售完。"
+    },
+    {
+      "q": "In Jen’s words, what does “it all” mean?",
+      "opts": [
+        "All the cheese toast they made to sell.",
+        "All the food at the whole school fair.",
+        "Every kind of toast on the list.",
+        "Every tray that Sam brought to school."
+      ],
+      "ans": 0,
+      "tag": "代名詞指涉",
+      "why": "Sam 問的是起司吐司，Jen 針對這種口味回答。九點還有蘋果吐司，不能指全部餐點或全部口味；Sam 沒帶托盤。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "週記裡兩次說「自由」",
+  "passage": "Tai and Mo visited a model train show last Saturday. “It’s free after two,” Tai said before they left. They got there at one o’clock. A sign said the ticket was NT$50 until two. Tai sat on a bench.\n\nMo looked at his watch. “I’m free now, but I have to work at three. If we wait until two, we have only thirty minutes inside. The bus to work leaves at two thirty.” Tai looked at the first room. It had only a few trains, but it was the room he wanted to see. “Let's pay and go in now,” he said.",
+  "gloss": "free 有空的／免費的；display 展示",
+  "items": [
+    {
+      "q": "How much was a ticket when they arrived?",
+      "opts": [
+        "NT$50.",
+        "NT$25.",
+        "NT$0.",
+        "NT$100."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "兩人一點到，兩點前每張 50。不要把兩張合計當一張或套到兩點後，也沒有 25 元售價。"
+    },
+    {
+      "q": "What does “free” mean when Mo says it?",
+      "opts": [
+        "He has time before his next plan.",
+        "He can get a ticket without paying.",
+        "He can stay at the show through the night.",
+        "He has a free bus ticket from the train show."
+      ],
+      "ans": 0,
+      "tag": "用兩項資訊推論",
+      "why": "Mo 說現在有空，但三點上班，談的是自己的時間。免費門票是 Tai 的另一個 free；沒有通宵或免費公車票。"
+    },
+    {
+      "q": "Why does Tai decide to pay for a ticket?",
+      "opts": [
+        "Going in now lets them use more of the time they have.",
+        "Paying helps them take a later bus to Mo’s job.",
+        "He learns that the first room opens only after two.",
+        "He wants to see every train before any other visitor does."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "等到兩點免費時只剩半小時，提早入場較從容，而且 Tai 想看的就在第一間。付款不會改公車時間，未說第一間延後開放或要先於所有訪客看完。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "怎麼找回沒有人認得的照片？",
+  "passage": "In February, our class made a small book about the school. We put a photo on each page. At first, we wrote only the date below each photo. When we showed the book to the other classes, most readers knew the month but many could not tell where we took the pictures.\n\nJin brought an old envelope to class. It had a picture of a tree on it. Under the picture were a date, the name of a park, and the names of two people. “I don't know these people,” she said, “but I know where they were.” On the next day, we put the name of each place under its photo. We kept all the old dates. Two students from Class 703 read the book again. This time they could find the places without asking us.",
+  "gloss": "envelope 信封；date 日期",
+  "items": [
+    {
+      "q": "What did the class change after seeing Jin’s envelope?",
+      "opts": [
+        "They added a place to each photo.",
+        "They put every photo in a new envelope.",
+        "They used just the names of two people.",
+        "They took the old dates out of the book."
+      ],
+      "ans": 0,
+      "tag": "更新資訊",
+      "why": "次日補拍攝地，原日期保留。沒改成裝信封，也沒只留人名。"
+    },
+    {
+      "q": "How does Jin’s envelope help the class?",
+      "opts": [
+        "It shows what a name of a place can tell a reader.",
+        "It proves all pictures were taken near the school.",
+        "It shows that readers need to know every person first.",
+        "It tells the class how many pages to put in the book."
+      ],
+      "ans": 0,
+      "tag": "找目的",
+      "why": "即使不認識照片人物，地名也能交代他們在哪裡，正好補班書缺少的資訊。信封不能證明照片都在附近、必須認識所有人或書需多少頁。"
+    },
+    {
+      "q": "What would the class most likely put under a new photo?",
+      "opts": [
+        "The day they took it and the place in it.",
+        "The month when readers first looked at the book.",
+        "The name of everyone who read the book.",
+        "The picture number without any other information."
+      ],
+      "ans": 0,
+      "tag": "套用公告規則",
+      "why": "新版把原日期與拍攝地並列，新照片應沿用這兩種資訊。讀者、閱讀月份或只有編號都沒解決拍攝地不明。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "同一天的兩封留言",
+  "passage": "NOTE FROM TEACHER, 8:10 A.M.\nThe gym is wet today. No ball practice there. We can use the open space behind the library. Bring water, and be there at four.\n\nTEXT FROM HANA, 12:30 P.M.\nI went behind the library at lunch. The workers are fixing the back door. Please use the gate next to the office. Your team can still use the same space at four.\n\nAt three thirty, Leo reads both notes. He has his water bottle. He tells his friend the time and the way in.",
+  "gloss": "gym 體育館；practice 練習",
+  "items": [
+    {
+      "q": "What is the place for practice?",
+      "opts": [
+        "The space behind the library.",
+        "The gym they usually use.",
+        "The room next to the office.",
+        "The gate behind the gym."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "老師改用圖書館後方空地，Hana 說 same space 所以地點仍在那。體育館停用，辦公室旁是入口參照，不是練習地。"
+    },
+    {
+      "q": "What does the second message change?",
+      "opts": [
+        "The gate that the team should use.",
+        "The hour when the practice will start.",
+        "The place where the team will play.",
+        "The thing that the team should bring."
+      ],
+      "ans": 0,
+      "tag": "合併變動訊息",
+      "why": "因後門維修改走辦公室旁的門。Hana 明說時間、場地照舊，未改帶水要求。"
+    },
+    {
+      "q": "Which message should Leo send to his friend?",
+      "opts": [
+        "Use the gate by the office and meet us at four.",
+        "Come to the gym at half past three with some water.",
+        "Meet the workers by the back door at four today.",
+        "Use the library door at lunch and wait for the team."
+      ],
+      "ans": 0,
+      "tag": "套用兩個條件",
+      "why": "訊息須同時保留四點並採新入口。三點半是 Leo 讀訊時間，體育館不開；圖書館後門維修；午餐不是開練時間。"
+    }
+  ]
+});

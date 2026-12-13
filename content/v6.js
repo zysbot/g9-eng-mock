@@ -1156,3 +1156,55 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.phrase.push({
+  "q": "No one knew how to display the heavy photo. After trying three ideas, Lan ___ a new way to hold it up using two blocks of wood.",
+  "opts": [
+    "came up with",
+    "ran out of",
+    "turned down",
+    "caught up with"
+  ],
+  "ans": 0,
+  "tag": "come up with",
+  "why": "Lan 試過後想到用木塊支撐的做法，come up with a way 表想出方法。其餘為用完、拒絕、追上，都不能接續這裡的創新做法。"
+});
+
+module.exports.phrase.push({
+  "q": "When the teacher wrote both words on the board, I could see one had an extra letter. Now I can ___ the two words ___.",
+  "opts": [
+    "tell / apart",
+    "put / off",
+    "take / off",
+    "run / out"
+  ],
+  "ans": 0,
+  "tag": "tell apart",
+  "why": "多一個字母是辨識線索，tell A and B apart 表分辨。put off 是延後，take off 表脫下或起飛，run out 通常指用完，均不符合辨字。"
+});
+
+module.exports.grammar.push({
+  "q": "The children asked if they could go out yet. The rain was ___ heavy that the teacher decided to keep them inside.",
+  "opts": [
+    "so",
+    "too",
+    "such",
+    "very"
+  ],
+  "ans": 0,
+  "tag": "so...that",
+  "why": "heavy 是形容詞，搭配後面的 that 結果子句用 so。too 多配不定詞，such 配名詞片語，very 無法構成該結果結構。"
+});
+
+module.exports.grammar.push({
+  "q": "“I didn't need any help on the first page,” said Lee. “___,” said Yen. “The first page was easy for both of us, but I needed help on the next page.”",
+  "opts": [
+    "Neither did I",
+    "So did I",
+    "Neither have I",
+    "I did, too"
+  ],
+  "ans": 0,
+  "tag": "否定附和",
+  "why": "兩人都不需要第一頁的幫忙，附和 didn't 用 neither did I。So did I 和 I did, too 是肯定附和；Neither have I 時態不同。"
+});

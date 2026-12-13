@@ -1130,3 +1130,55 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.phrase.push({
+  "q": "We want to hold the meeting, but the room won't be ready by Tuesday. We will ___ the meeting until Friday.",
+  "opts": [
+    "put off",
+    "call off",
+    "take over",
+    "check on"
+  ],
+  "ans": 0,
+  "tag": "put off",
+  "why": "會議仍要開，只延到週五，put off 是延後。call off 表取消，take over 是接管，check on 是查看，三種都不能表改到週五。"
+});
+
+module.exports.phrase.push({
+  "q": "The old path is ___ wet leaves, so we can hardly see the stones on it. The new path is clear.",
+  "opts": [
+    "covered with",
+    "lit by",
+    "open to",
+    "built from"
+  ],
+  "ans": 0,
+  "tag": "be covered with",
+  "why": "落葉蓋住石頭符合 covered with。lit by 表由某光源照亮；open to 是向誰／什麼開放；built from 說建造材料。這裡是葉子蓋在路面。"
+});
+
+module.exports.grammar.push({
+  "q": "Kim already knew that her name was missing. What she wanted to know was ___. The worker told her that somebody had used an old list.",
+  "opts": [
+    "why her name was missing",
+    "whether her name was missing",
+    "which list was on the table",
+    "where she should put the list"
+  ],
+  "ans": 0,
+  "tag": "間接問句",
+  "why": "她已知道名字漏了，後句明說用了舊清單，回答的是原因。是否已知，沒有回答哪張清單在桌上或要把清單放何處。"
+});
+
+module.exports.grammar.push({
+  "q": "The two blue bags look the same, but only one has a torn handle. Take the bag ___ handle is still in good condition.",
+  "opts": [
+    "whose",
+    "which",
+    "who",
+    "where"
+  ],
+  "ans": 0,
+  "tag": "關係代名詞所有格",
+  "why": "handle 是袋子的一部分，whose 加名詞表所有，且後文用 is 描述把手。which 或 who 不能表此處所有關係；where 指地點。"
+});

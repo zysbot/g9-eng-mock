@@ -1189,3 +1189,179 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.reading.push({
+  "title": "同色的兩本書",
+  "passage": "Jill and Tim need their books for art class. Both books have green covers. There is a picture of a dog on Jill’s book. Tim’s book has a cat. Ms. Wu holds up the book with the cat. “Is this yours, Jill?” “No,” says Jill. “The green cover is right, but please look at the picture.” Ms. Wu puts the book in front of Tim.",
+  "gloss": "cover 封面；name card 名牌",
+  "items": [
+    {
+      "q": "What is on the front of Jill’s book?",
+      "opts": [
+        "A dog.",
+        "A cat.",
+        "Ms. Wu.",
+        "Tim."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "正文直說 Jill 的綠封面有狗圖。貓圖屬 Tim，另外兩個人物有出現但都沒有畫在封面上。"
+    },
+    {
+      "q": "What does “right” mean in Jill’s answer?",
+      "opts": [
+        "It matches the color of her book.",
+        "It is on her right-hand side.",
+        "It is the only one on the table.",
+        "It has Tim’s name on the front."
+      ],
+      "ans": 0,
+      "tag": "根據對話推論",
+      "why": "right 在這指顏色線索判對，兩本都綠；緊接 but 請再看圖案。這裡沒在談左右、桌上只剩一本或封面的名字。"
+    },
+    {
+      "q": "Why does Ms. Wu give the book to Tim?",
+      "opts": [
+        "The picture fits his book even though the color fits both.",
+        "The little dog on Jill’s book belongs to him.",
+        "Jill says she wants a book with a different color.",
+        "Tim already has both books in his school bag."
+      ],
+      "ans": 0,
+      "tag": "整合兩項線索",
+      "why": "兩本同色不能辨人；拿起的是貓圖，正好是 Tim 那本。文中沒有狗的實際主人、Jill 想換色或 Tim 已拿兩本。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "星期四帶哪件東西？",
+  "passage": "ART CLUB · THIS WEEK\n\nDAY / GROUP / BRING\nTuesday / Blue / a pencil\nTuesday / Green / paper\nThursday / Blue / paper\nThursday / Green / glue\n\nEveryone uses the same room. The club has scissors in the room. There is no club on Friday. Lynn is in Green Group. She is with her family on Tuesday, so she can go to the club on Thursday.",
+  "gloss": "chart 表格；glue 膠水",
+  "items": [
+    {
+      "q": "Which day can Lynn go to the club?",
+      "opts": [
+        "Thursday.",
+        "Tuesday.",
+        "Friday.",
+        "Monday."
+      ],
+      "ans": 0,
+      "tag": "比對時間與星期",
+      "why": "她週二有家庭安排，能去週四。週五停課，表格也無週一。"
+    },
+    {
+      "q": "What should Lynn take when she goes?",
+      "opts": [
+        "Glue.",
+        "Paper.",
+        "A pencil.",
+        "Scissors from home."
+      ],
+      "ans": 0,
+      "tag": "比對清單",
+      "why": "Green 組、週四交會處是膠水。紙分別對應 Green 週二與 Blue 週四，鉛筆是 Blue 週二，剪刀由社團提供。"
+    },
+    {
+      "q": "What is the same for the two groups?",
+      "opts": [
+        "The place where they meet.",
+        "The thing they bring on Thursday.",
+        "The thing they bring on Tuesday.",
+        "The number of pencils they must bring."
+      ],
+      "ans": 0,
+      "tag": "整合線索",
+      "why": "表後說 everyone 用同一教室。兩日的自備物各組不同，公告也沒有在訂鉛筆數量。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "告示裡的「我們」是誰？",
+  "passage": "A note by the gate says, “We are putting pictures on the hall wall today. Please bring your class pictures to us before ten. — Class 701.” At nine, May from Class 702 has two pictures in her school bag. She reads the note to Leo. “We can put our pictures on the wall now,” she says.\n\nLeo points to the bottom of the note. “Can you see the class number? That's the group at the wall. It isn't our class.” May looks at the hall. Three students from Class 701 are at the wall with tape. She gives them the two pictures. Her own class is ready to see the pictures at lunch.",
+  "gloss": "wall 牆；draw 畫",
+  "items": [
+    {
+      "q": "Who wrote the note by the gate?",
+      "opts": [
+        "Class 701.",
+        "Class 702.",
+        "May and Leo.",
+        "The people at the gate."
+      ],
+      "ans": 0,
+      "tag": "代名詞指涉",
+      "why": "看署名 Class 701。May 和 Leo 都是讀者，非作者；文中沒有說門口的人寫。"
+    },
+    {
+      "q": "What mistake does May make at first?",
+      "opts": [
+        "She thinks her class will put the pictures up.",
+        "She thinks students can only bring pictures at lunch.",
+        "She thinks she has to leave her bag by the gate.",
+        "She thinks Leo already took the pictures to the hall."
+      ],
+      "ans": 0,
+      "tag": "根據對話推論",
+      "why": "May 把公告 We 當成自己的班，才說「我們」現在可以貼。十點前交，與午餐不同；她沒有被要求留書包，也沒說 Leo 已送去。"
+    },
+    {
+      "q": "Why is the class number important to Leo?",
+      "opts": [
+        "It tells him which students have the job at the wall.",
+        "It tells him how many pictures the hall needs today.",
+        "It tells him when his own class can go to lunch.",
+        "It tells him where May keeps the two pictures."
+      ],
+      "ans": 0,
+      "tag": "對話目的",
+      "why": "Leo 指署名為了釐清負責貼畫的班級。署名是身分，不能當張數、午餐時間或畫的存放地。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "舞台上的兩句台詞",
+  "passage": "The school show is today. Miki has two lines. “Where is my red cap?” is her first line. “It is by the door,” is her second. She can say both lines at home. On the stage, she sees many people and cannot say the first one.\n\nHer friend Ken is waiting by the door. He has her red cap in his hand. He puts the cap on a chair beside the door. Miki sees the cap and says her first line. The people laugh because the cap is easy to see. Miki sees the people smile. She says the second line, points to the door, and looks at Ken. They both smile. After the show, Miki puts the cap in her bag. “I need this for our next show, too,” she says.",
+  "gloss": "stage 舞台；line 台詞",
+  "items": [
+    {
+      "q": "Where is Ken when Miki first sees the people?",
+      "opts": [
+        "By the door.",
+        "In a seat with the people.",
+        "At her home.",
+        "Behind Miki on the stage."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "開演後 Ken 在門邊等。台下有觀眾，Miki 在舞台上，她能在家背台詞但 Ken 當時不在她家。"
+    },
+    {
+      "q": "What helps Miki say her first line?",
+      "opts": [
+        "Seeing something that is part of her line.",
+        "Hearing Ken say both lines in her place.",
+        "Looking for a chair among the people.",
+        "Reading a note Ken puts in her school bag."
+      ],
+      "ans": 0,
+      "tag": "整合兩項線索",
+      "why": "Ken 放下紅帽，Miki 看到帽子才念出問紅帽在哪的台詞。沒有人代念，也沒有找椅子或讀書包裡的紙。"
+    },
+    {
+      "q": "Which title fits the whole story best?",
+      "opts": [
+        "A Cap Brings Back the Words.",
+        "Ken’s First Lines on the Stage.",
+        "A Chair for Everyone at the Show.",
+        "A Girl Leaves Before the Show Ends."
+      ],
+      "ans": 0,
+      "tag": "整合線索",
+      "why": "開頭交代上台忘詞，中段紅帽提醒，結尾 her next show 也要帶。Ken 沒念自己的台詞；椅子非主旨；女孩在演完後才走。"
+    }
+  ]
+});

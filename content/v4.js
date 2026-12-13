@@ -1396,3 +1396,55 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.phrase.push({
+  "q": "The walking area is wet. If your boots are wet, please ___ before you step on the classroom floor in your socks.",
+  "opts": [
+    "take them off",
+    "put them on",
+    "look them up",
+    "pass them around"
+  ],
+  "ans": 0,
+  "tag": "take off",
+  "why": "要穿襪子進教室，先脫下原本穿著的靴子。put them on 是穿上；look them up 是查資料；pass them around 是傳給大家，均無法達成要求。"
+});
+
+module.exports.phrase.push({
+  "q": "Ken needed a light at every seat. He checked each desk and wrote a number where a light was missing. He made the marks ___.",
+  "opts": [
+    "on purpose",
+    "by mistake",
+    "without a plan",
+    "at random"
+  ],
+  "ans": 0,
+  "tag": "on purpose",
+  "why": "逐桌檢查後只在缺燈的地方做記號，有算定目的。沒有失誤、無計畫或隨機記號。"
+});
+
+module.exports.grammar.push({
+  "q": "Mia took ten photos yesterday, Eva took twelve, and Roy took eight. Of the three students, Eva took the ___ photos.",
+  "opts": [
+    "most",
+    "more",
+    "fewest",
+    "same number of"
+  ],
+  "ans": 0,
+  "tag": "最高級",
+  "why": "三人比較數量最大，12 張用 the most。the more 無法在此組成最高級；the fewest 是最少；三人張數都不同。"
+});
+
+module.exports.grammar.push({
+  "q": "The long table is 60 cm high. The window table is 70 cm high, and the one by the door is as high as the window table. The window and door tables are both ___ the long table.",
+  "opts": [
+    "higher than",
+    "as low as",
+    "lower than",
+    "the same height as"
+  ],
+  "ans": 0,
+  "tag": "比較級與語意",
+  "why": "窗邊桌 70 公分，門邊桌和它同高。兩張都比 60 公分的長桌高，因此是 higher than。"
+});

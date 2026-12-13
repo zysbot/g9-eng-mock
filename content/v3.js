@@ -1157,3 +1157,179 @@ module.exports.reading.push({
     }
   ]
 });
+
+module.exports.reading.push({
+  "title": "公園入口的方向箭頭",
+  "passage": "The map at the train station shows two roads to Stone Park. The blue road is short. It takes ten minutes and goes under a bridge. The yellow road takes sixteen minutes and goes past a bakery. A notice says, “Blue road closed between the bridge and the park on Tuesday.”\n\nOn Tuesday, Nick and his sister want to stop at the bakery on their way to the park. They read the notice and choose a road.",
+  "gloss": "arrow 箭頭；station 車站",
+  "items": [
+    {
+      "q": "Which road goes past the bakery?",
+      "opts": [
+        "The yellow road.",
+        "The blue road.",
+        "Both roads.",
+        "Neither road."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "地圖說明直接把麵包店標在黃線。藍線經橋下，沒有標麵包店，所以不是兩條都有或都沒有。"
+    },
+    {
+      "q": "Which description matches their trip?",
+      "opts": [
+        "A sixteen-minute walk on the yellow road, if they do not stop.",
+        "A ten-minute walk on the blue road with a stop at the bakery.",
+        "A sixteen-minute walk on the blue road, on the far side of the bridge.",
+        "A ten-minute walk on the yellow road, without going past the bakery."
+      ],
+      "ans": 0,
+      "tag": "套用後續通知",
+      "why": "藍線週二有路段關閉，而且不經麵包店；黃線可通行，純步行需十六分鐘，停買東西另計。另三項各錯路徑、時間或地標。"
+    },
+    {
+      "q": "What can we tell from the closing notice?",
+      "opts": [
+        "It names a part of the blue road that people cannot use that day.",
+        "It says the train station will close for the rest of the week.",
+        "It says both roads are closed near the bakery all day.",
+        "It asks people to walk to the bridge before they choose a road."
+      ],
+      "ans": 0,
+      "tag": "是非判讀",
+      "why": "告示指定週二、藍線橋到公園這段。沒有停車站、關兩條路或規定先走到橋。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "寫給下一班的實驗筆記",
+  "passage": "The science teacher put the same kind of cup on each table. Each cup held the same amount of hot water. She asked students to hold a clean, dry plate above the cup. Kira held her plate over it for one minute. The bottom of the plate got wet. Ben held his plate next to the cup for a minute. His plate was dry.\n\nBen wanted to write, “Some plates get wet and some don't.” Kira asked him to tell the next class where he held his plate. They added that detail and left both results on the board.",
+  "gloss": "plate 盤子；dry 乾的",
+  "items": [
+    {
+      "q": "What did Ben do differently from Kira?",
+      "opts": [
+        "He held his plate by the side of the cup.",
+        "He used a cup without any warm water.",
+        "He took his plate away before the minute ended.",
+        "He put his plate at the bottom of the cup."
+      ],
+      "ans": 0,
+      "tag": "找細節",
+      "why": "Ben 把盤子放杯旁，Kira 放上方。文中各持一分鐘，暖杯相同，也沒有把盤子伸入杯底。"
+    },
+    {
+      "q": "Why did Kira ask for more information on the board?",
+      "opts": [
+        "The way the plates were held might explain the results.",
+        "She wanted the class to use twice as many warm cups.",
+        "The board already gave the position but left out the water.",
+        "The next class had to find a plate of a different size."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "一個在杯上方、另一個在杯旁，這項差異可能解釋為何乾濕不同。沒要求加杯、更換尺寸，也還沒寫位置。"
+    },
+    {
+      "q": "Which report would follow Kira’s suggestion?",
+      "opts": [
+        "The plate above the cup got wet. The plate beside it stayed dry.",
+        "All the plates were dry until the teacher took them away.",
+        "Warm cups always wet every plate, wherever it is held.",
+        "One plate got wet in less than a minute because it was larger."
+      ],
+      "ans": 0,
+      "tag": "是非判讀",
+      "why": "只需如實記位置與結果，不推成所有盤都會濕。Ben 的是乾的，沒有老師拿走前都乾、提早濕或尺寸不同的紀錄。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "該把哪一句放到信的前面？",
+  "passage": "A school art club in another town sent our club eight drawings for an exhibition. In the first letter, our club wrote, “We put them up in the hall last Friday. The students looked at them from three to five. We did not put them next to the windows.”\n\nPia read the letter. “They asked us about sunlight, remember? The drawings are old. Their teacher said that strong sunlight could hurt the paper.” Pia moved the sentence about the windows to the beginning and added, “We used the wall near the door because it gets no direct sunlight.” She kept the date and time in the next paragraph.",
+  "gloss": "exhibition 展覽；direct sunlight 陽光直射",
+  "items": [
+    {
+      "q": "What does “them” in the first quoted sentence refer to?",
+      "opts": [
+        "The eight drawings from the other school.",
+        "The students who looked at the exhibition.",
+        "The windows at the side of the hall.",
+        "The members of the visiting school club."
+      ],
+      "ans": 0,
+      "tag": "代名詞指涉",
+      "why": "前句主題是對校送來的八張畫，put them up 是把畫掛起來。學生是參觀者，窗是位置，沒有把人固定在牆上。"
+    },
+    {
+      "q": "Why does Pia mention the wall near the door?",
+      "opts": [
+        "It answers the sender’s concern about strong sunlight.",
+        "It tells the club where to meet the visitors at five.",
+        "It shows which window students need to open first.",
+        "It explains why the drawings did not arrive on Friday."
+      ],
+      "ans": 0,
+      "tag": "對話意圖",
+      "why": "寄方擔心舊紙被日照損壞，這面牆沒有直射光，正好回答。沒有約五點見人、開窗或交代到件延誤。"
+    },
+    {
+      "q": "How did Pia reorganize the letter?",
+      "opts": [
+        "She answered the other club’s concern before giving the schedule.",
+        "She took out the explanation and kept only the hours of the show.",
+        "She first described the visitors and then told them to move the pictures.",
+        "She moved the dates to the front and dropped the part about sunlight."
+      ],
+      "ans": 0,
+      "tag": "是非判讀",
+      "why": "她把窗與避光理由提前，時間仍保留到下一段。沒有刪避光、請來客移畫或把時間移到第一段。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "兩個班說的「準時」一樣嗎？",
+  "passage": "The school newspaper asked two classes how many students sent in a story “on time.” Class 803 answered, “Ten of twelve.” Its leader explained, “We counted students who sent their story before Friday, even if the story needed more work.”\n\nClass 804 answered, “Six of eight.” Its leader explained, “We counted students who sent a finished story before Friday. Two students sent an unfinished story early. We did not count them.”\n\nA newspaper writer was going to report that more students in Class 803 could meet the deadline. Lian asked him to wait. “First decide what counts as on time,” she said. She asked both leaders to send two numbers: students who sent any story before Friday and students who sent a finished one before Friday. She also kept the total number of students in each class.",
+  "gloss": "record 紀錄；deadline 截止時間",
+  "items": [
+    {
+      "q": "Why were the two unfinished stories left out of Class 804’s first number?",
+      "opts": [
+        "That class only counted stories that were finished.",
+        "Both stories were sent after Friday.",
+        "The writers were members of Class 803.",
+        "The two students had stopped writing for the newspaper."
+      ],
+      "ans": 0,
+      "tag": "理解原因",
+      "why": "804 的定義是週五前完成，兩份雖早但沒完成。沒有逾時、跨班或退出。"
+    },
+    {
+      "q": "Why did Lian ask for two numbers from each class?",
+      "opts": [
+        "She wanted both classes to report using the same two rules.",
+        "She wanted each class to send in just two new stories on Friday.",
+        "She was trying to find out which leader had written more stories.",
+        "She wanted to make the class with fewer students look better."
+      ],
+      "ans": 0,
+      "tag": "對話意圖",
+      "why": "最初兩班採不同規則，同時收齊兩種定義的數字才能同基準比。不是要新作、比班長作品數或偏袒小班。"
+    },
+    {
+      "q": "Which statement can the newspaper make before it receives the new numbers?",
+      "opts": [
+        "The classes used different rules for the numbers they gave.",
+        "Class 803 finished ten stories before Friday.",
+        "Class 804 sent only six stories before Friday.",
+        "The two classes had the same share of finished stories on time."
+      ],
+      "ans": 0,
+      "tag": "是非判讀",
+      "why": "現在只能確認定義不同。803 的十篇含可能未完成；804 另有兩篇提前但未完成；完成率不能比較。"
+    }
+  ]
+});
