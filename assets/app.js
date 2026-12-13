@@ -66,12 +66,14 @@
     retryWrong: false
   };
 
+  // 混合模考：[片語, 文法, 克漏字篇數, 閱讀篇數]。克漏字每篇 4 題、閱讀每篇 3 題。
+  // 長回合刻意等於會考真卷：19 單題 + 24 題組題 = 43 題。
   const ROUND_SIZES = {
-    mock:    [[3, 1, 1, 1], [5, 3, 1, 2], [7, 4, 2, 2]],
-    phrase:  [6, 10, 14],
-    grammar: [6, 10, 14],
-    cloze:   [1, 2, 3],
-    reading: [1, 2, 3]
+    mock:    [[6, 4, 1, 2], [9, 6, 2, 3], [11, 8, 3, 4]],
+    phrase:  [10, 16, 22],
+    grammar: [8, 12, 16],
+    cloze:   [2, 4, 6],
+    reading: [2, 4, 6]
   };
   const ROUND_LABELS = ['短回合', '標準回合', '長回合'];
   const ROUND_KEYS = ['short', 'mid', 'full'];
