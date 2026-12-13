@@ -349,7 +349,11 @@ input{accent-color:var(--accent)}
 .past-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; align-items:start; }
 .past-pdf summary { font-weight:700; cursor:pointer; }
 .past-paper-link { margin:.4rem 0; font-size:.9rem; }
-.past-pdf iframe { width:100%; height:clamp(320px,64vh,760px); border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+.paper-scroll { max-height:clamp(340px,70vh,820px); overflow:auto; overscroll-behavior:contain; border:1px solid var(--line); border-radius:8px; background:#fff; padding:.4rem; }
+.paper-page { margin:0 0 .6rem; }
+.paper-page img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:6px; background:#fff; }
+.paper-page figcaption { color:#6b7177; font-size:.8rem; text-align:center; padding:.2rem 0 .1rem; }
+.paper-page { scroll-margin-top:.4rem; }
 .past-answers h3 { margin:0; }
 .past-controls { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
 .past-controls p { margin:.4rem 0; }
@@ -377,6 +381,24 @@ input{accent-color:var(--accent)}
 .past-jumps{display:flex;gap:1rem;margin-bottom:.6rem}
 #pastAnswerHeading,#paperPanel{scroll-margin-top:5rem}
 @media(min-width:60rem){.past-jumps{display:none}}
+
+/* 歷屆：兩欄版面不套用 .qcard 的置中與寬度上限，否則試題本會被擠到欄位中央 */
+@media(min-width:850px){ .past-grid>.qcard{margin:0;max-width:none} }
+
+/* 歷屆：題號標記、跳頁、官方統計 */
+.past-rowhead{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.1rem 0 .35rem}
+.past-tag{color:var(--ink-faint);font-size:.8rem}
+.linkish{background:none;border:0;padding:.2rem 0;color:var(--accent);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}
+.past-stat{margin:.3rem 0 0;color:var(--ink-soft);font-size:.86rem;line-height:1.6}
+.past-hard .past-tag::after{content:" · 全國偏難";color:var(--mark)}
+.past-filters{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.9rem}
+.past-filters label{display:inline-flex;align-items:center;gap:.35rem}
+#pastGrade{font-weight:650}
+.past-objbreak{margin:.5rem 0 .2rem}
+.past-objbreak h4{margin:.4rem 0 .25rem;font-size:.92rem}
+.past-objbreak ul{list-style:none;margin:0;padding:0;font-size:.88rem}
+.past-objbreak li{display:flex;justify-content:space-between;gap:.75rem;padding:.12rem 0;border-bottom:1px dotted var(--line)}
+.past-objbreak li b{white-space:nowrap}
 
 /* ── 題目回報 ── */
 .ex-flag{margin:.5rem 0 0 !important}

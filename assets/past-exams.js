@@ -1,45 +1,15 @@
 // 國中教育會考官方歷屆試題與參考答案 https://cap.rcpet.edu.tw/examination.html
+// 每份：answers 參考答案／cut [精熟下限, 待加強上限]／qpage 題號對應頁碼／natAvg 全國平均答對題數
 const pastExams = [
-  {
-    "year": 111,
-    "paper": "1IyJBtIjySeyVAisE1YiCclYsSldQpHBf",
-    "reference": "1IeMHI4BmTpC_2Oc1lQ1Qj6XWHDf9qwGd",
-    "answers": "AACCBABBADCBDCBCDCADCCDCACADBDADDBDBCBADCAA",
-    "credit": [],
-    "analysis": "17TjMgVA4xXZYPlSPW9idgheMY9LR5agy"
-  },
-  {
-    "year": 112,
-    "paper": "1SXbjT6B_F8eQh2GZEvB6KmgR0k2lDK8A",
-    "reference": "1OT5r0que_0bXSy0kwLEOEJMssce2OnL0",
-    "answers": "BDDBABACCDDCCCDCCBDCABDBBAACDBAADCBDDBBCBAA",
-    "credit": [
-      1
-    ],
-    "analysis": "1ryCrnCTkwWib6PTbw-PPHCcV7K3Tc2p4"
-  },
-  {
-    "year": 113,
-    "paper": "1ZU8SG-4jdV1DGvPzpgzoi_hhRiD4NT3S",
-    "reference": "1cWlogP9FBRX1eD5kjgVDP2_6f8VCLSB4",
-    "answers": "ACBBDDBDCDCAAACDCDACBDCCBADBBADAABABBCCABBD",
-    "credit": [],
-    "analysis": "1YzrMP9JN6st0fcL5Vg_D0J75wUSBHOpW"
-  },
-  {
-    "year": 114,
-    "paper": "1Or0bC16Jn2hA0uAF2zrryHoY46ywIQjK",
-    "reference": "175hz0lHG4GTDNxYet9lrRDu0lmC_G08o",
-    "answers": "DDCBDAABDCADDAADBABBBACDCCADCDBDABCCCBCCABA",
-    "credit": [],
-    "analysis": "11HW_piDqYm9Gq6qo-BSONsxZ-jgTri4h"
-  },
-  {
-    "year": 115,
-    "paper": "1pzRZpkZEBg4x7GNTAIrdfGJCxNSKgok-",
-    "reference": "1fxfOLQPMdCEMSuziD1qsQZg3vVOGt8df",
-    "answers": "BABCCDCACACADDAADBDCDDBDDCDCAABDCAABBCBBBBC",
-    "credit": [],
-    "analysis": "1uCImBYbMxkme8DxV2Wj5RdxBnNgTeD5n"
-  }
+  {"year":105,"items":41,"pages":14,"answers":"BABBDBDBACBADADCADBBCCDBDBCCDDCCAABCAADBA","credit":[],"cut":[35,13],"qpage":[2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,5,5,6,6,8,8,8,9,10,10,10,11,11,12,13,13,13,13,14,14,14],"groups":[[16,17],[18,20],[21,22],[23,24],[25,27],[28,31],[32,34],[35,38],[39,41]],"natAvg":22.84,"gradeR":{"精熟":21.0,"基礎":50.81,"待加強":28.19}},
+  {"year":106,"items":41,"pages":14,"answers":"BBCAADDADABAABDCBCDDCCADBACBADBDBCABCCBDC","credit":[],"cut":[36,13],"qpage":[2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,5,5,5,6,6,6,7,7,8,8,9,10,12,12,12,13,13,13,13,14,14,14,14],"groups":[[16,18],[19,21],[22,24],[25,26],[27,28],[29,30],[31,33],[34,37],[38,41]],"natAvg":23.89,"gradeR":{"精熟":25.18,"基礎":47.31,"待加強":27.51}},
+  {"year":107,"items":41,"pages":14,"answers":"BDBCBCDDBDCABAACACADACBACBACDDBAADBCDCDCA","credit":[],"cut":[35,13],"qpage":[2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,5,5,5,6,6,6,8,8,8,8,9,9,10,11,11,11,12,12,12,13,13,14,14],"groups":[[16,18],[19,21],[22,24],[25,26],[27,28],[29,31],[32,34],[35,37],[38,41]],"natAvg":23.38,"gradeR":{"精熟":22.73,"基礎":49.8,"待加強":27.47}},
+  {"year":108,"items":41,"pages":14,"answers":"BAADCDBBCBDACDDDBACAABBACDBDDCDCCDBACDCAA","credit":[],"cut":[36,13],"qpage":[2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,5,6,6,6,6,7,7,7,8,8,8,9,9,10,10,11,11,12,13,13,14,14,14,14],"groups":[[16,17],[18,19],[20,22],[23,25],[26,28],[29,32],[33,35],[36,37],[38,41]],"natAvg":24.28,"gradeR":{"精熟":25.38,"基礎":47.04,"待加強":27.58}},
+  {"year":109,"items":41,"pages":14,"answers":"BACAACBCDADAADDCCADDBBBBDACBDDCDBCCBBABDA","credit":[],"cut":[36,13],"qpage":[2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,5,5,6,6,7,7,7,8,8,8,9,9,10,11,12,12,12,13,13,13,14,14,14,14],"groups":[[16,17],[18,19],[20,21],[22,24],[25,27],[28,30],[31,34],[35,37],[38,41]],"natAvg":24.22,"gradeR":{"精熟":25.86,"基礎":47.4,"待加強":26.74}},
+  {"year":110,"items":41,"pages":13,"answers":"DCDACBDBBACCBABDBCACCADCBABCDDADBADACCABA","credit":[],"cut":[36,13],"qpage":[2,2,2,2,2,2,2,2,2,3,3,3,3,3,4,4,5,5,6,6,6,7,7,7,8,8,8,8,10,10,10,11,11,11,12,12,12,13,13,13,13],"groups":[[15,16],[17,18],[19,21],[22,24],[25,28],[29,31],[32,34],[35,37],[38,41]],"natAvg":24.59,"gradeR":{"精熟":25.35,"基礎":50.14,"待加強":24.51}},
+  {"year":111,"items":43,"pages":14,"answers":"AACCBABBADCBDCBCDCADCCDCACADBDADDBDBCBADCAA","credit":[],"cut":[37,13],"qpage":[2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,4,4,6,6,7,7,8,8,8,10,10,10,12,12,12,12,13,13,13,14,14,14,14],"groups":[[21,22],[23,24],[25,26],[27,29],[30,32],[33,36],[37,39],[40,43]],"natAvg":25.6,"gradeR":{"精熟":25.36,"基礎":51.81,"待加強":22.83}},
+  {"year":112,"items":43,"pages":13,"answers":"BDDBABACCDDCCCDCCBDCABDBBAACDBAADCBDDBBCBAA","credit":[1],"cut":[38,13],"qpage":[2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,4,4,5,5,7,7,8,8,8,9,9,9,10,11,11,12,12,12,13,13],"groups":[[24,25],[26,27],[28,29],[30,32],[33,35],[36,38],[39,41],[42,43]],"natAvg":25.05,"gradeR":{"精熟":27.41,"基礎":48.84,"待加強":23.75}},
+  {"year":113,"items":43,"pages":15,"answers":"ACBBDDBDCDCAAACDCDACBDCCBADBBADAABABBCCABBD","credit":[],"cut":[38,13],"qpage":[2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,4,4,4,5,5,6,6,7,7,9,9,9,10,11,11,13,13,13,13,15,15,15,15],"groups":[[22,23],[24,25],[26,27],[28,29],[30,32],[33,35],[36,39],[40,43]],"natAvg":25.96,"gradeR":{"精熟":26.21,"基礎":49.88,"待加強":23.91}},
+  {"year":114,"items":43,"pages":14,"answers":"DDCBDAABDCADDAADBABBBACDCCADCDBDABCCCBCCABA","credit":[],"cut":[38,13],"qpage":[2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,4,4,5,5,6,6,7,7,7,9,9,9,10,10,11,12,13,13,14,14,14,14,14,14],"groups":[[20,21],[22,23],[24,25],[26,28],[29,31],[32,34],[35,37],[38,43]],"natAvg":26.41,"gradeR":{"精熟":28.14,"基礎":48.2,"待加強":23.66}},
+  {"year":115,"items":43,"pages":15,"answers":"BABCCDCACACADDAADBDCDDBDDCDCAABDCAABBCBBBBC","credit":[],"cut":[38,13],"qpage":[2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,4,4,5,5,7,7,7,8,8,9,9,9,11,11,11,13,13,13,13,13,15,15,15,15],"groups":[[20,21],[22,23],[24,26],[27,28],[29,31],[32,34],[35,39],[40,43]],"natAvg":26.05,"gradeR":{"精熟":27.42,"基礎":48.37,"待加強":24.21}}
 ];

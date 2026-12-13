@@ -7,21 +7,33 @@
   const answers = byId('pastAnswers');
   const letters = ['A', 'B', 'C', 'D'];
   let exam;
+  let stats;
   let picks = [];
   let submitted = false;
 
   const fileUrl = (id, action) => `https://drive.google.com/file/d/${id}/${action}`;
+  const pageUrl = (year, page) => `papers/${year}/p${String(page).padStart(2, '0')}.webp`;
   const selectedExam = () => pastExams.find(entry => entry.year === Number(yearSelect.value));
   const storageKey = () => `g9em.cap.${exam.year}`;
+  const pct = value => `${Math.round(value * 100)}%`;
+
+  // 官方通過率愈低代表該題愈難。分段只是為了讀起來直覺，不是官方分類。
+  function band(p) {
+    if (p === null || p === undefined) return { label: '', cls: '' };
+    if (p < 0.4) return { label: '全國最難一類', cls: 'lvl-hard' };
+    if (p < 0.5) return { label: '偏難', cls: 'lvl-hard' };
+    if (p < 0.7) return { label: '中等', cls: 'lvl-mid' };
+    return { label: '偏易', cls: 'lvl-easy' };
+  }
 
   function readDraft() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey()));
-      if (Array.isArray(saved) && saved.length === exam.answers.length) {
+      if (Array.isArray(saved) && saved.length === exam.items) {
         return saved.map(value => letters.includes(value) ? value : null);
       }
     } catch { /* Practice still works with local storage disabled. */ }
-    return Array(exam.answers.length).fill(null);
+    return Array(exam.items).fill(null);
   }
 
   function saveDraft() {
@@ -31,7 +43,13 @@
 
   function updateMeta() {
     const entry = selectedExam();
-    byId('pastMeta').textContent = `西元 ${entry.year + 1911} 年 · 閱讀 ${entry.answers.length} 題`;
+    const parts = [
+      `西元 ${entry.year + 1911} 年`,
+      `閱讀 ${entry.items} 題`,
+      `全國平均答對 ${entry.natAvg} 題`,
+      `精熟門檻 ${entry.cut[0]} 題`
+    ];
+    byId('pastMeta').textContent = parts.join(' · ');
   }
 
   function updateProgress() {
@@ -39,11 +57,48 @@
     byId('pastProgress').textContent = `已答 ${count} / ${picks.length} 題`;
   }
 
+  function renderPaper() {
+    byId('pastPageCount').textContent = exam.pages;
+    const link = byId('pastPaperLink');
+    link.hidden = !exam.drive;
+    if (exam.drive) link.href = fileUrl(exam.drive.paper, 'view');
+    const frag = document.createDocumentFragment();
+    for (let page = 1; page <= exam.pages; page++) {
+      const figure = document.createElement('figure');
+      figure.className = 'paper-page';
+      figure.id = `paperPage${page}`;
+      const img = document.createElement('img');
+      img.src = pageUrl(exam.year, page);
+      img.alt = `${exam.year} 年會考英語閱讀題本第 ${page} 頁`;
+      img.loading = page > 2 ? 'lazy' : 'eager';
+      img.decoding = 'async';
+      const caption = document.createElement('figcaption');
+      caption.textContent = `第 ${page} 頁 / 共 ${exam.pages} 頁`;
+      figure.append(img, caption);
+      frag.append(figure);
+    }
+    byId('pastPreview').replaceChildren(frag);
+  }
+
+  function showPage(page) {
+    const target = byId(`paperPage${page}`);
+    if (!target) return;
+    byId('paperPanel').open = true;
+    target.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
   function renderAnswers() {
     answers.innerHTML = picks.map((choice, index) => {
       const number = index + 1;
+      const page = exam.qpage[index];
+      const group = exam.groups.find(([from, to]) => number >= from && number <= to);
+      const tag = group ? `題組 ${group[0]}–${group[1]}` : '單題';
       return `<fieldset class="past-row" data-index="${index}">
         <legend>第 ${number} 題</legend>
+        <div class="past-rowhead">
+          <span class="past-tag">${tag}</span>
+          <button type="button" class="linkish past-topage" data-page="${page}">看第 ${page} 頁</button>
+        </div>
         <div class="past-options">
           ${letters.map(letter => `<label>
             <input type="radio" name="q${number}" value="${letter}" data-index="${index}" ${letter === choice ? 'checked' : ''}>
@@ -51,6 +106,7 @@
           </label>`).join('')}
         </div>
         <p class="past-correction" hidden></p>
+        <p class="past-stat" hidden></p>
       </fieldset>`;
     }).join('');
     updateProgress();
@@ -59,28 +115,30 @@
   function resetResult() {
     submitted = false;
     byId('pastOnlyWrong').checked = false;
+    byId('pastOnlyHard').checked = false;
     byId('pastEmpty').hidden = true;
     byId('pastResult').hidden = true;
     byId('pastRetry').hidden = true;
     byId('pastSubmit').hidden = false;
     byId('pastGap').hidden = false;
+    byId('pastObjBreak').replaceChildren();
   }
 
   function openExam() {
     exam = selectedExam();
+    stats = pastStats[exam.year] || {};
     picks = readDraft();
     resetResult();
     byId('pastWork').hidden = false;
     byId('pastTitle').textContent = `${exam.year} 年會考 · 英語閱讀`;
-    byId('pastPaperLink').href = fileUrl(exam.paper, 'view');
-    byId('pastOfficialKey').href = fileUrl(exam.reference, 'view');
-    byId('pastOfficialNotes').href = fileUrl(exam.analysis, 'view');
+    const links = byId('pastOfficialLinks');
+    links.hidden = !exam.drive;
+    if (exam.drive) {
+      byId('pastOfficialKey').href = fileUrl(exam.drive.reference, 'view');
+      byId('pastOfficialNotes').href = fileUrl(exam.drive.analysis, 'view');
+    }
     byId('paperPanel').open = true;
-    const frame = document.createElement('iframe');
-    frame.title = `${exam.year} 年國中教育會考官方英語閱讀試題本`;
-    frame.src = fileUrl(exam.paper, 'preview');
-    frame.loading = 'lazy';
-    byId('pastPreview').replaceChildren(frame);
+    renderPaper();
     renderAnswers();
     byId('pastTitle').focus();
   }
@@ -95,6 +153,54 @@
     byId('pastProgress').textContent = `第 ${index + 1} 題尚未作答 · 已答 ${picks.filter(Boolean).length} / ${picks.length} 題`;
   }
 
+  // 當年度官方閱讀等級切點：精熟下限與待加強上限。
+  function readingGrade(correct) {
+    const [advanced, basicFloor] = exam.cut;
+    if (correct >= advanced) return '精熟';
+    if (correct > basicFloor) return '基礎';
+    return '待加強';
+  }
+
+  function statLine(index, ok) {
+    const p = stats.p ? stats.p[index] : null;
+    if (p === null || p === undefined) return '';
+    const d = stats.d ? stats.d[index] : null;
+    const info = band(p);
+    const bits = [`全國通過率 ${pct(p)}（${info.label}）`];
+    if (d !== null && d !== undefined) bits.push(`鑑別度 ${d.toFixed(2)}`);
+    if (stats.obj && stats.obj[index] !== null && stats.obj[index] !== undefined) {
+      bits.push(`評量目標：${pastObjectives[stats.obj[index]]}`);
+    }
+    if (!ok && stats.optLow && stats.optLow[index]) {
+      const chosen = letters.indexOf(picks[index]);
+      const share = stats.optLow[index][chosen];
+      if (share !== undefined) bits.push(`全國「待加強」考生有 ${share.toFixed(0)}% 也選 ${picks[index]}`);
+    }
+    return bits.join('　·　');
+  }
+
+  function objectiveBreakdown(results) {
+    if (!stats.obj) return;
+    const buckets = new Map();
+    results.forEach(({ index, ok }) => {
+      const key = stats.obj[index];
+      if (key === null || key === undefined) return;
+      const bucket = buckets.get(key) || { right: 0, total: 0 };
+      bucket.total++;
+      if (ok) bucket.right++;
+      buckets.set(key, bucket);
+    });
+    if (!buckets.size) return;
+    const rows = [...buckets.entries()]
+      .sort((a, b) => a[1].right / a[1].total - b[1].right / b[1].total)
+      .map(([key, value]) => `<li><span>${pastObjectives[key]}</span><b>${value.right}/${value.total}</b></li>`)
+      .join('');
+    const wrap = document.createElement('div');
+    wrap.className = 'past-objbreak';
+    wrap.innerHTML = `<h4>依官方評量目標分類（由弱到強）</h4><ul>${rows}</ul>`;
+    byId('pastObjBreak').replaceChildren(wrap);
+  }
+
   function grade() {
     if (submitted) return;
     if (picks.includes(null)) {
@@ -103,30 +209,56 @@
     }
     submitted = true;
     let correct = 0;
+    const results = [];
     answers.querySelectorAll('.past-row').forEach((row, index) => {
       const key = exam.answers[index];
       const credit = exam.credit.includes(index + 1);
       const ok = credit || picks[index] === key;
       if (ok) correct++;
+      results.push({ index, ok });
       row.disabled = true;
       row.classList.toggle('past-wrong', !ok);
       row.classList.toggle('past-right', ok);
+      const p = stats.p ? stats.p[index] : null;
+      row.classList.toggle('past-hard', p !== null && p !== undefined && p < 0.5);
       const correction = row.querySelector('.past-correction');
       correction.textContent = credit
         ? `一律給分 · 你的答案 ${picks[index]} · 公告正解 ${key}`
         : `${ok ? '答對' : '答錯'} · 你的答案 ${picks[index]} · 正解 ${key}`;
       correction.hidden = false;
+      const stat = row.querySelector('.past-stat');
+      const text = statLine(index, ok);
+      stat.textContent = text;
+      stat.hidden = !text;
     });
     byId('pastScore').textContent = `答對 ${correct} / ${picks.length} 題`;
+    byId('pastGrade').textContent = `依 ${exam.year} 年官方閱讀切點，這個成績落在「${readingGrade(correct)}」（精熟 ≥ ${exam.cut[0]} 題，待加強 ≤ ${exam.cut[1]} 題）。`;
+    const diff = correct - exam.natAvg;
+    const wording = diff >= 0 ? `高於全國平均 ${diff.toFixed(1)} 題` : `低於全國平均 ${Math.abs(diff).toFixed(1)} 題`;
+    byId('pastCompare').textContent = `當年度全國平均答對 ${exam.natAvg} 題，你${wording}。當年度閱讀精熟 ${exam.gradeR['精熟']}%、待加強 ${exam.gradeR['待加強']}%。`;
     byId('pastCredit').hidden = exam.credit.length === 0;
     if (exam.credit.length) {
-      byId('pastCredit').textContent = '第 1 題依 112 年官方公告一律給分。';
+      byId('pastCredit').textContent = `第 ${exam.credit.join('、')} 題依 ${exam.year} 年官方公告一律給分。`;
     }
+    objectiveBreakdown(results);
     byId('pastSubmit').hidden = true;
     byId('pastGap').hidden = true;
     byId('pastRetry').hidden = false;
     byId('pastResult').hidden = false;
     byId('pastScore').focus();
+  }
+
+  function applyFilters() {
+    const onlyWrong = byId('pastOnlyWrong').checked;
+    const onlyHard = byId('pastOnlyHard').checked;
+    let shown = 0;
+    answers.querySelectorAll('.past-row').forEach(row => {
+      const hide = (onlyWrong && !row.classList.contains('past-wrong'))
+        || (onlyHard && !row.classList.contains('past-hard'));
+      row.hidden = hide;
+      if (!hide) shown++;
+    });
+    byId('pastEmpty').hidden = !(onlyWrong || onlyHard) || shown > 0;
   }
 
   [...pastExams].reverse().forEach(entry => {
@@ -149,14 +281,13 @@
     event.preventDefault();
     grade();
   });
-  byId('pastGap').addEventListener('click', findGap);
-  byId('pastOnlyWrong').addEventListener('change', event => {
-    const onlyWrong = event.target.checked;
-    byId('pastEmpty').hidden = !onlyWrong || Boolean(answers.querySelector('.past-wrong'));
-    answers.querySelectorAll('.past-row').forEach(row => {
-      row.hidden = onlyWrong && !row.classList.contains('past-wrong');
-    });
+  answerForm.addEventListener('click', event => {
+    const button = event.target.closest('.past-topage');
+    if (button) showPage(Number(button.dataset.page));
   });
+  byId('pastGap').addEventListener('click', findGap);
+  byId('pastOnlyWrong').addEventListener('change', applyFilters);
+  byId('pastOnlyHard').addEventListener('change', applyFilters);
   byId('pastRetry').addEventListener('click', () => {
     picks.fill(null);
     saveDraft();
