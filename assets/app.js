@@ -43,8 +43,8 @@
   function loadStore() {
     try {
       const s = JSON.parse(localStorage.getItem(LS_KEY)) || {};
-      return { wrong: s.wrong || {}, wrongGroups: s.wrongGroups || {}, history: s.history || [] };
-    } catch (e) { return { wrong: {}, wrongGroups: {}, history: [] }; }
+      return { wrong: s.wrong || {}, wrongGroups: s.wrongGroups || {}, history: s.history || [], seen: s.seen || {} };
+    } catch (e) { return { wrong: {}, wrongGroups: {}, history: [], seen: {} }; }
   }
   function saveStore(s) {
     try { localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch (e) { /* 存不了就算了 */ }
@@ -104,21 +104,57 @@
   }
   function take(arr, n) { return shuffle(arr).slice(0, Math.min(n, arr.length)); }
 
+  // 優先出「沒考過」或「最久以前考過」的題目／篇章，抽完一輪池子才會重新循環。
+  // idFn 決定抽取的最小單位：單題（phrase/grammar）用題目 id，克漏字／閱讀用整篇 id。
+  function takeFresh(arr, n, idFn) {
+    const shuffled = shuffle(arr); // 先洗牌，讓同樣「新鮮度」的題目之間順序隨機
+    shuffled.sort((a, b) => (store.seen[idFn(a)] || 0) - (store.seen[idFn(b)] || 0));
+    const picked = shuffled.slice(0, Math.min(n, shuffled.length));
+    const now = Date.now();
+    picked.forEach(x => { store.seen[idFn(x)] = now; });
+    saveStore(store);
+    return picked;
+  }
+  const idOfItem = it => it.i;
+  const idOfGroup = g => g.i;
+
   // ================= 出卷 =================
-  function buildPaper() {
+  // 依目前範圍／題型／份量，算出各區塊「要抽幾題或幾篇」，純算數、不觸碰題庫，也不會更動
+  // 出題紀錄。buildPaper() 與 buildPaperPreviewCount() 共用這份邏輯，確保預覽數字跟實際出的一致。
+  function paperPlan() {
     const max = state.vol;
-
-    if (state.retryWrong) {
-      return buildWrongPaper();
-    }
-
     if (state.mode === 'mock') {
       const sizeMap = { short: 0.4, mid: 0.65, full: 1 };
       const ratio = sizeMap[state.size];
-      const phrase = take(pool(max, 'phrase'), Math.ceil(10 * ratio));
-      const grammar = take(pool(max, 'grammar'), Math.ceil(6 * ratio));
-      const cloze = take(pool(max, 'cloze'), Math.max(1, Math.round(2 * ratio)));
-      const reading = take(pool(max, 'reading'), Math.max(1, Math.round(2 * ratio)));
+      return {
+        kind: 'mock',
+        phraseN: Math.ceil(10 * ratio),
+        grammarN: Math.ceil(6 * ratio),
+        clozeN: Math.max(1, Math.round(2 * ratio)),
+        readingN: Math.max(1, Math.round(2 * ratio))
+      };
+    }
+    if (state.mode === 'phrase' || state.mode === 'grammar') {
+      const countMap = { short: state.mode === 'phrase' ? 10 : 8, mid: state.mode === 'phrase' ? 20 : 16, full: 9999 };
+      return { kind: state.mode, n: countMap[state.size] };
+    }
+    if (state.mode === 'cloze' || state.mode === 'reading') {
+      const countMap = { short: 1, mid: 2, full: 9999 };
+      return { kind: state.mode, n: countMap[state.size] };
+    }
+  }
+
+  function buildPaper() {
+    const max = state.vol;
+    if (state.retryWrong) return buildWrongPaper();
+
+    const plan = paperPlan();
+
+    if (plan.kind === 'mock') {
+      const phrase = takeFresh(pool(max, 'phrase'), plan.phraseN, idOfItem);
+      const grammar = takeFresh(pool(max, 'grammar'), plan.grammarN, idOfItem);
+      const cloze = takeFresh(pool(max, 'cloze'), plan.clozeN, idOfGroup);
+      const reading = takeFresh(pool(max, 'reading'), plan.readingN, idOfGroup);
       return { sections: [
         { key: 'phrase', title: '一、片語與介系詞', items: phrase },
         { key: 'grammar', title: '二、文法句型', items: grammar },
@@ -127,18 +163,16 @@
       ] };
     }
 
-    if (state.mode === 'phrase' || state.mode === 'grammar') {
-      const countMap = { short: state.mode === 'phrase' ? 10 : 8, mid: state.mode === 'phrase' ? 20 : 16, full: 9999 };
-      const items = take(pool(max, state.mode), countMap[state.size]);
-      const title = state.mode === 'phrase' ? '片語與介系詞練習' : '文法句型練習';
-      return { sections: [{ key: state.mode, title, items }] };
+    if (plan.kind === 'phrase' || plan.kind === 'grammar') {
+      const items = takeFresh(pool(max, plan.kind), plan.n, idOfItem);
+      const title = plan.kind === 'phrase' ? '片語與介系詞練習' : '文法句型練習';
+      return { sections: [{ key: plan.kind, title, items }] };
     }
 
-    if (state.mode === 'cloze' || state.mode === 'reading') {
-      const countMap = { short: 1, mid: 2, full: 9999 };
-      const groups = take(pool(max, state.mode), countMap[state.size]);
-      const title = state.mode === 'cloze' ? '克漏字測驗' : '閱讀測驗';
-      return { sections: [{ key: state.mode, title, groups }] };
+    if (plan.kind === 'cloze' || plan.kind === 'reading') {
+      const groups = takeFresh(pool(max, plan.kind), plan.n, idOfGroup);
+      const title = plan.kind === 'cloze' ? '克漏字測驗' : '閱讀測驗';
+      return { sections: [{ key: plan.kind, title, groups }] };
     }
   }
 
@@ -203,16 +237,27 @@
     const p = buildPaperPreviewCount();
     $('#startNote').textContent = `本次約 ${p} 題。選好範圍與題型後按「開始作答」。`;
   }
+  // 跟 buildPaper() 用同一份 paperPlan()，但只算數量、不抽題，所以使用者在設定頁切換選項
+  // 看預覽題數時，不會誤觸「不重複出題」的紀錄。
   function buildPaperPreviewCount() {
     try {
-      const paper = buildPaper();
-      let n = 0;
-      paper.sections.forEach(s => {
-        if (s.items) n += s.items.length;
-        if (s.groups) s.groups.forEach(g => n += g.b.length);
-      });
-      return n;
+      const max = state.vol;
+      const plan = paperPlan();
+      const capLen = (kind, n) => Math.min(n, pool(max, kind).length);
+      if (plan.kind === 'mock') {
+        return capLen('phrase', plan.phraseN) + capLen('grammar', plan.grammarN)
+          + poolItemCount('cloze', max, plan.clozeN) + poolItemCount('reading', max, plan.readingN);
+      }
+      if (plan.kind === 'phrase' || plan.kind === 'grammar') return capLen(plan.kind, plan.n);
+      if (plan.kind === 'cloze' || plan.kind === 'reading') return poolItemCount(plan.kind, max, plan.n);
+      return 0;
     } catch (e) { return '?'; }
+  }
+  // cloze/reading 是整篇抽，每篇底下有好幾小題，預覽題數要把小題數加總
+  function poolItemCount(kind, max, n) {
+    const groups = pool(max, kind);
+    const take = groups.slice(0, Math.min(n, groups.length));
+    return take.reduce((a, g) => a + g.b.length, 0);
   }
 
   function renderWrongBook() {
