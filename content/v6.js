@@ -4,7 +4,7 @@ module.exports = {
   label: "第六冊（九下）",
   focus: "連接詞總整理、too...to、so...that、either / neither、附和句、片語動詞",
   phrase: [
-    { q: "I will call you ___ I get to the station.", opts: ["as soon as","as much","as well as","as far as"], ans: 0, tag: "as soon as", why: "as soon as 是「一…就…」。as long as 是「只要」，as well as 是「以及」，意思都不合。" },
+    { q: "I will call you ___ I get to the station.", opts: ["as soon as","as much","as well as","as far as"], ans: 0, tag: "as soon as", why: "到站這個動作一發生就打電話，用 as soon as。這裡談時間點；as far as 可用於距離或所知範圍。" },
     { q: "You can borrow my notes on one condition. You can keep them tonight ___ you give them back tomorrow.", opts: ["as long as","so that","as soon as","unless"], ans: 0, tag: "as long as", why: "on one condition 指借筆記有一個條件，也就是明天還。unless 會把條件反過來。" },
     { q: "The soup was ___ hot to drink, so I waited a while.", opts: ["too", "so", "very", "enough"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V 是「太…以致於不能…」。so 要搭 that 子句，very 不能接 to V。" },
     { q: "He was ___ tired that he fell asleep on the sofa.", opts: ["so", "too", "very", "such"], ans: 0, tag: "so...that", why: "so + 形容詞 + that + 子句。too 後面不接 that，such 後面要接名詞（such a tired boy）。" },
@@ -12,7 +12,7 @@ module.exports = {
     { q: "You can pay ___ in cash or by credit card.", opts: ["either", "neither", "both", "not only"], ans: 0, tag: "either...or", why: "有 or 就要配 either。both 要搭 and，not only 要搭 but also。" },
     { q: "A: I don’t like scary movies. B: Same here. ___.", opts: ["Neither do I", "So do I", "Neither I do", "So am I"], ans: 0, tag: "附和句", why: "對方是否定句，附和要用 Neither + 助動詞 + 主詞，而且要倒裝 → Neither do I。" },
     { q: "She has already handed in her report. — ___ .", opts: ["So have I", "So do I", "Neither have I", "So I have"], ans: 0, tag: "附和句", why: "對方用現在完成式的肯定句，附和用 So + have + 主詞，助動詞要跟著前句。" },
-    { q: "Please look ___ my dog while I'm away.", opts: ["after", "for", "at", "up"], ans: 0, tag: "look after", why: "look after 是「照顧」。look for 是找，look up 是查（字典），look at 是看。" },
+    { q: "I’ll be away for three days. Could you ___ my dog and give her food every morning?", opts: ["look after","look for","look at","look up"], ans: 0, tag: "look after", why: "離家三天，需要有人每天餵狗，說的是照顧牠。look for 是到處找牠，沒有餵食照料的意思。" },
     { q: "We ran out ___ paper right before the test.", opts: ["of", "for", "with", "in"], ans: 0, tag: "run out of", why: "run out of 是「用完、耗盡」，of 不能省略。" },
     { q: "He turned ___ the job because the pay was too low.", opts: ["down", "off", "into", "up"], ans: 0, tag: "turn down", why: "turn down 是「拒絕」（也可以是調小聲）。turn off 是關掉，turn into 是變成。" },
     { q: "Don't put ___ your homework until the last day.", opts: ["off", "on", "out", "away"], ans: 0, tag: "put off", why: "put off 是「拖延」。put on 是穿上，put away 是收起來。" },
@@ -31,11 +31,11 @@ module.exports = {
     { q: "Moai statues ___ by people all over the world for many years.", opts: ["have been visited", "have visited", "were visiting", "visit"], ans: 0, tag: "現在完成被動", why: "for many years 要用現在完成式，而雕像是被參觀的，所以是 have been + 過去分詞。" },
     { q: "This question is too hard ___ .", opts: ["to answer", "answering", "answer", "answered"], ans: 0, tag: "too...to", why: "too + 形容詞 + to + 原形動詞。這個句型本身就有否定意味，不用再加 not。" },
     { q: "It was ___ a boring speech that half of the students fell asleep.", opts: ["such", "so", "too", "very"], ans: 0, tag: "such...that", why: "such + a/an + 形容詞 + 名詞 + that。如果要用 so，就要寫 so boring a speech。" },
-    { q: "My sister can play the piano, and ___ .", opts: ["so can I","so I can","I can so","so do I"], ans: 0, tag: "附和句", why: "肯定附和用 so + 助動詞 + 主詞，要倒裝。so I can 是「我確實可以」的強調，語意不同。" },
+    { q: "A: Your sister can play the piano, right? B: Yes, she can, and ___.", opts: ["so can I","so do I","neither can I","so am I"], ans: 0, tag: "肯定附和", why: "B 先肯定姊妹會彈，and 後面補充自己也會。前句的助動詞是 can，所以用 so can I。neither 用在否定附和。" },
     { q: "He is a famous writer, ___ he?", opts: ["isn't", "doesn't", "is", "wasn't"], ans: 0, tag: "附加問句", why: "前句用 be 動詞 is 的肯定，附加問句用 isn't he。助動詞要跟著前句的動詞類型。" },
     { q: "My sister and I have been in the same club ___ three years.", opts: ["for","since","in","from"], ans: 0, tag: "for + 期間", why: "three years 是時間長度，用 for。若是起點才用 since，例如 since last April。" },
     { q: "Either you or your brother ___ to help Mom tonight.", opts: ["has", "have", "having", "are"], ans: 0, tag: "either...or 的動詞", why: "either A or B 當主詞時，動詞跟著較近的 B（your brother，單數），所以用 has。" },
-    { q: "Neither of the answers ___ correct.", opts: ["is","can","be","were"], ans: 0, tag: "neither of", why: "neither of the answers 表示兩個答案都不對。正式書面常用單數 is。日常英文也能聽到複數 are。" },
+    { q: "One answer says the meeting is on Friday, and the other says it is on Sunday. The meeting is on Saturday. ___ answer is correct.", opts: ["Neither","Either","Both","Each"], ans: 0, tag: "neither 表兩者皆否", why: "兩個答案分別是週五、週日，和真正的週六都不同，所以 Neither。Either 指兩者可擇一，這裡兩個都不合。" },
     { q: "The lights will go out as soon as the movie ___.", opts: ["starts","will start","starting","start"], ans: 0, tag: "時間子句", why: "電影還沒開始，但 as soon as 引導的時間子句用現在式表示未來。movie 是單數，所以用 starts。" },
     { q: "The homework ___ in before Friday, or you will lose points.", opts: ["must be handed", "must hand", "must handing", "must to hand"], ans: 0, tag: "助動詞 + 被動", why: "作業是被交的，助動詞 must 後面接 be + 過去分詞。" },
     { q: "The hall was so full ___ we had to stand outside.", opts: ["that","to","as","than"], ans: 0, tag: "so…that", why: "大廳擠到大家只好站在外面。後面是完整句子，用 so 加形容詞再接 that。" },
@@ -158,7 +158,7 @@ module.exports.phrase.push(...[
 module.exports.cloze.push(...[
   {
     "title": "一分鐘的空白",
-    "passage": "Our class made a sound map of the city. Each team could send in __1__ a photo or a short note with its recording, but not both. We chose a note. At the station, it was __2__ noisy that we could hardly hear the birds above us. We tried again at five the next morning. As soon as we pressed the red button, the birds began to sing.\nBack at school, we played the recording. Nothing. The microphone wasn't connected. “Let's leave that minute on the map,” said Jo. “__3__ we explain what happened, people will think the station is always quiet.” So we added a note: “The birds sang. Our machine didn't listen.” Now visitors often stop at our spot __4__ they hear nothing at all.",
+    "passage": "Our class made a sound map of the city. Each team could send in __1__ a photo or a short note with its recording, but not both. We chose a note. The station was full of people. It was __2__ noisy that we could hardly hear the birds above us. We tried again at five the next morning. As soon as we pressed the red button, the birds began to sing.\nBack at school, we played the recording. Nothing. The microphone wasn't connected. “Let's leave that minute on the map,” said Jo. “__3__ we explain what happened, people will think the station is always quiet.” So we added a note: “The birds sang. Our machine didn't listen.” Now visitors often stop at our spot __4__ they hear nothing at all.",
       gloss: "microphone 麥克風",
     "items": [
       {
@@ -187,7 +187,7 @@ module.exports.cloze.push(...[
         "opts": ["Unless","In case of","Even though","As soon as"],
         "ans": 0,
         "tag": "條件推論",
-        "why": "補上「如果我們沒解釋」，才會導致訪客誤會車站很安靜。Unless 在這裡等於 If we don't。"
+        "why": "錄音沒有聲音，實際上鳥有唱，是麥克風沒接好。若不補充原因，聽眾容易把錄音的安靜當成車站本身很安靜。Unless we explain 等於 If we don’t explain。"
       },
       {
         "opts": [
@@ -198,7 +198,7 @@ module.exports.cloze.push(...[
         ],
         "ans": 2,
         "tag": "讓步語氣",
-        "why": "什麼都聽不到，訪客卻常停下來。even though 表達這個出乎意料的反差。"
+        "why": "訪客聽不到聲音，卻還是停在這一站。even though 接完整子句，表示「即使如此」；despite 後面不能直接接 they hear 這種子句。"
       }
     ]
   }
@@ -243,7 +243,7 @@ module.exports.reading.push(...[
         ],
         "ans": 0,
         "tag": "設計公平比較",
-        "why": "同一天輪流發有提醒卡和沒提醒卡的傘，兩組面對相近的天氣與年級組成。只問準時還的人會漏掉逾期者。",
+        "why": "兩週的天氣或借傘人群可能不同。把兩種傘交錯發給同一天的借傘者，比較各組準時歸還的比例，可以減少這些差異。若只問準時歸還的人，會漏掉另一群。",
         "q": "What would help the team find out whether the reminders made a difference?"
       }
     ]
@@ -260,5 +260,5 @@ module.exports.reading.push({
  items:[
  {q:"What did the writer change before Monday?",opts:["The words below the last picture were removed.","The boat was changed into a letter.","A friend was added to the picture.","The last picture was taken out."],ans:0,tag:"區分畫面和解讀",why:"作者拿掉圖下的文字。寄信給朋友是弟弟的想像，作者沒有把朋友畫進去。"},
  {q:"Why did the writer most likely ask for six more pages?",opts:["To give each child room for an ending.","To make six copies of the same picture.","To put the original sentence on every page.","To teach the children six color words."],ans:0,tag:"前後線索",why:"六個孩子想出六種結局，接著出現六頁紙和六枝筆。每個孩子都能畫出自己的版本。"},
- {q:"Which idea best explains the writer's last action?",opts:["A single picture can tell different stories.","Children need help choosing the right color.","A story must have one clear answer.","Writing is always easier than drawing."],ans:0,tag:"理解結尾",why:"老師問選了哪一個，作者卻交給她六枝筆。這個動作表示六種解讀都值得留下。"}
+ {q:"Which idea best explains the writer's last action?",opts:["A single picture can tell different stories.","Children need help choosing the right color.","A story must have one clear answer.","Writing is always easier than drawing."],ans:0,tag:"理解結尾",why:"作者把圖下的句子拿掉後，六位孩子各想出不同結局。老師問選哪一個，他卻拿出六枝筆，暗示六種解讀都可以畫下來。"}
  ]});

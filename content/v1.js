@@ -11,12 +11,12 @@ module.exports = {
     { q: "Everyone, please stop standing. Sit ___ and open your book to page ten.", opts: ["down", "up", "on", "out"], ans: 0, tag: "sit down", why: "sit down 是「坐下」。stand up 才是「站起來」，sit up 是「坐直」。老師請大家不要再站著，重點是坐下。" },
     { q: "The tall boy ___ the blue cap is my cousin Ben.", opts: ["in", "of", "to", "at"], ans: 0, tag: "in + 衣物", why: "描述某人「穿戴著什麼」用 in：in a blue cap、in a red coat。這裡 in the blue cap 當形容詞片語修飾 boy。" },
     { q: "Can you ___ a look at my new bike? It's really cool.", opts: ["take", "see", "make", "do"], ans: 0, tag: "take a look", why: "Can you take a look at... ? 是請對方看一下。也可以直接說 Can you look at... ?" },
-    { q: "It's nine o'clock in the morning. My parents are ___ work now.", opts: ["at", "in", "on", "to"], ans: 0, tag: "at work", why: "at work 是「在工作、在上班」。in work 不是這個意思，on work、to work 都不是片語（go to work 才有 to）。" },
+    { q: "A: Is your mom at home? B: No. She’s ___ work now. You can call her after six.", opts: ["at","by","on","to"], ans: 0, tag: "at work", why: "A 問媽媽是否在家。B 說她正在上班，六點以後才方便打。at work 表示「在工作」。go to work 才表示去上班。" },
     { q: "My sister is ___ the phone with her classmate right now.", opts: ["on", "in", "at", "with"], ans: 0, tag: "on the phone", why: "on the phone with her classmate 表示正在和同學通電話。這裡的 is 後面接片語，沒有 V-ing。" },
     { q: "Hurry ___! The school bus is coming.", opts: ["up", "on", "in", "down"], ans: 0, tag: "hurry up", why: "Hurry up 是「快一點」。也可以單說 Hurry!。這裡用 up 組成常見的催促語。" },
     { q: "Our music class is ___ Monday and Wednesday.", opts: ["on", "in", "at", "of"], ans: 0, tag: "on + 星期", why: "星期前面用 on（on Monday）；月份、年份用 in；鐘點用 at。這是一年級最常被扣分的介系詞三分法。" },
     { q: "Welcome ___ my home! Come in, please.", opts: ["to", "in", "at", "for"], ans: 0, tag: "welcome to", why: "welcome to + 地方 是固定說法。注意 welcome 後面不是 in，雖然中文講「歡迎來我家」。" },
-    { q: "These books are not mine. They are ___ Mr. Lin.", opts: ["for", "to", "of", "in"], ans: 0, tag: "for + 對象", why: "「這些書是要給林老師的」用 for 表示對象。belong to 才用 to，但這裡沒有 belong。" },
+    { q: "A: Are these flowers for me? B: No, they’re ___ Ms. Lin. It’s her birthday.", opts: ["for","from","with","of"], ans: 0, tag: "for 表示對象", why: "今天是林老師的生日，所以花是要送給她。for 表示收花的人。from 會把她變成送花的人。" },
     { q: "Let's ___ a picture in front of the big tree.", opts: ["take", "do", "make", "give"], ans: 0, tag: "take a picture", why: "「拍照」是 take a picture / take a photo，動詞固定用 take。另外 Let's 後面一定接原形動詞。" },
     { q: "Don't be afraid ___ the dog. It's very friendly.", opts: ["of", "at", "in", "for"], ans: 0, tag: "be afraid of", why: "be afraid of the dog 是「怕這隻狗」。of 後面接害怕的人或事物。" },
     { q: "The bookstore is ___ the coffee shop. You can't miss it.", opts: ["next to", "next at", "close in", "near of"], ans: 0, tag: "next to", why: "「在…旁邊」是 next to，介系詞固定是 to。其他三個都不是正確的英文片語。" },
@@ -30,7 +30,7 @@ module.exports = {
     { q: "Those ___ my new classmates. They are from Hualien.", opts: ["are", "is", "am", "be"], ans: 0, tag: "指示代名詞", why: "those 是 that 的複數，後面動詞用 are。this / that 用 is，these / those 用 are。" },
     { q: "___ the door, please. It's very cold outside.", opts: ["Close", "Closes", "Closing", "To close"], ans: 0, tag: "祈使句", why: "祈使句省略主詞 you，動詞直接用原形 Close。加 please 更客氣，但動詞形式不變。" },
     { q: "There ___ some juice in the bottle, but there are no cups.", opts: ["is", "are", "have", "has"], ans: 0, tag: "There is / are", why: "juice 是不可數名詞，所以用 There is。There 句型的 be 動詞要看後面緊接的名詞，不是看 there。" },
-    { q: "Look at my sisters! They ___ TV in the living room.", opts: ["are watching","watches","is watching","are watch"], ans: 0, tag: "現在進行式", why: "句尾 now 表示「正在」，用現在進行式 be + V-ing；主詞 My sisters 是複數，be 動詞用 are。" },
+    { q: "Look at my sisters! They ___ TV in the living room.", opts: ["are watching","watches","is watching","are watch"], ans: 0, tag: "現在進行式", why: "Look at my sisters! 請你看她們此刻在做什麼。They 是複數，現在進行式用 are watching，不能選 is watching。" },
     { q: "Nick can ___ three languages: Chinese, English, and Japanese.", opts: ["speak", "speaks", "speaking", "to speak"], ans: 0, tag: "助動詞 can", why: "can 是助動詞，後面一定接原形動詞，不管主詞是誰都不加 s。" },
     { q: "Look at ___. They are my new running shoes.", opts: ["these", "this", "that", "it"], ans: 0, tag: "指示代名詞", why: "後面說 They are，表示指的是複數的鞋子，所以要用複數的 these。this / that / it 都是單數。" },
     { q: "What time ___ it now? — It's half past seven.", opts: ["is", "are", "does", "do"], ans: 0, tag: "時間問答", why: "問時間用 What time is it?，主詞 it 配 is。回答也用 It's + 時間。" },
@@ -90,7 +90,7 @@ module.exports = {
       items: [
         { q: "English is on three days. What are they?", opts: ["Mon, Wed, and Fri.","Mon, Tue, and Fri.","Tue, Wed, and Thu.","Wed, Thu, and Fri."], ans: 0, tag: "讀課表", why: "在 10:10 那列找 English。同一時段的星期二與星期四是 P.E.。" },
         { q: "It is 9:20 on Wednesday. Where is Amy?", opts: ["In art class.","In math class.","In English class.","In music class."], ans: 0, tag: "比對時間與星期", why: "先找 9:10–10:00，再找 Wed。此時星期三是 Art，其他四天才是 Math。" },
-        { q: "On which day are BOTH of Ben’s favorite classes?", opts: ["Thursday.","Tuesday.","Wednesday.","Friday."], ans: 0, tag: "整合兩項線索", why: "Ben 喜歡 P.E. 和 science。星期四兩門都有，星期二只有 P.E.。" }
+        { q: "On which day are BOTH of Ben’s favorite classes?", opts: ["Thursday.","Tuesday.","Wednesday.","Friday."], ans: 0, tag: "整合兩項線索", why: "到 P.E. 那列找星期二、四，再到 science 那列找星期一、四。兩組共同的日期只有星期四。" }
       ]
     },
     {
@@ -108,7 +108,7 @@ module.exports = {
       items: [
         { q: "What can you do in the reading room?", opts: ["Drink water.", "Eat a sandwich.", "Talk on the phone.", "Drink milk tea."], ans: 0, tag: "找細節", why: "第 1 條說不能吃東西喝飲料，但 Water is OK，所以只有喝水可以。" },
         { q: "How long can you keep a library book?", opts: ["For two weeks.","For two days.","For five days.","For one month."], ans: 0, tag: "定位規則", why: "第 4 條用 two weeks 表示借閱期限。第 3 條的 five 是同時可借的本數。" },
-        { q: "Dan is at the library at 10 a.m. on Monday. Is it open?", opts: ["No. It is closed on Mondays.","Yes. It opens at 9 a.m.","Yes. It is open all day.","No. It opens at 8 p.m."], ans: 0, tag: "一般時間與例外", why: "一般開館時間包含上午十點，但還要看星期。第 5 條說星期一閉館。" }
+        { q: "It is 10 a.m. on Monday. Can Dan use the library?", opts: ["No. Monday is a closed day.","No. It opens at 8 p.m.","Yes. It is open every day.","Yes. It stays open until noon."], ans: 0, tag: "一般時間與例外", why: "上午十點在一般開館時間內，但第 5 條也說週一閉館。8 p.m. 是平常的關門時間，不能當成開門時間。" }
       ]
     },
     {
@@ -148,7 +148,7 @@ module.exports.phrase.push(...[
 module.exports.cloze.push(...[
   {
     "title": "窗邊的訪客",
-    "passage": "Dad: Mia, come here! There __1__ two birds at our window.\nMia: Where? I can see only one.\nDad: Look at the little brown box. A small bird is __2__ out of it now.\nMia: Oh, I can see __3__ now! Can I open the window?\nDad: No. Please __4__ quiet. The birds are eating.",
+    "passage": "Dad: Mia, come here! There __1__ two birds at our window.\nMia: Where? I can see only one.\nDad: Look at the little brown box. A small bird is __2__ out of it now.\nMia: Oh, I can see __3__ now! Can I open the window?\nDad: No. __4__. The birds are eating. We can watch them from here.",
     "items": [
       {
         "opts": [
@@ -176,18 +176,13 @@ module.exports.cloze.push(...[
         ],
         "ans": 2,
         "tag": "前後變化",
-        "why": "原本看見一隻，現在又看見盒子裡的小鳥，合起來就是兩隻。"
+        "why": "Mia 原本只看到一隻，Dad 再指給她看盒子裡的另一隻。both birds 是「兩隻都看得到」，比 only one bird 多了第二隻的線索。"
       },
       {
-        "opts": [
-          "be",
-          "is",
-          "are",
-          "being"
-        ],
+        "opts": ["Keep the window closed","Open the window now","Give them some food","Go out and find them"],
         "ans": 0,
-        "tag": "祈使句",
-        "why": "quiet 是形容詞。請人保持安靜要說 Please be quiet，please 後面用原形。"
+        "tag": "依對話選整句",
+        "why": "Mia 問能否開窗，Dad 先回答 No，接著說從原處就看得到。Keep the window closed 符合這兩條線索。"
       }
     ]
   }
@@ -242,4 +237,4 @@ module.exports.reading.push(...[
 module.exports.phrase.push({"q": "Please turn ___ the light. It's dark in here.", "opts": ["on", "off", "from", "to"], "ans": 0, "tag": "turn on", "why": "房間太暗，需要把燈打開。turn off 是關掉。"});
 module.exports.phrase.push({"q": "The cat is ___ the middle of the bed.", "opts": ["in", "at", "for", "to"], "ans": 0, "tag": "in the middle of", "why": "把 in the middle of 當成一組，表示在某個範圍的正中央。"});
 module.exports.grammar.push({"q": "A: ___ is your math teacher? B: The tall man in red.", "opts": ["Who","When","How many","What time"], "ans": 0, "tag": "問人", "why": "回答指出是哪一個人，所以用 Who。問時間才用 When。"});
-module.exports.grammar.push({"q": "My hands are full. Can you open the door for ___?", "opts": ["me", "I", "my", "mine"], "ans": 0, "tag": "受格", "why": "for 後面要接「我」的受格 me。my 後面還得有名詞。"});
+module.exports.grammar.push({"q": "A: My hands are full. Can you open the door for ___? B: Sure.", "opts": ["me","I","my","mine"], "ans": 0, "tag": "代名詞受格", "why": "請求幫忙的人是說話的 A。for 後面用受格 me。my 表示「我的」，後面要接名詞。"});

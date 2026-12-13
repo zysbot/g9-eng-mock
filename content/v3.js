@@ -12,8 +12,8 @@ module.exports = {
     { q: "The post office is ___ the bank and the bookstore.", opts: ["between", "among", "next", "across"], ans: 0, tag: "位置介系詞", why: "between A and B 表示位於這兩個店家之間。next 要加 to，across 要加 from。" },
     { q: "My uncle decided ___ a small coffee shop next year.", opts: ["to open", "opening", "open", "opens"], ans: 0, tag: "decide to V", why: "decide 後面固定接不定詞 to + 原形動詞。enjoy、finish、practice 才接動名詞。" },
     { q: "She is good at drawing, and she enjoys ___ comics on weekends.", opts: ["reading", "to read", "read", "reads"], ans: 0, tag: "enjoy + V-ing", why: "enjoy 後面只能接動名詞 V-ing。注意 be good at 後面也是動名詞（drawing）。" },
-    { q: "I was doing the dishes. ___ I was washing a plate, the phone rang.", opts: ["While","Before","As soon as","So"], ans: 0, tag: "while 與過去進行式", why: "電話響是在洗盤子過程中。while 帶出正在進行的背景動作。" },
-    { q: "The classroom is empty. Turn ___ the lights to save power.", opts: ["off","downstairs","up","into"], ans: 0, tag: "turn off", why: "turn off 是「關掉」電器。turn on 是打開，turn up 是調大聲，意思相反或不合。" },
+    { q: "I was only halfway through washing the dishes. ___ I was washing a plate, the phone rang.", opts: ["While","Unless","So","Although"], ans: 0, tag: "while 表同步", why: "halfway through 表示盤子還沒洗完。電話響時我正在洗盤子，While 接上同時進行的背景。Unless 表條件，不能表達這個時間關係。" },
+    { q: "The last student is leaving the classroom. Please ___ the lights to save power.", opts: ["turn off","turn on","look at","wait for"], ans: 0, tag: "turn off", why: "最後一位學生要離開，目的是省電，所以要關燈。turn on 會把燈打開，和目的相反。" },
     { q: "We are looking forward ___ our new classmate next week.", opts: ["to meeting", "to meet", "meeting", "for meeting"], ans: 0, tag: "look forward to", why: "look forward to 的 to 是介系詞，後面接動名詞 meeting，這是最常被寫錯的一題。" },
     { q: "He didn't study hard, ___ he failed the test.", opts: ["so", "because", "but", "or"], ans: 0, tag: "so / because", why: "前面是原因，後面是結果，用 so。如果要用 because，順序要反過來：He failed the test because he didn't study hard." },
     { q: "Please pay ___ to the teacher's instructions.", opts: ["attention", "mind", "eyes", "care"], ans: 0, tag: "pay attention to", why: "「注意」是 pay attention to。take care of 是照顧，never mind 是不要緊，都不是這個意思。" },
@@ -31,9 +31,9 @@ module.exports = {
     { q: "I will call you ___ I arrive at the airport.", opts: ["after", "while", "so", "because"], ans: 0, tag: "從屬連接詞", why: "先到機場、再打電話，所以用 after。注意 after 子句用現在式代替未來式。" },
     { q: "___ is good exercise, and it doesn't cost much.", opts: ["Walking", "Walk", "To walking", "Walked"], ans: 0, tag: "動名詞當主詞", why: "動詞當主詞要改成動名詞 Walking（或不定詞 To walk）。動名詞當主詞視為單數，所以動詞是 is。" },
     { q: "What ___ you do this weekend? — I'll stay home and rest.", opts: ["will", "do", "did", "are"], ans: 0, tag: "未來式", why: "this weekend 指未來，答句有 I'll，所以問句用 will。" },
-    { q: "She was tired, ___ she went to bed early.", opts: ["so", "because", "and so that", "but"], ans: 0, tag: "so", why: "前因後果用 so。選 because 會變成「她累是因為她早睡」，邏輯顛倒。" },
+    { q: "Nora went to bed early ___ she had to catch a six o’clock train the next morning.", opts: ["because","but","or","so"], ans: 0, tag: "because 表原因", why: "空格後是她早睡的理由：隔天清晨要搭六點的車。because 引出原因；so 接的是前面那件事造成的結果。" },
     { q: "I finished ___ the book you lent me. It was great.", opts: ["reading", "to read", "read", "reads"], ans: 0, tag: "finish + V-ing", why: "finish 後面只接動名詞。常考的同類動詞還有 enjoy、practice、mind、keep。" },
-    { q: "They ___ basketball when it started to rain.", opts: ["were playing","playing","are playing","play"], ans: 0, tag: "過去進行式", why: "it started to rain 指雨開始下的時刻。打球是當時正在進行的背景，選 were playing。" },
+    { q: "They ___ basketball when it started to rain.", opts: ["were playing","playing","are playing","play"], ans: 0, tag: "過去進行式", why: "開始下雨是時間點，打球是當時已在進行的活動。主詞 They 用 were，接 playing。are playing 則把時間搬到現在。" },
     { q: "I was taking a shower ___ the earthquake happened.", opts: ["when","during","so","because"], ans: 0, tag: "when", why: "長動作（過去進行式 was taking）被突然發生的短動作打斷，短動作那邊用 when。" },
     { q: "I always finish my homework first. ___ I finish it, I watch TV.", opts: ["After","Before","While","Although"], ans: 0, tag: "時間順序", why: "first 告訴你先寫功課。after 子句把寫完功課放在看電視之前。" },
     { q: "My father gave a new bike ___ me for my birthday.", opts: ["to", "for", "at", "of"], ans: 0, tag: "授與動詞 + to", why: "先寫物、後寫人時，give 要加 to：give + 物 + to + 人。跟 give + 人 + 物 是同一個動詞的兩種寫法。" },
@@ -62,13 +62,13 @@ module.exports = {
       ]
     },
     {
-      title: "問路",
+      title: "野餐的四個杯子",
       passage: "Kaya and her dad are getting ready for a picnic. Kaya puts four cups on the kitchen table. “We need only two,” says Dad. “It’s just you and me today.” Kaya __1__. When Dad comes back, there are still four cups on the table. Two are full of water. The other two are empty.\n\n“Why four?” Dad asks. “Two are for us,” Kaya says. “The other two are for the dogs. They __2__ a drink after the long walk.” Dad smiles. He pours water __3__ a bottle for the dogs. “Good idea,” he says. “__4__.”",
       items: [
-        { opts: ["leaves all four cups there","puts two cups away","goes out with the dogs","fills every cup with water"], ans: 0, tag: "用後文排除", why: "下一段桌上還是四個杯子，而且有兩個空杯。空格選保留全部四個的動作。" },
+        { opts: ["leaves all four cups there","puts two cups away","goes out with the dogs","fills every cup with water"], ans: 0, tag: "用後文排除", why: "爸爸回來時桌上 still four cups，表示 Kaya 沒把杯子收掉。下一句只說兩杯裝了水，因此也能排除 fills every cup。" },
         { opts: ["will need","were needing","needs","needed yesterday"], ans: 0, tag: "未來式", why: "野餐還沒出發，散步後才會口渴。用 will need 表示預期的需要。" },
         { opts: ["into","off","beside","under"], ans: 0, tag: "方向介系詞", why: "Dad 把水倒進瓶子裡，into 帶出由外到內的方向。" },
-        { opts: ["I’ll carry the water for them","The dogs can stay home today","We don’t need water now","Let’s leave the cups for people only"], ans: 0, tag: "對話意圖", why: "Dad 幫狗裝水，也說 Good idea。表示同意帶狗和水去，只剩願意帶水的選項吻合。" }
+        { opts: ["I’ll carry the water for them","The dogs can stay home today","We don’t need water now","Let’s leave the cups for people only"], ans: 0, tag: "對話意圖", why: "Dad 說 Good idea，又倒水到狗要用的瓶子裡，所以同意幫狗帶水。讓狗留在家或把杯子全留給人，都和這個行動衝突。" }
       ]
     },
     {
@@ -108,7 +108,7 @@ module.exports = {
       title: "暑假計畫比較",
       passage: "Three students talked about their summer plans.\n\nMei: I'm going to visit my aunt in Tokyo for ten days. The air ticket cost me fifteen thousand dollars, so I will not spend much money on shopping there.\n\nSam: I'm not going anywhere. I will take a cooking class every Tuesday and Thursday morning. It takes me only twenty minutes to get there by bike. The class is free because my mother's friend is the teacher.\n\nJill: My family is going to drive to Taitung. We will stay there for a week. My father says driving takes eight hours, but it is cheaper than flying for five people.",
       items: [
-        { q: "Who says the cost of getting there will change what they do during the trip?", opts: ["Mei.","Sam.","Jill.","All three."], ans: 0, tag: "辨識理由與結果", why: "Mei 的機票花一萬五，所以打算少購物。Jill 只比較家人的交通方式，文章沒有提供全程費用，無法比較誰花最多。" },
+        { q: "Who says the cost of getting there will change what they do during the trip?", opts: ["Mei.","Sam.","Jill.","All three."], ans: 0, tag: "辨識理由與結果", why: "Mei 花了一萬五買機票，因此到東京後少購物。Jill 比的是開車和搭飛機的費用；文中沒有說她會因此更改到台東後的活動。" },
         { q: "How does Sam go to the cooking class?", opts: ["By bike.", "By bus.", "By car.", "On foot."], ans: 0, tag: "找細節", why: "It takes me only twenty minutes to get there by bike。注意是 by bike，不是走路。" },
         { q: "Why will Jill's family drive instead of fly?", opts: ["Driving is cheaper for five people.", "Driving is faster.", "There is no airport in Taitung.", "Her father likes driving."], ans: 0, tag: "理解原因", why: "文章寫 it is cheaper than flying for five people。八小時說明開車比較慢，所以不是因為快。" }
       ]
@@ -219,7 +219,7 @@ module.exports.reading.push(...[
         ],
         "ans": 0,
         "tag": "時間限制",
-        "why": "8:20 的車已經走了。8:30 搭九號，車程加步行共 25 分鐘，8:55 到。",
+        "why": "8:25 才到校，先排除 8:20 的公車。九號車 8:30 出發，坐 15 分鐘再走 10 分鐘，8:55 到。其餘可搭的班次都過九點。",
         "q": "Which bus can Amy take to get there before nine?"
       },
       {

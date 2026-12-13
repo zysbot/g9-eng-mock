@@ -13,7 +13,7 @@ module.exports = {
     { q: "I take ___ of my little brother after school every day.", opts: ["care", "look", "help", "time"], ans: 0, tag: "take care of", why: "take care of 是「照顧」。look after 也是照顧，但動詞要換成 look，不能跟 take 混用。" },
     { q: "My mother is good at cooking. She ___ dinner for us every night.", opts: ["makes", "make", "made", "is make"], ans: 0, tag: "三單動詞", why: "主詞 She 是第三人稱單數，現在簡單式動詞加 s → makes。every night 說明是習慣，不用過去式。" },
     { q: "What ___ you do last weekend? — I visited my grandma.", opts: ["did", "do", "does", "are"], ans: 0, tag: "過去式問句", why: "last weekend 是過去時間，疑問句用助動詞 did，後面動詞保持原形 do。" },
-    { q: "We clean the classroom ___ a week, usually on Friday.", opts: ["once", "one", "first", "one time of"], ans: 0, tag: "頻率表達", why: "星期五打掃一次，就是 once a week。也常說 twice a week 表示一週兩次。" },
+    { q: "We clean our classroom on Fridays. Friday is our only cleaning day, so we clean it ___ a week.", opts: ["once","twice","three times","four times"], ans: 0, tag: "once a week", why: "Friday is our only cleaning day 表示每週只打掃一天，所以是 once a week。" },
     { q: "My birthday is ___ June 15th.", opts: ["on", "in", "at", "of"], ans: 0, tag: "日期介系詞", why: "具體日期用 on（on June 15th）；只講月份用 in（in June）；鐘點用 at。" },
     { q: "Ken was tired, so he went to bed ___ early last night.", opts: ["very", "much", "too much", "a lot"], ans: 0, tag: "副詞修飾", why: "修飾形容詞或副詞 early 用 very。much 不能直接修飾原級副詞，a lot 要放句尾修飾動詞。" },
     { q: "How ___ water do you drink every day?", opts: ["much", "many", "long", "often"], ans: 0, tag: "How much", why: "water 是不可數名詞，問數量用 How much。可數名詞才用 How many。" },
@@ -22,11 +22,11 @@ module.exports = {
     { q: "Could I have a piece ___ cake, please?", opts: ["of", "in", "for", "with"], ans: 0, tag: "a piece of", why: "a piece of + 不可數名詞 是固定量詞用法，of 不能換成其他介系詞。" },
     { q: "Our town is famous ___ its tea shops. People come from far away for tea.", opts: ["for","of","with","to"], ans: 0, tag: "be famous for", why: "遠道而來是為了喝茶。be famous for 後面接出名的原因。" },
     { q: "The plane arrives ___ Taoyuan Airport at nine tonight.", opts: ["at", "to", "in", "on"], ans: 0, tag: "arrive at", why: "arrive at + 小地點（機場、車站）；arrive in + 大地點（城市、國家）。機場用 at。" },
-    { q: "Don't stay ___ after eleven. It's time to go to bed.", opts: ["up","on","down","in"], ans: 0, tag: "stay up", why: "stay up 是「熬夜不睡」。" }
+    { q: "A: Can I read one more story? B: Yes, but don’t ___ too late tonight. You have school tomorrow.", opts: ["stay up","get up","wake up","go out"], ans: 0, tag: "stay up", why: "A 睡前還想讀一本故事，B 提醒明天要上學，所以別太晚睡。get up 和 wake up 都和起床有關。" }
   ],
   grammar: [
     { q: "My brother ___ watch TV on school nights.", opts: ["doesn't","don't","isn't","aren't"], ans: 0, tag: "三單否定", why: "主詞 My brother 是第三人稱單數，現在式否定用 doesn't + 原形動詞。" },
-    { q: "Ted ___ late for school yesterday because he missed the bus.", opts: ["was", "is", "were", "does"], ans: 0, tag: "過去式 be 動詞", why: "yesterday 是過去，主詞 Ted 單數，所以用 was。were 用在 you / we / they 與複數主詞。" },
+    { q: "Ted missed the bus yesterday. He ___ ten minutes late for school.", opts: ["was","were","is","are"], ans: 0, tag: "be 動詞過去式", why: "yesterday 和 missed 交代昨天的情況。He 指 Ted，是單數，be 動詞的過去式用 was。" },
     { q: "Last month Nina went to bed before eleven only once. She ___ went to bed that early.", opts: ["seldom","often","usually","always"], ans: 0, tag: "頻率副詞", why: "一個月只有一次，表示很少發生。seldom 放在一般動詞 went 前面。" },
     { q: "We ___ to Kenting by train last summer.", opts: ["went", "go", "goes", "are going"], ans: 0, tag: "過去簡單式", why: "last summer 是過去時間，go 的過去式是不規則變化 went。" },
     { q: "___ your sister like hot food? — Yes, she loves it.", opts: ["Does","Do","Is","Are"], ans: 0, tag: "三單問句", why: "主詞 your sister 是第三人稱單數，現在式問句用 Does，後面動詞回原形 like。" },
@@ -52,12 +52,12 @@ module.exports = {
     },
     {
       title: "媽媽的購物清單",
-      passage: "I went to the market with Mom yesterday. First, we got two __1__ of milk and some eggs. Mom looked in her bag. “We don't have __2__ money left for dinner,” she said. I looked in my bag, too. I __3__ one hundred dollars. We put our money together. Then we got a bag of rice and some fish. “Now we have __4__ for dinner,” Mom said.",
+      passage: "I went to the market with Mom yesterday. First, we got two __1__ of milk and some eggs. Mom looked in her bag. “We don't have __2__ money left for dinner,” she said. I looked in my bag, too. I __3__ one hundred dollars. Mom put my money in her bag. Then we got a bag of rice and some fish. “Now we have __4__ for dinner,” Mom said.",
       items: [
         { opts: ["bottles","bottle","piece","slices"], ans: 0, tag: "容器量詞", why: "two 後要用複數。牛奶以瓶計量，說 two bottles of milk。" },
         { opts: ["any","many","a few","one"], ans: 0, tag: "否定句數量", why: "money 是不可數名詞。這句說沒有錢可買晚餐，空格用 any。" },
         { opts: ["found","find","finds","finding"], ans: 0, tag: "過去式", why: "前面是昨天發生的事。她在包包裡找到一百元，find 的過去式是 found。" },
-        { opts: ["enough food","no money for food","only milk","no fish"], ans: 0, tag: "整合結果", why: "他們拿兩人的錢買了米和魚。媽媽現在可以做晚餐，所以是食物夠了。" }
+        { opts: ["enough food","no money for food","only milk","no fish"], ans: 0, tag: "整合結果", why: "前面先說錢不夠，再寫找到一百元，最後買到米和魚。媽媽現在有足夠食物做晚餐。only milk 和 no fish 都和買到的東西衝突。" }
       ]
     },
     {
@@ -90,7 +90,7 @@ module.exports = {
       items: [
         { q: "How long is the Wednesday practice?", opts: ["Two hours.", "One hour.", "One and a half hours.", "Three hours."], ans: 0, tag: "時間計算", why: "4:00 到 6:00 是兩小時。這種題要把時間相減，不要只看數字 4 和 6。" },
         { q: "What happens when it rains on Saturday?", opts: ["There is no practice.", "They practice indoors.", "They practice on Sunday.", "They run for two hours."], ans: 0, tag: "找細節", why: "教練的注意事項寫 No practice on rainy Saturdays。其他三個文章都沒提到。" },
-        { q: "Ray was late on Monday, Wednesday, and Friday. Can he play in the Saturday game?", opts: ["No. He was late three times.","Yes. Friday is a free day.","Yes. He was late only once.","No. The game is on Monday."], ans: 0, tag: "套用公告規則", why: "三個遲到日期剛好觸及公告的 three late days 規則。" }
+        { q: "Ray was late on Monday, Wednesday, and Friday. Can he play in the Saturday game?", opts: ["No. He was late three times.","Yes. Friday is a free day.","Yes. He was late only once.","No. The game is on Monday."], ans: 0, tag: "套用公告規則", why: "Ray 週一、週三、週五各遲到一次，一共三次。公告的 Three late days = no game for you on Saturday 正好適用。" }
       ]
     },
     {
@@ -200,7 +200,7 @@ module.exports.cloze.push(...[
         ],
         "ans": 3,
         "tag": "不可數名詞",
-        "why": "女孩要換小杯，嫌牛奶太多。牛奶用 much，數杯子才用 many。"
+        "why": "下一句 Can I have a small cup? 表示嫌杯裡的牛奶太多。問液體多少用 much。若在數幾個杯子，才用 many。"
       }
     ]
   }
@@ -233,7 +233,7 @@ module.exports.reading.push(...[
         ],
         "ans": 1,
         "tag": "優惠條件",
-        "why": "兩杯是總數。飯盒送一杯，剩下一杯要付錢。",
+        "why": "10:05 的訊息說茶仍要兩杯。優惠寫每個飯盒送一杯，Ben 只點了一個飯盒，所以兩杯中只要付一杯。",
         "q": "How many teas does Ben need to pay for?"
       },
       {
@@ -254,5 +254,5 @@ module.exports.reading.push(...[
 
 module.exports.phrase.push({"q": "We have a music class twice ___ week, on Tuesdays and Fridays.", "opts": ["a", "an", "at", "by"], "ans": 0, "tag": "twice a week", "why": "一週兩次說 twice a week，a 在這裡有「每一」的意思。"});
 module.exports.phrase.push({"q": "My little brother is afraid ___ the dark. He sleeps with a light on.", "opts": ["of", "by", "to", "for"], "ans": 0, "tag": "be afraid of", "why": "怕的是黑暗，the dark 是名詞，前面用 of。若後面接動作才可用 to 加原形。"});
-module.exports.grammar.push({"q": "How ___ bread is there in the bag?", "opts": ["much", "many", "often", "long"], "ans": 0, "tag": "不可數名詞", "why": "這裡問麵包的量。若改問幾片麵包，才用 How many slices of bread。"});
+module.exports.grammar.push({"q": "How ___ bread is there in the bag?", "opts": ["much", "many", "often", "long"], "ans": 0, "tag": "不可數名詞", "why": "bread 在這裡指麵包的量，本身不可數，所以用 How much。改問幾片才說 How many slices of bread。"});
 module.exports.grammar.push({"q": "My cousin and I ___ at the park yesterday morning.", "opts": ["were", "was", "are", "is"], "ans": 0, "tag": "過去式", "why": "昨天早上用過去式，表哥和我合起來是兩人，所以選 were。"});

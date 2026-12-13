@@ -13,7 +13,7 @@ module.exports = {
     { q: "I need two baskets. One is for apples and the ___ is for oranges.", opts: ["other","another","others","else"], ans: 0, tag: "one … the other", why: "明確的兩個籃子中，先提一個，再用 the other 指另一個。" },
     { q: "If it ___ tomorrow, we will put off the game.", opts: ["rains","will rain","rained","raining"], ans: 0, tag: "if 條件句", why: "if 條件句講未來，if 子句用現在簡單式，主句才用 will。這是最常考的時態陷阱。" },
     { q: "Please speak more ___. I can’t follow you.", opts: ["slowly","slowness","slowed","slowly enough of"], ans: 0, tag: "副詞比較級", why: "more slowly 表示「更慢地」，修飾 speak。" },
-    { q: "He put ___ his coat because the wind was strong.", opts: ["on","off","out","across"], ans: 0, tag: "put on", why: "put on 是「穿上」。take off 才是脫下，put out 是撲滅，put away 是收起來。" },
+    { q: "A cold wind came through the open door, so Bo ___ his coat before going out.", opts: ["put on","took off","put away","sold"], ans: 0, tag: "put on", why: "出門前遇到冷風，Bo 要先把外套穿上。took off 是脫掉，put away 是把外套收好。" },
     { q: "My little sister made this card by ___.", opts: ["herself","hers","her","she"], ans: 0, tag: "反身代名詞", why: "by herself 在這句表示「自己完成」。用她的反身代名詞 herself，前面是 by。" },
     { q: "The baby fell ___ while his mother was singing.", opts: ["asleep", "sleep", "sleepy", "sleeping"], ans: 0, tag: "fall asleep", why: "fall asleep 是「睡著」，asleep 是形容詞。fall 在這裡是連綴動詞，所以不能接動詞 sleep。" },
     { q: "Running every day keeps me ___ .", opts: ["healthy", "health", "healthily", "to health"], ans: 0, tag: "keep + 形容詞", why: "keep someone + 形容詞 表示「使某人保持某狀態」，要用形容詞 healthy。health 是名詞。" },
@@ -22,7 +22,7 @@ module.exports = {
     { q: "My grandfather is ___ able to climb stairs easily.", opts: ["no longer", "no more", "not longer", "any more"], ans: 0, tag: "no longer", why: "no longer 表示「不再」。這裡放在 is 後面。也可以寫 My grandfather isn’t able to climb stairs easily anymore." },
     { q: "This phone case is ___ to mine, but the color is different.", opts: ["similar", "same", "alike", "like"], ans: 0, tag: "be similar to", why: "be similar to 是「和…相似」的固定用法。" },
     { q: "This new desk costs $1,000. I have only $800. I need ___ $200 more.", opts: ["at least","no more of","in least","by most"], ans: 0, tag: "at least", why: "還差 200 元才付得出桌子的價格。at least 就是至少，200 元是下限。" },
-    { q: "He didn't break the vase ___ ; it was an accident.", opts: ["on purpose", "in purpose", "with purpose", "by purpose"], ans: 0, tag: "on purpose", why: "on purpose 是「故意地」。" }
+    { q: "The cup slipped out of Bo’s hand. “It was an accident. I didn’t do it ___,” he said.", opts: ["on purpose","at first","for a living","from then on"], ans: 0, tag: "on purpose", why: "杯子從手裡滑落，是意外，所以說他並非故意。at first 說的是先後，無法表達有沒有故意。" }
   ],
   grammar: [
     { q: "My new phone is ___ than my old one.", opts: ["lighter", "light", "lightest", "more light"], ans: 0, tag: "比較級", why: "有 than 就要用比較級。light 是單音節字，直接加 -er 變 lighter，不加 more。" },
@@ -30,10 +30,10 @@ module.exports = {
     { q: "Your idea sounds ___ . Let's try it.", opts: ["great","greatly","to be great","greatness"], ans: 0, tag: "連綴動詞", why: "sound / look / taste / smell / feel 是連綴動詞，後面接形容詞，不接副詞。" },
     { q: "The teacher had us ___ the classroom after the party.", opts: ["clean","to clean","cleans","cleaned"], ans: 0, tag: "使役動詞 have", why: "have someone + 原形動詞 表示「要某人做某事」。記 make / let / have 都接原形。" },
     { q: "I saw him ___ into the convenience store a minute ago.", opts: ["go", "to go", "went", "goes"], ans: 0, tag: "感官動詞", why: "see someone + 原形動詞，表示看到整個動作發生。going 也可以，但 to go 和過去式都不行。" },
-    { q: "She hurt ___ when she was cutting the onions.", opts: ["herself", "her", "hers", "she"], ans: 0, tag: "反身代名詞", why: "主詞和受詞是同一人時，受詞用反身代名詞 herself。" },
+    { q: "She hurt ___ when she was cutting the onions.", opts: ["herself", "her", "hers", "she"], ans: 0, tag: "反身代名詞", why: "切洋蔥的是 she，受傷的也是自己，因此用 herself。her 會指另一個女性，或放在名詞前表示「她的」。" },
     { q: "___ of the students in my class likes the new seat plan.", opts: ["None", "No one of", "Any", "Both"], ans: 0, tag: "不定代名詞", why: "none of + 複數名詞 表示「沒有一個」，動詞可用單數 likes。no one 不能接 of。" },
     { q: "If you ___ now, you will catch the last train.", opts: ["leave", "will leave", "left", "leaving"], ans: 0, tag: "if 條件句", why: "if 子句用現在式 leave，主句用 will。兩邊都放 will 是最常見的錯誤。" },
-    { q: "This math problem is ___ than that one.", opts: ["more difficult", "difficulter", "most difficult", "more difficulter"], ans: 0, tag: "多音節比較級", why: "difficult 的比較級是 more difficult。後面的 than 把兩題放在一起比較。" },
+    { q: "I finished problem A in one minute. Problem B took me ten minutes, and I still needed help. For me, problem B was ___.", opts: ["more difficult","easier","just as easy","too easy"], ans: 0, tag: "比較級與語意", why: "A 一分鐘就做完，B 十分鐘還需要幫忙。所以對同一個人來說 B 比 A 難。more difficult 是 difficult 的比較級。" },
     { q: "If she ___ hard, she will pass the exam.", opts: ["studies", "study", "studied", "will study"], ans: 0, tag: "if 條件句", why: "if 子句用現在式，主詞 she 是第三人稱單數，動詞加 s → studies。" },
     { q: "The coffee smells ___ , but it tastes bitter.", opts: ["good", "well", "nicely", "badly"], ans: 0, tag: "連綴動詞", why: "smell 是連綴動詞，後面要接形容詞 good，不能接副詞 well。" },
     { q: "Let the children ___ in the yard for a while.", opts: ["play", "to play", "playing", "played"], ans: 0, tag: "使役動詞 let", why: "let someone + 原形動詞，表示「讓某人做某事」。" }
@@ -46,7 +46,7 @@ module.exports = {
         { opts: ["smaller", "small", "smallest", "more small"], ans: 0, tag: "比較級", why: "有 than 用比較級；small 是單音節，加 -er 變 smaller。" },
         { opts: ["better","well","goodness","more good"], ans: 0, tag: "連綴動詞 + 比較級", why: "taste 是連綴動詞接形容詞，而此處有隱含的比較（跟另一家比），用 good 的比較級 better。" },
         { opts: ["wait", "to wait", "waiting", "waited"], ans: 0, tag: "使役動詞 make", why: "make you + 原形動詞 wait。make 後面不接 to V。" },
-        { opts: ["even if", "so", "because", "but"], ans: 0, tag: "連接詞", why: "「就算排很長也值得」用 even if。because 會變成因為排隊才值得，邏輯不通。" }
+        { opts: ["even if", "so", "because", "but"], ans: 0, tag: "連接詞", why: "說話者已選人較多的店。排長隊是缺點，飲料仍值得等。even if 表「即使」，because 則把排隊當成值得的理由。" }
       ]
     },
     {
@@ -60,13 +60,13 @@ module.exports = {
       ]
     },
     {
-      title: "少用塑膠",
-      passage: "Our class sells drinks at the school fair. We have two kinds of cups: new paper cups and clean cups from home. Students can use __1__ for water. But each paper cup costs money. If we __2__ to use so many new cups, the drinks will cost more.\n\nThis year, we want to spend __3__ money on cups than last year. So we put a sign at our table: “Bring a cup from home, please.” At the end of the day, the bag for used cups is almost empty. __4__.",
+      title: "園遊會自帶杯",
+      passage: "Our class sells drinks at the school fair. We have two kinds of cups: new paper cups and clean cups from home. Students can use __1__ for water. But each paper cup costs money. If we __2__ to use so many new cups, the drinks will cost more.\n\nThis year, we want to spend __3__ money on cups than last year. So we put a sign at our table: “Bring a cup from home, please.” We sell one hundred drinks that day. At the end of the day, the bag for used paper cups is almost empty. __4__.",
       items: [
         { opts: ["both kinds","only paper cups","only big cups","neither kind"], ans: 0, tag: "連結前文", why: "攤位準備兩種杯子，下一句才指出紙杯成本。沒有只限其中一種或限定尺寸。" },
         { opts: ["continue","will continue","continued","continuing"], ans: 0, tag: "未來條件", why: "主句說未來可能漲價。if 子句用現在式 continue 提出條件。" },
         { opts: ["less","least","little","the most"], ans: 0, tag: "比較級", why: "than last year 表示比較，標示請自帶杯子是為了少花錢。比較不可數金額用 less。" },
-        { opts: ["Many people brought their own cups","We used far more paper cups that day","Our sign asked people to buy more cups","No one saw the sign at our table"], ans: 0, tag: "由結果推敲", why: "快空的回收袋支持自備杯子的人多。前文也寫攤位的告示請自帶杯子。" }
+        { opts: ["Many people probably brought their own cups","The stand did not sell many drinks that day","Almost every buyer used a new paper cup","The sign asked students to buy extra cups"], ans: 0, tag: "結果與證據", why: "賣了一百杯，使用過的紙杯卻很少。對照自帶杯的告示，最合理的推論是許多人自備杯子。probably 保留這是推論。" }
       ]
     },
     {
@@ -96,7 +96,7 @@ module.exports = {
       passage: "A science club put a little sugar on three cards. The cards were the same size. The students put the cards near three different ants’ homes and watched for ten minutes.\n\nCard A: Under a tree. 18 ants came.\nCard B: Under a small roof. 16 ants came.\nCard C: In the open sun. 4 ants came.\n\nBo: Ants must like dark places better.\nIvy: We put the cards near different homes. What if there were fewer ants near Card C at the start?\nBo: Good point. Next time let’s use two cards near each home. One card can be in the sun and one can be under a roof.",
       items: [
         { q: "Where did the fewest ants come to the card?", opts: ["In the open sun.","Under a small roof.","Under a tree.","The number was the same in all places."], ans: 0, tag: "比較觀察數字", why: "三個地方分別有 18、16、4 隻。4 隻的卡片在太陽下。" },
-        { q: "Why does Ivy mention the ants’ homes?", opts: ["The cards may have started out near different numbers of ants.","The ants moved their homes after the test.","The club did not find all three cards after the test.","The homes kept all of the cards out of the sun."], ans: 0, tag: "理解反問", why: "三張卡靠著不同的蟻窩。若第三張附近原本螞蟻就少，不能把結果全歸因於日照。" },
+        { q: "Why does Ivy mention the ants’ homes?", opts: ["The cards may have started out near different numbers of ants.","The ants moved their homes after the test.","The club did not find all three cards after the test.","The homes kept all of the cards out of the sun."], ans: 0, tag: "理解反問", why: "三張卡靠著不同蟻窩。若其中一個蟻窩原本螞蟻就少，四隻這個結果也可能來自起點不同，不能只歸因於日照。" },
         { q: "What do they plan to change in the next test?", opts: ["Try both a sunny and a covered place near each home.","Watch for fewer minutes near each home.","Put more sugar on a card in the sun.","Put every card under the same roof."], ans: 0, tag: "理解改良方案", why: "Bo 說每個蟻窩旁放兩張，一張曬太陽、一張在有遮蔽處。這樣可在同一個蟻窩附近比較。" }
       ]
     },
@@ -235,7 +235,7 @@ module.exports.reading.push(...[
         ],
         "ans": 0,
         "tag": "控制變因",
-        "why": "只想測字體大小，就得保留 B 的白底黑字。若連顏色也換了，就分不出是哪個改動造成差異。",
+        "why": "和 B 比時保留白底黑字，只放大文字。若同時換成黑底白字，就無法知道結果差異是字變大還是顏色改變。",
         "q": "Nina wants to test only the size of the letters against B. What should she try?"
       }
     ]

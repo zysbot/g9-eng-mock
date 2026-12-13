@@ -66,7 +66,7 @@
   };
 
   const SIZE_OPTIONS = {
-    mock:    [{ v: 'short', l: '短卷 · 14 題' }, { v: 'mid', l: '標準 · 18 題' }, { v: 'full', l: '長卷 · 30 題' }],
+    mock:    [{ v: 'short', l: '短卷 · 14 題' }, { v: 'mid', l: '中卷 · 18 題' }, { v: 'full', l: '長卷 · 30 題' }],
     phrase:  [{ v: 'short', l: '10 題' }, { v: 'mid', l: '20 題' }, { v: 'full', l: '全部' }],
     grammar: [{ v: 'short', l: '8 題' }, { v: 'mid', l: '16 題' }, { v: 'full', l: '全部' }],
     cloze:   [{ v: 'short', l: '1 篇' }, { v: 'mid', l: '2 篇' }, { v: 'full', l: '全部' }],
@@ -610,7 +610,7 @@
   }
 
   function modeLabel() {
-    return { mock: '完整模考', phrase: '片語單練', cloze: '克漏字單練', reading: '閱讀單練', grammar: '文法單練' }[state.mode];
+    return { mock: '混合模考', phrase: '片語單練', cloze: '克漏字單練', reading: '閱讀單練', grammar: '文法單練' }[state.mode];
   }
 
   // ================= 視圖切換 =================

@@ -74,6 +74,7 @@
     byId('pastTitle').textContent = `${exam.year} 年會考 · 英語閱讀`;
     byId('pastPaperLink').href = fileUrl(exam.paper, 'view');
     byId('pastOfficialKey').href = fileUrl(exam.reference, 'view');
+    byId('pastOfficialNotes').href = fileUrl(exam.analysis, 'view');
     byId('paperPanel').open = true;
     const frame = document.createElement('iframe');
     frame.title = `${exam.year} 年國中教育會考官方英語閱讀試題本`;

@@ -7,13 +7,13 @@ module.exports = {
     { q: "Have you ever ___ to a live concert?", opts: ["been","went","go","being"], ans: 0, tag: "have been to", why: "問到目前為止的造訪經驗，可以說 Have you ever been to…?。been 是 be 的過去分詞。" },
     { q: "I ___ my homework yet. Give me ten more minutes.", opts: ["haven't finished","haven't finishing","don't finish","haven't finish"], ans: 0, tag: "現在完成式 yet", why: "yet 用在現在完成式的否定與疑問句，表示「還沒」。完成式是 have + 過去分詞 finished。" },
     { q: "Are you interested ___ joining the volunteer club?", opts: ["in", "on", "at", "to"], ans: 0, tag: "be interested in", why: "be interested in + 名詞或動名詞。注意 in 是介系詞，後面動詞要變 V-ing。" },
-    { q: "The last scene was ___. Everyone in the room went quiet with surprise.", opts: ["shocking", "shocked", "shock", "to shock"], ans: 0, tag: "分詞當形容詞", why: "修飾「事物令人…」用現在分詞 shocking；shocked 是「人感到震驚」。這組 -ing / -ed 是九上必考。" },
+    { q: "At the end, we learned that the two characters were really the same person. That last scene was ___. Everyone in the room looked shocked.", opts: ["surprising","surprised","surprise","to surprise"], ans: 0, tag: "分詞形容詞", why: "Everyone in the room looked shocked 表示觀眾很震驚。scene 是使人驚訝的原因，用 surprising。說觀眾感到驚訝才用 surprised。" },
     { q: "Many people were ___ in the accident, but no one died.", opts: ["injured", "injuring", "injure", "injury"], ans: 0, tag: "被動語態", why: "人「被弄傷」用被動 were injured。injury 是名詞，injuring 是主動的進行。" },
     { q: "This song is well known ___ young people in Taiwan.", opts: ["to","in","for","with"], ans: 0, tag: "be known to", why: "be well known to + 人，表示某事物受到這群人熟知。be known for 後面會接出名的原因。" },
     { q: "He has worked here ___ 2020.", opts: ["since","for","from","at"], ans: 0, tag: "since / for", why: "since + 時間點（2020），for + 一段時間（three years）。兩者都搭現在完成式。" },
     { q: "The woman ___ is talking to my mother is our new neighbor.", opts: ["who", "which", "whom", "whose"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（the woman），在關係子句裡當主詞（is talking），所以用主格 who。" },
     { q: "Do you know ___ the meeting will start?", opts: ["when", "when will", "will when", "that when will"], ans: 0, tag: "間接問句", why: "間接問句的語序是「疑問詞 + 主詞 + 動詞」，不能再倒裝，所以是 when the meeting will start。" },
-    { q: "I can’t remember ___ we ate last weekend. Was it near the station?", opts: ["where","where did","which did","that where"], ans: 0, tag: "間接問句", why: "remember 後面是間接問句。英文用 where 加原來的主詞和動詞 we ate。" },
+    { q: "I can’t remember ___ we ate last weekend. Was it near the station?", opts: ["where","where did","which did","that where"], ans: 0, tag: "間接問句", why: "Was it near the station? 問的是地點，所以選 where。整個問句放在 remember 後面，用 where we ate 的陳述語序。" },
     { q: "I have never heard ___ this band. Is it new?", opts: ["of","to","at","for"], ans: 0, tag: "hear of", why: "hear of 指聽說過。listen to 才是主動去聽音樂。" },
     { q: "The old bridge ___ down last year.", opts: ["was taken", "took", "has taken", "takes"], ans: 0, tag: "被動語態", why: "橋是被拆的，而且 last year 是過去，所以用過去式被動 was taken down。" },
     { q: "I have known Peter ___ we were in kindergarten.", opts: ["since", "for", "when", "until"], ans: 0, tag: "since 子句", why: "since 也可以接一個過去式子句，表示「自從…以來」，主句用現在完成式。" },
@@ -29,14 +29,14 @@ module.exports = {
   ],
   grammar: [
     { q: "I ___ this movie three times. It's still my favorite.", opts: ["have seen","have saw","see","am seeing"], ans: 0, tag: "現在完成式經驗", why: "three times 和後面 It’s still my favorite 把過去的觀影經驗和現在連起來。have seen 是 have 加過去分詞。" },
-    { q: "The window ___ by the strong wind last night.", opts: ["was broken", "broke", "has broken", "is broken"], ans: 0, tag: "過去式被動", why: "by the strong wind 指出動作者，last night 是過去，所以用 was + 過去分詞。" },
+    { q: "The window ___ by the strong wind last night.", opts: ["was broken", "broke", "has broken", "is broken"], ans: 0, tag: "過去式被動", why: "last night 說明時間在過去，by the strong wind 指出是風吹破窗戶。窗戶是受到動作的一方，用 was broken。" },
     { q: "The movie was ___ . I almost fell asleep.", opts: ["boring", "bored", "bore", "to bore"], ans: 0, tag: "分詞當形容詞", why: "電影令人無聊，用現在分詞 boring。I was bored 才是人感到無聊。" },
     { q: "The boy ___ won the race is my cousin.", opts: ["who","whom","whose","what"], ans: 0, tag: "關係代名詞", why: "贏得比賽的是男孩。空格在 won 前面當主詞，指人用 who。" },
     { q: "Can you tell me ___ ?", opts: ["where the restroom is", "where is the restroom", "the restroom where is", "where is restroom"], ans: 0, tag: "間接問句", why: "問句被放進句子裡當受詞時要改成陳述語序：where + 主詞 + 動詞。" },
     { q: "Students ___ come late will not be allowed in.", opts: ["who", "which", "whose", "whom"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（Students），關係子句裡缺主詞，所以用 who。" },
     { q: "This is the phone ___ I bought last month.", opts: ["that", "who", "whose", "where"], ans: 0, tag: "關係代名詞受格", why: "先行詞是物，在子句裡當 bought 的受詞，用 that 或 which（受格可省略）。" },
     { q: "He has lived in Taichung ___ five years.", opts: ["for", "since", "from", "in"], ans: 0, tag: "for / since", why: "five years 是一段時間長度，用 for。since 要接 2021 之類的時間點。" },
-    { q: "Nobody knows the reason. Can you tell me ___ the old man lives alone?", opts: ["why", "why does", "that why", "for why does"], ans: 0, tag: "名詞子句", why: "名詞子句當 knows 的受詞，用「疑問詞 + 主詞 + 動詞」。tell me 後面的間接問句保留陳述語序，不再加 does。" },
+    { q: "Nobody knows the reason. Can you tell me ___ the old man lives alone?", opts: ["why", "why does", "that why", "for why does"], ans: 0, tag: "名詞子句", why: "第一句提到 reason，第二句要問原因，所以用 why。Can you tell me 後面接 why the old man lives alone，保留主詞在動詞前。" },
     { q: "These photos ___ by my sister two years ago.", opts: ["were taken", "took", "are taken", "have taken"], ans: 0, tag: "被動語態", why: "照片是被拍的，複數主詞 + 過去時間，所以是 were taken。" },
     { q: "The letter ___ by my grandmother last week.", opts: ["was written", "wrote", "has written", "writes"], ans: 0, tag: "過去式被動", why: "信是被寫的，last week 是過去時間，用 was written。" },
     { q: "This is the house ___ my grandfather built.", opts: ["that","who","whose","where"], ans: 0, tag: "關係代名詞受格", why: "built 需要受詞，這裡指前面的 house。that 是關係代名詞。若用 where，後面需要完整句子。" },
@@ -89,12 +89,12 @@ module.exports = {
     },
     {
       title: "社區清掃志工",
-      passage: "Last Saturday, I joined a street clean-up. It __1__ by a shop owner named Mr. Tsai. Thirty students brought bags and worked all morning. At noon, we put twenty bags of trash by the shop. Then we saw an old woman coming out of her house. We expected her to complain about the bags. __2__.\n\n“Thank you,” she said. “I have lived here __3__ forty years. Now I can walk to the bus stop again without stepping over trash.” She invited us to have hot tea outside her house. I used to think the clean-up was just about making the street look nicer. __4__.",
+      passage: "Last Saturday, I joined a street clean-up. It __1__ by a shop owner named Mr. Tsai. Thirty students brought bags and worked all morning. At noon, we put twenty bags of trash by the shop. Then we saw an old woman coming out of her house. We expected her to complain about the bags. __2__.\n\n“Thank you,” she said. “I have lived here __3__ forty years. Now I can walk to the bus stop without stepping over trash.” She invited us to have hot tea outside her house. I used to think the clean-up was just about making the street look nicer. __4__.",
       items: [
         { opts: ["was organized","organized","has organized","organizes"], ans: 0, tag: "過去式被動", why: "Last Saturday 指過去。by a shop owner 說明誰辦的，活動是被舉辦的。" },
-        { opts: ["Instead, she smiled at us","However, she told us to leave","Then she moved the bags into the shop","Luckily, she did not see anyone"], ans: 0, tag: "用下文判斷反應", why: "下一段她說謝謝，還請大家喝茶。可見她的反應和作者預想相反。" },
+        { opts: ["Instead, she smiled at us","However, she told us to leave","Then she moved the bags into the shop","Luckily, she did not see anyone"], ans: 0, tag: "用下文判斷反應", why: "前面說我們以為她會抱怨；下一段她卻說謝謝，還邀請喝茶。Instead, she smiled at us 表達相反的反應。told us to leave 和邀請喝茶不相容。" },
         { opts: ["for","since","during","from"], ans: 0, tag: "完成式與期間", why: "forty years 是一段時間，所以用 for。若是起點，可說 since 1986。" },
-        { opts: ["Now I know it can also help people get around","Next time I will only clean the area by the shop","Now I know the woman does not like hot tea","Next time we can leave the trash at the bus stop"], ans: 0, tag: "概括作者的新理解", why: "婦人能放心走到站牌，讓作者明白清掃也方便居民通行。" }
+        { opts: ["Now I know it can also help people get around","Next time I will only clean the area by the shop","Now I know the woman does not like hot tea","Next time we can leave the trash at the bus stop"], ans: 0, tag: "概括作者的新理解", why: "作者原以為只要讓街道好看一點。居民說現在去站牌不用跨過垃圾，顯示清理也方便通行，正是作者新增的理解。" }
       ]
     }
   ],
@@ -133,7 +133,7 @@ module.exports = {
       items: [
         { q: "Why did Lina wait to send her part of the report?", opts: ["She read Min’s “OK” as a sign he was angry.","Her teacher told her to stop working.","She wanted a meeting earlier that day.","Min never got her first message."], ans: 0, tag: "區分意圖與理解", why: "Lina 說她以為 Min 生氣；Min 實際上只想表示收到訊息。" },
         { q: "What did the class activity show?", opts: ["A picture did not change the message for every reader.","Every student liked the text without the picture.","A smiling face always made the text feel warmer.","The students could not read the text without help."], ans: 0, tag: "統整不同反應", why: "有些人覺得加圖更親切，有些人覺得沒差。不能把其中一組的看法套在全班。" },
-        { q: "Why does Min most likely use words at the end?", opts: ["He wants Lina to know exactly what he is asking.","He wants to show Lina how a clock works.","He hopes Lina will finish the report by four.","He forgot what a clock picture looked like."], ans: 0, tag: "從選擇推敲目的", why: "他從可能有多種解讀的時鐘圖改成直接問四點能否見面，還請 Lina 回覆。" }
+        { q: "Why does Min most likely use words at the end?", opts: ["He wants Lina to know exactly what he is asking.","He wants to show Lina how a clock works.","He hopes Lina will finish the report by four.","He forgot what a clock picture looked like."], ans: 0, tag: "從選擇推敲目的", why: "前一次 Lina 把簡短 OK 解讀成生氣。結尾 Min 捨棄時鐘圖，改寫成四點能否見面的明確問句，並要求她回覆，顯示他想把問題說清楚。" }
       ]
     },
     {
@@ -268,7 +268,7 @@ module.exports.reading.push(...[
         ],
         "ans": 0,
         "tag": "選擇標題",
-        "why": "四月共 80＋5＝85 輛，二月 75 輛，相差 10 輛。光看數量也無法確定增加的原因。",
+        "why": "二月是 40＋35＝75 輛，四月是 80＋5＝85 輛。兩次相差十輛。兩次盤點只能支持數量差異，不能推出新停車區吸引了四十個新騎士。",
         "q": "Which new headline best fits the two counts?"
       }
     ]
