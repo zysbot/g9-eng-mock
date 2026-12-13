@@ -121,7 +121,7 @@ module.exports = {
       gloss: "stinky tofu 臭豆腐",
       items: [
         { q: "How did Tony come to Taipei last month?", opts: ["By train.","By bus.","By car.","By MRT."], ans: 0, tag: "比較平時與這次", why: "搭火車是上個月這次的事。巴士是 Tony 平常搭的交通工具。" },
-        { q: "What did Tony think about stinky tofu at first?", opts: ["He didn't like the smell.", "He loved it right away.", "He had never heard of it.", "He was afraid to try it."], ans: 0, tag: "理解原因", why: "文章寫 Tony didn't like the smell at first, but he finished the whole plate——一開始不喜歡味道，但後來吃完了整盤。" },
+        { q: "What did Tony think about stinky tofu at first?", opts: ["He didn't like the smell.", "He loved it right away.", "He had never heard of it.", "He was afraid to try it."], ans: 0, tag: "理解原因", why: "文章寫 Tony did not like the smell at first, but he ate it all——一開始不喜歡味道，但後來整份吃完。at first 指的就是最初的反應。" },
         { q: "Why does Tony probably want to come back by train?", opts: ["The train ride is much shorter.","The bus is often late.","The train ticket is free.","There is no bus from Taichung."], ans: 0, tag: "用兩項資訊推論", why: "四十分鐘與三小時是文章提供的線索。票價和誤點都沒有提到。" }
       ]
     }

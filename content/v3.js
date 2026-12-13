@@ -69,7 +69,7 @@ module.exports = {
       title: "野餐的四個杯子",
       passage: "Kaya and her dad are getting ready for a picnic. Kaya puts four cups on the kitchen table. “We need only two,” says Dad. “It’s just you and me today.” Kaya __1__. When Dad comes back, there are still four cups on the table. Two are full of water. The other two are empty.\n\n“Why four?” Dad asks. “Two are for us,” Kaya says. “The other two are for the dogs. They __2__ a drink after the long walk.” Dad smiles. He pours water __3__ a bottle for the dogs. “Good idea,” he says. “__4__.”",
       items: [
-        { opts: ["leaves all four cups there","puts two cups away","goes out with the dogs","fills every cup with water"], ans: 0, tag: "用後文排除", why: "爸爸回來時桌上 still four cups，表示 Kaya 沒把杯子收掉。下一句只說兩杯裝了水，因此也能排除 fills every cup。" },
+        { opts: ["leaves all four cups there","puts two cups away","goes out with the dogs","fills every cup with water"], ans: 0, tag: "用後文排除", why: "爸爸回來時桌上 still four cups，表示 Kaya 沒把杯子收掉。下一句只說兩杯裝了水，排除 fills every cup；爸爸回來時 Kaya 就在旁邊回答問題，也排除她帶狗出門。" },
         { opts: ["will need","were needing","needs","needed yesterday"], ans: 0, tag: "未來式", why: "野餐還沒出發，散步後才會口渴。用 will need 表示預期的需要。" },
         { opts: ["into","off","beside","under"], ans: 0, tag: "方向介系詞", why: "Dad 把水倒進瓶子裡，into 帶出由外到內的方向。" },
         { opts: ["I’ll carry the bottle for the dogs","I’ll leave all the water on the table","We chose two cups because the dogs are staying home","The bottle is empty, so let’s buy a drink for ourselves"], ans: 0, tag: "對話意圖", why: "爸爸已把水倒進專給狗的瓶子，又說 Good idea，支持他願意帶水。最後沒有提到把狗留在家或去買飲料。" }

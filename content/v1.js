@@ -57,7 +57,7 @@ module.exports = {
       title: "我的房間",
       passage: "This is my room. It is small, but I like it. __1__ are two windows. My favorite place is at the desk. It is right __2__ the window. Look at the cat on my bed. She __3__ now. Please be quiet. A cat can __4__ for many hours a day.",
       items: [
-        { opts: ["There", "They", "These", "It"], ans: 0, tag: "There is / are", why: "句型是 There are two windows（有兩扇窗）。They are two windows 文法雖通但意思怪，課堂上要的是 There 句型。" },
+        { opts: ["There", "They", "These", "It"], ans: 0, tag: "There is / are", why: "前兩句只出現 my room 和 It，整段沒有任何複數名詞可以讓 They 或 These 指涉，所以這兩個都接不上。這裡要用 There are two windows 說「有兩扇窗」。" },
         { opts: ["by", "during", "of", "to"], ans: 0, tag: "位置介系詞", why: "by the window 是「在窗邊」。by 在這裡表示靠近窗戶。" },
         { opts: ["is sleeping","is sleeps","sleep","is sleep"], ans: 0, tag: "現在進行式", why: "後面有 now，而且叫人別講話，表示貓此刻正在睡，用 is sleeping。is sleep 是錯的，be 動詞後面要用 V-ing。" },
         { opts: ["sleep", "sleeps", "sleeping", "to sleep"], ans: 0, tag: "助動詞 can", why: "can 後面接原形動詞 sleep。這句講的是貓的能力與習慣，不是現在正在做。" }

@@ -115,7 +115,21 @@
   function takeFresh(entries, limit) {
     const shuffled = shuffle(entries);
     shuffled.sort((a, b) => (store.seen[a.i] || 0) - (store.seen[b.i] || 0));
-    return shuffled.slice(0, limit);
+    // 同一回合內先避開已出現過的考點（h 是考點雜湊）；題數不夠時才允許重複。
+    const picked = [];
+    const usedTags = new Set();
+    const spare = [];
+    for (const entry of shuffled) {
+      if (picked.length >= limit) break;
+      if (entry.h !== undefined && usedTags.has(entry.h)) { spare.push(entry); continue; }
+      if (entry.h !== undefined) usedTags.add(entry.h);
+      picked.push(entry);
+    }
+    for (const entry of spare) {
+      if (picked.length >= limit) break;
+      picked.push(entry);
+    }
+    return picked;
   }
 
   function paperPlan(size = state.size) {

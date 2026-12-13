@@ -87,7 +87,7 @@ module.exports = {
         { opts: ["could","might","must to","were"], ans: 0, tag: "過去的許可", why: "父母訂下吃飯前不能用手機的家規。could not 指過去的限制。might not 只說可能不做，與家規不合。" },
         { opts: ["so", "too", "such", "very"], ans: 0, tag: "so...that", why: "so + 形容詞 + that + 子句：so angry that he refused to eat dinner with us。" },
         { opts: ["Even if","As long as","So that","In spite of"], ans: 0, tag: "even if", why: "「就算我提早寫完功課，我也不想要有規定」是一種讓步語氣，用 Even if 表示「就算」。" },
-        { opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "Neither A nor B 是固定搭配：Neither your brother nor you will get...，表示「兩者都不會」。" }
+        { opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "Neither A nor B 是固定搭配。這句是 Neither you nor your brother will get...，表示兩個人都拿不到。either 才配 or。" }
       ]
     }
   ],
@@ -192,7 +192,7 @@ module.exports.cloze.push(...[
         "opts": ["Unless","Because","Even after","As soon as"],
         "ans": 0,
         "tag": "條件推論",
-        "why": "錄音無聲，但鳥實際有唱。只有在沒有解釋設備失靈時，聽眾才容易誤會車站一向安靜。Unless we explain 表示「如果我們不解釋」。Because 則會說解釋本身造成誤會。"
+        "why": "錄音無聲，但鳥實際有唱。Unless we explain 表示「如果我們不解釋」，聽眾才會誤會車站一向安靜。Because 會變成解釋本身造成誤會；Even after 等於說解釋也沒用，和下一句他們真的加上說明的做法互相矛盾。"
       },
       {
         "opts": [

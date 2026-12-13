@@ -44,12 +44,12 @@ module.exports = {
   cloze: [
     {
       title: "兩家飲料店",
-      passage: "There are two drink stores near my school. The one on the left is __1__ than the other, but its bubble tea tastes __2__ . Most students go there after class. The other store is cheaper, and it never makes you __3__ more than five minutes. Last week I tried both. If you ask me which one is better, I will say the busy one. Good drinks are worth the wait, __4__ the line is long.",
+      passage: "There are two drink stores near my school. The one on the left is __1__ than the other, but its bubble tea tastes __2__ . Most students go there after class. The other store is cheaper, and it never makes you __3__ more than five minutes. Last week I tried both. If you ask me which one is better, I will say the busy one. __4__ the line is long, good drinks are worth the wait.",
       items: [
         { opts: ["smaller", "small", "smallest", "more small"], ans: 0, tag: "比較級", why: "有 than 用比較級；small 是單音節，加 -er 變 smaller。" },
         { opts: ["better","well","goodness","more good"], ans: 0, tag: "連綴動詞 + 比較級", why: "taste 是連綴動詞接形容詞，而此處有隱含的比較（跟另一家比），用 good 的比較級 better。" },
         { opts: ["wait", "to wait", "waiting", "waited"], ans: 0, tag: "使役動詞 make", why: "make you + 原形動詞 wait。make 後面不接 to V。" },
-        { opts: ["even if", "so", "because", "but"], ans: 0, tag: "連接詞", why: "說話者已選人較多的店。排長隊是缺點，飲料仍值得等。even if 表「即使」，because 則把排隊當成值得的理由。" }
+        { opts: ["even if", "so", "because", "but"], ans: 0, tag: "連接詞", why: "空格引導的子句後面還有一個完整主句，所以不能填 but 或 so，它們不能這樣把兩個句子接在一起。排隊久是缺點，不是飲料值得等的理由，because 說不通。even if 表「即使」，接得上他仍選這家的結論。" }
       ]
     },
     {

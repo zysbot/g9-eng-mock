@@ -94,7 +94,8 @@ for (let v = 1; v <= 6; v++) {
       checkItem(id, it, true);
       checkTagScope(v, id, it.tag);
       const sh = shuffleOpts(it.opts, it.ans, id);
-      out[kind].push({ i: id, q: it.q, o: sh.opts, s: seal({ a: sh.ans, w: it.why, t: it.tag }, id) });
+      // h 是考點的雜湊，只用來讓同一回合不要抽到兩題同考點，看不出考點本身。
+      out[kind].push({ i: id, q: it.q, o: sh.opts, h: fnv1a(it.tag) % 100000, s: seal({ a: sh.ans, w: it.why, t: it.tag }, id) });
       total++;
     });
   });
