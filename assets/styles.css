@@ -336,3 +336,4 @@ input{accent-color:var(--accent)}
 .group .qitem{grid-column:2}
 }
 @media(min-width:850px){#examView{max-width:70rem}.qcard:not(.group){max-width:46rem;width:100%;margin:auto}.group{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.btn-row{flex-wrap:wrap}.paper{grid-template-columns:minmax(0,1fr)}.opt{width:100%}
+.word-note{border-top:1px solid var(--line);margin:.75rem 0 0;padding-top:.55rem;font:500 .9rem/1.6 var(--sans);color:var(--ink-soft);white-space:normal}

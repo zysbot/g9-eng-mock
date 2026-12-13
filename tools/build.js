@@ -103,7 +103,7 @@ for (let v = 1; v <= 6; v++) {
       total++;
       return { o: sh.opts, s: seal({ a: sh.ans, w: it.why, t: it.tag }, id) };
     });
-    out.cloze.push({ i: `v${v}-c${pi}`, title: p.title, p: p.passage, b: items });
+    out.cloze.push({ i: `v${v}-c${pi}`, title: p.title, p: p.passage, ...(p.gloss ? { gloss: p.gloss } : {}), b: items });
   });
 
   src.reading.forEach((p, pi) => {
@@ -116,7 +116,7 @@ for (let v = 1; v <= 6; v++) {
       total++;
       return { q: it.q, o: sh.opts, s: seal({ a: sh.ans, w: it.why, t: it.tag }, id) };
     });
-    out.reading.push({ i: `v${v}-r${pi}`, title: p.title, p: p.passage, b: items });
+    out.reading.push({ i: `v${v}-r${pi}`, title: p.title, p: p.passage, ...(p.gloss ? { gloss: p.gloss } : {}), b: items });
   });
 
   vols.push(out);

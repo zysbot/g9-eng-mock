@@ -355,10 +355,14 @@
     return `
       <div class="qcard group" data-group="${group.i}">
         <p class="group-title">${escapeHtml(group.title)} <span class="tagline">第${group.vol}冊</span></p>
-        <div class="passage en">${passage}</div>
+        <div class="passage"><div class="en">${passage}</div>${renderGloss(group)}</div>
         ${items}
       </div>
     `;
+  }
+
+  function renderGloss(group) {
+    return group.gloss ? `<p class="word-note">字詞提示　${escapeHtml(group.gloss)}</p>` : "";
   }
 
   function renderReadingGroup(group) {
@@ -366,7 +370,7 @@
     return `
       <div class="qcard group" data-group="${group.i}">
         <p class="group-title">${escapeHtml(group.title)} <span class="tagline">第${group.vol}冊</span></p>
-        <div class="passage en">${escapeHtml(group.p)}</div>
+        <div class="passage"><div class="en">${escapeHtml(group.p)}</div>${renderGloss(group)}</div>
         ${items}
       </div>
     `;

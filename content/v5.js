@@ -4,31 +4,31 @@ module.exports = {
   label: "第五冊（九上）",
   focus: "現在完成式、分詞當形容詞、被動語態、間接問句、關係代名詞",
   phrase: [
-    { q: "Have you ever ___ to a live concert?", opts: ["been", "gone", "go", "being"], ans: 0, tag: "have been to", why: "have been to 是「曾經去過（已回來）」，用在經驗。have gone to 是「去了還沒回來」，不能跟 ever 問經驗連用。" },
-    { q: "I ___ my homework yet. Give me ten more minutes.", opts: ["haven't finished", "didn't finish", "don't finish", "haven't finish"], ans: 0, tag: "現在完成式 yet", why: "yet 用在現在完成式的否定與疑問句，表示「還沒」。完成式是 have + 過去分詞 finished。" },
+    { q: "Have you ever ___ to a live concert?", opts: ["been","went","go","being"], ans: 0, tag: "have been to", why: "問到目前為止的造訪經驗，可以說 Have you ever been to…?。been 是 be 的過去分詞。" },
+    { q: "I ___ my homework yet. Give me ten more minutes.", opts: ["haven't finished","haven't finishing","don't finish","haven't finish"], ans: 0, tag: "現在完成式 yet", why: "yet 用在現在完成式的否定與疑問句，表示「還沒」。完成式是 have + 過去分詞 finished。" },
     { q: "Are you interested ___ joining the volunteer club?", opts: ["in", "on", "at", "to"], ans: 0, tag: "be interested in", why: "be interested in + 名詞或動名詞。注意 in 是介系詞，後面動詞要變 V-ing。" },
-    { q: "The news was so ___ that nobody wanted to talk.", opts: ["shocking", "shocked", "shock", "to shock"], ans: 0, tag: "分詞當形容詞", why: "修飾「事物令人…」用現在分詞 shocking；shocked 是「人感到震驚」。這組 -ing / -ed 是九上必考。" },
+    { q: "The last scene was ___. Everyone in the room went quiet with surprise.", opts: ["shocking", "shocked", "shock", "to shock"], ans: 0, tag: "分詞當形容詞", why: "修飾「事物令人…」用現在分詞 shocking；shocked 是「人感到震驚」。這組 -ing / -ed 是九上必考。" },
     { q: "Many people were ___ in the accident, but no one died.", opts: ["injured", "injuring", "injure", "injury"], ans: 0, tag: "被動語態", why: "人「被弄傷」用被動 were injured。injury 是名詞，injuring 是主動的進行。" },
-    { q: "This song is well known ___ young people in Taiwan.", opts: ["to", "by", "for", "with"], ans: 0, tag: "be known to", why: "be known to + 人 是「為某些人所熟知」；be known for 是「以…聞名」，be known as 是「被稱為」。" },
-    { q: "He has worked here ___ 2020.", opts: ["since", "for", "from", "in"], ans: 0, tag: "since / for", why: "since + 時間點（2020），for + 一段時間（three years）。兩者都搭現在完成式。" },
+    { q: "This song is well known ___ young people in Taiwan.", opts: ["to","in","for","with"], ans: 0, tag: "be known to", why: "be well known to + 人，表示某事物受到這群人熟知。be known for 後面會接出名的原因。" },
+    { q: "He has worked here ___ 2020.", opts: ["since","for","from","at"], ans: 0, tag: "since / for", why: "since + 時間點（2020），for + 一段時間（three years）。兩者都搭現在完成式。" },
     { q: "The woman ___ is talking to my mother is our new neighbor.", opts: ["who", "which", "whom", "whose"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（the woman），在關係子句裡當主詞（is talking），所以用主格 who。" },
     { q: "Do you know ___ the meeting will start?", opts: ["when", "when will", "will when", "that when will"], ans: 0, tag: "間接問句", why: "間接問句的語序是「疑問詞 + 主詞 + 動詞」，不能再倒裝，所以是 when the meeting will start。" },
-    { q: "This is the restaurant ___ we ate last weekend.", opts: ["where", "which", "who", "when"], ans: 0, tag: "關係副詞", why: "先行詞是地方且後面句子完整（we ate），要用 where。若用 which，後面要寫 which we ate at。" },
+    { q: "I can’t remember ___ we ate last weekend. Was it near the station?", opts: ["where","where did","which did","that where"], ans: 0, tag: "間接問句", why: "remember 後面是間接問句。英文用 where 加原來的主詞和動詞 we ate。" },
     { q: "I have never heard ___ this band. Is it new?", opts: ["of","to","at","for"], ans: 0, tag: "hear of", why: "hear of 指聽說過。listen to 才是主動去聽音樂。" },
     { q: "The old bridge ___ down last year.", opts: ["was taken", "took", "has taken", "takes"], ans: 0, tag: "被動語態", why: "橋是被拆的，而且 last year 是過去，所以用過去式被動 was taken down。" },
     { q: "I have known Peter ___ we were in kindergarten.", opts: ["since", "for", "when", "until"], ans: 0, tag: "since 子句", why: "since 也可以接一個過去式子句，表示「自從…以來」，主句用現在完成式。" },
     { q: "She is used ___ early because she walks her dog before school.", opts: ["to getting up", "to get up", "getting up", "get up"], ans: 0, tag: "be used to V-ing", why: "be used to + V-ing 是「習慣於」。used to + 原形 才是「過去曾經」，兩者別混。" },
     { q: "The book ___ cover is red belongs to Jenny.", opts: ["whose", "which", "who", "that"], ans: 0, tag: "關係代名詞所有格", why: "cover 是書的封面，表示所屬關係，用 whose。whose 也能用在「物」的先行詞。" },
-    { q: "Rice ___ in many Asian countries.", opts: ["is grown", "grows", "is growing", "has grown"], ans: 0, tag: "被動語態", why: "米是被種的，主詞是物、動作來自他人，用被動 is grown。這題常見的錯誤是選主動的 grows。" },
+    { q: "The rice for our school lunches ___ by farmers in eastern Taiwan.", opts: ["is grown", "grows", "is growing", "has grown"], ans: 0, tag: "被動語態", why: "farmers 是種稻的人，rice 是被種的。by farmers 標出動作者，所以用 is grown。" },
     { q: "I ___ just finished my dinner. I'm not hungry.", opts: ["have", "has", "am", "was"], ans: 0, tag: "現在完成式 just", why: "just 常搭配現在完成式，表示「剛剛」；主詞 I 用 have。" },
     { q: "The mountain top is ___ with snow in winter.", opts: ["covered", "covering", "cover", "covers"], ans: 0, tag: "be covered with 被動", why: "山頂「被雪覆蓋」用被動語態 be covered with。" },
-    { q: "I was surprised ___ the news of her engagement.", opts: ["at", "in", "to", "with"], ans: 0, tag: "be surprised at", why: "be surprised at 是「對…感到驚訝」，at 後面接讓人驚訝的事。" },
-    { q: "___ the weather report, it will rain this weekend.", opts: ["According to", "Depending on", "Based at", "Relying to"], ans: 0, tag: "according to", why: "according to 是「根據」，常用來說明資訊的來源。" },
+    { q: "I was surprised ___ the news that our team won.", opts: ["at", "in", "to", "with"], ans: 0, tag: "be surprised at", why: "be surprised at 是「對…感到驚訝」，at 後面接讓人驚訝的事。" },
+    { q: "___ the weather report, it will rain this weekend.", opts: ["According to","Based on what","Based at","Relying to"], ans: 0, tag: "according to", why: "according to 是「根據」，常用來說明資訊的來源。" },
     { q: "He didn't study at all; ___ , he failed every subject.", opts: ["as a result", "as a reason", "by result", "in reason"], ans: 0, tag: "as a result", why: "as a result 是「因此、結果」，用來連接前面的原因和後面的結果。" },
     { q: "The school fair will ___ place next Friday afternoon.", opts: ["take", "have", "do", "make"], ans: 0, tag: "take place", why: "take place 是「舉行、發生」的固定說法。" }
   ],
   grammar: [
-    { q: "I ___ this movie three times. It's still my favorite.", opts: ["have seen", "saw", "see", "am seeing"], ans: 0, tag: "現在完成式經驗", why: "three times 強調到現在累積的次數，用現在完成式 have seen。若句中有明確過去時間才用過去式。" },
+    { q: "I ___ this movie three times. It's still my favorite.", opts: ["have seen","have saw","see","am seeing"], ans: 0, tag: "現在完成式經驗", why: "three times 和後面 It’s still my favorite 把過去的觀影經驗和現在連起來。have seen 是 have 加過去分詞。" },
     { q: "The window ___ by the strong wind last night.", opts: ["was broken", "broke", "has broken", "is broken"], ans: 0, tag: "過去式被動", why: "by the strong wind 指出動作者，last night 是過去，所以用 was + 過去分詞。" },
     { q: "The movie was ___ . I almost fell asleep.", opts: ["boring", "bored", "bore", "to bore"], ans: 0, tag: "分詞當形容詞", why: "電影令人無聊，用現在分詞 boring。I was bored 才是人感到無聊。" },
     { q: "The boy ___ won the race is my cousin.", opts: ["who","whom","whose","what"], ans: 0, tag: "關係代名詞", why: "贏得比賽的是男孩。空格在 won 前面當主詞，指人用 who。" },
@@ -36,19 +36,20 @@ module.exports = {
     { q: "Students ___ come late will not be allowed in.", opts: ["who", "which", "whose", "whom"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（Students），關係子句裡缺主詞，所以用 who。" },
     { q: "This is the phone ___ I bought last month.", opts: ["that", "who", "whose", "where"], ans: 0, tag: "關係代名詞受格", why: "先行詞是物，在子句裡當 bought 的受詞，用 that 或 which（受格可省略）。" },
     { q: "He has lived in Taichung ___ five years.", opts: ["for", "since", "from", "in"], ans: 0, tag: "for / since", why: "five years 是一段時間長度，用 for。since 要接 2021 之類的時間點。" },
-    { q: "Nobody knows ___ the old man lives alone.", opts: ["why", "why does", "that why", "because"], ans: 0, tag: "名詞子句", why: "名詞子句當 knows 的受詞，用「疑問詞 + 主詞 + 動詞」。because 不能當名詞子句的開頭接在 know 後面。" },
+    { q: "Nobody knows the reason. Can you tell me ___ the old man lives alone?", opts: ["why", "why does", "that why", "for why does"], ans: 0, tag: "名詞子句", why: "名詞子句當 knows 的受詞，用「疑問詞 + 主詞 + 動詞」。tell me 後面的間接問句保留陳述語序，不再加 does。" },
     { q: "These photos ___ by my sister two years ago.", opts: ["were taken", "took", "are taken", "have taken"], ans: 0, tag: "被動語態", why: "照片是被拍的，複數主詞 + 過去時間，所以是 were taken。" },
     { q: "The letter ___ by my grandmother last week.", opts: ["was written", "wrote", "has written", "writes"], ans: 0, tag: "過去式被動", why: "信是被寫的，last week 是過去時間，用 was written。" },
-    { q: "This is the house ___ I was born.", opts: ["where", "which", "who", "whose"], ans: 0, tag: "關係副詞 where", why: "先行詞是地方，且後面的子句已經完整（I was born），所以用關係副詞 where。" },
+    { q: "This is the house ___ my grandfather built.", opts: ["that","who","whose","where"], ans: 0, tag: "關係代名詞受格", why: "built 需要受詞，這裡指前面的 house。that 是關係代名詞。若用 where，後面需要完整句子。" },
     { q: "They haven't decided ___ for their trip yet.", opts: ["where to go", "where go", "where going", "where they going"], ans: 0, tag: "疑問詞 + to V", why: "疑問詞 + to + 原形動詞 可以用來代替完整的子句，where to go 等於 where they should go。" },
-    { q: "The man, ___ car was stolen, called the police.", opts: ["whose", "who", "which", "that"], ans: 0, tag: "關係代名詞所有格", why: "car 是這個男人的，表示所屬關係，用 whose。" }
+    { q: "The man ___ bike was stolen called the police.", opts: ["whose","who","which","that"], ans: 0, tag: "關係代名詞 whose", why: "bike 是那名男子的。whose 放在名詞 bike 前面表示所屬。" }
   ],
   cloze: [
     {
       title: "外送 App 改變了什麼",
-      passage: "Food delivery apps __1__ very popular in Taiwan in the past few years. With one phone, hot food can __2__ to your door in thirty minutes. But some restaurant owners are not happy. \"The app takes thirty percent of every order,\" says Mr. Wu, __3__ noodle shop has been open for twenty years. \"I have to raise my prices.\" Riders are not always happy, either. Many of them say the pay is __4__ than it was two years ago.",
+      passage: "Food delivery apps __1__ very popular in our town over the last few years. With a few taps on a phone, hot food can __2__ to your door in thirty minutes. But some restaurant owners are not happy. \"The app keeps part of the money from every order,\" says Mr. Wu, __3__ noodle shop has been open for twenty years. \"I have to raise my prices.\" Riders are not always happy, either. Many of them say the pay is __4__ than it was two years ago.",
+      gloss: "delivery 外送",
       items: [
-        { opts: ["have become", "became", "become", "are becoming"], ans: 0, tag: "現在完成式", why: "in the past few years 是從過去到現在的一段時間，固定搭配現在完成式。" },
+        { opts: ["have become","has become","become","has becoming"], ans: 0, tag: "現在完成式", why: "over the last few years 與現在的狀況連在一起。主詞 apps 是複數，用 have become。" },
         { opts: ["be delivered", "deliver", "be delivering", "delivered"], ans: 0, tag: "被動 + 助動詞", why: "can 後面接原形，而食物是「被送」，所以是 can be delivered。" },
         { opts: ["whose", "who", "which", "that"], ans: 0, tag: "關係代名詞所有格", why: "麵店是吳先生的，表示所屬，用 whose。who 後面要接動詞，不能接名詞 noodle shop。" },
         { opts: ["lower", "low", "lowest", "more low"], ans: 0, tag: "比較級", why: "有 than 用比較級；low 是單音節字，加 -er 變 lower。" }
@@ -57,16 +58,18 @@ module.exports = {
     {
       title: "被救的狗",
       passage: "Last winter, a small brown dog __1__ near the river by two high school students. The dog was thin and __2__ , and it could not walk. The students took it to an animal hospital. \"Do you know how much the treatment __3__ ?\" the doctor asked them. They didn't have enough money, so they asked their classmates for help. In two weeks, they collected eight thousand dollars. The dog, __4__ they named Lucky, now lives with one of the students.",
+      gloss: "treatment 治療",
       items: [
         { opts: ["was found", "found", "has found", "finds"], ans: 0, tag: "被動語態", why: "狗是被發現的，而且句尾有 by two students，所以用過去式被動 was found。" },
         { opts: ["frightened", "frightening", "fright", "frighten"], ans: 0, tag: "分詞當形容詞", why: "狗是「感到害怕」的那一方，用過去分詞 frightened。frightening 是「令人害怕的」。" },
         { opts: ["costs", "cost it", "does it cost", "it costs"], ans: 0, tag: "間接問句", why: "Do you know how much... 是間接問句，要用陳述語序 how much the treatment costs。" },
-        { opts: ["which", "who", "whose", "where"], ans: 0, tag: "關係代名詞受格", why: "先行詞是狗（物），在子句裡當 named 的受詞，用 which 或 that。who 用在人。" }
+        { opts: ["which", "who", "whose", "where"], ans: 0, tag: "關係代名詞受格", why: "逗號後這段補充狗的名字。which 指這隻狗，在 they named Lucky 裡當受詞。逗號後的補充說明不能用 that。" }
       ]
     },
     {
       title: "一則假消息",
-      passage: "Last month, a photo of a huge wave __1__ on social media. The words under it said a big storm was coming to Taipei. Many people were __2__ , and some ran to buy water and bread. But the photo was actually taken in Japan in 2011. Do you know __3__ you can check a photo like this? You can put it into an image search website. Information __4__ comes from no clear source should always be checked twice.",
+      passage: "Last month, a photo of a huge wave __1__ on social media. The words under it said a big storm was coming to Taipei. Many people were __2__ , and some ran to buy water and bread. But the photo was actually taken several years earlier in a different place. Do you know __3__ you can check a photo like this? You can put it into an image search website. Information __4__ comes from no clear source should always be checked twice.",
+      gloss: "social media 社群媒體；image search 以圖搜尋",
       items: [
         { opts: ["was shared", "shared", "has shared", "shares"], ans: 0, tag: "被動語態", why: "照片是被分享的，過去時間，所以用 was shared。" },
         { opts: ["worried", "worrying", "worry", "to worry"], ans: 0, tag: "分詞當形容詞", why: "人感到擔心用過去分詞 worried。worrying 是「令人擔心的」，用來形容事情。" },
@@ -79,19 +82,19 @@ module.exports = {
       passage: "A: Have you been at this school __1__ three years?\nB: Yes. I came here three years ago.\nA: Which teacher __2__ you the most so far?\nB: Ms. Lin, __3__ taught me math in the seventh grade. I was really __4__ in her class at first, but she never gave up on me.\nA: That's nice. Do you know where she teaches now?\nB: In Hualien, I heard.",
       items: [
         { opts: ["for","since","at","by"], ans: 0, tag: "for + 期間", why: "three years 是一段時間，前面用 for。since 後面才是起點。" },
-        { opts: ["has helped", "have helped", "help", "is helping"], ans: 0, tag: "現在完成式", why: "問到目前為止誰幫助最多，用現在完成式 has helped。主詞 Which teacher 視為單數。" },
+        { opts: ["has helped","have helped","help","is helped"], ans: 0, tag: "現在完成式", why: "問到目前為止誰幫助最多，用現在完成式 has helped。主詞 Which teacher 視為單數。" },
         { opts: ["who", "which", "whose", "whom"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（Ms. Lin），在子句裡當主詞（taught），所以用 who。" },
         { opts: ["lost", "losing", "lose", "loss"], ans: 0, tag: "分詞當形容詞", why: "feel / be lost 是「感到茫然」，人用過去分詞 lost。" }
       ]
     },
     {
       title: "社區清掃志工",
-      passage: "Last Saturday, I joined a community clean-up for the first time. The event __1__ by a local shop owner, Mr. Tsai, who wanted to make the old street cleaner. About thirty people, __2__ came from nearby schools, showed up with gloves and bags. We __3__ already collected twenty bags of trash by noon. An old woman, __4__ had lived on the street for forty years, thanked us with hot tea.",
+      passage: "Last Saturday, I joined a street clean-up. It __1__ by a shop owner named Mr. Tsai. Thirty students brought bags and worked all morning. At noon, we put twenty bags of trash by the shop. Then we saw an old woman coming out of her house. We expected her to complain about the bags. __2__.\n\n“Thank you,” she said. “I have lived here __3__ forty years. Now I can walk to the bus stop again without stepping over trash.” She invited us to have hot tea outside her house. I used to think the clean-up was just about making the street look nicer. __4__.",
       items: [
-        { opts: ["was organized", "organized", "organizes", "is organizing"], ans: 0, tag: "被動語態", why: "活動是被辦起來的，過去式被動 was organized by Mr. Tsai。" },
-        { opts: ["who", "which", "whom", "whose"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（people），子句裡缺主詞（came），所以用 who。" },
-        { opts: ["have", "has", "had", "were"], ans: 0, tag: "現在完成式", why: "by noon 強調「到中午為止」累積的量，用現在完成式；主詞 We 用 have。" },
-        { opts: ["who", "which", "whose", "that"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（an old woman），子句裡缺主詞（had lived），所以用 who。" }
+        { opts: ["was organized","organized","has organized","organizes"], ans: 0, tag: "過去式被動", why: "Last Saturday 指過去。by a shop owner 說明誰辦的，活動是被舉辦的。" },
+        { opts: ["Instead, she smiled at us","However, she told us to leave","Then she moved the bags into the shop","Luckily, she did not see anyone"], ans: 0, tag: "用下文判斷反應", why: "下一段她說謝謝，還請大家喝茶。可見她的反應和作者預想相反。" },
+        { opts: ["for","since","during","from"], ans: 0, tag: "完成式與期間", why: "forty years 是一段時間，所以用 for。若是起點，可說 since 1986。" },
+        { opts: ["Now I know it can also help people get around","Next time I will only clean the area by the shop","Now I know the woman does not like hot tea","Next time we can leave the trash at the bus stop"], ans: 0, tag: "概括作者的新理解", why: "婦人能放心走到站牌，讓作者明白清掃也方便居民通行。" }
       ]
     }
   ],
@@ -99,6 +102,7 @@ module.exports = {
     {
       title: "校園問卷結果",
       passage: "Survey: How do ninth graders in our school study English?\n(312 students answered)\n\nWatching shows with English subtitles — 41%\nUsing a cellphone app — 27%\nGoing to a cram school — 19%\nReading English stories — 9%\nOther — 4%\n\nTwo comments from students:\n\"I have used three apps this year. The one I like best tests me with ten words a day. It takes five minutes, so I never skip it.\" — a boy in Class 9-3\n\"My cram school teacher gives us a reading test every week. The tests are tiring, but my reading speed has gotten much faster since September.\" — a girl in Class 9-7",
+      gloss: "subtitles 字幕；cram school 補習班",
       items: [
         { q: "What is the most common way students study English?", opts: ["Watching shows with English subtitles.", "Using a cellphone app.", "Going to a cram school.", "Reading English stories."], ans: 0, tag: "讀圖表", why: "41% 是最高的比例。看百分比題先找最大的數字，再對回項目名稱。" },
         { q: "Why does the boy in Class 9-3 never skip the app?", opts: ["Because it only takes five minutes.", "Because it is free.", "Because his teacher checks it.", "Because it teaches grammar."], ans: 0, tag: "理解原因", why: "It takes five minutes, so I never skip it，so 前面就是理由。" },
@@ -106,35 +110,36 @@ module.exports = {
       ]
     },
     {
-      title: "被遺忘的女工程師",
-      passage: "In 1969, when the first people landed on the moon, the computer program they used was written by a team led by a woman named Margaret Hamilton. At that time, few women worked with computers, and her name was not well known to the public.\n\nHamilton was often asked why she brought her young daughter to the office at night. She said she had to keep testing the program. One day, her daughter pressed some keys in the wrong order and the test program stopped working. Hamilton told her boss that the same thing could happen in space. Her boss said astronauts would never make such a mistake. Hamilton still wrote a note about it. A few years later, on a real flight, an astronaut pressed the wrong key, and her note saved the mission.\n\nIn 2016, Hamilton was given the Presidential Medal of Freedom. She was eighty years old. \"I have never thought of myself as a hero,\" she said. \"I just didn't want the program to fail.\"",
+      title: "燈怎麼提早熄了？",
+      passage: "Our school’s Science Day is next week. A group of ninth graders made a board about people who solved small problems before they became big ones.\n\nOne story is about a girl named Lena. She made a program to turn off classroom lights after everyone left. Her brother held the door open during a test. The lights went off even though he was still in the room. “At school, people always close the door,” a friend said. Lena wrote down when the program failed.\n\nA month later the problem happened again during a class show. This time, the door was kept open so visitors could come in. Lena read her note and knew which part of the program to change.",
       items: [
-        { q: "Why did Hamilton bring her daughter to the office?", opts: ["Because she had to keep testing the program.", "Because her daughter liked computers.", "Because there was no one at home.", "Because her boss asked her to."], ans: 0, tag: "找細節", why: "文章寫 She said she had to keep testing the program。其他選項文中都沒有依據。" },
-        { q: "What did Hamilton's boss think about her worry?", opts: ["He thought astronauts would not make that mistake.", "He agreed with her at once.", "He asked her to write a program for it.", "He told her to stop working at night."], ans: 0, tag: "找細節", why: "Her boss said astronauts would never make such a mistake，表示他不認為那會發生。" },
-        { q: "What can we learn from this story?", opts: ["A small worry can be worth writing down.", "Children should not go to offices.", "Computers in 1969 were cheap.", "Women were paid more than men then."], ans: 0, tag: "主旨推論", why: "她的筆記後來救了任務，重點是不要忽視小問題。其他三個與文意無關或文中沒說。" }
+        { q: "Why did Lena write a note during the test?", opts: ["To remember when the lights went off too soon.","To tell people to leave the door open.","To remind her brother to turn off the lights.","To prepare a speech for Science Day."], ans: 0, tag: "從事件推論行為目的", why: "哥哥還在教室裡，燈卻熄了。她記下程式在哪種情況下失靈。" },
+        { q: "What did Lena’s friend assume?", opts: ["People would close the door in real use.","No visitors would come to school.","The light could never be turned off.","Lena’s brother would write a new program."], ans: 0, tag: "辨識人物假設", why: "朋友說在學校大家總會關門，表示他不認為測試時的情形會出現在實際使用中。" },
+        { q: "Which would be the best title for Lena’s story?", opts: ["A Small Note That Helped Later","The Best Way to Plan a Class Show","Two Ways to Save Money on Lights","The Day Lena Lost Her Program"], ans: 0, tag: "用中心主旨選標題", why: "先記錄失靈條件，後來遇到同樣情況就知道要改哪裡。標題要能概括這兩個段落。" }
       ]
     },
     {
       title: "網購退貨規定",
-      passage: "ShopFast — Return Rules\n\n1. Most items can be returned within seven days after they are received.\n2. The item must not be used, and the box must be kept.\n3. Food, drinks, and underwear cannot be returned.\n4. If the item was broken when it arrived, take a photo first. We will pay for the shipping.\n5. If you simply changed your mind, you must pay $80 for shipping.\n6. Money will be returned to you within fourteen days after we get the item.\n\nOur service line is open from 9 a.m. to 6 p.m., Monday to Friday.",
+      passage: "ShopFast — Return Rules (For this practice text)\n\n1. Most items can be returned within seven days after they are received.\n2. The item must not be used, and the box must be kept.\n3. Food, drinks, and underwear cannot be returned.\n4. If the item was broken when it arrived, take a photo first. We will pay for the shipping.\n5. If you simply changed your mind, you must pay $80 for shipping.\n6. Money will be returned to you within fourteen days after we get the item.\n\nOur service line is open from 9 a.m. to 6 p.m., Monday to Friday.",
       items: [
         { q: "Ken bought a jacket. It arrived today, but he doesn't like the color. What must he do if he returns it?", opts: ["Pay $80 for shipping.", "Pay nothing.", "Send a photo first.", "Wait for seven days."], ans: 0, tag: "條件判讀", why: "不喜歡顏色屬於 changed your mind，依第 5 條要付 80 元運費。第 4 條的免運只適用於「收到就是壞的」。" },
         { q: "Which item can NOT be returned?", opts: ["A box of cookies.", "A pair of shoes.", "A school bag.", "A water bottle."], ans: 0, tag: "找細節", why: "第 3 條寫食物不能退，餅乾是食物。另外三樣都不在禁止清單上。" },
-        { q: "How long must a customer wait to get the money back?", opts: ["Up to fourteen days after ShopFast gets the item.", "Seven days after the order.", "Fourteen days after the order.", "Within 24 hours."], ans: 0, tag: "數字細節", why: "第 6 條寫 within fourteen days after we get the item。七天是退貨申請的期限，不是退款時間。" }
+        { q: "When can a customer expect the money back, according to ShopFast?", opts: ["Up to fourteen days after ShopFast gets the item.", "Seven days after the order.", "Fourteen days after the order.", "Within 24 hours."], ans: 0, tag: "數字細節", why: "第 6 條說從店家收到退貨起算，最慢十四天退錢。七天是另一個期限，起算點也不同。" }
       ]
     },
     {
-      title: "新創字與表情符號",
-      passage: "Every year, new words are added to English dictionaries. Some of them come from technology, like \"selfie\" and \"unfriend.\" Others come from young people's daily talk.\n\nEmojis are different. They are not words, but they do a word's job. A study in 2021 found that messages with emojis were read as friendlier than messages without them. The same sentence, \"OK,\" can feel cold alone but warm with a smiling face after it.\n\nStill, emojis can cause trouble. The same picture does not mean the same thing everywhere. In some countries, a thumbs-up means \"good job.\" In others, it can be rude. A worker in Canada once lost a case in court because a thumbs-up he sent was taken as a yes to a contract.\n\nSo before you send that little picture to someone older or to someone from another country, think twice about what it may mean to them.",
+      title: "一則簡短的訊息",
+      passage: "On Monday, Min wrote “OK” in a message to his new teammate, Lina. Lina did not send her part of the report that night. “I thought you were mad at me,” she said the next day. Min explained that he only wanted to say “I got your message.”\n\nOn Tuesday, their teacher gave the class the same short message with and without a smiling face. The students did not all read it in the same way. Some said the picture made it feel warmer. Others said it made no difference.\n\nOn Friday, Min needed to know whether Lina could come to a meeting. He started to send a small picture of a clock. Then he stopped. Instead, he wrote, “Can we meet at four? Please tell me if you need a different time.”",
       items: [
-        { q: "Where do words like \"selfie\" come from, according to the passage?", opts: ["Technology.", "Court cases.", "Dictionaries.", "Other languages."], ans: 0, tag: "找細節", why: "第一段寫 Some of them come from technology, like \"selfie\"。" },
-        { q: "What did the 2021 study find?", opts: ["Messages with emojis felt friendlier.", "Emojis are real words.", "Young people use fewer emojis.", "\"OK\" is always rude."], ans: 0, tag: "找細節", why: "messages with emojis were read as friendlier than messages without them。" },
-        { q: "Why does the writer mention the worker in Canada?", opts: ["To show that an emoji can be understood in a different way.", "To show that courts do not like emojis.", "To explain how to write a contract.", "To prove that emojis are useful at work."], ans: 0, tag: "推論寫作目的", why: "這個例子放在「同一個圖在不同地方意思不同」之後，是用來支持那個論點。問 why mention 要看例子前面那句主張。" }
+        { q: "Why did Lina wait to send her part of the report?", opts: ["She read Min’s “OK” as a sign he was angry.","Her teacher told her to stop working.","She wanted a meeting earlier that day.","Min never got her first message."], ans: 0, tag: "區分意圖與理解", why: "Lina 說她以為 Min 生氣；Min 實際上只想表示收到訊息。" },
+        { q: "What did the class activity show?", opts: ["A picture did not change the message for every reader.","Every student liked the text without the picture.","A smiling face always made the text feel warmer.","The students could not read the text without help."], ans: 0, tag: "統整不同反應", why: "有些人覺得加圖更親切，有些人覺得沒差。不能把其中一組的看法套在全班。" },
+        { q: "Why does Min most likely use words at the end?", opts: ["He wants Lina to know exactly what he is asking.","He wants to show Lina how a clock works.","He hopes Lina will finish the report by four.","He forgot what a clock picture looked like."], ans: 0, tag: "從選擇推敲目的", why: "他從可能有多種解讀的時鐘圖改成直接問四點能否見面，還請 Lina 回覆。" }
       ]
     },
     {
       title: "二手制服銀行",
       passage: "At our school, there is a small room called the \"Uniform Bank.\" It was started three years ago by a group of graduating students who didn't want to throw away their old uniforms. Families can donate uniforms that are too small, and other families can take what they need for free. Mrs. Deng, the teacher who runs the room, says more than two hundred uniforms have been donated so far this year. \"Some families have saved thousands of dollars,\" she said. \"A new school uniform here costs almost two thousand dollars for a full set.\" The room is open every Wednesday after school. Students who want to help can also join the folding team, which sorts the clothes by size every month.",
+      gloss: "donate 捐贈；sort 分類",
       items: [
         { q: "Who started the Uniform Bank?", opts: ["A group of graduating students.", "Mrs. Deng.", "The school principal.", "A clothing company."], ans: 0, tag: "找細節", why: "文章寫 It was started three years ago by a group of graduating students。" },
         { q: "How many uniforms have been donated this year, according to Mrs. Deng?", opts: ["More than two hundred.", "Exactly two hundred.", "About two thousand.", "Fewer than one hundred."], ans: 0, tag: "數字細節", why: "文章寫 more than two hundred uniforms have been donated so far this year。" },
@@ -174,7 +179,7 @@ module.exports.phrase.push(...[
 module.exports.cloze.push(...[
   {
     "title": "圖書館裡的紙條",
-    "passage": "For three weeks now, small notes __1__ inside our library books. Each note gives a hint about the story. Yesterday I found one in a book about a boy __2__ lives on a boat. “Don't trust the map,” it said. I was so __3__ that I read the whole book that night. Today I asked the librarian __4__. She smiled and gave me a blank piece of paper. “Why don't you write the next one?”",
+    "passage": "For three weeks now, small notes __1__ inside our library books. Each note gives a hint about the story. Yesterday I found one in a book about a boy __2__ lives on a boat. “Don't trust the map,” it said. The note made me feel __3__. I read the whole book that night. Today I asked the librarian __4__. She smiled and gave me a blank piece of paper. “Why don't you write the next one?”",
     "items": [
       {
         "opts": [
@@ -207,7 +212,7 @@ module.exports.cloze.push(...[
         ],
         "ans": 0,
         "tag": "分詞形容詞",
-        "why": "看到提示後「我」很感興趣，用 interested。讓人感興趣的紙條才是 interesting。"
+        "why": "我對這個故事有興趣，所以用 feel interested。interesting 描述引起興趣的事物。"
       },
       {
         "opts": [
@@ -228,6 +233,7 @@ module.exports.reading.push(...[
   {
     "title": "校園新聞更正",
     "passage": "SCHOOL NEWS • Monday\n“Since the school opened a second bike parking area in March, the number of students who ride to school has doubled. In February we counted 40 bikes in the old area. In April we counted 80 in the new one.”\n\nTuesday • A letter from Lin\nI helped with both counts. In February, another 35 bikes were parked by the gym. In April, the old area was empty and five bikes were still by the gym. We counted all three places at noon on each of the two days. Every bike belonged to a different student.\n\nWednesday • Editor's note\nThank you, Lin. We'll change our headline.",
+      gloss: "headline 標題",
     "items": [
       {
         "opts": [
