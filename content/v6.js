@@ -19,7 +19,13 @@ module.exports = {
     { q: "I came ___ an old photo while I was cleaning my desk.", opts: ["across", "over", "into", "along"], ans: 0, tag: "come across", why: "come across 是「偶然發現、碰見」。come over 是過來，come along 是一起來。" },
     { q: "She grew ___ in Tainan and moved to Taipei after college.", opts: ["up", "on", "out", "into"], ans: 0, tag: "grow up", why: "grow up 是「長大」。注意跟 grow 單獨用（種植、成長）意思不同。" },
     { q: "Please ___ off your shoes before you come in.", opts: ["take", "call", "put", "turn"], ans: 0, tag: "take off", why: "take off 是「脫掉」。call off 是取消，put off 是延期，turn off 是關掉，都不能用在鞋子。" },
-    { q: "___ I was waiting for the bus, I read two chapters of my book.", opts: ["While", "As soon as", "Because", "Until"], ans: 0, tag: "while", why: "while 引導一段持續的時間，搭配進行式 was waiting。as soon as 是瞬間，意思不合。" }
+    { q: "___ I was waiting for the bus, I read two chapters of my book.", opts: ["While", "As soon as", "Because", "Until"], ans: 0, tag: "while", why: "while 引導一段持續的時間，搭配進行式 was waiting。as soon as 是瞬間，意思不合。" },
+    { q: "He wanted to be a doctor, but he ___ up becoming a teacher.", opts: ["ended", "finished", "stopped", "turned"], ans: 0, tag: "end up V-ing", why: "end up + V-ing 是「最後演變成…」的固定說法。" },
+    { q: "I finally figured ___ how to fix the bike.", opts: ["out", "up", "off", "into"], ans: 0, tag: "figure out", why: "figure out 是「想通、弄清楚」。" },
+    { q: "The teacher pointed ___ three mistakes in my essay.", opts: ["out", "up", "at", "off"], ans: 0, tag: "point out", why: "point out 是「指出」。" },
+    { q: "Only half of the class showed ___ for the extra class on Saturday.", opts: ["up", "off", "out", "over"], ans: 0, tag: "show up", why: "show up 是「出現、現身」。" },
+    { q: "My computer broke ___ right before the deadline.", opts: ["down", "off", "out", "up"], ans: 0, tag: "break down", why: "break down 是「（機器）故障」。" },
+    { q: "Study hard this week so you can catch ___ with the class.", opts: ["up", "on", "off", "out"], ans: 0, tag: "catch up with", why: "catch up with 是「趕上」。" }
   ],
   grammar: [
     { q: "Moai statues ___ by people all over the world for many years.", opts: ["have been visited", "have visited", "were visiting", "visit"], ans: 0, tag: "現在完成被動", why: "for many years 要用現在完成式，而雕像是被參觀的，所以是 have been + 過去分詞。" },
@@ -31,7 +37,11 @@ module.exports = {
     { q: "Either you or your brother ___ to help Mom tonight.", opts: ["has", "have", "having", "are"], ans: 0, tag: "either...or 的動詞", why: "either A or B 當主詞時，動詞跟著較近的 B（your brother，單數），所以用 has。" },
     { q: "Neither of the answers ___ correct.", opts: ["is", "are", "be", "were"], ans: 0, tag: "neither of", why: "neither of + 複數名詞，動詞用單數 is（正式用法）。這題在段考常被考。" },
     { q: "By the time we arrived, the show ___ already started.", opts: ["had", "has", "have", "was"], ans: 0, tag: "過去完成式", why: "表演在我們抵達之前就開始，比過去更早的動作用過去完成式 had + 過去分詞。" },
-    { q: "The homework ___ in before Friday, or you will lose points.", opts: ["must be handed", "must hand", "must handing", "must to hand"], ans: 0, tag: "助動詞 + 被動", why: "作業是被交的，助動詞 must 後面接 be + 過去分詞。" }
+    { q: "The homework ___ in before Friday, or you will lose points.", opts: ["must be handed", "must hand", "must handing", "must to hand"], ans: 0, tag: "助動詞 + 被動", why: "作業是被交的，助動詞 must 後面接 be + 過去分詞。" },
+    { q: "I had already left ___ he arrived.", opts: ["before", "after", "since", "while"], ans: 0, tag: "過去完成式 + before", why: "had + 過去分詞 表示「在某事發生之前就已經做了」，常跟 before 連用，標出動作發生的先後順序。" },
+    { q: "Not only the students ___ also the teachers enjoyed the trip.", opts: ["but", "and", "or", "so"], ans: 0, tag: "not only...but also", why: "固定句型 not only A but also B，中間只能是 but。" },
+    { q: "She is ___ young to drive a car.", opts: ["too", "so", "very", "such"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V，表示「太年輕以致於不能開車」。" },
+    { q: "I like tea, and my sister does ___.", opts: ["too", "either", "neither", "so"], ans: 0, tag: "附和句（肯定句尾 too）", why: "肯定句的附和除了用 So + 助動詞 + 主詞的倒裝形式，也可以直接在句尾加 too，兩種都是「也是」的意思。" }
   ],
   cloze: [
     {
@@ -63,6 +73,16 @@ module.exports = {
         { opts: ["back", "up", "off", "over"], ans: 0, tag: "ask back", why: "ask for them back 是「要回來」。這裡強調他從不催還傘。" },
         { opts: ["As long as", "As soon as", "So that", "Even"], ans: 0, tag: "as long as", why: "「只要是學生寫的，就很有意義」用 As long as 表示條件。" }
       ]
+    },
+    {
+      title: "減少手機使用時間",
+      passage: "My parents decided we __1__ not use our phones before dinner. At first I was upset, but after a week, I found I had more time to read. My little brother was __2__ angry that he refused to eat dinner with us. \"__3__ I finish my homework early, I don't want any rules,\" he said. My mother told him, \"Neither your brother __4__ you will get a new game this month if you keep talking like that.\"",
+      items: [
+        { opts: ["could", "can", "would", "will"], ans: 0, tag: "過去式情態動詞", why: "decided 是過去的決定，後面搭配 can 的過去式 could，表示「不能」。" },
+        { opts: ["so", "too", "such", "very"], ans: 0, tag: "so...that", why: "so + 形容詞 + that + 子句：so angry that he refused to eat dinner with us。" },
+        { opts: ["Even if", "As long as", "So that", "Because"], ans: 0, tag: "even if", why: "「就算我提早寫完功課，我也不想要有規定」是一種讓步語氣，用 Even if 表示「就算」。" },
+        { opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "Neither A nor B 是固定搭配：Neither your brother nor you will get...，表示「兩者都不會」。" }
+      ]
     }
   ],
   reading: [
@@ -91,6 +111,15 @@ module.exports = {
         { q: "Why did the writer leave this note?", opts: ["Because nobody left one for them.", "Because a teacher asked them to.", "Because they lost something in the drawer.", "Because they will come back next year."], ans: 0, tag: "理解原因", why: "Nobody left me anything, so I am starting it——他想開始一個自己當年沒收到的傳統。" },
         { q: "Where did the writer usually study?", opts: ["In the school library.", "At home.", "In the classroom.", "At a cram school."], ans: 0, tag: "找細節", why: "I did most of my work there（指圖書館）。家裡和教室都被他說不夠安靜。" },
         { q: "What does the writer regret?", opts: ["Waiting too long to ask questions.", "Not joining a club.", "Sitting next to the window.", "Leaving the note too late."], ans: 0, tag: "情感推論", why: "I still think about how much time I wasted 表達後悔太晚舉手發問。regret 類的題目要找表示遺憾的句子。" }
+      ]
+    },
+    {
+      title: "考前最後一週",
+      passage: "With the exam one week away, our homeroom teacher gave us some advice. \"Don't stay up so late that you can't focus the next day,\" she said. \"Sleep is as important as reviewing.\" She also said that neither cramming the night before nor skipping breakfast would help our scores. Instead, she suggested reviewing old tests as soon as we finished dinner, before we felt too tired to think clearly. On the last day, she told us, \"As long as you have tried your best, the result doesn't decide who you are.\" Many students felt calmer after hearing this, including a boy who had cried during the mock test two weeks before.",
+      items: [
+        { q: "What does the teacher say about sleep?", opts: ["It is as important as reviewing.", "It matters less than reviewing.", "Students should sleep less before the exam.", "Sleep has nothing to do with scores."], ans: 0, tag: "找細節", why: "老師說 Sleep is as important as reviewing。" },
+        { q: "According to the teacher, what will NOT help students' scores?", opts: ["Cramming the night before and skipping breakfast.", "Reviewing old tests after dinner.", "Sleeping enough before the exam.", "Trying their best."], ans: 0, tag: "是非判讀", why: "文章說 neither cramming the night before nor skipping breakfast would help，這兩件事都沒有幫助。" },
+        { q: "How did the boy who cried during the mock test probably feel after the teacher's talk?", opts: ["Calmer than before.", "More nervous.", "Angry at the teacher.", "Confused about the exam date."], ans: 0, tag: "情緒推論", why: "文章說 Many students felt calmer after hearing this, including a boy who had cried，表示那位男孩聽完後也比較平靜了。" }
       ]
     }
   ]

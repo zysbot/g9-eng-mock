@@ -19,7 +19,13 @@ module.exports = {
     { q: "I have known Peter ___ we were in kindergarten.", opts: ["since", "for", "when", "until"], ans: 0, tag: "since 子句", why: "since 也可以接一個過去式子句，表示「自從…以來」，主句用現在完成式。" },
     { q: "She is used ___ early because she walks her dog before school.", opts: ["to getting up", "to get up", "getting up", "get up"], ans: 0, tag: "be used to V-ing", why: "be used to + V-ing 是「習慣於」。used to + 原形 才是「過去曾經」，兩者別混。" },
     { q: "The book ___ cover is red belongs to Jenny.", opts: ["whose", "which", "who", "that"], ans: 0, tag: "關係代名詞所有格", why: "cover 是書的封面，表示所屬關係，用 whose。whose 也能用在「物」的先行詞。" },
-    { q: "Rice ___ in many Asian countries.", opts: ["is grown", "grows", "is growing", "has grown"], ans: 0, tag: "被動語態", why: "米是被種的，主詞是物、動作來自他人，用被動 is grown。這題常見的錯誤是選主動的 grows。" }
+    { q: "Rice ___ in many Asian countries.", opts: ["is grown", "grows", "is growing", "has grown"], ans: 0, tag: "被動語態", why: "米是被種的，主詞是物、動作來自他人，用被動 is grown。這題常見的錯誤是選主動的 grows。" },
+    { q: "I ___ just finished my dinner. I'm not hungry.", opts: ["have", "has", "am", "was"], ans: 0, tag: "現在完成式 just", why: "just 常搭配現在完成式，表示「剛剛」；主詞 I 用 have。" },
+    { q: "The mountain top is ___ with snow in winter.", opts: ["covered", "covering", "cover", "covers"], ans: 0, tag: "be covered with 被動", why: "山頂「被雪覆蓋」用被動語態 be covered with。" },
+    { q: "I was surprised ___ the news of her engagement.", opts: ["at", "in", "to", "with"], ans: 0, tag: "be surprised at", why: "be surprised at 是「對…感到驚訝」，at 後面接讓人驚訝的事。" },
+    { q: "___ the weather report, it will rain this weekend.", opts: ["According to", "Depending on", "Based at", "Relying to"], ans: 0, tag: "according to", why: "according to 是「根據」，常用來說明資訊的來源。" },
+    { q: "He didn't study at all; ___ , he failed every subject.", opts: ["as a result", "as a reason", "by result", "in reason"], ans: 0, tag: "as a result", why: "as a result 是「因此、結果」，用來連接前面的原因和後面的結果。" },
+    { q: "The school fair will ___ place next Friday afternoon.", opts: ["take", "have", "do", "make"], ans: 0, tag: "take place", why: "take place 是「舉行、發生」的固定說法。" }
   ],
   grammar: [
     { q: "I ___ this movie three times. It's still my favorite.", opts: ["have seen", "saw", "see", "am seeing"], ans: 0, tag: "現在完成式經驗", why: "three times 強調到現在累積的次數，用現在完成式 have seen。若句中有明確過去時間才用過去式。" },
@@ -31,7 +37,11 @@ module.exports = {
     { q: "This is the phone ___ I bought last month.", opts: ["that", "who", "whose", "where"], ans: 0, tag: "關係代名詞受格", why: "先行詞是物，在子句裡當 bought 的受詞，用 that 或 which（受格可省略）。" },
     { q: "He has lived in Taichung ___ five years.", opts: ["for", "since", "from", "in"], ans: 0, tag: "for / since", why: "five years 是一段時間長度，用 for。since 要接 2021 之類的時間點。" },
     { q: "Nobody knows ___ the old man lives alone.", opts: ["why", "why does", "that why", "because"], ans: 0, tag: "名詞子句", why: "名詞子句當 knows 的受詞，用「疑問詞 + 主詞 + 動詞」。because 不能當名詞子句的開頭接在 know 後面。" },
-    { q: "These photos ___ by my sister two years ago.", opts: ["were taken", "took", "are taken", "have taken"], ans: 0, tag: "被動語態", why: "照片是被拍的，複數主詞 + 過去時間，所以是 were taken。" }
+    { q: "These photos ___ by my sister two years ago.", opts: ["were taken", "took", "are taken", "have taken"], ans: 0, tag: "被動語態", why: "照片是被拍的，複數主詞 + 過去時間，所以是 were taken。" },
+    { q: "The letter ___ by my grandmother last week.", opts: ["was written", "wrote", "has written", "writes"], ans: 0, tag: "過去式被動", why: "信是被寫的，last week 是過去時間，用 was written。" },
+    { q: "This is the house ___ I was born.", opts: ["where", "which", "who", "whose"], ans: 0, tag: "關係副詞 where", why: "先行詞是地方，且後面的子句已經完整（I was born），所以用關係副詞 where。" },
+    { q: "They haven't decided ___ for their trip yet.", opts: ["where to go", "where go", "where going", "where they going"], ans: 0, tag: "疑問詞 + to V", why: "疑問詞 + to + 原形動詞 可以用來代替完整的子句，where to go 等於 where they should go。" },
+    { q: "The man, ___ car was stolen, called the police.", opts: ["whose", "who", "which", "that"], ans: 0, tag: "關係代名詞所有格", why: "car 是這個男人的，表示所屬關係，用 whose。" }
   ],
   cloze: [
     {
@@ -73,6 +83,16 @@ module.exports = {
         { opts: ["who", "which", "whose", "whom"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（Ms. Lin），在子句裡當主詞（taught），所以用 who。" },
         { opts: ["lost", "losing", "lose", "loss"], ans: 0, tag: "分詞當形容詞", why: "feel / be lost 是「感到茫然」，人用過去分詞 lost。" }
       ]
+    },
+    {
+      title: "社區清掃志工",
+      passage: "Last Saturday, I joined a community clean-up for the first time. The event __1__ by a local shop owner, Mr. Tsai, who wanted to make the old street cleaner. About thirty people, __2__ came from nearby schools, showed up with gloves and bags. We __3__ already collected twenty bags of trash by noon. An old woman, __4__ had lived on the street for forty years, thanked us with hot tea.",
+      items: [
+        { opts: ["was organized", "organized", "organizes", "is organizing"], ans: 0, tag: "被動語態", why: "活動是被辦起來的，過去式被動 was organized by Mr. Tsai。" },
+        { opts: ["who", "which", "whom", "whose"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（people），子句裡缺主詞（came），所以用 who。" },
+        { opts: ["have", "has", "had", "were"], ans: 0, tag: "現在完成式", why: "by noon 強調「到中午為止」累積的量，用現在完成式；主詞 We 用 have。" },
+        { opts: ["who", "which", "whose", "that"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（an old woman），子句裡缺主詞（had lived），所以用 who。" }
+      ]
     }
   ],
   reading: [
@@ -110,6 +130,15 @@ module.exports = {
         { q: "Where do words like \"selfie\" come from, according to the passage?", opts: ["Technology.", "Court cases.", "Dictionaries.", "Other languages."], ans: 0, tag: "找細節", why: "第一段寫 Some of them come from technology, like \"selfie\"。" },
         { q: "What did the 2021 study find?", opts: ["Messages with emojis felt friendlier.", "Emojis are real words.", "Young people use fewer emojis.", "\"OK\" is always rude."], ans: 0, tag: "找細節", why: "messages with emojis were read as friendlier than messages without them。" },
         { q: "Why does the writer mention the worker in Canada?", opts: ["To show that an emoji can be understood in a different way.", "To show that courts do not like emojis.", "To explain how to write a contract.", "To prove that emojis are useful at work."], ans: 0, tag: "推論寫作目的", why: "這個例子放在「同一個圖在不同地方意思不同」之後，是用來支持那個論點。問 why mention 要看例子前面那句主張。" }
+      ]
+    },
+    {
+      title: "二手制服銀行",
+      passage: "At our school, there is a small room called the \"Uniform Bank.\" It was started three years ago by a group of graduating students who didn't want to throw away their old uniforms. Families can donate uniforms that are too small, and other families can take what they need for free. Mrs. Deng, the teacher who runs the room, says more than two hundred uniforms have been donated so far this year. \"Some families have saved thousands of dollars,\" she said. \"A new school uniform here costs almost two thousand dollars for a full set.\" The room is open every Wednesday after school. Students who want to help can also join the folding team, which sorts the clothes by size every month.",
+      items: [
+        { q: "Who started the Uniform Bank?", opts: ["A group of graduating students.", "Mrs. Deng.", "The school principal.", "A clothing company."], ans: 0, tag: "找細節", why: "文章寫 It was started three years ago by a group of graduating students。" },
+        { q: "How many uniforms have been donated this year, according to Mrs. Deng?", opts: ["More than two hundred.", "Exactly two hundred.", "About two thousand.", "Fewer than one hundred."], ans: 0, tag: "數字細節", why: "文章寫 more than two hundred uniforms have been donated so far this year。" },
+        { q: "What can students do to help, besides donating uniforms?", opts: ["Join the folding team.", "Pay two thousand dollars.", "Teach a sewing class.", "Open the room every day."], ans: 0, tag: "找細節", why: "文章最後提到 students who want to help can also join the folding team。" }
       ]
     }
   ]

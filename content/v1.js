@@ -17,7 +17,13 @@ module.exports = {
     { q: "Our music class is ___ Monday and Wednesday.", opts: ["on", "in", "at", "of"], ans: 0, tag: "on + 星期", why: "星期前面用 on（on Monday）；月份、年份用 in；鐘點用 at。這是一年級最常被扣分的介系詞三分法。" },
     { q: "Welcome ___ my home! Come in, please.", opts: ["to", "in", "at", "for"], ans: 0, tag: "welcome to", why: "welcome to + 地方 是固定說法。注意 welcome 後面不是 in，雖然中文講「歡迎來我家」。" },
     { q: "These books are not mine. They are ___ Mr. Lin.", opts: ["for", "to", "of", "in"], ans: 0, tag: "for + 對象", why: "「這些書是要給林老師的」用 for 表示對象。belong to 才用 to，但這裡沒有 belong。" },
-    { q: "Let's ___ a picture in front of the big tree.", opts: ["take", "do", "make", "give"], ans: 0, tag: "take a picture", why: "「拍照」是 take a picture / take a photo，動詞固定用 take。另外 Let's 後面一定接原形動詞。" }
+    { q: "Let's ___ a picture in front of the big tree.", opts: ["take", "do", "make", "give"], ans: 0, tag: "take a picture", why: "「拍照」是 take a picture / take a photo，動詞固定用 take。另外 Let's 後面一定接原形動詞。" },
+    { q: "Don't be afraid ___ the dog. It's very friendly.", opts: ["of", "at", "in", "for"], ans: 0, tag: "be afraid of", why: "「害怕某事物」固定用 be afraid of，of 後面接名詞。這是七年級最早學到的 be + 形容詞 + 介系詞片語之一。" },
+    { q: "The bookstore is ___ the coffee shop. You can't miss it.", opts: ["next to", "next at", "close in", "near of"], ans: 0, tag: "next to", why: "「在…旁邊」是 next to，介系詞固定是 to。其他三個都不是正確的英文片語。" },
+    { q: "Stand ___ the mirror and look at your new haircut.", opts: ["in front of", "at front of", "on front of", "in the front"], ans: 0, tag: "in front of", why: "「在…前面」是 in front of，三個字缺一不可。in the front（在前面、前段）少了 of 加名詞，意思也不同。" },
+    { q: "A tomato is a kind ___ fruit, not a vegetable.", opts: ["of", "for", "with", "in"], ans: 0, tag: "a kind of", why: "a kind of 是「一種…」，of 不能換成其他介系詞。" },
+    { q: "Please wait ___ me at the bus stop. I'll be there in five minutes.", opts: ["for", "to", "at", "on"], ans: 0, tag: "wait for", why: "「等某人」是 wait for someone，介系詞固定用 for。" },
+    { q: "I like to ___ music when I do my homework.", opts: ["listen to", "hear to", "listen", "listens to"], ans: 0, tag: "listen to", why: "「聽音樂」是 listen to music，listen 後面一定要加 to 才能接受詞。hear 則是「聽到」，不接 to。" }
   ],
   grammar: [
     { q: "___ these your keys? — No, they aren't.", opts: ["Are", "Is", "Am", "Do"], ans: 0, tag: "be 動詞問句", why: "主詞 these 是複數，be 動詞要用 are。答句 they aren't 也提示主詞是複數。" },
@@ -27,7 +33,11 @@ module.exports = {
     { q: "My sisters ___ TV in the living room now.", opts: ["are watching", "watches", "is watching", "watch"], ans: 0, tag: "現在進行式", why: "句尾 now 表示「正在」，用現在進行式 be + V-ing；主詞 My sisters 是複數，be 動詞用 are。" },
     { q: "Nick can ___ three languages: Chinese, English, and Japanese.", opts: ["speak", "speaks", "speaking", "to speak"], ans: 0, tag: "助動詞 can", why: "can 是助動詞，後面一定接原形動詞，不管主詞是誰都不加 s。" },
     { q: "Look at ___. They are my new running shoes.", opts: ["these", "this", "that", "it"], ans: 0, tag: "指示代名詞", why: "後面說 They are，表示指的是複數的鞋子，所以要用複數的 these。this / that / it 都是單數。" },
-    { q: "What time ___ it now? — It's half past seven.", opts: ["is", "are", "does", "do"], ans: 0, tag: "時間問答", why: "問時間用 What time is it?，主詞 it 配 is。回答也用 It's + 時間。" }
+    { q: "What time ___ it now? — It's half past seven.", opts: ["is", "are", "does", "do"], ans: 0, tag: "時間問答", why: "問時間用 What time is it?，主詞 it 配 is。回答也用 It's + 時間。" },
+    { q: "Whose bag is this on the floor? — It's ___.", opts: ["mine", "my", "I", "me"], ans: 0, tag: "所有格代名詞", why: "回答「這是誰的」要用所有格代名詞 mine（= my bag），單獨使用時不能說 my，因為 my 一定要接名詞。" },
+    { q: "How many ___ are there in your classroom?", opts: ["windows", "window", "a window", "the window"], ans: 0, tag: "How many + 複數名詞", why: "How many 後面要接可數名詞的複數形 windows。問數量的句型常跟 There is / are 一起考。" },
+    { q: "Don't ___ noise in the library, please.", opts: ["make", "making", "makes", "to make"], ans: 0, tag: "否定祈使句", why: "否定祈使句是 Don't + 原形動詞，make noise 是「發出噪音」的固定說法。" },
+    { q: "My brother and I ___ good friends. We play basketball together every day.", opts: ["are", "is", "am", "be"], ans: 0, tag: "be 動詞人稱變化", why: "My brother and I 等於 we，是複數主詞，be 動詞要用 are。" }
   ],
   cloze: [
     {
@@ -59,6 +69,16 @@ module.exports = {
         { opts: ["Don't be", "Not be", "Don't", "No be"], ans: 0, tag: "否定祈使句", why: "否定祈使句是 Don't + 原形動詞；因為後面是形容詞 afraid，需要 be 動詞，所以是 Don't be afraid。" },
         { opts: ["teach", "teaches", "teaching", "to teach"], ans: 0, tag: "助動詞 can", why: "can 後面一定是原形動詞 teach。" }
       ]
+    },
+    {
+      title: "生日派對",
+      passage: "Today is Saturday, and it __1__ my sister's birthday. There __2__ ten balloons on the wall, and the cake is on the table. My sister is wearing a pink dress. She __3__ to her friends now, and they are all laughing. \"__4__ a candle for me,\" she says to our mother. \"I want to make a wish.\"",
+      items: [
+        { opts: ["is", "are", "be", "am"], ans: 0, tag: "be 動詞", why: "這裡的 it 指「今天」，是單數，用 is，跟 It's Monday 的用法一樣。" },
+        { opts: ["are", "is", "have", "has"], ans: 0, tag: "There is / are", why: "後面是複數 ten balloons，所以用 There are。" },
+        { opts: ["is talking", "talks", "talk", "is talk"], ans: 0, tag: "現在進行式", why: "句尾有 now，而且朋友們正在笑，表示她此刻正在說話，用現在進行式 is talking。is talk 不是正確的進行式。" },
+        { opts: ["Light", "Lights", "Lighting", "Lighted"], ans: 0, tag: "祈使句", why: "這是對媽媽說的請求句，祈使句省略主詞，動詞用原形 Light（點亮）。" }
+      ]
     }
   ],
   reading: [
@@ -87,6 +107,15 @@ module.exports = {
         { q: "What can you do in the reading room?", opts: ["Drink water.", "Eat a sandwich.", "Talk on the phone.", "Drink milk tea."], ans: 0, tag: "找細節", why: "第 1 條說不能吃東西喝飲料，但 Water is OK，所以只有喝水可以。" },
         { q: "You borrow a book on Friday. When must you come back?", opts: ["In two weeks.", "In two days.", "In five days.", "In one month."], ans: 0, tag: "數字理解", why: "第 4 條說 Books are for two weeks，借期兩週。five 是本數上限，不是天數，別混淆。" },
         { q: "Dan wants to go to the library on Monday. What will happen?", opts: ["It will be closed.", "He can borrow ten books.", "It will open at 8 p.m.", "He must pay money."], ans: 0, tag: "推論", why: "第 5 條說 It is closed on Mondays，所以週一去會發現沒開。" }
+      ]
+    },
+    {
+      title: "新同學",
+      passage: "My name is Oscar, and I am a new student at this school. I am from Kaohsiung, but my family moved to Taipei last month. My classroom is Room 701, on the third floor. There are thirty-two students in my class, and seventeen of them are girls. My seat is next to the window, and I can see the playground from there. My classmates are friendly. Yesterday, a boy named Leo helped me find the gym. Today, a girl named Mia gave me a map of the school. I like my new school so far.",
+      items: [
+        { q: "Where is Oscar's classroom?", opts: ["On the third floor.", "On the first floor.", "Next to the gym.", "Near the playground."], ans: 0, tag: "找細節", why: "文章寫 Room 701, on the third floor。" },
+        { q: "How many boys are there in Oscar's class?", opts: ["Fifteen.", "Seventeen.", "Thirty-two.", "Nineteen."], ans: 0, tag: "數字計算", why: "全班 32 人，女生 17 人，所以男生是 32 減 17，等於 15 人。這類題要自己算一次，答案不是文章直接寫的數字。" },
+        { q: "Who helped Oscar find the gym?", opts: ["Leo.", "Mia.", "His mother.", "His teacher."], ans: 0, tag: "找細節", why: "文章說 a boy named Leo helped me find the gym。Mia 給的是地圖，不是帶他去體育館。" }
       ]
     }
   ]

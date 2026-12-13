@@ -17,7 +17,12 @@ module.exports = {
     { q: "I have two pens. One is blue, and the ___ is black.", opts: ["other", "another", "others", "else"], ans: 0, tag: "不定代名詞", why: "只有兩個，一個是 one，另一個特定的那個用 the other。another 用在三者以上的「再一個」。" },
     { q: "The baby fell ___ while his mother was singing.", opts: ["asleep", "sleep", "sleepy", "sleeping"], ans: 0, tag: "fall asleep", why: "fall asleep 是「睡著」，asleep 是形容詞。fall 在這裡是連綴動詞，所以不能接動詞 sleep。" },
     { q: "Running every day keeps me ___ .", opts: ["healthy", "health", "healthily", "to health"], ans: 0, tag: "keep + 形容詞", why: "keep someone + 形容詞 表示「使某人保持某狀態」，要用形容詞 healthy。health 是名詞。" },
-    { q: "Of the three brothers, Tim works ___ .", opts: ["the hardest", "harder", "hard", "more hard"], ans: 0, tag: "副詞最高級", why: "三人以上比較用最高級；hard 當副詞的最高級是 the hardest，不是 most hard。" }
+    { q: "Of the three brothers, Tim works ___ .", opts: ["the hardest", "harder", "hard", "more hard"], ans: 0, tag: "副詞最高級", why: "三人以上比較用最高級；hard 當副詞的最高級是 the hardest，不是 most hard。" },
+    { q: "It took me a while to get used ___ wearing glasses.", opts: ["to", "for", "with", "at"], ans: 0, tag: "get used to", why: "get used to + 名詞或動名詞 是「漸漸習慣於」，跟 used to + 原形動詞（過去習慣）意思不同，要分清楚。" },
+    { q: "My grandfather is ___ able to climb stairs easily.", opts: ["no longer", "no more", "not longer", "any more"], ans: 0, tag: "no longer", why: "no longer 放在 be 動詞後面，表示「不再」。not...any more 則是把 not 放在一般動詞前、any more 放句尾。" },
+    { q: "This phone case is ___ to mine, but the color is different.", opts: ["similar", "same", "alike", "like"], ans: 0, tag: "be similar to", why: "be similar to 是「和…相似」的固定用法。" },
+    { q: "You should sleep ___ eight hours a night.", opts: ["at least", "at most", "at all", "in least"], ans: 0, tag: "at least", why: "at least 是「至少」。at most 是「至多」，意思相反。" },
+    { q: "He didn't break the vase ___ ; it was an accident.", opts: ["on purpose", "in purpose", "with purpose", "by purpose"], ans: 0, tag: "on purpose", why: "on purpose 是「故意地」。" }
   ],
   grammar: [
     { q: "My new phone is ___ than my old one.", opts: ["lighter", "light", "lightest", "more light"], ans: 0, tag: "比較級", why: "有 than 就要用比較級。light 是單音節字，直接加 -er 變 lighter，不加 more。" },
@@ -27,7 +32,11 @@ module.exports = {
     { q: "I saw him ___ into the convenience store a minute ago.", opts: ["go", "to go", "went", "goes"], ans: 0, tag: "感官動詞", why: "see someone + 原形動詞，表示看到整個動作發生。going 也可以，但 to go 和過去式都不行。" },
     { q: "She hurt ___ when she was cutting the onions.", opts: ["herself", "her", "hers", "she"], ans: 0, tag: "反身代名詞", why: "主詞和受詞是同一人時，受詞用反身代名詞 herself。" },
     { q: "___ of the students in my class likes the new seat plan.", opts: ["None", "No one of", "Any", "Both"], ans: 0, tag: "不定代名詞", why: "none of + 複數名詞 表示「沒有一個」，動詞可用單數 likes。no one 不能接 of。" },
-    { q: "If you ___ now, you will catch the last train.", opts: ["leave", "will leave", "left", "leaving"], ans: 0, tag: "if 條件句", why: "if 子句用現在式 leave，主句用 will。兩邊都放 will 是最常見的錯誤。" }
+    { q: "If you ___ now, you will catch the last train.", opts: ["leave", "will leave", "left", "leaving"], ans: 0, tag: "if 條件句", why: "if 子句用現在式 leave，主句用 will。兩邊都放 will 是最常見的錯誤。" },
+    { q: "This math problem is ___ than that one.", opts: ["more difficult", "difficulter", "most difficult", "more difficulter"], ans: 0, tag: "多音節比較級", why: "difficult 是三音節以上的形容詞，比較級要加 more，不能直接加 -er。" },
+    { q: "If she ___ hard, she will pass the exam.", opts: ["studies", "study", "studied", "will study"], ans: 0, tag: "if 條件句", why: "if 子句用現在式，主詞 she 是第三人稱單數，動詞加 s → studies。" },
+    { q: "The coffee smells ___ , but it tastes bitter.", opts: ["good", "well", "nicely", "badly"], ans: 0, tag: "連綴動詞", why: "smell 是連綴動詞，後面要接形容詞 good，不能接副詞 well。" },
+    { q: "Let the children ___ in the yard for a while.", opts: ["play", "to play", "playing", "played"], ans: 0, tag: "使役動詞 let", why: "let someone + 原形動詞，表示「讓某人做某事」。" }
   ],
   cloze: [
     {
@@ -59,6 +68,16 @@ module.exports = {
         { opts: ["saving", "save", "to save", "saved"], ans: 0, tag: "keep + V-ing", why: "keep someone + V-ing 表示「讓某人持續做某事」，這裡是持續省錢。" },
         { opts: ["but", "and", "or", "so"], ans: 0, tag: "not only...but also", why: "固定句型 not only A but also B。注意這裡 A 和 B 是兩個名詞（stores / schools）。" }
       ]
+    },
+    {
+      title: "選社團",
+      passage: "Our school has two new clubs this year: the Robot Club and the Baking Club. The Robot Club meets twice a week, and it is __1__ popular than the Baking Club among boys. If you __2__ good with your hands, the Baking Club might suit you better. My friend Amy joined both at first, but she __3__ it hard to do everything, so she chose baking in the end. \"If I __4__ more free time next semester, I will join the Robot Club too,\" she told me, \"but one club is enough for now.\"",
+      items: [
+        { opts: ["more", "most", "as", "so"], ans: 0, tag: "比較級", why: "後面有 than，用比較級；popular 是多音節字，比較級要加 more。" },
+        { opts: ["are", "is", "were", "will be"], ans: 0, tag: "if 條件句", why: "if 子句描述現在的事實，用現在式；主詞 you 用 are。" },
+        { opts: ["found", "finds", "was found", "finding"], ans: 0, tag: "過去式不規則", why: "整段在講過去的事，find 的過去式是不規則變化 found。" },
+        { opts: ["have", "has", "had", "having"], ans: 0, tag: "if 條件句", why: "if 子句用現在式，主詞 I 用原形 have；主句 will join 才用未來式 will。" }
+      ]
     }
   ],
   reading: [
@@ -87,6 +106,15 @@ module.exports = {
         { q: "Why didn't Chen Wei tell Mr. Huang at once?", opts: ["He was afraid.", "He didn't know whose car it was.", "His mother told him not to.", "He didn't see the window break."], ans: 0, tag: "理解原因", why: "信裡寫 I didn't tell you right away because I was afraid。媽媽其實是叫他不要逃避。" },
         { q: "What will Chen Wei do if his money is not enough?", opts: ["Wash cars on weekends.", "Ask his mother to pay.", "Sell his baseball glove.", "Move to another school."], ans: 0, tag: "找細節", why: "If it is not enough, I will wash cars on weekends。注意 if 條件句後面才是他的做法。" },
         { q: "What is Chen Wei's main purpose in this letter?", opts: ["To say sorry and offer to pay.", "To ask for money.", "To invite Mr. Huang to a game.", "To explain the rules of baseball."], ans: 0, tag: "主旨", why: "全信兩個重點：道歉與賠錢。問 main purpose 要看整體，不是只看某一句。" }
+      ]
+    },
+    {
+      title: "露營意外",
+      passage: "Last month, our family went camping in the mountains. It was the coldest night we had ever had outside. While my father was setting up the tent, my little brother hurt himself on a sharp rock. He cried loudly, and my mother ran over at once. Luckily, the cut was not deep. My father said the best thing to do was to clean it and cover it with a bandage. We also learned that it's smarter to wear shoes, not sandals, around the campsite. The next morning, my brother looked much happier than the night before. He told everyone, \"I will be more careful next time, but I still want to come camping again!\"",
+      items: [
+        { q: "What happened to the little brother?", opts: ["He hurt himself on a rock.", "He got lost in the mountains.", "He fell into the river.", "He caught a cold."], ans: 0, tag: "找細節", why: "文章寫 my little brother hurt himself on a sharp rock。" },
+        { q: "What did the family learn from this trip?", opts: ["It's safer to wear shoes at the campsite.", "It's better to camp in summer.", "Sandals keep feet warmer.", "Tents are too heavy to carry."], ans: 0, tag: "理解原因", why: "文章說 it's smarter to wear shoes, not sandals, around the campsite。" },
+        { q: "How did the little brother feel the next morning?", opts: ["Much happier than the night before.", "Still in pain.", "Angry at his father.", "Afraid to go camping again."], ans: 0, tag: "情緒判讀", why: "文章直接寫 my brother looked much happier than the night before，而且他說還想再去露營。" }
       ]
     }
   ]

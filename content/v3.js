@@ -17,7 +17,13 @@ module.exports = {
     { q: "We are looking forward ___ our new classmate next week.", opts: ["to meeting", "to meet", "meeting", "for meeting"], ans: 0, tag: "look forward to", why: "look forward to 的 to 是介系詞，後面接動名詞 meeting，這是最常被寫錯的一題。" },
     { q: "He didn't study hard, ___ he failed the test.", opts: ["so", "because", "but", "or"], ans: 0, tag: "so / because", why: "前面是原因，後面是結果，用 so。如果要用 because，順序要反過來：He failed the test because he didn't study hard." },
     { q: "Please pay ___ to the teacher's instructions.", opts: ["attention", "mind", "eyes", "care"], ans: 0, tag: "pay attention to", why: "「注意」是 pay attention to。take care of 是照顧，never mind 是不要緊，都不是這個意思。" },
-    { q: "They are going to ___ a picnic if it doesn't rain this Sunday.", opts: ["have", "has", "having", "had"], ans: 0, tag: "be going to", why: "be going to 後面一定接原形動詞 have。have a picnic 是「去野餐」的固定說法。" }
+    { q: "They are going to ___ a picnic if it doesn't rain this Sunday.", opts: ["have", "has", "having", "had"], ans: 0, tag: "be going to", why: "be going to 後面一定接原形動詞 have。have a picnic 是「去野餐」的固定說法。" },
+    { q: "We plan ___ a trip to Hualien this winter vacation.", opts: ["to take", "taking", "take", "took"], ans: 0, tag: "plan to V", why: "plan 後面固定接不定詞 to take，跟 decide、want、hope 是同一類動詞。" },
+    { q: "She practices ___ the piano for an hour every day.", opts: ["playing", "to play", "play", "plays"], ans: 0, tag: "practice + V-ing", why: "practice 後面固定接動名詞 V-ing，跟 enjoy、finish 是同一類。" },
+    { q: "The drugstore is ___ the right, right after the crosswalk.", opts: ["on", "at", "to", "in"], ans: 0, tag: "on the right / left", why: "「在右邊／左邊」固定用 on the right / on the left，介系詞用 on。" },
+    { q: "I got ___ on my way to the museum, so I was late.", opts: ["lost", "losing", "lose", "loses"], ans: 0, tag: "get lost", why: "get lost 是「迷路」，lost 在這裡是過去分詞當形容詞，跟 get 一起用。" },
+    { q: "My mother is worried ___ my grades this semester.", opts: ["about", "for", "with", "at"], ans: 0, tag: "be worried about", why: "be worried about 是「擔心…」，about 後面接擔心的對象。" },
+    { q: "It's hard to make a ___ when you have too many choices.", opts: ["decision", "decide", "deciding", "decisive"], ans: 0, tag: "make a decision", why: "make a decision 是「做決定」的固定說法，decision 是名詞形式，跟動詞 decide 要分清楚。" }
   ],
   grammar: [
     { q: "My grandmother ___ me a red envelope every Chinese New Year.", opts: ["gives", "gives to", "give", "giving"], ans: 0, tag: "授與動詞", why: "give 可以接雙受詞：give + 人 + 物。若要先寫物，才需要 to：gives a red envelope to me。" },
@@ -27,7 +33,11 @@ module.exports = {
     { q: "What ___ you do this weekend? — I'll stay home and rest.", opts: ["will", "do", "did", "are"], ans: 0, tag: "未來式", why: "this weekend 指未來，答句有 I'll，所以問句用 will。" },
     { q: "She was tired, ___ she went to bed early.", opts: ["so", "because", "and so that", "but"], ans: 0, tag: "so", why: "前因後果用 so。選 because 會變成「她累是因為她早睡」，邏輯顛倒。" },
     { q: "I finished ___ the book you lent me. It was great.", opts: ["reading", "to read", "read", "reads"], ans: 0, tag: "finish + V-ing", why: "finish 後面只接動名詞。常考的同類動詞還有 enjoy、practice、mind、keep。" },
-    { q: "They ___ basketball when it started to rain.", opts: ["were playing", "played", "are playing", "play"], ans: 0, tag: "過去進行式", why: "when 引導的短動作是過去式 started，主句的長動作要用過去進行式 were playing。" }
+    { q: "They ___ basketball when it started to rain.", opts: ["were playing", "played", "are playing", "play"], ans: 0, tag: "過去進行式", why: "when 引導的短動作是過去式 started，主句的長動作要用過去進行式 were playing。" },
+    { q: "I was taking a shower ___ the earthquake happened.", opts: ["when", "while", "so", "because"], ans: 0, tag: "when", why: "長動作（過去進行式 was taking）被突然發生的短動作打斷，短動作那邊用 when。" },
+    { q: "___ you finish your homework, you can watch TV.", opts: ["After", "So", "Because", "So that"], ans: 0, tag: "從屬連接詞 after", why: "先寫完功課才能看電視，表示先後順序用 after。" },
+    { q: "My father gave a new bike ___ me for my birthday.", opts: ["to", "for", "at", "of"], ans: 0, tag: "授與動詞 + to", why: "先寫物、後寫人時，give 要加 to：give + 物 + to + 人。跟 give + 人 + 物 是同一個動詞的兩種寫法。" },
+    { q: "Before you ___ the exam, read the instructions carefully.", opts: ["start", "started", "starts", "starting"], ans: 0, tag: "從屬連接詞 before", why: "before 子句用現在式代替未來式，主詞 you 的現在式動詞不加 s，用原形 start。" }
   ],
   cloze: [
     {
@@ -59,6 +69,16 @@ module.exports = {
         { opts: ["across", "between", "next", "in front"], ans: 0, tag: "位置片語", why: "across from 是「在…對面」。between 要接 A and B，next 要加 to，in front 要加 of。" },
         { opts: ["takes", "spends", "costs", "pays"], ans: 0, tag: "花費時間", why: "It takes + 時間 的句型。on foot 是「走路」，不用 by。" }
       ]
+    },
+    {
+      title: "園遊會籌備",
+      passage: "Our class is going to run a drink stand at the school fair next Friday. Everyone has a job. Last night, while Tina __1__ the price list, Ben cut lemons in the kitchen. Ben wanted __2__ ten bags of ice, but we only had five, so he went to the convenience store for more. It __3__ him fifteen minutes to walk there and back. Tina says we need to decide the prices __4__ Thursday, or we won't have time to print the list.",
+      items: [
+        { opts: ["was writing", "wrote", "writes", "is writing"], ans: 0, tag: "過去進行式", why: "while 引導長動作，用過去進行式 was writing，表示她那段時間一直在寫。" },
+        { opts: ["to buy", "buying", "buy", "bought"], ans: 0, tag: "want to V", why: "want 後面固定接不定詞 to buy。" },
+        { opts: ["took", "spent", "cost", "paid"], ans: 0, tag: "花費時間", why: "It took him... 是「花某人多少時間」的句型，主詞是 it，不是人，所以不能選 spent（spend 主詞要是人）。" },
+        { opts: ["before", "after", "when", "because"], ans: 0, tag: "從屬連接詞 before", why: "要在星期四「之前」決定好價格，用 before。" }
+      ]
     }
   ],
   reading: [
@@ -87,6 +107,15 @@ module.exports = {
         { q: "Who will spend the most money on the trip?", opts: ["Mei.", "Sam.", "Jill.", "They will spend the same."], ans: 0, tag: "比較資訊", why: "Mei 的機票花了一萬五；Sam 沒出門而且課程免費；Jill 一家開車，說比搭飛機便宜。所以 Mei 花最多。" },
         { q: "How does Sam go to the cooking class?", opts: ["By bike.", "By bus.", "By car.", "On foot."], ans: 0, tag: "找細節", why: "It takes me only twenty minutes to get there by bike。注意是 by bike，不是走路。" },
         { q: "Why will Jill's family drive instead of fly?", opts: ["Driving is cheaper for five people.", "Driving is faster.", "There is no airport in Taitung.", "Her father likes driving."], ans: 0, tag: "理解原因", why: "文章寫 it is cheaper than flying for five people。八小時說明開車比較慢，所以不是因為快。" }
+      ]
+    },
+    {
+      title: "一份遲到的禮物",
+      passage: "Last Saturday was my best friend Lulu's birthday, but I didn't have her present ready. I spent two hours looking for a bookstore that sold her favorite comic. A man on the street told me, \"Go straight and turn left at the bank. The bookstore is across from a flower shop.\" I found it after twenty minutes. While I was choosing a comic, the clerk said, \"If you take this edition, it comes with a small poster.\" I bought it and ran straight to Lulu's house. When I arrived, she and her family were just finishing dinner. She didn't mind that I was late. \"The best part is that you came,\" she said. I gave her the comic, and we talked about it for an hour.",
+      items: [
+        { q: "How did the writer find the bookstore?", opts: ["A man on the street gave directions.", "Lulu told the writer where it was.", "The writer had been there before.", "The clerk called the writer."], ans: 0, tag: "找細節", why: "文章寫 A man on the street told me，接著給了轉彎的方向指示。" },
+        { q: "What did the writer get for buying that edition of the comic?", opts: ["A small poster.", "A discount.", "A free drink.", "A gift card."], ans: 0, tag: "找細節", why: "店員說 it comes with a small poster。" },
+        { q: "How did Lulu feel about the writer being late?", opts: ["She didn't mind.", "She was very angry.", "She didn't notice.", "She left before the writer arrived."], ans: 0, tag: "情緒判讀", why: "文章直接寫 She didn't mind that I was late，還說最重要的是朋友來了。" }
       ]
     }
   ]

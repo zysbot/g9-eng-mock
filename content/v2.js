@@ -17,7 +17,12 @@ module.exports = {
     { q: "My birthday is ___ June 15th.", opts: ["on", "in", "at", "of"], ans: 0, tag: "日期介系詞", why: "具體日期用 on（on June 15th）；只講月份用 in（in June）；鐘點用 at。" },
     { q: "Ken was tired, so he went to bed ___ early last night.", opts: ["very", "much", "too much", "a lot"], ans: 0, tag: "副詞修飾", why: "修飾形容詞或副詞 early 用 very。much 不能直接修飾原級副詞，a lot 要放句尾修飾動詞。" },
     { q: "How ___ water do you drink every day?", opts: ["much", "many", "long", "often"], ans: 0, tag: "How much", why: "water 是不可數名詞，問數量用 How much。可數名詞才用 How many。" },
-    { q: "They cleaned ___ the beach and took away ten bags of trash.", opts: ["up", "in", "on", "of"], ans: 0, tag: "clean up", why: "clean up 是「清理乾淨」。這題同時考過去式 cleaned 與片語動詞的介副詞。" }
+    { q: "They cleaned ___ the beach and took away ten bags of trash.", opts: ["up", "in", "on", "of"], ans: 0, tag: "clean up", why: "clean up 是「清理乾淨」。這題同時考過去式 cleaned 與片語動詞的介副詞。" },
+    { q: "Get ___ at the next stop. Our school is just around the corner.", opts: ["off", "on", "in", "out"], ans: 0, tag: "get off", why: "get off 是「下車」。get on 是「上車」，方向正好相反，不合句意。" },
+    { q: "Could I have a piece ___ cake, please?", opts: ["of", "in", "for", "with"], ans: 0, tag: "a piece of", why: "a piece of + 不可數名詞 是固定量詞用法，of 不能換成其他介系詞。" },
+    { q: "Jiufen is famous ___ its tea houses and night view.", opts: ["for", "of", "with", "to"], ans: 0, tag: "be famous for", why: "be famous for 是「以…聞名」。be famous to 是「為…所熟知」，意思和用法都不同。" },
+    { q: "The plane will arrive ___ Taoyuan Airport at nine tonight.", opts: ["at", "to", "in", "on"], ans: 0, tag: "arrive at", why: "arrive at + 小地點（機場、車站）；arrive in + 大地點（城市、國家）。機場用 at。" },
+    { q: "Don't stay ___ too late. You have school tomorrow.", opts: ["up", "on", "out", "in"], ans: 0, tag: "stay up", why: "stay up 是「熬夜不睡」。" }
   ],
   grammar: [
     { q: "My brother ___ watch TV on school nights.", opts: ["doesn't", "don't", "isn't", "didn't"], ans: 0, tag: "三單否定", why: "主詞 My brother 是第三人稱單數，現在式否定用 doesn't + 原形動詞。" },
@@ -27,7 +32,11 @@ module.exports = {
     { q: "___ your sister like spicy food? — Yes, she loves it.", opts: ["Does", "Do", "Is", "Did"], ans: 0, tag: "三單問句", why: "主詞 your sister 是第三人稱單數，現在式問句用 Does，後面動詞回原形 like。" },
     { q: "There aren't ___ eggs in the fridge. Let's go shopping.", opts: ["any", "some", "much", "a"], ans: 0, tag: "some / any", why: "否定句與疑問句用 any；肯定句才用 some。eggs 是可數複數，所以也不能用 much。" },
     { q: "What ___ the date today? — It's December 13th.", opts: ["is", "are", "does", "do"], ans: 0, tag: "日期問答", why: "問日期用 What's the date today?，主詞 the date 是單數，用 is。What day 問的才是星期。" },
-    { q: "Last night I ___ my homework and then played the guitar for an hour.", opts: ["did", "do", "does", "was doing"], ans: 0, tag: "過去式規則", why: "Last night 是過去，do 的過去式是 did。後面 played 也是過去式，兩個動作時態要一致。" }
+    { q: "Last night I ___ my homework and then played the guitar for an hour.", opts: ["did", "do", "does", "was doing"], ans: 0, tag: "過去式規則", why: "Last night 是過去，do 的過去式是 did。後面 played 也是過去式，兩個動作時態要一致。" },
+    { q: "How many ___ does your sister have?", opts: ["cats", "cat", "a cat", "cats's"], ans: 0, tag: "可數名詞複數", why: "How many 後面要接可數名詞的複數形 cats。" },
+    { q: "They ___ hiking last weekend because it rained all day.", opts: ["didn't go", "doesn't go", "don't go", "not went"], ans: 0, tag: "過去式否定", why: "last weekend 是過去時間，否定句用 didn't + 原形動詞 go。" },
+    { q: "Does your brother ___ breakfast every morning?", opts: ["eat", "eats", "ate", "eating"], ans: 0, tag: "三單問句還原動詞", why: "助動詞 Does 已經表示第三人稱單數，後面動詞要還原成原形 eat，不能再加 s。" },
+    { q: "My parents ___ married in 1998.", opts: ["got", "get", "gets", "were get"], ans: 0, tag: "get married 過去式", why: "get married 是「結婚」，in 1998 是過去時間，用過去式 got married。" }
   ],
   cloze: [
     {
@@ -59,6 +68,16 @@ module.exports = {
         { opts: ["was", "is", "were", "did"], ans: 0, tag: "過去式 be 動詞", why: "Yesterday 是過去，The bus 是單數，所以用 was late。" },
         { opts: ["got", "get", "gets", "was get"], ans: 0, tag: "過去式不規則", why: "整段在講昨天的事，get 的過去式是 got。後面 rang 也是過去式。" }
       ]
+    },
+    {
+      title: "菜市場的星期六",
+      passage: "Every Saturday morning, my grandmother __1__ to the traditional market near our house. She never drives; she goes __2__ bike because the market is close. Last Saturday, I went with her for the first time. We bought a dozen eggs, two bottles __3__ soy sauce, and a bag of oranges. On the way home, it started to rain, so we __4__ under a store's roof for ten minutes.",
+      items: [
+        { opts: ["goes", "go", "is going", "went"], ans: 0, tag: "三單動詞", why: "主詞 my grandmother 第三人稱單數，every Saturday morning 是習慣，現在簡單式動詞加 s → goes。" },
+        { opts: ["by", "on", "with", "in"], ans: 0, tag: "by + 交通工具", why: "by bike 是固定搭配，中間不加冠詞。" },
+        { opts: ["of", "for", "with", "in"], ans: 0, tag: "量詞 of", why: "two bottles of soy sauce 是「容器 + of + 不可數名詞」的固定句型。" },
+        { opts: ["stood", "stand", "stands", "were stand"], ans: 0, tag: "過去式不規則", why: "整段在講上週六的事，stand 的過去式是不規則變化 stood。" }
+      ]
     }
   ],
   reading: [
@@ -87,6 +106,15 @@ module.exports = {
         { q: "Why didn't Jack buy bubble tea?", opts: ["The line was too long.", "It was too expensive.", "The store was closed.", "He didn't like it."], ans: 0, tag: "理解原因", why: "文章說 the line was very long, so he chose a glass of juice instead。so 前面是原因。" },
         { q: "How did Jack's sister feel after her mother bought the toy?", opts: ["Happy.", "Sad.", "Angry.", "Tired."], ans: 0, tag: "情緒判讀", why: "she was happy again 直接寫出來了。前面哭是因為遊戲沒贏。" },
         { q: "Which is NOT true about that night?", opts: ["Jack drank bubble tea.", "The night market was crowded.", "Jack's sister played a game.", "They went home at ten."], ans: 0, tag: "是非判讀", why: "Jack 最後喝的是果汁，不是珍奶。NOT true 的題目要一個一個回原文核對，別看到熟悉的字就選。" }
+      ]
+    },
+    {
+      title: "表弟的週末",
+      passage: "My cousin Tony lives in Taichung, and he visits us once a month. Last month, he came to Taipei by high-speed rail for the first time. The ride took only forty minutes! On Saturday, we went to the night market and tried stinky tofu. Tony didn't like the smell at first, but he finished the whole plate. On Sunday morning, we rode bikes along the river. Tony falls off his bike almost every time he rides, but this time he didn't fall even once. He was very proud. Before he left, he said, \"I want to come again next month, but I don't want to take the bus. It takes three hours!\"",
+      items: [
+        { q: "How did Tony come to Taipei last month?", opts: ["By high-speed rail.", "By bus.", "By car.", "By MRT."], ans: 0, tag: "找細節", why: "文章說 he came to Taipei by high-speed rail for the first time。" },
+        { q: "What did Tony think about stinky tofu at first?", opts: ["He didn't like the smell.", "He loved it right away.", "He had never heard of it.", "He was afraid to try it."], ans: 0, tag: "理解原因", why: "文章寫 Tony didn't like the smell at first, but he finished the whole plate——一開始不喜歡味道，但後來吃完了整盤。" },
+        { q: "Why doesn't Tony want to take the bus next time?", opts: ["Because it takes three hours.", "Because it costs too much.", "Because he gets carsick.", "Because the bus is often late."], ans: 0, tag: "理解原因", why: "他自己說 It takes three hours!，表示覺得搭巴士太花時間。" }
       ]
     }
   ]
