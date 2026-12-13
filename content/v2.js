@@ -244,3 +244,8 @@ module.exports.reading.push(...[
     ]
   }
 ]);
+
+module.exports.phrase.push({"q": "We have a music class twice ___ week, on Tuesdays and Fridays.", "opts": ["a", "an", "at", "by"], "ans": 0, "tag": "twice a week", "why": "一週兩次說 twice a week，a 在這裡有「每一」的意思。"});
+module.exports.phrase.push({"q": "My little brother is afraid ___ the dark. He sleeps with a light on.", "opts": ["of", "by", "to", "for"], "ans": 0, "tag": "be afraid of", "why": "怕的是黑暗，the dark 是名詞，前面用 of。若後面接動作才可用 to 加原形。"});
+module.exports.grammar.push({"q": "How ___ bread is there in the bag?", "opts": ["much", "many", "often", "long"], "ans": 0, "tag": "不可數名詞", "why": "這裡問麵包的量。若改問幾片麵包，才用 How many slices of bread。"});
+module.exports.grammar.push({"q": "My cousin and I ___ at the park yesterday morning.", "opts": ["were", "was", "are", "is"], "ans": 0, "tag": "過去式", "why": "昨天早上用過去式，表哥和我合起來是兩人，所以選 were。"});

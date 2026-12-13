@@ -4,11 +4,11 @@ module.exports = {
   label: "第一冊（七上）",
   focus: "be 動詞、指示代名詞、祈使句、can、現在進行式、There is / are",
   phrase: [
-    { q: "My brother is good ___ math. He never gets a bad grade.", opts: ["at", "in", "on", "for"], ans: 0, tag: "be good at", why: "「擅長某事」固定用 be good at，at 後面接名詞或動名詞。be good for 是「對…有益」，be good in 不是標準用法。" },
+    { q: "My brother is good ___ math.", opts: ["at", "into", "on", "from"], ans: 0, tag: "be good at", why: "「擅長某事」固定用 be good at，at 後面接名詞或動名詞。這裡的 math 是他擅長的科目。" },
     { q: "Look ___ the picture on the wall. The baby in it is me!", opts: ["at", "for", "after", "like"], ans: 0, tag: "look at", why: "look at 是「看向、注視」。look for 是「尋找」，look after 是「照顧」，look like 是「看起來像」，三個都不合「看牆上那張照片」。" },
     { q: "There are a lot ___ old photos in this box.", opts: ["of", "in", "for", "with"], ans: 0, tag: "a lot of", why: "a lot of 是一個固定片語，意思是「很多」，中間一定是 of，後面可接可數複數或不可數名詞。" },
     { q: "Where are you ___? — I'm from Tainan.", opts: ["from", "in", "at", "of"], ans: 0, tag: "be from", why: "問來自哪裡用 Where are you from?，be from = come from。答句 I'm from Tainan 也是同一個片語。" },
-    { q: "Please sit ___ and open your book to page ten.", opts: ["down", "up", "on", "out"], ans: 0, tag: "sit down", why: "sit down 是「坐下」。stand up 才是「站起來」，sit up 是「坐直、不睡」，意思都不對。" },
+    { q: "Everyone, please stop standing. Sit ___ and open your book to page ten.", opts: ["down", "up", "on", "out"], ans: 0, tag: "sit down", why: "sit down 是「坐下」。stand up 才是「站起來」，sit up 是「坐直」。老師請大家不要再站著，重點是坐下。" },
     { q: "The tall boy ___ the blue cap is my cousin Ben.", opts: ["in", "of", "to", "at"], ans: 0, tag: "in + 衣物", why: "描述某人「穿戴著什麼」用 in：in a blue cap、in a red coat。這裡 in the blue cap 當形容詞片語修飾 boy。" },
     { q: "Can you ___ a look at my new bike? It's really cool.", opts: ["take", "see", "make", "do"], ans: 0, tag: "take a look", why: "「看一下」固定說 take a look (at)，動詞用 take。see 和 look 不能這樣搭配 a look。" },
     { q: "It's nine o'clock in the morning. My parents are ___ work now.", opts: ["at", "in", "on", "to"], ans: 0, tag: "at work", why: "at work 是「在工作、在上班」。in work 不是這個意思，on work、to work 都不是片語（go to work 才有 to）。" },
@@ -245,3 +245,8 @@ module.exports.reading.push(...[
     ]
   }
 ]);
+
+module.exports.phrase.push({"q": "Please turn ___ the light. It's dark in here.", "opts": ["on", "off", "from", "to"], "ans": 0, "tag": "turn on", "why": "房間太暗，需要把燈打開。turn off 是關掉。"});
+module.exports.phrase.push({"q": "The cat is ___ the middle of the bed.", "opts": ["in", "at", "for", "to"], "ans": 0, "tag": "in the middle of", "why": "把 in the middle of 當成一組，表示在某個範圍的正中央。"});
+module.exports.grammar.push({"q": "A: ___ is your new coach? B: The tall man in red.", "opts": ["Who", "When", "How many", "What time"], "ans": 0, "tag": "問人", "why": "回答指出是哪一個人，所以用 Who。問時間才用 When。"});
+module.exports.grammar.push({"q": "My hands are full. Can you open the door for ___?", "opts": ["me", "I", "my", "mine"], "ans": 0, "tag": "受格", "why": "for 後面要接「我」的受格 me。my 後面還得有名詞。"});

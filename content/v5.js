@@ -1,8 +1,8 @@
-// 第五冊（九上）現在完成式、分詞當形容詞、被動語態、附加問句、間接問句與名詞子句、關係代名詞
+// 第五冊（九上）現在完成式、分詞當形容詞、被動語態、間接問句與名詞子句、關係代名詞
 module.exports = {
   vol: 5,
   label: "第五冊（九上）",
-  focus: "現在完成式、分詞當形容詞、被動語態、附加問句、間接問句、關係代名詞",
+  focus: "現在完成式、分詞當形容詞、被動語態、間接問句、關係代名詞",
   phrase: [
     { q: "Have you ever ___ to a live concert?", opts: ["been", "gone", "go", "being"], ans: 0, tag: "have been to", why: "have been to 是「曾經去過（已回來）」，用在經驗。have gone to 是「去了還沒回來」，不能跟 ever 問經驗連用。" },
     { q: "I ___ my homework yet. Give me ten more minutes.", opts: ["haven't finished", "didn't finish", "don't finish", "haven't finish"], ans: 0, tag: "現在完成式 yet", why: "yet 用在現在完成式的否定與疑問句，表示「還沒」。完成式是 have + 過去分詞 finished。" },
@@ -14,7 +14,7 @@ module.exports = {
     { q: "The woman ___ is talking to my mother is our new neighbor.", opts: ["who", "which", "whom", "whose"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（the woman），在關係子句裡當主詞（is talking），所以用主格 who。" },
     { q: "Do you know ___ the meeting will start?", opts: ["when", "when will", "will when", "that when will"], ans: 0, tag: "間接問句", why: "間接問句的語序是「疑問詞 + 主詞 + 動詞」，不能再倒裝，所以是 when the meeting will start。" },
     { q: "This is the restaurant ___ we ate last weekend.", opts: ["where", "which", "who", "when"], ans: 0, tag: "關係副詞", why: "先行詞是地方且後面句子完整（we ate），要用 where。若用 which，後面要寫 which we ate at。" },
-    { q: "He didn't pass the test, ___ he?", opts: ["did", "didn't", "does", "was"], ans: 0, tag: "附加問句", why: "附加問句要「前否後肯」，而且助動詞跟著前句（didn't pass → did he）。" },
+    { q: "I have never heard ___ this band. Is it new?", opts: ["of","to","at","for"], ans: 0, tag: "hear of", why: "hear of 指聽說過。listen to 才是主動去聽音樂。" },
     { q: "The old bridge ___ down last year.", opts: ["was taken", "took", "has taken", "takes"], ans: 0, tag: "被動語態", why: "橋是被拆的，而且 last year 是過去，所以用過去式被動 was taken down。" },
     { q: "I have known Peter ___ we were in kindergarten.", opts: ["since", "for", "when", "until"], ans: 0, tag: "since 子句", why: "since 也可以接一個過去式子句，表示「自從…以來」，主句用現在完成式。" },
     { q: "She is used ___ early because she walks her dog before school.", opts: ["to getting up", "to get up", "getting up", "get up"], ans: 0, tag: "be used to V-ing", why: "be used to + V-ing 是「習慣於」。used to + 原形 才是「過去曾經」，兩者別混。" },
@@ -31,7 +31,7 @@ module.exports = {
     { q: "I ___ this movie three times. It's still my favorite.", opts: ["have seen", "saw", "see", "am seeing"], ans: 0, tag: "現在完成式經驗", why: "three times 強調到現在累積的次數，用現在完成式 have seen。若句中有明確過去時間才用過去式。" },
     { q: "The window ___ by the strong wind last night.", opts: ["was broken", "broke", "has broken", "is broken"], ans: 0, tag: "過去式被動", why: "by the strong wind 指出動作者，last night 是過去，所以用 was + 過去分詞。" },
     { q: "The movie was ___ . I almost fell asleep.", opts: ["boring", "bored", "bore", "to bore"], ans: 0, tag: "分詞當形容詞", why: "電影令人無聊，用現在分詞 boring。I was bored 才是人感到無聊。" },
-    { q: "You have finished your report, ___ you?", opts: ["haven't", "have", "didn't", "don't"], ans: 0, tag: "附加問句", why: "前肯後否，助動詞用 have → haven't you。" },
+    { q: "The boy ___ won the race is my cousin.", opts: ["who","whom","whose","what"], ans: 0, tag: "關係代名詞", why: "贏得比賽的是男孩。空格在 won 前面當主詞，指人用 who。" },
     { q: "Can you tell me ___ ?", opts: ["where the restroom is", "where is the restroom", "the restroom where is", "where is restroom"], ans: 0, tag: "間接問句", why: "問句被放進句子裡當受詞時要改成陳述語序：where + 主詞 + 動詞。" },
     { q: "Students ___ come late will not be allowed in.", opts: ["who", "which", "whose", "whom"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（Students），關係子句裡缺主詞，所以用 who。" },
     { q: "This is the phone ___ I bought last month.", opts: ["that", "who", "whose", "where"], ans: 0, tag: "關係代名詞受格", why: "先行詞是物，在子句裡當 bought 的受詞，用 that 或 which（受格可省略）。" },
@@ -76,10 +76,10 @@ module.exports = {
     },
     {
       title: "同學訪談",
-      passage: "A: You have been in this school for three years, __1__ you?\nB: Yes. I came here in 2023.\nA: Which teacher __2__ you the most?\nB: Ms. Lin, __3__ taught me math in the seventh grade. I was really __4__ in her class at first, but she never gave up on me.\nA: That's nice. Do you know where she teaches now?\nB: In Hualien, I heard.",
+      passage: "A: Have you been at this school __1__ three years?\nB: Yes. I came here three years ago.\nA: Which teacher __2__ you the most so far?\nB: Ms. Lin, __3__ taught me math in the seventh grade. I was really __4__ in her class at first, but she never gave up on me.\nA: That's nice. Do you know where she teaches now?\nB: In Hualien, I heard.",
       items: [
-        { opts: ["haven't", "have", "didn't", "don't"], ans: 0, tag: "附加問句", why: "前句是肯定的 have been，附加問句要否定且用同一個助動詞 → haven't you。" },
-        { opts: ["has helped", "helped", "help", "is helping"], ans: 0, tag: "現在完成式", why: "問到目前為止誰幫助最多，用現在完成式 has helped。主詞 Which teacher 視為單數。" },
+        { opts: ["for","since","at","by"], ans: 0, tag: "for + 期間", why: "three years 是一段時間，前面用 for。since 後面才是起點。" },
+        { opts: ["has helped", "have helped", "help", "is helping"], ans: 0, tag: "現在完成式", why: "問到目前為止誰幫助最多，用現在完成式 has helped。主詞 Which teacher 視為單數。" },
         { opts: ["who", "which", "whose", "whom"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（Ms. Lin），在子句裡當主詞（taught），所以用 who。" },
         { opts: ["lost", "losing", "lose", "loss"], ans: 0, tag: "分詞當形容詞", why: "feel / be lost 是「感到茫然」，人用過去分詞 lost。" }
       ]
@@ -268,3 +268,8 @@ module.exports.reading.push(...[
     ]
   }
 ]);
+
+module.exports.phrase.push({"q": "The walls of the room were covered ___ photos of old Taipei.", "opts": ["with", "into", "for", "along"], "ans": 0, "tag": "be covered with", "why": "牆上貼滿照片，用 covered with。with 後面是覆蓋在表面的東西。"});
+module.exports.phrase.push({"q": "I've been a member of the team ___ last September.", "opts": ["since", "for", "during", "until"], "ans": 0, "tag": "since", "why": "去年九月是起點。從那時一直到現在用 since，若寫一段時間才用 for。"});
+module.exports.grammar.push({"q": "Do you know where ___ after school every Friday?", "opts": ["Tom goes", "does Tom go", "Tom go", "goes Tom"], "ans": 0, "tag": "間接問句", "why": "把問題放進 Do you know 後，裡面排成 Tom goes。不要再倒裝一次。"});
+module.exports.grammar.push({"q": "The letters ___ yesterday, so you should get them soon.", "opts": ["were sent", "was sent", "are sending", "sent"], "ans": 0, "tag": "被動語態", "why": "信是被寄出的。昨天用過去式，letters 是複數，所以用 were sent。"});

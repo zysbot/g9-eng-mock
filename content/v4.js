@@ -244,3 +244,8 @@ module.exports.reading.push(...[
     ]
   }
 ]);
+
+module.exports.phrase.push({"q": "Take your wet shoes ___ before you walk on the clean floor.", "opts": ["off", "over", "after", "alongside"], "ans": 0, "tag": "take off", "why": "要保護乾淨地板，先把濕鞋脫掉。take your shoes off 也可以說 take off your shoes。"});
+module.exports.phrase.push({"q": "The two pictures look almost the same. This one is very similar ___ that one.", "opts": ["to", "for", "into", "with"], "ans": 0, "tag": "similar to", "why": "similar to 表示跟某物相似。若用 the same，搭配的是 as。"});
+module.exports.grammar.push({"q": "Of the three bags, the blue one is the ___. It weighs only 100 grams.", "opts": ["lightest", "lighter", "light", "most lightest"], "ans": 0, "tag": "最高級", "why": "三個一起比，選最輕的。light 加 est 就好，不再加 most。"});
+module.exports.grammar.push({"q": "The soup smells ___. Can I have some?", "opts": ["wonderful", "wonderfully", "wonder", "wondering"], "ans": 0, "tag": "連綴動詞", "why": "這裡描述湯聞起來如何。用形容詞 wonderful 描述湯的特質。"});

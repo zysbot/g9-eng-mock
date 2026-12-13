@@ -7,7 +7,7 @@
 <meta name="description" content="依課本冊次範圍出卷的國三英文模擬考，強調克漏字、片語與閱讀測驗，作答後才能揭曉解答並附中文說明。">
 <meta name="theme-color" content="#2f6f5e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=458">
 </head>
 <body>
 <header class="topbar">
@@ -25,11 +25,12 @@
 <main id="setupView" class="view">
   <section class="hero">
     <h1>今天要考哪些範圍？</h1>
-    <p class="hero-sub">選到哪一冊，題目就只會出到那一冊。克漏字、片語、閱讀測驗是重點，每題都有中文說明。</p>
+    <p class="hero-sub">站內模擬題 <b id="total"></b> 題，每題附中文解說。<br><a href="https://cap.rcpet.edu.tw/examination.html" target="_blank" rel="noopener">會考官方歷屆試題 ↗</a></p>
   </section>
 
   <section class="block">
     <h2 class="block-title">一、範圍</h2>
+    <label class="setting">練習範圍 <select id="single"><option value="">累積複習</option><option value="1">只練第 1 冊（七上）</option><option value="2">只練第 2 冊（七下）</option><option value="3">只練第 3 冊（八上）</option><option value="4">只練第 4 冊（八下）</option><option value="5">只練第 5 冊（九上）</option><option value="6">只練第 6 冊（九下）</option></select></label>
     <div class="range-grid" id="rangeGrid"></div>
   </section>
 
@@ -37,7 +38,7 @@
     <h2 class="block-title">二、題型</h2>
     <div class="chip-row" id="modeRow">
       <button class="chip" data-mode="mock" type="button">
-        <strong>完整模考</strong><small>片語 + 文法 + 克漏字 + 閱讀，計時</small>
+        <strong>完整模考</strong><small>片語 + 文法 + 克漏字 + 閱讀</small>
       </button>
       <button class="chip" data-mode="phrase" type="button">
         <strong>片語單練</strong><small>一題一個片語或介系詞</small>
@@ -73,14 +74,15 @@
         <input type="radio" name="strict" value="0">
         <span>
           <strong>邊做邊看</strong>
-          <small>每題選完答案後，才會出現「看解答」。沒選就看不到。</small>
+          <small>每題選完答案後，才會出現「看解答」。揭曉前可改答案。</small>
         </span>
       </label>
+      <label class="radio-item"><input type="radio" name="strict" value="auto"><span><strong>立即解說</strong><small>選完自動顯示解析，該題隨即鎖定。</small></span></label>
     </div>
   </section>
 
   <div class="start-bar">
-    <button class="primary-btn" id="startBtn" type="button">開始作答</button>
+    <label class="setting"><input type="checkbox" id="timed" checked> 顯示計時</label><button class="primary-btn" id="startBtn" type="button">開始作答</button>
     <p class="start-note" id="startNote"></p>
   </div>
 
@@ -101,8 +103,8 @@
   <section class="block">
     <h2 class="block-title">說明</h2>
     <div class="note-card">
-      <p><strong>為什麼選「前幾冊」？</strong>三版本（康軒、翰林、南一）的文法進度一致，差別只在課名與排序。所以用冊次切範圍，三個版本都能用。段考通常切第五冊 L1–L2、L3–L4、L5–L6，想只練最新進度就選「六冊全部」再做單項練習。</p>
-      <p><strong>答案看不到是正常的。</strong>解答與說明在檔案裡是加密的，網頁原始碼裡找不到，必須先選答案才會解開。</p>
+      <p><strong>冊次怎麼選？</strong>依主要考點分冊，康軒、翰林、南一的進度有差異。例如南一的附加問句在第六冊。單冊練習也會用到前幾冊的內容。</p>
+      <p>站內為模擬練習，未標示官方真題。作答介面會隱藏未答題的解說，公開題庫不適合保密考試。</p>
       <p><strong>做錯的題目會自動進錯題本</strong>，存在這台裝置的瀏覽器裡，換裝置不會同步。</p>
     </div>
   </section>
@@ -116,6 +118,7 @@
       <p class="exam-sub" id="examSub"></p>
     </div>
   </div>
+  <div id="filters" hidden><label><input type="checkbox" id="errors"> 只看錯題</label> <label><input type="checkbox" id="compact"> 只看答案</label></div>
   <div id="paper" class="paper"></div>
   <div class="submit-bar">
     <button class="primary-btn" id="submitBtn" type="button">交卷看成績</button>
@@ -135,7 +138,7 @@
     <div id="breakdown" class="breakdown"></div>
   </section>
   <div class="btn-row wide">
-    <button class="primary-btn" id="reviewBtn" type="button">逐題看解答</button>
+    <button class="ghost-btn" id="wrongReview">只看本次錯題</button><button class="primary-btn" id="reviewBtn" type="button">逐題看解答</button>
     <button class="ghost-btn" id="againBtn" type="button">再出一份同範圍</button>
     <button class="ghost-btn" id="backHomeBtn" type="button">回首頁</button>
   </div>
@@ -143,10 +146,10 @@
 
 <div class="sticky-progress" id="progressBar" hidden>
   <div class="sticky-progress-fill" id="progressFill"></div>
-  <span class="sticky-progress-text" id="progressText"></span>
+  <button id="nextGap">找漏答</button><span class="sticky-progress-text" id="progressText" aria-live="polite"></span><button id="toEnd">到卷末 ↓</button>
 </div>
 
-<script src="data/bank.js"></script>
-<script src="assets/app.js"></script>
+<script src="data/bank.js?v=458"></script>
+<script src="assets/app.js?v=458"></script>
 </body>
 </html>

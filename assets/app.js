@@ -66,7 +66,7 @@
   };
 
   const SIZE_OPTIONS = {
-    mock:    [{ v: 'short', l: '簡短（約 20 題）' }, { v: 'mid', l: '標準（約 35 題）' }, { v: 'full', l: '完整（全範圍）' }],
+    mock:    [{ v: 'short', l: '短卷 · 14 題' }, { v: 'mid', l: '標準 · 18 題' }, { v: 'full', l: '長卷 · 30 題' }],
     phrase:  [{ v: 'short', l: '10 題' }, { v: 'mid', l: '20 題' }, { v: 'full', l: '全部' }],
     grammar: [{ v: 'short', l: '8 題' }, { v: 'mid', l: '16 題' }, { v: 'full', l: '全部' }],
     cloze:   [{ v: 'short', l: '1 篇' }, { v: 'mid', l: '2 篇' }, { v: 'full', l: '全部' }],
@@ -77,7 +77,7 @@
     { max: 2, title: '前兩冊', sub: '七上＋七下' },
     { max: 3, title: '前三冊', sub: '七上到八上' },
     { max: 4, title: '前四冊', sub: '七上到八下' },
-    { max: 5, title: '前五冊', sub: '七上到九上（段考最常用）' },
+    { max: 5, title: '前五冊', sub: '七上到九上' },
     { max: 6, title: '六冊全部', sub: '涵蓋九下，適合會考複習' }
   ];
 
@@ -85,7 +85,7 @@
   function volsUpTo(max) { return BANK.vols.filter(v => v.vol <= max); }
 
   function pool(max, kind) {
-    const vs = volsUpTo(max);
+    const vs = state.single ? BANK.vols.filter(v => v.vol === state.single) : volsUpTo(max);
     if (kind === 'phrase') return vs.flatMap(v => v.phrase.map(it => ({ ...it, vol: v.vol, kind: 'phrase' })));
     if (kind === 'grammar') return vs.flatMap(v => v.grammar.map(it => ({ ...it, vol: v.vol, kind: 'grammar' })));
     if (kind === 'cloze') return vs.flatMap(v => v.cloze.map(p => ({ ...p, vol: v.vol, kind: 'cloze' })));
@@ -211,13 +211,13 @@
   function renderModeRow() {
     $$('#modeRow .chip').forEach(btn => {
       btn.setAttribute('aria-pressed', String(btn.dataset.mode === state.mode));
-      btn.addEventListener('click', () => {
+      btn.onclick = () => {
         state.mode = btn.dataset.mode;
         state.retryWrong = false;
         renderModeRow();
         renderSizeRow();
         updateStartNote();
-      }, { once: false });
+      };
     });
   }
 
@@ -321,7 +321,7 @@
       <div class="qitem" data-qid="${qid}">
         ${qtext}
         <div class="opts">${opts}</div>
-        <div class="reveal-row">
+        <div class="reveal-row" ${locked || state.auto || revealed ? "hidden" : ""}>
           ${revealed ? '' : `<button class="reveal-btn" type="button" data-reveal="${qid}" ${canReveal ? '' : 'disabled'}>看解答</button>`}
           ${!canReveal && !revealed ? `<span class="reveal-hint">${locked ? '交卷後才能看解答' : '先選一個答案'}</span>` : ''}
         </div>
@@ -403,20 +403,25 @@
     return ids;
   }
 
-  function bindPaperEvents() {
-    $$('.qitem').forEach(card => {
+  function bindPaperEvents(cards = $$('.qitem')) {
+    cards.forEach(card => {
       const qid = card.dataset.qid;
       $$('.opt', card).forEach(btn => {
         btn.addEventListener('click', () => {
           if (state.revealed[qid]) return;
           state.answers[qid] = Number(btn.dataset.i);
+          if (state.auto) {
+            state.revealed[qid] = true;
+            recordAnswerResult(qid);
+            refreshBlankPreview(qid);
+          }
           rerenderQitem(qid);
           updateProgress();
         });
       });
       const revealBtn = $('[data-reveal]', card);
       if (revealBtn) revealBtn.addEventListener('click', () => {
-        if (state.answers[qid] == null) return;
+        if (state.strict || state.answers[qid] == null) return;
         state.revealed[qid] = true;
         recordAnswerResult(qid);
         rerenderQitem(qid);
@@ -452,22 +457,7 @@
     const numLabel = $('.qnum', card).textContent;
     card.outerHTML = renderSingleItem(found.item, qid, numLabel);
     const newCard = document.querySelector(`.qitem[data-qid="${qid}"]`);
-    $$('.opt', newCard).forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (state.revealed[qid]) return;
-        state.answers[qid] = Number(btn.dataset.i);
-        rerenderQitem(qid);
-        updateProgress();
-      });
-    });
-    const revealBtn = $('[data-reveal]', newCard);
-    if (revealBtn) revealBtn.addEventListener('click', () => {
-      if (state.answers[qid] == null) return;
-      state.revealed[qid] = true;
-      recordAnswerResult(qid);
-      rerenderQitem(qid);
-      refreshBlankPreview(qid);
-    });
+    bindPaperEvents([newCard]);
     if (state.revealed[qid]) showExplain(qid, newCard);
   }
 
@@ -549,7 +539,9 @@
   // ================= 計時 =================
   function startTimer() {
     state.seconds = 0;
-    $('#timer').hidden = false;
+    $('#timer').textContent = '00:00';
+    $('#timer').hidden = !$('#timed').checked;
+    if ($('#timer').hidden) return;
     clearInterval(state.timerId);
     state.timerId = setInterval(() => {
       state.seconds++;
@@ -587,6 +579,7 @@
     stopTimer();
     const g = gradePaper();
     const score = g.total ? Math.round((g.correct / g.total) * 100) : 0;
+    $('#wrongReview').hidden = g.total === g.correct;
     $('#scoreNum').textContent = score;
     $('#scoreDetail').textContent = `共 ${g.total} 題，答對 ${g.correct} 題。`;
     const bd = Object.entries(g.byKind).map(([k, v]) => {
@@ -601,7 +594,7 @@
     }).join('');
     $('#breakdown').innerHTML = bd || '<p class="muted">沒有作答紀錄。</p>';
 
-    const label = state.retryWrong ? '錯題重練' : `${RANGE_LABELS.find(r => r.max === state.vol).title}・${modeLabel()}`;
+    const label = state.retryWrong ? '錯題重練' : `${(state.single ? '第' + state.single + '冊' : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}`;
     store.history.push({
       label, score,
       when: new Date().toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
@@ -633,9 +626,14 @@
       toast('這個範圍目前沒有符合的題目，換個題型試試');
       return;
     }
-    state.strict = $('input[name="strict"]:checked').value === '1';
-    $('#examTitle').textContent = state.retryWrong ? '錯題重練' : `${RANGE_LABELS.find(r => r.max === state.vol).title}・${modeLabel()}`;
-    $('#examSub').textContent = state.strict ? '全部作答完後交卷才能看解答' : '每題作答後可立即查看解答';
+    const reveal = $('input[name="strict"]:checked').value;
+    state.strict = reveal === '1';
+    state.auto = reveal === 'auto';
+    $('#filters').hidden = true;
+    $('#paper').classList.remove('compact');
+    $('#nextGap').hidden = false;
+    $('#examTitle').textContent = state.retryWrong ? '錯題重練' : `${(state.single ? '第' + state.single + '冊' : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}`;
+    $('#examSub').textContent = state.strict ? '全部作答完後交卷才能看解答' : state.auto ? '選完立即解析，無法改答' : '選好後按「看解答」，揭曉前可改答';
     state.reviewing = false;
     $('#submitBtn').hidden = false;
     $('#quitBtn').textContent = '放棄這份考卷';
@@ -653,13 +651,37 @@
   }
 
   // ================= 事件綁定（設定頁/成績頁） =================
+  function jumpGap() {
+    const card = $$('.qitem').find(c => state.answers[c.dataset.qid] == null);
+    if (!card) { $('#submitBtn').scrollIntoView({block:'center'}); return; }
+    card.scrollIntoView({block:'start'});
+    $('.opt',card).focus({preventScroll:true});
+  }
+
+  function applyFilters() {
+    const only = $('#errors').checked;
+    $('#paper').classList.toggle('compact', $('#compact').checked);
+    $$('.qitem').forEach(c => { c.hidden = only && !$('.is-wrong',c); });
+    $$('.qcard').forEach(c => { c.hidden = !$('.qitem:not([hidden])',c); });
+    $$('.section-head').forEach(h => {
+      let n = h.nextElementSibling, count = 0;
+      while (n && n.classList.contains('qcard')) {
+        count += $$('.qitem:not([hidden])',n).length;
+        n = n.nextElementSibling;
+      }
+      h.hidden = !count;
+      $('span',h).textContent = count + ' 題';
+    });
+    $('#progressText').textContent = (only ? '錯題 ' : '全部 ') + $$('.qitem:not([hidden])').length + ' 題';
+  }
+
   function bindStaticEvents() {
     $('#startBtn').addEventListener('click', () => { state.retryWrong = false; startExam(); });
-    $('#homeBtn').addEventListener('click', () => { stopTimer(); switchView('setupView'); renderWrongBook(); renderHistory(); });
+    $('#homeBtn').addEventListener('click', () => { if (!$('#examView').hidden && !state.reviewing && !confirm('離開會放棄本次作答，確定回首頁？')) return; stopTimer(); switchView('setupView'); renderWrongBook(); renderHistory(); });
     $('#submitBtn').addEventListener('click', () => {
       const ids = allQids();
       const unanswered = ids.filter(id => state.answers[id] == null).length;
-      if (unanswered > 0 && !confirm(`還有 ${unanswered} 題沒作答，確定要交卷嗎？`)) return;
+      if (unanswered) { toast('還有 ' + unanswered + ' 題，請完成再交卷'); jumpGap(); return; }
       showResult();
     });
     $('#quitBtn').addEventListener('click', () => {
@@ -670,7 +692,12 @@
       }
       if (confirm('放棄這份考卷，不計入成績？')) { stopTimer(); switchView('setupView'); }
     });
-    $('#reviewBtn').addEventListener('click', () => {
+    function review(errors) {
+      $('#filters').hidden = false;
+      $('#errors').checked = errors;
+      $('#errors').disabled = $('#wrongReview').hidden;
+      $('#compact').checked = false;
+      $('#nextGap').hidden = true;
       state.strict = false; // review 模式下所有題目可見解答
       state.reviewing = true;
       switchView('examView');
@@ -682,7 +709,20 @@
       $('#examSub').textContent = '逐題檢討（已交卷，解答全部開放）';
       $('#submitBtn').hidden = true;
       $('#quitBtn').textContent = '返回成績';
-    });
+      $('#timer').hidden = true;
+      applyFilters();
+    }
+    $('#reviewBtn').onclick = () => review(false);
+    $('#wrongReview').onclick = () => review(true);
+    $('#errors').onchange = $('#compact').onchange = applyFilters;
+    $('#nextGap').onclick = jumpGap;
+    $('#toEnd').onclick = () => $('#quitBtn').scrollIntoView({block:'center'});
+    $('#single').onchange = e => {
+      state.single = Number(e.target.value);
+      $('#rangeGrid').hidden = !!state.single;
+      updateStartNote();
+    };
+    $('#total').textContent = BANK.total;
     $('#againBtn').addEventListener('click', () => { state.retryWrong = false; startExam(); });
     $('#backHomeBtn').addEventListener('click', () => { switchView('setupView'); renderWrongBook(); renderHistory(); });
     $('#retryWrongBtn').addEventListener('click', () => { state.retryWrong = true; startExam(); });
@@ -692,7 +732,7 @@
     $('#fontBtn').addEventListener('click', () => {
       const body = document.body;
       if (body.classList.contains('fs-xl')) body.classList.remove('fs-xl');
-      else if (body.classList.contains('fs-lg')) body.classList.add('fs-xl');
+      else if (body.classList.contains('fs-lg')) body.classList.replace('fs-lg','fs-xl');
       else body.classList.add('fs-lg');
     });
   }
@@ -700,6 +740,10 @@
   // ================= 初始化 =================
   function init() {
     if (!BANK) { $('#paper').textContent = '題庫載入失敗。'; return; }
+    for (const v of BANK.vols) {
+      for (const x of [...v.phrase,...v.grammar]) if (store.wrong[x.i]) store.wrong[x.i].item = {...x,vol:v.vol};
+      for (const x of [...v.cloze,...v.reading]) if (store.wrongGroups[x.i]) store.wrongGroups[x.i].group = {...x,vol:v.vol};
+    }
     renderRangeGrid();
     renderModeRow();
     renderSizeRow();

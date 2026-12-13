@@ -9,7 +9,7 @@ module.exports = {
     { q: "The soup was ___ hot to drink, so I waited a while.", opts: ["too", "so", "very", "enough"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V 是「太…以致於不能…」。so 要搭 that 子句，very 不能接 to V。" },
     { q: "He was ___ tired that he fell asleep on the sofa.", opts: ["so", "too", "very", "such"], ans: 0, tag: "so...that", why: "so + 形容詞 + that + 子句。too 後面不接 that，such 後面要接名詞（such a tired boy）。" },
     { q: "Neither my brother ___ I like durian.", opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "固定句型 neither A nor B（兩者都不）。either 才搭 or。" },
-    { q: "You can pay ___ by cash or by credit card.", opts: ["either", "neither", "both", "not only"], ans: 0, tag: "either...or", why: "有 or 就要配 either。both 要搭 and，not only 要搭 but also。" },
+    { q: "You can pay ___ in cash or by credit card.", opts: ["either", "neither", "both", "not only"], ans: 0, tag: "either...or", why: "有 or 就要配 either。both 要搭 and，not only 要搭 but also。" },
     { q: "I don't like horror movies. — ___ .", opts: ["Neither do I", "So do I", "Neither I do", "So am I"], ans: 0, tag: "附和句", why: "對方是否定句，附和要用 Neither + 助動詞 + 主詞，而且要倒裝 → Neither do I。" },
     { q: "She has already handed in her report. — ___ .", opts: ["So have I", "So do I", "Neither have I", "So I have"], ans: 0, tag: "附和句", why: "對方用現在完成式的肯定句，附和用 So + have + 主詞，助動詞要跟著前句。" },
     { q: "Please look ___ my dog while I'm away.", opts: ["after", "for", "at", "up"], ans: 0, tag: "look after", why: "look after 是「照顧」。look for 是找，look up 是查（字典），look at 是看。" },
@@ -36,9 +36,9 @@ module.exports = {
     { q: "I have been studying English ___ seven years.", opts: ["for", "since", "in", "from"], ans: 0, tag: "for + 期間", why: "seven years 是一段長度用 for；since 接時間點。" },
     { q: "Either you or your brother ___ to help Mom tonight.", opts: ["has", "have", "having", "are"], ans: 0, tag: "either...or 的動詞", why: "either A or B 當主詞時，動詞跟著較近的 B（your brother，單數），所以用 has。" },
     { q: "Neither of the answers ___ correct.", opts: ["is", "are", "be", "were"], ans: 0, tag: "neither of", why: "neither of + 複數名詞，動詞用單數 is（正式用法）。這題在段考常被考。" },
-    { q: "By the time we arrived, the show ___ already started.", opts: ["had", "has", "have", "was"], ans: 0, tag: "過去完成式", why: "表演在我們抵達之前就開始，比過去更早的動作用過去完成式 had + 過去分詞。" },
+    { q: "The lights will go out as soon as the movie ___.", opts: ["starts","will start","starting","start"], ans: 0, tag: "時間子句", why: "電影還沒開始，但 as soon as 引導的時間子句用現在式表示未來。movie 是單數，所以用 starts。" },
     { q: "The homework ___ in before Friday, or you will lose points.", opts: ["must be handed", "must hand", "must handing", "must to hand"], ans: 0, tag: "助動詞 + 被動", why: "作業是被交的，助動詞 must 後面接 be + 過去分詞。" },
-    { q: "I had already left ___ he arrived.", opts: ["before", "after", "since", "while"], ans: 0, tag: "過去完成式 + before", why: "had + 過去分詞 表示「在某事發生之前就已經做了」，常跟 before 連用，標出動作發生的先後順序。" },
+    { q: "The hall was so full ___ we had to stand outside.", opts: ["that","to","as","than"], ans: 0, tag: "so…that", why: "大廳擠到大家只好站在外面。後面是完整句子，用 so 加形容詞再接 that。" },
     { q: "Not only the students ___ also the teachers enjoyed the trip.", opts: ["but", "and", "or", "so"], ans: 0, tag: "not only...but also", why: "固定句型 not only A but also B，中間只能是 but。" },
     { q: "She is ___ young to drive a car.", opts: ["too", "so", "very", "such"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V，表示「太年輕以致於不能開車」。" },
     { q: "I like tea, and my sister does ___.", opts: ["too", "either", "neither", "so"], ans: 0, tag: "附和句（肯定句尾 too）", why: "肯定句的附和除了用 So + 助動詞 + 主詞的倒裝形式，也可以直接在句尾加 too，兩種都是「也是」的意思。" }
@@ -249,3 +249,16 @@ module.exports.reading.push(...[
     ]
   }
 ]);
+
+module.exports.phrase.push({"q": "We need to find ___ why the clock stops at noon every day.", "opts": ["out", "off", "up", "over"], "ans": 0, "tag": "find out", "why": "後面接一個待解的問題，find out 是查明原因。"});
+module.exports.phrase.push({"q": "I missed two classes. Can you help me catch ___ with the others?", "opts": ["up", "off", "away", "through"], "ans": 0, "tag": "catch up with", "why": "漏掉兩堂課，需要追上其他人的進度。把 catch up with 一起記。"});
+module.exports.grammar.push({"q": "I don't like loud music, and ___ does my sister.", "opts": ["neither", "so", "either", "too"], "ans": 0, "tag": "否定附和", "why": "前面說不喜歡，妹妹也不喜歡，用 neither does my sister。用 either 要說 my sister doesn't either。"});
+module.exports.grammar.push({"q": "The box was ___ heavy for one person to carry, so we lifted it together.", "opts": ["too", "enough", "such", "many"], "ans": 0, "tag": "too…to", "why": "一個人搬不動，才要合力搬。too heavy for one person to carry 表示重到一個人搬不了。"});
+module.exports.reading.push({
+ title:"沒有字的那一頁",
+ passage:"On Friday, our class finished a picture book for the children next door. On the last page, a girl stood by a river with a paper boat in her hand. Under the picture I wrote, “She was sad to say goodbye.”\n\nWhen I read the book to my little brother, he covered the words with his hand. “She's not saying goodbye,” he said. “She's sending a letter to a friend.”\n\nI took the words off the page and tried the book with six children on Monday. I came home with six endings. On Tuesday I asked our teacher for six more pages.\n\n“Which ending did you choose?” she asked.\n\nI handed her six colored pencils.",
+ items:[
+ {q:"What did the writer change before Monday?",opts:["The words below the last picture were removed.","The boat was changed into a letter.","A friend was added to the picture.","The last picture was taken out."],ans:0,tag:"區分畫面和解讀",why:"作者拿掉圖下的文字。寄信給朋友是弟弟的想像，作者沒有把朋友畫進去。"},
+ {q:"Why did the writer most likely ask for six more pages?",opts:["To give each child room for an ending.","To make six copies of the same picture.","To put the original sentence on every page.","To teach the children six color words."],ans:0,tag:"前後線索",why:"六個孩子想出六種結局，接著出現六頁紙和六枝筆。每個孩子都能畫出自己的版本。"},
+ {q:"Which idea best explains the writer's last action?",opts:["A single picture can tell different stories.","Children need help choosing the right color.","A story must have one clear answer.","Writing is always easier than drawing."],ans:0,tag:"理解結尾",why:"老師問選了哪一個，作者卻交給她六枝筆。這個動作表示六種解讀都值得留下。"}
+ ]});
