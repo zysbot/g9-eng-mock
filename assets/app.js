@@ -9,6 +9,7 @@
   const $ = (sel, el) => (el || document).querySelector(sel);
   const $$ = (sel, el) => Array.from((el || document).querySelectorAll(sel));
   const LS_KEY = 'g9em.v1';
+  const LIVE_API = window.G9_LIVE_API;
 
   // ---------- 解密（與 tools/build.js 的 seal() 對稱） ----------
   const SALT = 'g9em-v1';
@@ -39,12 +40,16 @@
     return JSON.parse(new TextDecoder().decode(out));
   }
 
+  function answerKey(item, id) {
+    return item.key ?? unseal(item.s, id);
+  }
+
   // ---------- 本機儲存 ----------
   function loadStore() {
     try {
       const s = JSON.parse(localStorage.getItem(LS_KEY)) || {};
-      return { wrong: s.wrong || {}, wrongGroups: s.wrongGroups || {}, history: s.history || [], seen: s.seen || {}, flagged: s.flagged || {}, editions: s.editions || {} };
-    } catch (e) { return { wrong: {}, wrongGroups: {}, history: [], seen: {}, flagged: {}, editions: {} }; }
+      return { wrong: s.wrong || {}, wrongGroups: s.wrongGroups || {}, history: s.history || [], seen: s.seen || {}, flagged: s.flagged || {}, liveHistory: s.liveHistory || { hashes: [], recent: [] } };
+    } catch (e) { return { wrong: {}, wrongGroups: {}, history: [], seen: {}, flagged: {}, liveHistory: { hashes: [], recent: [] } }; }
   }
   function saveStore(s) {
     try { localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch (e) { /* 存不了就算了 */ }
@@ -63,7 +68,10 @@
     revealed: {},     // qid -> bool
     timerId: null,
     seconds: 0,
-    retryWrong: false
+    retryWrong: false,
+    generating: null,
+    grading: false,
+    revealing: new Set()
   };
 
   // 混合模考：[片語, 文法, 克漏字篇數, 閱讀篇數]。克漏字每篇 4 題、閱讀每篇 3 題。
@@ -263,6 +271,17 @@
   }
 
   function updateStartNote(refreshSizes = true) {
+    const live = $('#liveMode').checked;
+    $('#liveSettings').hidden = !live;
+    $('#modeBlock').hidden = live;
+    $('#sizeBlock').hidden = live;
+    $('#revealStep').textContent = live ? '二、' : '四、';
+    $('#startBtn').textContent = live ? '出題並開始作答' : '開始作答';
+    if (live) {
+      $('#startNote').textContent = '代碼由老師提供。交卷後可沿用範圍，再生成下一回合。';
+      $('#poolNote').textContent = '';
+      return;
+    }
     if (refreshSizes) renderSizeRow();
     $('#startNote').textContent = '本回合 ' + roundSizeText(state.size) + '。交卷後可用同樣設定繼續。';
     $('#poolNote').textContent = nextRoundText().replaceAll('下一回合', '本回合');
@@ -295,7 +314,10 @@
 
   function flaggedAsText() {
     return Object.entries(store.flagged)
-      .map(([id, f]) => `${id}\t${f.tag || ''}\t${f.q || ''}`)
+      .map(([id, f]) => [
+        id + '\t' + (f.tag || '') + '\t' + (f.q || ''),
+        f.liveDetails
+      ].filter(Boolean).join('\n'))
       .join('\n');
   }
 
@@ -329,7 +351,7 @@
       let cls = 'opt';
       let mark = '';
       if (revealed) {
-        const payload = unseal(item.s, qid);
+        const payload = answerKey(item, qid);
         if (i === payload.a) { cls += ' is-right'; mark = '✓ 正解'; }
         else if (i === picked) { cls += ' is-wrong'; mark = '✕'; }
       } else if (picked === i) {
@@ -366,12 +388,12 @@
       const revealed = state.revealed[qid];
       let shown = `(${n})`;
       if (revealed) {
-        const payload = unseal(group.b[i].s, qid);
+        const payload = answerKey(group.b[i], qid);
         shown = group.b[i].o[payload.a];
       } else if (picked != null) {
         shown = `(${n})`;
       }
-      passage = passage.replace(`__${n}__`, `<span class="blank${picked != null || revealed ? ' filled' : ''}" data-blankref="${qid}">${shown}</span>`);
+      passage = passage.replace(`__${n}__`, `<span class="blank${picked != null || revealed ? ' filled' : ''}" data-blankref="${qid}">${escapeHtml(shown)}</span>`);
     });
 
     const items = group.b.map((it, i) => {
@@ -439,26 +461,45 @@
       const qid = card.dataset.qid;
       $$('.opt', card).forEach(btn => {
         btn.addEventListener('click', () => {
-          if (state.revealed[qid]) return;
+          if (state.revealed[qid] || state.revealing.has(qid) || state.grading) return;
           state.answers[qid] = Number(btn.dataset.i);
-          if (state.auto) {
-            state.revealed[qid] = true;
-            recordAnswerResult(qid);
-            refreshBlankPreview(qid);
-          }
           rerenderQitem(qid);
           updateProgress();
+          if (state.auto) revealAnswer(qid);
         });
       });
       const revealBtn = $('[data-reveal]', card);
       if (revealBtn) revealBtn.addEventListener('click', () => {
         if (state.strict || state.answers[qid] == null) return;
-        state.revealed[qid] = true;
-        recordAnswerResult(qid);
-        rerenderQitem(qid);
-        refreshBlankPreview(qid);
+        revealAnswer(qid);
       });
     });
+  }
+
+  async function revealAnswer(qid) {
+    if (state.revealed[qid] || state.revealing.has(qid) || state.grading) return;
+    const id = state.paper.live;
+    if (id) {
+      state.revealing.add(qid);
+      const card = $$('.qitem').find(card => card.dataset.qid === qid);
+      card?.setAttribute('aria-busy', 'true');
+      try {
+        const result = await liveRequest('reveal', { id, qid, picked: state.answers[qid] });
+        if (state.paper.live !== id) return;
+        findItemByQid(qid).item.key = result.key;
+        state.answers[qid] = result.picked;
+      } catch (error) {
+        if (state.paper.live === id) toast(error.message);
+        return;
+      } finally {
+        card?.removeAttribute('aria-busy');
+        state.revealing.delete(qid);
+      }
+    }
+    state.revealed[qid] = true;
+    if (!id) recordAnswerResult(qid);
+    rerenderQitem(qid);
+    refreshBlankPreview(qid);
   }
 
   function findItemByQid(qid) {
@@ -495,7 +536,7 @@
   function showExplain(qid, card) {
     const found = findItemByQid(qid);
     if (!found) return;
-    const payload = unseal(found.item.s, qid);
+    const payload = answerKey(found.item, qid);
     const picked = state.answers[qid];
     const ok = picked === payload.a;
     const slot = $('.explain-slot', card);
@@ -520,6 +561,15 @@
         q: (found.item.q || (found.group && found.group.title) || '').slice(0, 60),
         at: new Date().toISOString().slice(0, 10)
       };
+      if (qid.startsWith('live-')) {
+        store.flagged[qid].liveDetails = [
+          found.group?.p,
+          found.item.q || '克漏字空格 ' + (Number(qid.split('-').at(-1)) + 1),
+          found.item.o.map((option, i) => optionLetter(i) + '. ' + option).join('\n'),
+          '正解 ' + optionLetter(payload.a),
+          payload.w
+        ].filter(Boolean).join('\n');
+      }
       saveStore(store);
       showExplain(qid, card);
       toast('已記下這題，回首頁可以看到清單');
@@ -532,7 +582,7 @@
     // cloze 文章裡的 blank 顯示答案
     const el = document.querySelector(`.blank[data-blankref="${qid}"]`);
     if (!el) return;
-    const payload = unseal(found.item.s, qid);
+    const payload = answerKey(found.item, qid);
     el.textContent = found.item.o[payload.a];
     el.classList.add('filled');
   }
@@ -540,7 +590,7 @@
   function recordAnswerResult(qid) {
     const found = findItemByQid(qid);
     if (!found) return;
-    const payload = unseal(found.item.s, qid);
+    const payload = answerKey(found.item, qid);
     const picked = state.answers[qid];
     const ok = picked === payload.a;
     const kind = found.kind;
@@ -555,7 +605,7 @@
         const stillWrong = found.group.b.some((it, i) => {
           const otherQid = `${gkey}-${i}`;
           if (otherQid === qid) return false;
-          const otherPayload = unseal(it.s, otherQid);
+          const otherPayload = answerKey(it, otherQid);
           return state.answers[otherQid] !== otherPayload.a;
         });
         if (!stillWrong && store.wrongGroups[gkey]) delete store.wrongGroups[gkey];
@@ -605,7 +655,7 @@
     ids.forEach(qid => {
       const found = findItemByQid(qid);
       if (!found) return;
-      const payload = unseal(found.item.s, qid);
+      const payload = answerKey(found.item, qid);
       const ok = state.answers[qid] === payload.a;
       if (ok) correct++;
       const kind = found.kind;
@@ -623,10 +673,11 @@
   function showResult() {
     stopTimer();
     const g = gradePaper();
-    const { fresh } = roundCoverage(state.paper);
-    if (!state.retryWrong) rememberRound();
+    const isLive = !!state.paper.live;
+    const fresh = isLive ? g.total : roundCoverage(state.paper).fresh;
+    if (!state.retryWrong && !isLive) rememberRound();
     $('#roundResultNote').hidden = state.retryWrong;
-    $('#roundResultNote').textContent = state.retryWrong ? '' : nextRoundText();
+    $('#roundResultNote').textContent = state.retryWrong ? '' : isLive ? '下一回合會依同樣範圍重新命題。' : nextRoundText();
     $('#againBtn').hidden = state.retryWrong;
     $('#reviewAgainBtn').hidden = state.retryWrong;
     $('#roundMix').textContent = state.retryWrong ? '' : `第 ${state.round} 回合 · 新題 ${fresh} 題 · 複習 ${g.total - fresh} 題`;
@@ -639,7 +690,7 @@
       const cls = pct >= 80 ? '' : pct >= 60 ? 'mid' : 'low';
       return `
         <div class="bd-row">
-          <div class="bd-top"><span class="bd-name">${KIND_LABEL[k] || k}</span><span class="bd-val">${v.correct}/${v.total}</span></div>
+          <div class="bd-top"><span class="bd-name">${isLive && k === 'phrase' ? '字彙與片語' : KIND_LABEL[k] || k}</span><span class="bd-val">${v.correct}/${v.total}</span></div>
           <div class="bd-bar"><div class="bd-fill ${cls}" style="width:${pct}%"></div></div>
         </div>
       `;
@@ -658,6 +709,7 @@
   }
 
   function modeLabel() {
+    if (state.paper.live) return '即時命題';
     return { mock: '混合模考', phrase: '片語單練', cloze: '克漏字單練', reading: '閱讀單練', grammar: '文法單練' }[state.mode];
   }
 
@@ -669,8 +721,61 @@
     $('#timer').hidden = (id !== 'examView');
   }
 
-  function startExam() {
-    state.paper = buildPaper();
+  async function liveRequest(action, body, signal = AbortSignal.timeout(15000)) {
+    let response;
+    try {
+      response = await fetch(LIVE_API + '/api/live/' + action, {
+        method: 'POST',
+        body: JSON.stringify(body),
+        headers: { 'Content-Type': 'application/json' },
+        signal
+      });
+    } catch {
+      throw new Error('無法連到即時命題服務，請稍後重試。');
+    }
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data) throw new Error(data?.error || '即時命題服務暫時無法回應。');
+    return data;
+  }
+
+  function recordLiveHistory(items) {
+    const history = store.liveHistory;
+    history.hashes = [...new Set([...history.hashes, ...items.map(item => item.hash)])].slice(-4000);
+    history.recent = [...history.recent, ...items.map(({ kind, text }) => ({ kind, text }))].slice(-65);
+    saveStore(store);
+  }
+
+  async function startExam() {
+    if (state.generating) return;
+    const reveal = $('input[name="strict"]:checked').value;
+    if (state.retryWrong || !$('#liveMode').checked) return openPaper(buildPaper(), reveal);
+    const code = $('#liveCode').value.trim();
+    if (!code) {
+      toast('請先輸入班級練習代碼');
+      $('#liveCode').focus();
+      return;
+    }
+
+    const controller = new AbortController();
+    state.generating = controller;
+    $('#generationDialog').showModal();
+    try {
+      const result = await liveRequest('round', {
+        code, single: state.single || 0, max: state.vol, mode: reveal, ...store.liveHistory
+      }, AbortSignal.any([controller.signal, AbortSignal.timeout(120000)]));
+      if (controller.signal.aborted) return;
+      recordLiveHistory(result.history);
+      openPaper({ ...result.paper, live: result.id }, reveal);
+    } catch (error) {
+      if (!controller.signal.aborted) toast(error.message);
+    } finally {
+      state.generating = null;
+      $('#generationDialog').close();
+    }
+  }
+
+  function openPaper(paper, reveal) {
+    state.paper = paper;
     state.answers = {};
     state.revealed = {};
     const ids = allQids();
@@ -679,7 +784,6 @@
       return;
     }
     if (!state.retryWrong) state.round++;
-    const reveal = $('input[name="strict"]:checked').value;
     state.strict = reveal === '1';
     state.auto = reveal === 'auto';
     $('#filters').hidden = true;
@@ -730,12 +834,35 @@
   }
 
   function bindStaticEvents() {
+    $('#liveMode').onchange = () => updateStartNote();
+    $('#cancelGeneration').onclick = () => state.generating?.abort();
+    $('#generationDialog').addEventListener('cancel', () => state.generating?.abort());
     $('#startBtn').addEventListener('click', () => { state.round = 0; state.retryWrong = false; startExam(); });
     $('#homeBtn').addEventListener('click', () => { if (!$('#examView').hidden && !state.reviewing && !confirm('離開會放棄本次作答，確定回首頁？')) return; stopTimer(); switchView('setupView'); updateStartNote(); renderWrongBook(); renderHistory(); renderFlagged(); });
-    $('#submitBtn').addEventListener('click', () => {
+    $('#submitBtn').addEventListener('click', async () => {
+      if (state.grading || state.revealing.size) return;
       const ids = allQids();
       const unanswered = ids.filter(id => state.answers[id] == null).length;
       if (unanswered) { toast('還有 ' + unanswered + ' 題，請完成再交卷'); jumpGap(); return; }
+      const id = state.paper.live;
+      if (id) {
+        state.grading = true;
+        const button = $('#submitBtn');
+        button.disabled = true;
+        button.textContent = '正在批改';
+        try {
+          const { keys } = await liveRequest('submit', { id, picks: state.answers });
+          if (state.paper.live !== id || $('#examView').hidden) return;
+          ids.forEach(qid => { findItemByQid(qid).item.key = keys[qid]; });
+        } catch (error) {
+          if (state.paper.live === id) toast(error.message);
+          return;
+        } finally {
+          state.grading = false;
+          button.disabled = false;
+          button.textContent = '交卷看成績';
+        }
+      }
       showResult();
     });
     $('#quitBtn').addEventListener('click', () => {
@@ -821,6 +948,8 @@
       for (const x of [...v.phrase,...v.grammar]) if (store.wrong[x.i]) store.wrong[x.i].item = {...x,vol:v.vol};
       for (const x of [...v.cloze,...v.reading]) if (store.wrongGroups[x.i]) store.wrongGroups[x.i].group = {...x,vol:v.vol};
     }
+    $('#liveBlock').hidden = !LIVE_API;
+    $('#liveMode').checked = false;
     renderRangeGrid();
     renderModeRow();
     updateStartNote();

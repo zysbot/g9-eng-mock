@@ -417,3 +417,16 @@ input{accent-color:var(--accent)}
 #pastListeningTools input,#listeningTrack,#listeningPlayer{max-width:100%}
 #listeningPlayer{width:100%}
 #pastListeningTools p{margin:.5rem 0}
+
+/* ── 即時命題 ── */
+#liveCode{
+  min-width:0; max-width:100%; padding:.55rem .75rem;
+  border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font:inherit;
+}
+#generationDialog{
+  width:min(24rem, calc(100% - 2rem)); color:var(--ink); background:var(--card);
+  padding:1.25rem; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+}
+#generationDialog::backdrop{background:rgba(0,0,0,.45)}
+#generationTitle{font-size:1.2rem; margin:0 0 .4rem}
+#generationDialog button{margin-top:.5rem}
