@@ -92,7 +92,7 @@ module.exports = {
       gloss: "schedule 課表；P.E. 體育",
       items: [
         { q: "English is on three days. What are they?", opts: ["Mon, Wed, and Fri.","Mon, Tue, and Fri.","Tue, Wed, and Thu.","Wed, Thu, and Fri."], ans: 0, tag: "讀課表", why: "在 10:10 那列找 English。同一時段的星期二與星期四是 P.E.。" },
-        { q: "It is 9:20 on Wednesday. Where is Amy?", opts: ["In art class.","In math class.","In English class.","In music class."], ans: 0, tag: "比對時間與星期", why: "先找 9:10–10:00，再找 Wed。此時星期三是 Art，其他四天才是 Math。" },
+        { q: "It is 9:20 on Wednesday. Where is Amy?", opts: ["In art class.","In math class.","In English class.","In Chinese class."], ans: 0, tag: "比對時間與星期", why: "9:20 在第二列，星期三是 Art。同一時段其他日是 Math。星期三也有 English，但它從 10:10 才開始。" },
         { q: "On which day are BOTH of Ben’s favorite classes?", opts: ["Thursday.","Tuesday.","Wednesday.","Friday."], ans: 0, tag: "整合兩項線索", why: "到 P.E. 那列找星期二、四，再到 science 那列找星期一、四。兩組共同的日期只有星期四。" }
       ]
     },
@@ -151,7 +151,7 @@ module.exports.phrase.push(...[
 module.exports.cloze.push(...[
   {
     "title": "窗邊的訪客",
-    "passage": "Dad: Mia, come here! There __1__ two birds at our window.\nMia: Where? I can see only one.\nDad: Look at the little brown box. A small bird is __2__ out of it now.\nMia: Oh, I can see __3__ now! Can I open the window?\nDad: No. __4__. The birds are eating. We can watch them from here.",
+    "passage": "Dad: Mia, come here! There __1__ two birds at our window.\nMia: Where? I can see only one.\nDad: Look at the little brown box. The other bird is __2__ out of it now.\nMia: Oh, I can see __3__ now! Can I open the window?\nDad: No. __4__. The birds are eating. We can watch them from here.",
     "items": [
       {
         "opts": [
@@ -171,15 +171,10 @@ module.exports.cloze.push(...[
         "why": "鳥正從盒子裡往外看。前面有 is，接 looking 就能畫出正在發生的動作。"
       },
       {
-        "opts": [
-          "no birds",
-          "only one bird",
-          "both birds",
-          "only the box"
-        ],
+        "opts": ["no birds","only the box","two birds","only one bird"],
         "ans": 2,
         "tag": "前後變化",
-        "why": "Mia 原本只看到一隻，Dad 再指給她看盒子裡的另一隻。both birds 是「兩隻都看得到」，比 only one bird 多了第二隻的線索。"
+        "why": "Mia 開頭說只看得見一隻。爸爸接著指盒子，Mia 看到第二隻，所以她現在看得見兩隻。注意盒子是爸爸指給她看的地點。"
       },
       {
         "opts": ["Keep the window closed","Open the window now","Give them some food","Go out and find them"],
@@ -241,3 +236,98 @@ module.exports.phrase.push({"q": "Please turn ___ the light. It's dark in here."
 module.exports.phrase.push({"q": "The cat is ___ the middle of the bed.", "opts": ["in", "at", "for", "to"], "ans": 0, "tag": "in the middle of", "why": "把 in the middle of 當成一組，表示在某個範圍的正中央。"});
 module.exports.grammar.push({"q": "A: ___ is your math teacher? B: The tall man in red.", "opts": ["Who","When","How many","What time"], "ans": 0, "tag": "問人", "why": "回答指出是哪一個人，所以用 Who。問時間才用 When。"});
 module.exports.grammar.push({"q": "A: My hands are full. Can you open the door for ___? B: Sure.", "opts": ["me","I","my","mine"], "ans": 0, "tag": "代名詞受格", "why": "請求幫忙的人是說話的 A。for 後面用受格 me。my 表示「我的」，後面要接名詞。"});
+
+module.exports.cloze.push({
+  "title": "失物桌",
+  "passage": "At our school play, Sam cannot find his red hat. “__1__,” says his friend Jo. There are three things on the Lost and Found table: a blue hat, a red bag, and a black coat.\n\n“__2__ these your things?” asks the teacher. Sam looks at the red bag. “The bag is not mine,” he says. Then Jo sees a red hat on Sam’s head. “Sam, look in the glass by the door!” Sam looks. __3__.\n\nThe teacher smiles. “Please __4__ the blue hat here. It is for the next student.”",
+  "gloss": "Lost and Found 失物招領；glass 玻璃",
+  "items": [
+    {
+      "opts": [
+        "Look on the Lost and Found table",
+        "Put your red hat in the bag",
+        "Take the coat to your teacher",
+        "Open the door for me"
+      ],
+      "ans": 0,
+      "tag": "段落連貫",
+      "why": "下一句帶讀者到失物桌，並列出桌上的東西。Jo 建議去失物桌找，當時還不知道帽子在哪裡。"
+    },
+    {
+      "opts": [
+        "Are",
+        "Is",
+        "Am",
+        "Be"
+      ],
+      "ans": 0,
+      "tag": "be 動詞問句",
+      "why": "these things 是複數，be 動詞用 are。問題是確認這幾樣東西是否屬於 Sam。"
+    },
+    {
+      "opts": [
+        "His hat is on his head",
+        "His hat is inside the bag",
+        "The blue hat is on his head",
+        "There is a red hat on the table"
+      ],
+      "ans": 0,
+      "tag": "用後文排除",
+      "why": "Jo 已經看見紅帽在 Sam 頭上，叫 Sam 看門旁的玻璃。玻璃讓他看到帽子就在自己頭上。"
+    },
+    {
+      "opts": [
+        "leave",
+        "leaves",
+        "leaving",
+        "is leaving"
+      ],
+      "ans": 0,
+      "tag": "祈使句",
+      "why": "老師請 Sam 把藍帽留在桌上，等下一個人來找。Please 後用動詞原形 leave。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "誰可以一起排練？",
+  "passage": "AFTER SCHOOL · ROOM 5\n\nMonday: singing 4:00–4:25 and 4:30–4:55\nTuesday: dancing at 4:00; singing at 4:30\nWednesday: dancing at 4:30\n\nAmy: I can be in Room 5 on Tuesday, but only after 4:20.\nLeo: I can come at 4:30 on Monday or Tuesday. I can sing with you, Amy.",
+  "items": [
+    {
+      "q": "When can Amy and Leo sing together?",
+      "opts": [
+        "At 4:30 on Tuesday.",
+        "At 4:00 on Tuesday.",
+        "At 4:30 on Monday.",
+        "At 4:30 on Wednesday."
+      ],
+      "ans": 0,
+      "tag": "比對時間與條件",
+      "why": "Amy 只有週二 4:20 以後能來，Leo 週二 4:30 可以。表上週二 4:30 正好是唱歌。"
+    },
+    {
+      "q": "Which two days have dancing?",
+      "opts": [
+        "Tuesday and Wednesday.",
+        "Monday and Wednesday.",
+        "Monday and Tuesday.",
+        "Monday and Thursday."
+      ],
+      "ans": 0,
+      "tag": "查找兩項明示資訊",
+      "why": "Tuesday 4:00 和 Wednesday 4:30 都有 dancing。Monday 的兩個時段都是 singing。"
+    },
+    {
+      "q": "Jo is in Room 5 on Monday at 4:10. Which is true?",
+      "opts": [
+        "It is singing time.",
+        "It is dancing time.",
+        "Leo can be there at 4:10.",
+        "Amy can be there at 4:10."
+      ],
+      "ans": 0,
+      "tag": "讀取進行時段",
+      "why": "週一 4:00 開始的活動是唱歌，下一個時段是 4:30。Leo 要到 4:30 才能來，Amy 只能週二來。"
+    }
+  ]
+});

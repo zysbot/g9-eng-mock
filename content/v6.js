@@ -189,10 +189,10 @@ module.exports.cloze.push(...[
         "why": "空格後是形容詞 noisy，接著交代吵到什麼程度，用 so noisy that。too 常搭配 to 加原形。"
       },
       {
-        "opts": ["Unless","In case of","Even though","As soon as"],
+        "opts": ["Unless","Because","Even after","As soon as"],
         "ans": 0,
         "tag": "條件推論",
-        "why": "錄音沒有聲音，實際上鳥有唱，是麥克風沒接好。若不補充原因，聽眾容易把錄音的安靜當成車站本身很安靜。Unless we explain 等於 If we don’t explain。"
+        "why": "錄音無聲，但鳥實際有唱。只有在沒有解釋設備失靈時，聽眾才容易誤會車站一向安靜。Unless we explain 表示「如果我們不解釋」。Because 則會說解釋本身造成誤會。"
       },
       {
         "opts": [
@@ -216,15 +216,10 @@ module.exports.reading.push(...[
       gloss: "reminder 提醒物；handle 把手",
     "items": [
       {
-        "opts": [
-          "She wants to find out how much each umbrella cost.",
-          "She wants to compare the share returned on time.",
-          "She wants to buy more umbrellas.",
-          "She thinks no one borrowed an umbrella in Week 2."
-        ],
-        "ans": 1,
+        "opts": ["She wants to compare the share returned on time.","She wants to compare only the total returned on time.","She wants to check which week had the first return.","She wants to know who borrowed the most umbrellas."],
+        "ans": 0,
         "tag": "理解反問",
-        "why": "May 提醒大家先看各借出幾把。30 把看似多，但 30／50 是六成，16／20 是八成。",
+        "why": "第一週 30／50＝60%，第二週 16／20＝80%。只比 30 和 16 會忽略借出數不同。May 還指出兩週學生不同，所以也不能光憑這個差距斷定是哪種提醒更有效。",
         "q": "Why does May ask how many umbrellas went out?"
       },
       {
@@ -267,3 +262,98 @@ module.exports.reading.push({
  {q:"Why did the writer most likely ask for six more pages?",opts:["To give each child room for an ending.","To make six copies of the same picture.","To put the original sentence on every page.","To teach the children six color words."],ans:0,tag:"前後線索",why:"六個孩子想出六種結局，接著出現六頁紙和六枝筆。每個孩子都能畫出自己的版本。"},
  {q:"Which idea best explains the writer's last action?",opts:["A single picture can tell different stories.","Children need help choosing the right color.","A story must have one clear answer.","Writing is always easier than drawing."],ans:0,tag:"理解結尾",why:"作者把圖下的句子拿掉後，六位孩子各想出不同結局。老師問選哪一個，他卻拿出六枝筆，暗示六種解讀都可以畫下來。"}
  ]});
+
+module.exports.cloze.push({
+  "title": "因為有一點時間",
+  "passage": "The student newspaper used to close its comment box as soon as Friday classes ended. This kept the editors from having to read comments all weekend. Most weeks the box was almost empty. Then Nia noticed a pattern: a few students started writing at lunch but __1__.\n\nNia asked the editors to leave the box open for ten extra minutes after class. “If the only problem is time, __2__,” she said. The editors agreed to try it once.\n\nThat week, they received five comments during the extra time. All five writers were still at school. Two said they needed help finding the box. Another said she wanted to talk over her idea with a friend before writing it down.\n\n“So extra time did help,” Nia said. “But we have learned something else as well. __3__.” The next week, the team moved the box into the hall and put a clear sign above it. They kept the extra ten minutes, __4__.",
+  "items": [
+    {
+      "opts": [
+        "did not finish before the box closed",
+        "gave the editors their finished comments on Monday",
+        "read every issue of the newspaper over the weekend",
+        "wrote a sign to show others where the box was"
+      ],
+      "ans": 0,
+      "tag": "段落因果",
+      "why": "前面說有同學午餐就開始寫，but 帶出問題。下一段要求延長時間，所以他們遇到的是關箱前沒寫完。"
+    },
+    {
+      "opts": [
+        "these extra minutes should help",
+        "the editors should stop taking comments",
+        "everyone should write during class instead",
+        "ten more minutes will make the box harder to find"
+      ],
+      "ans": 0,
+      "tag": "條件與可檢驗結果",
+      "why": "她說假如唯一障礙是時間，那多給十分鐘就應該能幫忙。後面正是試一次看成果。"
+    },
+    {
+      "opts": [
+        "Some people had trouble finding where to leave their comments",
+        "Most students wanted the box to close earlier",
+        "Students needed a whole weekend to write each comment",
+        "Our editors no longer read the comments at all"
+      ],
+      "ans": 0,
+      "tag": "再讀證據",
+      "why": "前段兩人反映難找箱子，後段小組搬到走廊並掛告示。另一個問題是箱子不容易被找到。"
+    },
+    {
+      "opts": [
+        "so students had both more time and a clearer place to go",
+        "because the editors had never tried the extra time",
+        "but they moved the box back into the same dark corner",
+        "so no students could write after their last class"
+      ],
+      "ans": 0,
+      "tag": "全文收束",
+      "why": "延長時間維持不變，再加上清楚的新位置。結尾要把兩次改善合在一起；文章沒有移回原處。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "展覽裡刻意留白的一格",
+  "passage": "The neighborhood museum asked local families to bring one old object and a short story about it. The display included a toy truck, a train ticket, and a kitchen clock. Each object had a card with a name and a date. There was also an empty space in the middle. Its card said, “Tell us what belongs here.”\n\nThe museum's guide, Min, told visitors, “We could fill the space today, but then we would only have stories from people who saw our first notice.” In the first week, four visitors left ideas. Only one of them planned to lend an object. The other three told stories about things their families no longer owned.\n\nMin did not ask those three visitors to bring in different objects. He put their stories in the empty space and left room for more cards.",
+  "gloss": "display 展覽；lend 出借；belong 屬於",
+  "items": [
+    {
+      "q": "Why did the museum leave a space open at first?",
+      "opts": [
+        "To invite stories from people who missed the first notice.",
+        "To put all the oldest objects in that space later.",
+        "To save room for visitors to sit down.",
+        "To find out which object visitors liked most."
+      ],
+      "ans": 0,
+      "tag": "由說明推敲目的",
+      "why": "Min 說如果一開始就填滿，只會有看見第一份公告的人提供的故事。留下空間是要後續來館的人也能加入。"
+    },
+    {
+      "q": "How many of the four visitors planned to lend an object?",
+      "opts": [
+        "One.",
+        "Three.",
+        "Four.",
+        "None."
+      ],
+      "ans": 0,
+      "tag": "直接細節與相近數字",
+      "why": "第二段中四人都留下點子，其中只有一人打算出借物件。其餘三人只留下故事。"
+    },
+    {
+      "q": "Which idea is best supported by Min’s final choice?",
+      "opts": [
+        "People can add to the display even if they no longer have the object.",
+        "A story has value only when the museum knows its date.",
+        "Every visitor must give the museum a different object.",
+        "A museum should display fewer stories than objects."
+      ],
+      "ans": 0,
+      "tag": "以結尾推論主旨",
+      "why": "三家已無法帶來舊物，Min 仍把他們的故事放進展覽。這個行動說明人仍可透過故事參與。"
+    }
+  ]
+});

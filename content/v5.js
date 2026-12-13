@@ -101,7 +101,7 @@ module.exports = {
       items: [
         { opts: ["was organized","organized","has organized","organizes"], ans: 0, tag: "過去式被動", why: "Last Saturday 指過去。by a shop owner 說明誰辦的，活動是被舉辦的。" },
         { opts: ["Instead, she smiled at us","However, she told us to leave","Then she moved the bags into the shop","Luckily, she did not see anyone"], ans: 0, tag: "用下文判斷反應", why: "前面說我們以為她會抱怨；下一段她卻說謝謝，還邀請喝茶。Instead, she smiled at us 表達相反的反應。told us to leave 和邀請喝茶不相容。" },
-        { opts: ["for","since","during","from"], ans: 0, tag: "完成式與期間", why: "forty years 是一段時間，所以用 for。若是起點，可說 since 1986。" },
+        { opts: ["for","since","during","from"], ans: 0, tag: "完成式與期間", why: "她說自己住在這裡已經四十年。forty years 是持續了多久，用 for。since 必須接起點，例如搬進來的那一年，不能直接接 forty years。" },
         { opts: ["Now I know it can also help people get around","Next time I will only clean the area by the shop","Now I know the woman does not like hot tea","Next time we can leave the trash at the bus stop"], ans: 0, tag: "概括作者的新理解", why: "作者原以為只要讓街道好看一點。居民說現在去站牌不用跨過垃圾，顯示清理也方便通行，正是作者新增的理解。" }
       ]
     }
@@ -112,7 +112,7 @@ module.exports = {
       passage: "Survey: How do ninth graders in our school study English?\n(312 students answered)\n\nWatching shows with English subtitles — 41%\nUsing a cellphone app — 27%\nGoing to a cram school — 19%\nReading English stories — 9%\nOther — 4%\n\nTwo comments from students:\n\"I have used three apps this year. The one I like best tests me with ten words a day. It takes five minutes, so I never skip it.\" — a boy in Class 9-3\n\"My cram school teacher gives us a reading test every week. The tests are tiring, but my reading speed has gotten much faster since September.\" — a girl in Class 9-7",
       gloss: "subtitles 字幕；cram school 補習班",
       items: [
-        { q: "What is the most common way students study English?", opts: ["Watching shows with English subtitles.", "Using a cellphone app.", "Going to a cram school.", "Reading English stories."], ans: 0, tag: "讀圖表", why: "41% 是最高的比例。看百分比題先找最大的數字，再對回項目名稱。" },
+        { q: "What is true about the survey?", opts: ["Watching shows with subtitles was the most common answer.","Apps were more common than shows with subtitles.","Over half of the students chose shows with subtitles.","Reading English stories was more common than going to a cram school."], ans: 0, tag: "讀圖表", why: "有字幕節目獲 41%，是最高的一項但沒有超過一半。App 是 27%，低於 41%；閱讀故事 9%，也低於補習的 19%。" },
         { q: "Why does the boy in Class 9-3 never skip the app?", opts: ["Because it only takes five minutes.", "Because it is free.", "Because his teacher checks it.", "Because it teaches grammar."], ans: 0, tag: "理解原因", why: "It takes five minutes, so I never skip it，so 前面就是理由。" },
         { q: "What has happened to the girl in Class 9-7 since September?", opts: ["She reads faster than before.", "She stopped going to the cram school.", "She started using an app.", "She got tired of English."], ans: 0, tag: "現在完成式理解", why: "my reading speed has gotten much faster since September。現在完成式表示「從九月到現在的變化」。" }
       ]
@@ -287,3 +287,98 @@ module.exports.phrase.push({"q": "The walls of the room were covered ___ photos 
 module.exports.phrase.push({"q": "I've been a member of the team ___ last September.", "opts": ["since", "for", "during", "until"], "ans": 0, "tag": "since", "why": "去年九月是起點。從那時一直到現在用 since，若寫一段時間才用 for。"});
 module.exports.grammar.push({"q": "Do you know where ___ after school every Friday?", "opts": ["Tom goes", "does Tom go", "Tom go", "goes Tom"], "ans": 0, "tag": "間接問句", "why": "把問題放進 Do you know 後，裡面排成 Tom goes。不要再倒裝一次。"});
 module.exports.grammar.push({"q": "The letters ___ yesterday, so you should get them soon.", "opts": ["were sent", "was sent", "are sending", "sent"], "ans": 0, "tag": "被動語態", "why": "信是被寄出的。昨天用過去式，letters 是複數，所以用 were sent。"});
+
+module.exports.cloze.push({
+  "title": "失物箱外的一張照片",
+  "passage": "Our school’s Lost and Found box __1__ by a teacher every Friday afternoon. It is full of water bottles by the end of each week. To help students find their bottles, we put a picture of every bottle on the school’s website. We thought students would come quickly. __2__. Several students told us their bottles looked just like the ones in the pictures, but they could not tell which ones were theirs.\n\nThen a teacher asked, “What can the students tell you about their bottles that you can’t see in the pictures?” We decided to ask for __3__. A student said there was a small star under the bottom of his bottle. We checked the bottoms of two bottles that looked the same. Only one had the star.\n\nSince then, pictures have helped us find possible matches, and a small detail has helped us make the final choice. __4__.",
+  "items": [
+    {
+      "opts": [
+        "is checked",
+        "checks",
+        "was checking",
+        "has checked"
+      ],
+      "ans": 0,
+      "tag": "被動語態",
+      "why": "主詞 box 是被檢查的對象，by a teacher 指執行者。every Friday afternoon 是固定習慣，用現在式被動 is checked。"
+    },
+    {
+      "opts": [
+        "But the pictures did not solve the whole problem",
+        "So every student found the right bottle in seconds",
+        "Then we took the website down that morning",
+        "The teacher said there were no bottles left"
+      ],
+      "ans": 0,
+      "tag": "前後段落連貫",
+      "why": "原先預期看照片就能找回水壺，下句卻說外觀相同看不出是誰的。因此轉折應指出照片尚未解決整個問題。"
+    },
+    {
+      "opts": [
+        "a detail that did not show in the picture",
+        "the name of the website",
+        "the price of a new bottle",
+        "a bigger photo of the same side"
+      ],
+      "ans": 0,
+      "tag": "以提議和例子推論",
+      "why": "老師問的是照片沒拍到的資訊。接著用瓶底小星星辨識兩個相像的瓶子，證實所需的是一條看不到的特徵。"
+    },
+    {
+      "opts": [
+        "Both steps matter when two things look the same",
+        "Students should stop telling us about their bottles",
+        "A photograph alone is always enough",
+        "We must take fewer pictures next year"
+      ],
+      "ans": 0,
+      "tag": "文章結尾",
+      "why": "前一句列出兩步：照片找可能的瓶子，隱藏特徵做最後確認。當外觀相同，兩步都有用途；照片 alone 不夠。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "安靜角落的新規則",
+  "passage": "Last term our library opened a quiet corner with eight seats. At first, anyone who saw a free seat could sit there. Many students said that they often left because the corner was full at lunch.\n\nThe library tried a new rule. Six seats could be booked in the morning. The other two were left open for anyone who arrived without booking.\n\nA week later, Kai wrote: “On Tuesday, two students who booked seats earlier did not come. No one could take their seats. At the same time, the two open seats were full.”\n\nAfter reading Kai’s note, the library kept the six bookable seats but added a time limit. A booked seat becomes open to everyone if no one takes it in the first ten minutes of lunch.",
+  "gloss": "book 預約；time limit 時限",
+  "items": [
+    {
+      "q": "Why did the library first keep two seats open?",
+      "opts": [
+        "To leave a place for students without a booking.",
+        "To leave the corner empty at lunch.",
+        "To give students more time to make a booking in the morning.",
+        "To keep two chairs for the library workers."
+      ],
+      "ans": 0,
+      "tag": "理解規則的目的",
+      "why": "第二段說兩席留給 arrived without booking 的人。原則是六席保留、兩席臨時使用，因此保留未預約者的機會。"
+    },
+    {
+      "q": "What problem did Kai point out?",
+      "opts": [
+        "Some empty seats could not be used by waiting students.",
+        "Students with bookings could not enter the library in the morning.",
+        "The two open seats were empty all afternoon.",
+        "More than eight seats were booked on Tuesday."
+      ],
+      "ans": 0,
+      "tag": "綜合兩項線索",
+      "why": "兩個預約者沒來，座位空著，其他人不能坐。同時可直接使用的兩席已滿，問題是明明有空位卻無法使用。"
+    },
+    {
+      "q": "Which is true under the final rule?",
+      "opts": [
+        "A seat may open up if the person who booked it is late.",
+        "All seats have to be booked before lunch.",
+        "Only two seats may be booked.",
+        "A booked seat is held until the end of lunch."
+      ],
+      "ans": 0,
+      "tag": "規則改變與判斷",
+      "why": "文件最後把未入座的保留期限制成午餐開始後十分鐘。因此遲到超過這段時間，座位可能改為開放。"
+    }
+  ]
+});

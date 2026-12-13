@@ -412,3 +412,7 @@ input{accent-color:var(--accent)}
   font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;
   background:var(--paper); border:1px solid var(--line); border-radius:5px; padding:.1rem .35rem;
 }
+
+#pastListeningTools input,#listeningTrack,#listeningPlayer{max-width:100%}
+#listeningPlayer{width:100%}
+#pastListeningTools p{margin:.5rem 0}

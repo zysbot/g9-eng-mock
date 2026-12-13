@@ -72,7 +72,7 @@ module.exports = {
         { opts: ["leaves all four cups there","puts two cups away","goes out with the dogs","fills every cup with water"], ans: 0, tag: "用後文排除", why: "爸爸回來時桌上 still four cups，表示 Kaya 沒把杯子收掉。下一句只說兩杯裝了水，因此也能排除 fills every cup。" },
         { opts: ["will need","were needing","needs","needed yesterday"], ans: 0, tag: "未來式", why: "野餐還沒出發，散步後才會口渴。用 will need 表示預期的需要。" },
         { opts: ["into","off","beside","under"], ans: 0, tag: "方向介系詞", why: "Dad 把水倒進瓶子裡，into 帶出由外到內的方向。" },
-        { opts: ["I’ll carry the water for them","The dogs can stay home today","We don’t need water now","Let’s leave the cups for people only"], ans: 0, tag: "對話意圖", why: "Dad 說 Good idea，又倒水到狗要用的瓶子裡，所以同意幫狗帶水。讓狗留在家或把杯子全留給人，都和這個行動衝突。" }
+        { opts: ["I’ll carry the bottle for the dogs","I’ll leave all the water on the table","We chose two cups because the dogs are staying home","The bottle is empty, so let’s buy a drink for ourselves"], ans: 0, tag: "對話意圖", why: "爸爸已把水倒進專給狗的瓶子，又說 Good idea，支持他願意帶水。最後沒有提到把狗留在家或去買飲料。" }
       ]
     },
     {
@@ -239,16 +239,11 @@ module.exports.reading.push(...[
         "q": "What time should Jay be at the stop for the 8:30 bus?"
       },
       {
-        "opts": [
-          "Bus 9 stops at the door.",
-          "Bus 6 takes ten minutes less in all.",
-          "Both take 25 minutes after the bus leaves.",
-          "Both end with a ten-minute walk."
-        ],
-        "ans": 2,
+        "opts": ["It is 25 minutes for both routes.","Bus 6 is ten minutes faster in all.","Bus 9 is ten minutes faster in all.","The walk from Bus 9 takes 25 minutes."],
+        "ans": 0,
         "tag": "比較行程",
-        "why": "六號坐 25 分鐘，九號坐 15 分鐘再走 10 分鐘。比全程要把走路也算進去。",
-        "q": "What is true about the two trips from school to the museum door?"
+        "why": "六號直接到門口要 25 分鐘。九號搭車 15 分鐘再走 10 分鐘，也是 25 分鐘。只比較搭車時間才會覺得九號快 10 分鐘。",
+        "q": "What is true about the time from departure to arrival at the museum door?"
       }
     ]
   }
@@ -267,3 +262,98 @@ module.exports.cloze.push({
  {opts:["but","because","if","before"],ans:0,tag:"轉折",why:"沒拍到全家福，卻意外錄到精彩畫面。兩個結果形成反差。"},
  {opts:["running","ran","runs","run"],ans:0,tag:"過去進行式",why:"影片裡的六個人當時正在跑。were 後面用 running，組成過去進行式。"}
  ]});
+
+module.exports.cloze.push({
+  "title": "錄錯班級了",
+  "passage": "Our class decided __1__ short messages for the school radio show. I made a message about our book sale. While I __2__ it on my phone, my friend Eva came in and said, “Class 803 is giving a show at noon tomorrow!” I did not stop the phone. It kept recording.\n\nThat afternoon, I sent the recording to the radio team. Just before the show, the team called me. “Your message has two different parts. __3__?”\n\nI listened to the recording. They were right. The last part was Eva’s news, not mine. I called Eva first. __4__. Later, the team played two short messages, one for my book sale and one for Eva’s class show.",
+  "items": [
+    {
+      "opts": [
+        "to record",
+        "recording",
+        "recorded",
+        "records"
+      ],
+      "ans": 0,
+      "tag": "decide to",
+      "why": "decided 後用 to 加原形，表示決定錄製訊息。後句交代第一份錄音是售書消息。"
+    },
+    {
+      "opts": [
+        "was recording",
+        "am recording",
+        "will record",
+        "am going to record"
+      ],
+      "ans": 0,
+      "tag": "過去進行式",
+      "why": "Eva 走進來是過去的一個時間點。當時我正在錄，While 子句用 was recording。"
+    },
+    {
+      "opts": [
+        "Are both parts for the radio show",
+        "Can Eva buy your book at noon",
+        "What time did you go home",
+        "Did you bring your phone to Class 803"
+      ],
+      "ans": 0,
+      "tag": "解決段落中的疑問",
+      "why": "廣播組碰到的是同一檔裡兩段不同消息。下一段主角檢查兩段的來源，證實對方是在問兩段是否都該播。"
+    },
+    {
+      "opts": [
+        "She said we could use her news in a second message",
+        "I told her to turn off the radio for the rest of the week",
+        "We decided to give our books away instead of selling them",
+        "She said her class show was over and asked us to cut her part"
+      ],
+      "ans": 0,
+      "tag": "跨段結果",
+      "why": "後面播出了兩則消息，其中一則就是 Eva 班級的消息。這支持她同意分成第二則播出。若要求剪掉，就無法交代結尾。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "市集工坊怎麼選？",
+  "passage": "SATURDAY MAKERS' MARKET\n\nPottery: 10:00–10:45, NT$80. Bring a box for your cup.\nPaper flowers: 10:20–10:50, NT$40. Scissors and paper are ready at the table.\nPrint a bag: 10:40–11:20, NT$60. Bring an old cloth bag.\n\nYi: I can arrive at 10:15. I need to be at the front gate at 11:00. I have NT$70 and did not bring anything.\nChen: We can meet at the gate at 11:00. Before that, I can join you at the workshop. I brought nothing, either.",
+  "gloss": "pottery 陶藝；scissors 剪刀；workshop 工坊",
+  "items": [
+    {
+      "q": "Which workshop can Yi join and finish before 11:00?",
+      "opts": [
+        "Paper flowers.",
+        "Pottery.",
+        "Print a bag.",
+        "All three."
+      ],
+      "ans": 0,
+      "tag": "整合時間、費用與材料",
+      "why": "Yi 10:15 才到且只有 70 元，陶藝太早也太貴。印袋要到 11:20，還須帶袋子。紙花 10:20 至 10:50，40 元，材料已備。"
+    },
+    {
+      "q": "What does the market provide for the paper flower workshop?",
+      "opts": [
+        "Scissors and paper.",
+        "A box for a cup.",
+        "An old cloth bag.",
+        "A free paper cup."
+      ],
+      "ans": 0,
+      "tag": "比對課程條件",
+      "why": "紙花那列寫桌上備好剪刀和紙。盒子與布袋是其他課程要自行帶的東西。"
+    },
+    {
+      "q": "What does Chen offer to do before meeting at the gate?",
+      "opts": [
+        "Join Yi at the workshop.",
+        "Go home to find a box.",
+        "Pay for Yi’s ticket.",
+        "Bring a cloth bag for Yi."
+      ],
+      "ans": 0,
+      "tag": "理解對話中的提議",
+      "why": "Chen 說 Before that, I can join you at the workshop。that 指 11:00 在門口會合，他提議先一起上工坊。"
+    }
+  ]
+});

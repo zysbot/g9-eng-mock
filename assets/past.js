@@ -2,10 +2,15 @@
   'use strict';
 
   const byId = id => document.getElementById(id);
+  const modeSelect = byId('pastMode');
   const yearSelect = byId('pastYear');
   const answerForm = byId('pastAnswerForm');
   const answers = byId('pastAnswers');
-  const letters = ['A', 'B', 'C', 'D'];
+  const choices = () => listening ? ['A', 'B', 'C'] : ['A', 'B', 'C', 'D'];
+  let listening = false;
+  let audioFiles = [];
+  let audioUrl;
+  let pdfUrl;
   let exam;
   let stats;
   let picks = [];
@@ -14,7 +19,7 @@
   const fileUrl = (id, action) => `https://drive.google.com/file/d/${id}/${action}`;
   const pageUrl = (year, page) => `papers/${year}/p${String(page).padStart(2, '0')}.webp`;
   const selectedExam = () => pastExams.find(entry => entry.year === Number(yearSelect.value));
-  const storageKey = () => `g9em.cap.${exam.year}`;
+  const storageKey = () => `g9em.cap.${exam.year}${listening ? ".listening" : ""}`;
   const pct = value => `${Math.round(value * 100)}%`;
 
   // 官方通過率愈低代表該題愈難。分段只是為了讀起來直覺，不是官方分類。
@@ -30,7 +35,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey()));
       if (Array.isArray(saved) && saved.length === exam.items) {
-        return saved.map(value => letters.includes(value) ? value : null);
+        return saved.map(value => choices().includes(value) ? value : null);
       }
     } catch { /* Practice still works with local storage disabled. */ }
     return Array(exam.items).fill(null);
@@ -43,6 +48,10 @@
 
   function updateMeta() {
     const entry = selectedExam();
+    if (modeSelect.value === "listening") {
+      byId("pastMeta").textContent = `西元 ${entry.year + 1911} 年 · 聽力 ${entry.listening.answers.length} 題`;
+      return;
+    }
     const parts = [
       `西元 ${entry.year + 1911} 年`,
       `閱讀 ${entry.items} 題`,
@@ -90,17 +99,17 @@
   function renderAnswers() {
     answers.innerHTML = picks.map((choice, index) => {
       const number = index + 1;
-      const page = exam.qpage[index];
+      const page = exam.qpage?.[index];
       const group = exam.groups.find(([from, to]) => number >= from && number <= to);
       const tag = group ? `題組 ${group[0]}–${group[1]}` : '單題';
       return `<fieldset class="past-row" data-index="${index}">
         <legend>第 ${number} 題</legend>
         <div class="past-rowhead">
-          <span class="past-tag">${tag}</span>
-          <button type="button" class="linkish past-topage" data-page="${page}">看第 ${page} 頁</button>
+          ${listening ? "" : `<span class="past-tag">${tag}</span>
+          <button type="button" class="linkish past-topage" data-page="${page}">看第 ${page} 頁</button>`}
         </div>
         <div class="past-options">
-          ${letters.map(letter => `<label>
+          ${choices().map(letter => `<label>
             <input type="radio" name="q${number}" value="${letter}" data-index="${index}" ${letter === choice ? 'checked' : ''}>
             <span>${letter}</span>
           </label>`).join('')}
@@ -125,12 +134,22 @@
   }
 
   function openExam() {
-    exam = selectedExam();
-    stats = pastStats[exam.year] || {};
+    const entry = selectedExam();
+    listening = modeSelect.value === 'listening';
+    exam = listening
+      ? { ...entry, credit: [], items: entry.listening.answers.length, answers: entry.listening.answers }
+      : entry;
+    stats = listening ? {} : pastStats[exam.year] || {};
+    hideListeningFiles();
+    byId('pastListeningTools').hidden = !listening;
+    byId('pastOnlyHardLabel').hidden = listening;
+    byId('readingResultNote').hidden = listening;
+    byId('pastGrade').hidden = listening;
+    byId('pastCompare').hidden = listening;
     picks = readDraft();
     resetResult();
     byId('pastWork').hidden = false;
-    byId('pastTitle').textContent = `${exam.year} 年會考 · 英語閱讀`;
+    byId('pastTitle').textContent = `${exam.year} 年會考 · 英語${listening ? "聽力" : "閱讀"}`;
     const links = byId('pastOfficialLinks');
     links.hidden = !exam.drive;
     if (exam.drive) {
@@ -138,7 +157,16 @@
       byId('pastOfficialNotes').href = fileUrl(exam.drive.analysis, 'view');
     }
     byId('paperPanel').open = true;
-    renderPaper();
+    byId('pastPaperNote').hidden = listening;
+    const paperLink = byId('pastPaperLink');
+    paperLink.textContent = listening ? '下載官方題本與音檔 ↗' : '另開官方題本 ↗';
+    if (listening) {
+      paperLink.hidden = false;
+      paperLink.href = fileUrl(entry.listening.bundle, 'view');
+      byId('pastPreview').replaceChildren();
+    } else {
+      renderPaper();
+    }
     renderAnswers();
     byId('pastTitle').focus();
   }
@@ -172,7 +200,7 @@
       bits.push(`評量目標：${pastObjectives[stats.obj[index]]}`);
     }
     if (!ok && stats.optLow && stats.optLow[index]) {
-      const chosen = letters.indexOf(picks[index]);
+      const chosen = choices().indexOf(picks[index]);
       const share = stats.optLow[index][chosen];
       if (share !== undefined) bits.push(`全國「待加強」考生有 ${share.toFixed(0)}% 也選 ${picks[index]}`);
     }
@@ -232,10 +260,12 @@
       stat.hidden = !text;
     });
     byId('pastScore').textContent = `答對 ${correct} / ${picks.length} 題`;
-    byId('pastGrade').textContent = `依 ${exam.year} 年官方閱讀切點，這個成績落在「${readingGrade(correct)}」（精熟 ≥ ${exam.cut[0]} 題，待加強 ≤ ${exam.cut[1]} 題）。`;
-    const diff = correct - exam.natAvg;
-    const wording = diff >= 0 ? `高於全國平均 ${diff.toFixed(1)} 題` : `低於全國平均 ${Math.abs(diff).toFixed(1)} 題`;
-    byId('pastCompare').textContent = `當年度全國平均答對 ${exam.natAvg} 題，你${wording}。當年度閱讀精熟 ${exam.gradeR['精熟']}%、待加強 ${exam.gradeR['待加強']}%。`;
+    if (!listening) {
+      byId('pastGrade').textContent = `依 ${exam.year} 年官方閱讀切點，這個成績落在「${readingGrade(correct)}」（精熟 ≥ ${exam.cut[0]} 題，待加強 ≤ ${exam.cut[1]} 題）。`;
+      const diff = correct - exam.natAvg;
+      const wording = diff >= 0 ? `高於全國平均 ${diff.toFixed(1)} 題` : `低於全國平均 ${Math.abs(diff).toFixed(1)} 題`;
+      byId('pastCompare').textContent = `當年度全國平均答對 ${exam.natAvg} 題，你${wording}。當年度閱讀精熟 ${exam.gradeR['精熟']}%、待加強 ${exam.gradeR['待加強']}%。`;
+    }
     byId('pastCredit').hidden = exam.credit.length === 0;
     if (exam.credit.length) {
       byId('pastCredit').textContent = `第 ${exam.credit.join('、')} 題依 ${exam.year} 年官方公告一律給分。`;
@@ -261,10 +291,62 @@
     byId('pastEmpty').hidden = !(onlyWrong || onlyHard) || shown > 0;
   }
 
-  [...pastExams].reverse().forEach(entry => {
-    yearSelect.add(new Option(`${entry.year} 年會考`, entry.year));
+  function updateYears() {
+    const rememberedYear = yearSelect.value;
+    const includesListening = modeSelect.value === 'listening';
+    const exams = [...pastExams].reverse().filter(entry => !includesListening || entry.listening);
+    yearSelect.replaceChildren(...exams.map(entry => new Option(`${entry.year} 年會考`, entry.year)));
+    if (exams.some(entry => String(entry.year) === rememberedYear)) yearSelect.value = rememberedYear;
+    updateMeta();
+  }
+
+  function hideListeningFiles() {
+    const player = byId('listeningPlayer');
+    player.pause();
+    player.removeAttribute('src');
+    player.hidden = true;
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    audioUrl = pdfUrl = undefined;
+    audioFiles = [];
+    byId('listeningAudioFiles').value = '';
+    byId('listeningPdf').value = '';
+    byId('listeningTrackRow').hidden = true;
+  }
+
+  function loadTrack() {
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    const file = audioFiles[Number(byId('listeningTrack').value)];
+    const player = byId('listeningPlayer');
+    if (!file) {
+      player.pause();
+      player.removeAttribute('src');
+      player.hidden = true;
+      return;
+    }
+    player.src = audioUrl = URL.createObjectURL(file);
+    player.hidden = false;
+  }
+
+  byId('listeningPdf').addEventListener('change', event => {
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    const file = event.target.files[0];
+    byId('pastPreview').replaceChildren();
+    if (!file) return;
+    const frame = document.createElement('iframe');
+    frame.title = `${exam.year} 年聽力試題本`;
+    frame.src = pdfUrl = URL.createObjectURL(file);
+    byId('pastPreview').append(frame);
   });
-  updateMeta();
+  byId('listeningAudioFiles').addEventListener('change', event => {
+    audioFiles = [...event.target.files].sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant', {numeric:true}));
+    byId('listeningTrack').replaceChildren(...audioFiles.map((file, index) => new Option(file.name, index)));
+    byId('listeningTrackRow').hidden = audioFiles.length < 2;
+    loadTrack();
+  });
+  byId('listeningTrack').addEventListener('change', loadTrack);
+  updateYears();
+  modeSelect.addEventListener('change', updateYears);
   yearSelect.addEventListener('change', updateMeta);
   byId('pastSetup').addEventListener('submit', event => {
     event.preventDefault();

@@ -183,15 +183,10 @@ module.exports.cloze.push(...[
         "why": "Yesterday 把故事拉到昨天，help 要加 ed。"
       },
       {
-        "opts": [
-          "apples",
-          "cookies",
-          "milk",
-          "eggs"
-        ],
-        "ans": 2,
+        "opts": ["milk","water","tea","juice"],
+        "ans": 0,
         "tag": "數量與語境",
-        "why": "a little 接不可數名詞。再看下一句端來一杯牛奶，就能確認。"
+        "why": "這四種飲料都可以用 a little 表示一點。下一句寫店員端來 a big cup of milk，女孩只要求換小杯，沒有說飲料種類拿錯。"
       },
       {
         "opts": [
@@ -239,15 +234,10 @@ module.exports.reading.push(...[
         "q": "How many teas does Ben need to pay for?"
       },
       {
-        "opts": [
-          "$100.",
-          "$110.",
-          "$130.",
-          "$115."
-        ],
-        "ans": 3,
+        "opts": ["$115.","$100.","$110.","$130."],
+        "ans": 0,
         "tag": "整合計算",
-        "why": "飯盒 60 元、三明治 40 元，另付一杯茶 15 元。130 元會多算免費的那杯。",
+        "why": "10:05 的新訂單是飯盒 60 元、三明治 40 元和兩杯茶。飯盒送一杯茶，只需付另一杯 15 元，共 115 元。100 元漏了付費茶，130 元把免費的茶也算進去，110 元是原先的兩份三明治和兩杯茶。",
         "q": "How much is Ben's new order?"
       }
     ]
@@ -258,3 +248,97 @@ module.exports.phrase.push({"q": "We have a music class twice ___ week, on Tuesd
 module.exports.phrase.push({"q": "My little brother is afraid ___ the dark. He sleeps with a light on.", "opts": ["of", "by", "to", "for"], "ans": 0, "tag": "be afraid of", "why": "怕的是黑暗，the dark 是名詞，前面用 of。若後面接動作才可用 to 加原形。"});
 module.exports.grammar.push({"q": "How ___ bread is there in the bag?", "opts": ["much", "many", "often", "long"], "ans": 0, "tag": "不可數名詞", "why": "bread 在這裡指麵包的量，本身不可數，所以用 How much。改問幾片才說 How many slices of bread。"});
 module.exports.grammar.push({"q": "My cousin and I ___ at the park yesterday morning.", "opts": ["were", "was", "are", "is"], "ans": 0, "tag": "過去式", "why": "昨天早上用過去式，表哥和我合起來是兩人，所以選 were。"});
+
+module.exports.cloze.push({
+  "title": "週五那袋麵包",
+  "passage": "I help at my aunt’s bread shop on Fridays. We usually __1__ all the bread before seven. Last Friday, it rained all afternoon. At seven, three bags of bread were still on the table.\n\nMy aunt pointed to the bags. “There is a bus stop next to our shop. __2__.” I put the bags in a box by the door. Three people at the bus stop saw the box and came in. They each took one bag.\n\nNothing was left in the box. The next day I __3__ my aunt about the three people. She smiled. “We can do it again next Friday. __4__.”",
+  "items": [
+    {
+      "opts": [
+        "sell",
+        "sells",
+        "sold yesterday",
+        "are sell"
+      ],
+      "ans": 0,
+      "tag": "現在式與習慣",
+      "why": "前面用 on Fridays 說平常習慣，usually 也是線索。主詞是 We，現在式用 sell。"
+    },
+    {
+      "opts": [
+        "The people there can have the bread",
+        "The bread in these bags is all gone",
+        "Put the bags under our table again",
+        "Only people in the shop can see the bus stop"
+      ],
+      "ans": 0,
+      "tag": "用行動推斷提議",
+      "why": "下一段的人從站牌走進店裡，每人拿一袋。阿姨先提站牌，就是想到等車的人可以拿麵包。"
+    },
+    {
+      "opts": [
+        "told",
+        "tell",
+        "tells",
+        "telling"
+      ],
+      "ans": 0,
+      "tag": "過去簡單式",
+      "why": "敘事交代隔天已發生的事，後面 She smiled 也是過去式。tell 的過去式是 told。"
+    },
+    {
+      "opts": [
+        "Let’s put a sign on the box",
+        "Let’s put the bread back in the bags now",
+        "Let’s close the door at six every Friday",
+        "Let’s take the bus with the three people"
+      ],
+      "ans": 0,
+      "tag": "前後文中的下一步",
+      "why": "阿姨說下週五可以再做一次，指再用箱子送出剩麵包。在箱子上放紙牌能讓等車的人知道用途。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "週五要買幾張票？",
+  "passage": "SCHOOL FILM DAY · This Friday\n\nOne ticket: NT$30.\nThree tickets together: NT$75.\nRoom 3 opens at 4:00 p.m. The film starts at 4:20.\nNo food in Room 3. Water is OK.\n\nTina: My sister and I want to see the film. We have NT$80 in all.\nBen: I want to see it, too. Can I come with you?\nTina: Sure. Let’s buy our tickets together.",
+  "items": [
+    {
+      "q": "How much do the three students need to pay in all?",
+      "opts": [
+        "NT$75.",
+        "NT$30.",
+        "NT$80.",
+        "NT$90."
+      ],
+      "ans": 0,
+      "tag": "依條件選擇價目",
+      "why": "Tina、她妹妹和 Ben 共三人，一起買符合三張 75 元的方案。90 元是把三張都當成單張買。"
+    },
+    {
+      "q": "Tina comes to Room 3 at 4:10. What is true then?",
+      "opts": [
+        "The room is open, but the film is not on yet.",
+        "The room is still closed.",
+        "The film starts at that time.",
+        "The film is already on."
+      ],
+      "ans": 0,
+      "tag": "區分開始時間",
+      "why": "門在 4:00 開，電影 4:20 才開始。4:10 介於這兩個時間之間。"
+    },
+    {
+      "q": "What can Ben bring into Room 3?",
+      "opts": [
+        "A bottle of water.",
+        "A bag of bread.",
+        "A box of rice.",
+        "An apple."
+      ],
+      "ans": 0,
+      "tag": "把公告規則用在情境",
+      "why": "公告說食物不可帶進去，水可以。bread、rice、apple 都是食物。"
+    }
+  ]
+});

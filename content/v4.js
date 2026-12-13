@@ -33,7 +33,7 @@ module.exports = {
     { q: "She hurt ___ when she was cutting the onions.", opts: ["herself", "her", "hers", "she"], ans: 0, tag: "反身代名詞", why: "切洋蔥的是 she，受傷的也是自己，因此用 herself。her 會指另一個女性，或放在名詞前表示「她的」。" },
     { q: "___ of the students in my class likes the new seat plan.", opts: ["None", "No one of", "Any", "Both"], ans: 0, tag: "不定代名詞", why: "none of + 複數名詞 表示「沒有一個」，動詞可用單數 likes。no one 不能接 of。" },
     { q: "If you ___ now, you will catch the last train.", opts: ["leave", "will leave", "left", "leaving"], ans: 0, tag: "if 條件句", why: "if 子句用現在式 leave，主句用 will。兩邊都放 will 是最常見的錯誤。" },
-    { q: "I finished problem A in one minute. Problem B took me ten minutes, and I still needed help. For me, problem B was ___.", opts: ["more difficult","easier","just as easy","too easy"], ans: 0, tag: "比較級與語意", why: "A 一分鐘就做完，B 十分鐘還需要幫忙。所以對同一個人來說 B 比 A 難。more difficult 是 difficult 的比較級。" },
+    { q: "I solved problem A in one minute. Problem B took me ten minutes, and I still needed help. For me, problem B was ___.", opts: ["more difficult than problem A","easier than problem A","just as easy as problem A","the only one I could solve alone"], ans: 0, tag: "比較級與語意", why: "兩題都由同一個人作答。A 一分鐘就解決，B 用了十分鐘還要人幫，因此 B 較難。最後一項說能獨立解出 B，也和 still needed help 衝突。" },
     { q: "If she ___ hard, she will pass the exam.", opts: ["studies", "study", "studied", "will study"], ans: 0, tag: "if 條件句", why: "if 子句用現在式，主詞 she 是第三人稱單數，動詞加 s → studies。" },
     { q: "The coffee smells ___ , but it tastes bitter.", opts: ["good", "well", "nicely", "badly"], ans: 0, tag: "連綴動詞", why: "smell 是連綴動詞，後面要接形容詞 good，不能接副詞 well。" },
     { q: "Let the children ___ in the yard for a while.", opts: ["play", "to play", "playing", "played"], ans: 0, tag: "使役動詞 let", why: "let someone + 原形動詞，表示「讓某人做某事」。" },
@@ -100,7 +100,7 @@ module.exports = {
       items: [
         { q: "Where did the fewest ants come to the card?", opts: ["In the open sun.","Under a small roof.","Under a tree.","The number was the same in all places."], ans: 0, tag: "比較觀察數字", why: "三個地方分別有 18、16、4 隻。4 隻的卡片在太陽下。" },
         { q: "Why does Ivy mention the ants’ homes?", opts: ["The cards may have started out near different numbers of ants.","The ants moved their homes after the test.","The club did not find all three cards after the test.","The homes kept all of the cards out of the sun."], ans: 0, tag: "理解反問", why: "三張卡靠著不同蟻窩。若其中一個蟻窩原本螞蟻就少，四隻這個結果也可能來自起點不同，不能只歸因於日照。" },
-        { q: "What do they plan to change in the next test?", opts: ["Try both a sunny and a covered place near each home.","Watch for fewer minutes near each home.","Put more sugar on a card in the sun.","Put every card under the same roof."], ans: 0, tag: "理解改良方案", why: "Bo 說每個蟻窩旁放兩張，一張曬太陽、一張在有遮蔽處。這樣可在同一個蟻窩附近比較。" }
+        { q: "What do they plan to change in the next test?", opts: ["Put one card in the sun and one in the shade near each home.","Use one card near each home and put all the cards in the sun.","Put two cards under a roof near the home with the most ants.","Use the same three places but put less sugar on the sunny card."], ans: 0, tag: "理解改良方案", why: "Bo 建議每個蟻窩旁都放兩張卡，一張日照、一張有遮蔽。這樣同一個蟻窩能比較兩種環境。其他做法沒有做到每個蟻窩同時有兩個條件。" }
       ]
     },
     {
@@ -249,3 +249,97 @@ module.exports.phrase.push({"q": "Take your wet shoes ___ before you walk on the
 module.exports.phrase.push({"q": "The two pictures look almost the same. This one is very similar ___ that one.", "opts": ["to", "for", "into", "with"], "ans": 0, "tag": "similar to", "why": "similar to 表示跟某物相似。若用 the same，搭配的是 as。"});
 module.exports.grammar.push({"q": "Of the three bags, the blue one is the ___. It is only 100 grams, and the others are over 200 grams.", "opts": ["lightest", "lighter", "light", "most lightest"], "ans": 0, "tag": "最高級", "why": "三個一起比，藍袋是唯一只有 100 公克的。light 加 est，組成最高級 lightest。"});
 module.exports.grammar.push({"q": "The soup smells ___. Can I have some?", "opts": ["wonderful", "wonderfully", "wonder", "wondering"], "ans": 0, "tag": "連綴動詞", "why": "這裡描述湯聞起來如何。用形容詞 wonderful 描述湯的特質。"});
+
+module.exports.cloze.push({
+  "title": "海報放在哪？",
+  "passage": "Our class made two posters for the sports day. Both had the same words. The first poster was __1__ than the second one. We put it near the school gate and the smaller one by the gym. More students saw the larger poster.\n\n“Maybe it was easier to see because it was bigger,” said Leo. “Maybe,” said Mia. “__2__. More students walk past the school gate every morning.”\n\nWe tried again. This time we put both posters on the same wall. We asked ten students to stand in the same place and read both. Eight could read the larger one. Only four __3__.\n\n“This time we compared size more fairly,” Leo said. “__4__.”",
+  "items": [
+    {
+      "opts": [
+        "larger",
+        "large",
+        "largest",
+        "the largest"
+      ],
+      "ans": 0,
+      "tag": "形容詞比較級",
+      "why": "near the school gate 和 the smaller one by the gym 細節顯示兩張大小不同。than 前用比較級 larger。"
+    },
+    {
+      "opts": [
+        "But we also put them in different places",
+        "So the smaller one was easier to read",
+        "The larger poster had fewer words",
+        "The gym is also the main school gate"
+      ],
+      "ans": 0,
+      "tag": "用下文解釋質疑",
+      "why": "Mia 接著指出經過校門的學生較多。她提醒第一次除了字牌大小，位置也不同。"
+    },
+    {
+      "opts": [
+        "could read the smaller one",
+        "stood in the same place",
+        "came to school that day",
+        "saw the school gate"
+      ],
+      "ans": 0,
+      "tag": "前後句對照",
+      "why": "前一句是八人能讀較大張。Only four 補上另一張的結果，所以是四人能讀較小張。"
+    },
+    {
+      "opts": [
+        "We kept the place the same",
+        "We asked each student to stand in a different place",
+        "We used different words on the two posters",
+        "We put the larger poster back near the gate"
+      ],
+      "ans": 0,
+      "tag": "文本中的公平比較",
+      "why": "兩張貼在同一面牆，請學生站同一位置，看大小造成的差別。\"different place\" 和文中做法相反。"
+    }
+  ]
+});
+
+module.exports.reading.push({
+  "title": "把風扇轉個方向",
+  "passage": "The school dance club meets in a small room. It feels hotter there after four. Mei points the fan at the door. “If we blow the hot air out, the room will be cooler,” she says.\n\nJun points to the window on the other side of the room. “The air outside that window feels cooler. Let’s open it too.” They try this on Tuesday, and the room feels cooler after ten minutes.\n\nOn Wednesday, Jun opens the window, but he leaves the fan off. After ten minutes, the room feels almost as warm as it did at the start.\n\nMei says, “Let’s see what happens next time if we use the fan but close the window.”",
+  "items": [
+    {
+      "q": "What did Jun change on Wednesday?",
+      "opts": [
+        "He left the fan off.",
+        "He kept the window closed.",
+        "He pointed the fan at the window.",
+        "He opened a different door."
+      ],
+      "ans": 0,
+      "tag": "比較兩天做法",
+      "why": "星期二開窗並用風扇，星期三照樣開窗，卻不開風扇。問題只問他改了什麼。"
+    },
+    {
+      "q": "What can they say about Wednesday?",
+      "opts": [
+        "Opening the window alone did not cool the room much in ten minutes.",
+        "The fan made the room hotter.",
+        "The temperature outside was the same on both days.",
+        "The room cooled more quickly than on Tuesday."
+      ],
+      "ans": 0,
+      "tag": "區分觀察與推論",
+      "why": "週三只開窗，十分鐘後幾乎沒有變化。文章沒有測量兩天的外面氣溫，也沒有說風扇使房間變熱。"
+    },
+    {
+      "q": "What does Mei want to test next?",
+      "opts": [
+        "What happens with the fan on and the window closed.",
+        "What happens with both the fan and the window open.",
+        "Which of two fans is larger.",
+        "How long it takes to cool the room after the club leaves."
+      ],
+      "ans": 0,
+      "tag": "理解提議",
+      "why": "Mei 直接說 use the fan but close the window。這次要測只有開風扇的情形。"
+    }
+  ]
+});
