@@ -1,0 +1,93 @@
+// 第二冊（七下）現在簡單式與三單、頻率副詞、可數不可數與數量、日期、過去簡單式、交通方式
+module.exports = {
+  vol: 2,
+  label: "第二冊（七下）",
+  focus: "現在簡單式與第三人稱單數、頻率副詞、數量表達、日期、過去簡單式",
+  phrase: [
+    { q: "Lily ___ up at six thirty every morning.", opts: ["gets", "get", "is getting", "got"], ans: 0, tag: "get up", why: "get up 是「起床」。句尾 every morning 是習慣，用現在簡單式；主詞 Lily 是第三人稱單數，動詞加 s。" },
+    { q: "How ___ do you go to the movies? — About once a month.", opts: ["often", "long", "many", "much"], ans: 0, tag: "How often", why: "答句是 once a month（頻率），所以問的是 How often（多常）。How long 問多久，How many / much 問數量。" },
+    { q: "My father goes to work ___ MRT.", opts: ["by", "on", "with", "in"], ans: 0, tag: "by + 交通工具", why: "by + 交通工具（by MRT / by bus / by bike）中間不加 the 或 a。若要用 on，要說 on the MRT。" },
+    { q: "We ___ a lot of fun at the night market last Saturday.", opts: ["had", "have", "did", "made"], ans: 0, tag: "have fun", why: "「玩得開心」是 have fun；last Saturday 是過去，所以用過去式 had。have fun 不說 make fun（make fun of 是「嘲笑」）。" },
+    { q: "Don't give ___! You can finish the race.", opts: ["up", "in", "off", "out"], ans: 0, tag: "give up", why: "give up 是「放棄」。give in 是「屈服」，give off 是「散發」，意思都不合鼓勵別人跑完比賽。" },
+    { q: "There is ___ milk left. Can you buy some on your way home?", opts: ["a little", "a few", "many", "few"], ans: 0, tag: "數量詞", why: "milk 是不可數名詞，要用 a little。a few / few / many 都接可數複數名詞。" },
+    { q: "I take ___ of my little brother after school every day.", opts: ["care", "look", "help", "time"], ans: 0, tag: "take care of", why: "take care of 是「照顧」。look after 也是照顧，但動詞要換成 look，不能跟 take 混用。" },
+    { q: "My mother is good at cooking. She ___ dinner for us every night.", opts: ["makes", "make", "made", "is make"], ans: 0, tag: "三單動詞", why: "主詞 She 是第三人稱單數，現在簡單式動詞加 s → makes。every night 說明是習慣，不用過去式。" },
+    { q: "What ___ you do last weekend? — I visited my grandma.", opts: ["did", "do", "does", "are"], ans: 0, tag: "過去式問句", why: "last weekend 是過去時間，疑問句用助動詞 did，後面動詞保持原形 do。" },
+    { q: "We clean the classroom ___ a week, usually on Friday.", opts: ["once", "one", "first", "one time of"], ans: 0, tag: "頻率表達", why: "「一週一次」是 once a week。two times 要說 twice，three times 以上才用 times。" },
+    { q: "My birthday is ___ June 15th.", opts: ["on", "in", "at", "of"], ans: 0, tag: "日期介系詞", why: "具體日期用 on（on June 15th）；只講月份用 in（in June）；鐘點用 at。" },
+    { q: "Ken was tired, so he went to bed ___ early last night.", opts: ["very", "much", "too much", "a lot"], ans: 0, tag: "副詞修飾", why: "修飾形容詞或副詞 early 用 very。much 不能直接修飾原級副詞，a lot 要放句尾修飾動詞。" },
+    { q: "How ___ water do you drink every day?", opts: ["much", "many", "long", "often"], ans: 0, tag: "How much", why: "water 是不可數名詞，問數量用 How much。可數名詞才用 How many。" },
+    { q: "They cleaned ___ the beach and took away ten bags of trash.", opts: ["up", "in", "on", "of"], ans: 0, tag: "clean up", why: "clean up 是「清理乾淨」。這題同時考過去式 cleaned 與片語動詞的介副詞。" }
+  ],
+  grammar: [
+    { q: "My brother ___ watch TV on school nights.", opts: ["doesn't", "don't", "isn't", "didn't"], ans: 0, tag: "三單否定", why: "主詞 My brother 是第三人稱單數，現在式否定用 doesn't + 原形動詞。" },
+    { q: "Ted ___ late for school yesterday because he missed the bus.", opts: ["was", "is", "were", "does"], ans: 0, tag: "過去式 be 動詞", why: "yesterday 是過去，主詞 Ted 單數，所以用 was。were 用在 you / we / they 與複數主詞。" },
+    { q: "She ___ goes to bed before eleven. She always has homework to do.", opts: ["seldom", "often", "usually", "always"], ans: 0, tag: "頻率副詞", why: "後句說她總是有功課，所以「很少」在十一點前睡，用 seldom。頻率副詞放在一般動詞前面。" },
+    { q: "We ___ to Kenting by train last summer.", opts: ["went", "go", "goes", "are going"], ans: 0, tag: "過去簡單式", why: "last summer 是過去時間，go 的過去式是不規則變化 went。" },
+    { q: "___ your sister like spicy food? — Yes, she loves it.", opts: ["Does", "Do", "Is", "Did"], ans: 0, tag: "三單問句", why: "主詞 your sister 是第三人稱單數，現在式問句用 Does，後面動詞回原形 like。" },
+    { q: "There aren't ___ eggs in the fridge. Let's go shopping.", opts: ["any", "some", "much", "a"], ans: 0, tag: "some / any", why: "否定句與疑問句用 any；肯定句才用 some。eggs 是可數複數，所以也不能用 much。" },
+    { q: "What ___ the date today? — It's December 13th.", opts: ["is", "are", "does", "do"], ans: 0, tag: "日期問答", why: "問日期用 What's the date today?，主詞 the date 是單數，用 is。What day 問的才是星期。" },
+    { q: "Last night I ___ my homework and then played the guitar for an hour.", opts: ["did", "do", "does", "was doing"], ans: 0, tag: "過去式規則", why: "Last night 是過去，do 的過去式是 did。後面 played 也是過去式，兩個動作時態要一致。" }
+  ],
+  cloze: [
+    {
+      title: "一週的運動",
+      passage: "My sister Judy loves sports. She __1__ swimming twice a week, and she plays badminton on Sundays. She __2__ eats junk food because she wants to stay healthy. Last month, she joined a running race in our town. She __3__ not win, but she finished it with a big smile. \"__4__ often do you practice?\" I asked her. \"Every day after school,\" she said.",
+      items: [
+        { opts: ["goes", "go", "is going", "went"], ans: 0, tag: "三單動詞", why: "主詞 She 第三人稱單數，twice a week 表示習慣，用現在簡單式 goes。go swimming 是固定說法。" },
+        { opts: ["seldom", "always", "usually", "often"], ans: 0, tag: "頻率副詞", why: "後面說她想保持健康，所以是「很少」吃垃圾食物，用 seldom。其他三個都表示常常，與語意相反。" },
+        { opts: ["did", "does", "do", "was"], ans: 0, tag: "過去式否定", why: "Last month 是過去，否定用 did not + 原形 win。was not win 是錯的組合。" },
+        { opts: ["How", "What", "When", "Why"], ans: 0, tag: "疑問詞", why: "空格後是 often do you practice，而且答句是 Every day（頻率），所以用 How often。" }
+      ]
+    },
+    {
+      title: "媽媽的購物清單",
+      passage: "Mom left a note on the table: \"I need some things for dinner. Please buy two __1__ of milk, a dozen eggs, and three pounds of beef. We don't have __2__ rice at home, so get one bag, too. I went to the bank at nine, and I __3__ home before six. Take the bus; don't ride your bike in the rain. Call me if the store __4__ have beef.\"",
+      items: [
+        { opts: ["bottles", "bottle", "piece", "slices"], ans: 0, tag: "量詞", why: "牛奶用 bottle 當量詞，前面有 two 要變複數 bottles。piece 和 slice 不用來裝液體。" },
+        { opts: ["any", "some", "many", "a few"], ans: 0, tag: "some / any", why: "否定句 don't have 後面用 any；rice 不可數，也不能用 many 或 a few。" },
+        { opts: ["will be", "was", "am", "were"], ans: 0, tag: "時態判斷", why: "before six 指今天還沒到的時間，所以用未來的 will be。前半句 went 是已發生的事，兩者時間點不同。" },
+        { opts: ["doesn't", "don't", "isn't", "didn't"], ans: 0, tag: "三單否定", why: "the store 是第三人稱單數，現在式否定用 doesn't + 原形 have。" }
+      ]
+    },
+    {
+      title: "上學的路上",
+      passage: "I live far from school, so I get up at six every day. First, I walk to the bus stop. It __1__ me about ten minutes. Then I go to school __2__ bus. The ride is thirty minutes long. Yesterday was different. The bus __3__ late, so I ran to school. I __4__ to my seat just before the bell rang. My teacher looked at me and smiled.",
+      items: [
+        { opts: ["takes", "take", "spends", "costs"], ans: 0, tag: "花費時間", why: "「花某人多少時間」用 It takes + 人 + 時間。spend 的主詞要是人，cost 用在金錢。" },
+        { opts: ["by", "on", "with", "in"], ans: 0, tag: "交通方式", why: "by bus 是固定搭配，中間不加 the。若說 on the bus 也可，但空格後沒有 the。" },
+        { opts: ["was", "is", "were", "did"], ans: 0, tag: "過去式 be 動詞", why: "Yesterday 是過去，The bus 是單數，所以用 was late。" },
+        { opts: ["got", "get", "gets", "was get"], ans: 0, tag: "過去式不規則", why: "整段在講昨天的事，get 的過去式是 got。後面 rang 也是過去式。" }
+      ]
+    }
+  ],
+  reading: [
+    {
+      title: "球隊練習表",
+      passage: "Riverside Junior High — Basketball Team Practice (November)\n\nMonday: 4:00-5:30 p.m. — running and basic moves\nWednesday: 4:00-6:00 p.m. — game practice\nFriday: 4:00-5:00 p.m. — free shooting\nSaturday: 9:00-11:00 a.m. — games with other schools (twice a month)\n\nNotes from Coach Wang: Bring your own water. No practice on rainy Saturdays. If you are late three times, you will sit out one game.",
+      items: [
+        { q: "How long is the Wednesday practice?", opts: ["Two hours.", "One hour.", "One and a half hours.", "Three hours."], ans: 0, tag: "時間計算", why: "4:00 到 6:00 是兩小時。這種題要把時間相減，不要只看數字 4 和 6。" },
+        { q: "What happens when it rains on Saturday?", opts: ["There is no practice.", "They practice indoors.", "They practice on Sunday.", "They run for two hours."], ans: 0, tag: "找細節", why: "教練的注意事項寫 No practice on rainy Saturdays。其他三個文章都沒提到。" },
+        { q: "Ray was late on Monday, Wednesday, and Friday. What will happen to him?", opts: ["He will miss one game.", "He will leave the team.", "He will run more.", "Nothing will happen."], ans: 0, tag: "推論", why: "遲到三次就要坐板凳看一場比賽（sit out one game）。Ray 剛好遲到三次。" }
+      ]
+    },
+    {
+      title: "寄給表姐的信",
+      passage: "Dear Cousin Ann,\n\nHow are you? I had a busy week. On Monday, my class visited a farm in Yilan. We fed the goats and picked oranges. I ate five of them on the bus home! On Thursday, I was sick, so I stayed home and slept all day. My mother made me chicken soup. Now I feel fine.\n\nNext month is my birthday. Can you come to Taipei on January 8th? We can go to the zoo together. Please write back soon.\n\nYour cousin,\nWendy",
+      items: [
+        { q: "What did Wendy do on Monday?", opts: ["She went to a farm.", "She stayed home.", "She went to the zoo.", "She visited Ann."], ans: 0, tag: "找細節", why: "信裡說 On Monday, my class visited a farm in Yilan。待在家是星期四的事。" },
+        { q: "Why did Wendy stay home on Thursday?", opts: ["Because she was sick.", "Because it rained.", "Because it was her birthday.", "Because her mother asked her to."], ans: 0, tag: "理解原因", why: "I was sick, so I stayed home，so 前面就是原因。" },
+        { q: "What does Wendy want Ann to do?", opts: ["Come to Taipei in January.", "Send her a present.", "Visit the farm with her.", "Make her chicken soup."], ans: 0, tag: "找目的", why: "她問 Can you come to Taipei on January 8th?，重點是請表姐來台北。雞湯是媽媽做的，農場是已經去過的。" }
+      ]
+    },
+    {
+      title: "夜市的一晚",
+      passage: "Last Friday, Jack and his family went to a night market near their house. It was crowded, and the smell of food was everywhere. Jack's father bought two bowls of beef noodles. Jack wanted bubble tea, but the line was very long, so he chose a glass of juice instead. His little sister played a ring game five times and won nothing. She cried a little. Then their mother bought her a small toy bear, and she was happy again. They walked home at ten o'clock. Everyone was tired but full.",
+      items: [
+        { q: "Why didn't Jack buy bubble tea?", opts: ["The line was too long.", "It was too expensive.", "The store was closed.", "He didn't like it."], ans: 0, tag: "理解原因", why: "文章說 the line was very long, so he chose a glass of juice instead。so 前面是原因。" },
+        { q: "How did Jack's sister feel after her mother bought the toy?", opts: ["Happy.", "Sad.", "Angry.", "Tired."], ans: 0, tag: "情緒判讀", why: "she was happy again 直接寫出來了。前面哭是因為遊戲沒贏。" },
+        { q: "Which is NOT true about that night?", opts: ["Jack drank bubble tea.", "The night market was crowded.", "Jack's sister played a game.", "They went home at ten."], ans: 0, tag: "是非判讀", why: "Jack 最後喝的是果汁，不是珍奶。NOT true 的題目要一個一個回原文核對，別看到熟悉的字就選。" }
+      ]
+    }
+  ]
+};

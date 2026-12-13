@@ -1,0 +1,93 @@
+// 第四冊（八下）比較級與最高級、as...as、連綴動詞、感官動詞、使役動詞、情態副詞、反身代名詞、不定代名詞、if 條件句、not only...but also
+module.exports = {
+  vol: 4,
+  label: "第四冊（八下）",
+  focus: "比較級與最高級、連綴動詞、感官與使役動詞、反身代名詞、if 條件句",
+  phrase: [
+    { q: "This bag is not as ___ as that one. I'll take the cheaper one.", opts: ["expensive", "more expensive", "most expensive", "expensiver"], ans: 0, tag: "as...as", why: "as...as 中間一定放原級形容詞。not as expensive as 就是「沒有…那麼貴」。" },
+    { q: "Of all the dishes on the table, the fish soup smells ___.", opts: ["the best", "better", "good", "well"], ans: 0, tag: "最高級", why: "Of all... 表示三者以上比較，用最高級 the best。smell 是連綴動詞，後面本來該接形容詞，但 best 是 good 的最高級，形容詞用法成立。" },
+    { q: "My father used ___ in the park every morning, but now he swims instead.", opts: ["to run", "to running", "running", "run"], ans: 0, tag: "used to V", why: "used to + 原形動詞 是「過去習慣（現在已不再）」。be used to + V-ing 才是「習慣於」，意思不同。" },
+    { q: "The movie made me ___ . I couldn't stop my tears.", opts: ["cry", "to cry", "crying", "cried"], ans: 0, tag: "使役動詞 make", why: "使役動詞 make / let / have 後面接原形動詞。只有 get 用 get someone to V。" },
+    { q: "I heard someone ___ my name, so I turned around.", opts: ["call", "to call", "called", "calls"], ans: 0, tag: "感官動詞", why: "感官動詞 hear / see / feel / watch 後面接原形動詞（看到完整動作）或 V-ing（正在進行）。to call 不行。" },
+    { q: "Help ___ to some fruit. There's plenty.", opts: ["yourself", "you", "yours", "myself"], ans: 0, tag: "反身代名詞", why: "Help yourself (to) 是請人自己取用的固定說法。對方是 you，反身代名詞用 yourself。" },
+    { q: "She is not only a singer ___ also a writer.", opts: ["but", "and", "or", "so"], ans: 0, tag: "not only...but also", why: "固定句型 not only A but also B，中間只能是 but。" },
+    { q: "If it ___ tomorrow, we will put off the game.", opts: ["rains", "will rain", "rained", "is raining"], ans: 0, tag: "if 條件句", why: "if 條件句講未來，if 子句用現在簡單式，主句才用 will。這是最常考的時態陷阱。" },
+    { q: "Please speak more ___ . I can't follow you.", opts: ["slowly", "slow", "slower", "slowest"], ans: 0, tag: "情態副詞", why: "修飾動詞 speak 要用副詞 slowly；比較的 more 放在 slowly 前面。slow 是形容詞。" },
+    { q: "He put ___ his coat because the wind was strong.", opts: ["on", "off", "out", "away"], ans: 0, tag: "put on", why: "put on 是「穿上」。take off 才是脫下，put out 是撲滅，put away 是收起來。" },
+    { q: "I have two pens. One is blue, and the ___ is black.", opts: ["other", "another", "others", "else"], ans: 0, tag: "不定代名詞", why: "只有兩個，一個是 one，另一個特定的那個用 the other。another 用在三者以上的「再一個」。" },
+    { q: "The baby fell ___ while his mother was singing.", opts: ["asleep", "sleep", "sleepy", "sleeping"], ans: 0, tag: "fall asleep", why: "fall asleep 是「睡著」，asleep 是形容詞。fall 在這裡是連綴動詞，所以不能接動詞 sleep。" },
+    { q: "Running every day keeps me ___ .", opts: ["healthy", "health", "healthily", "to health"], ans: 0, tag: "keep + 形容詞", why: "keep someone + 形容詞 表示「使某人保持某狀態」，要用形容詞 healthy。health 是名詞。" },
+    { q: "Of the three brothers, Tim works ___ .", opts: ["the hardest", "harder", "hard", "more hard"], ans: 0, tag: "副詞最高級", why: "三人以上比較用最高級；hard 當副詞的最高級是 the hardest，不是 most hard。" }
+  ],
+  grammar: [
+    { q: "My new phone is ___ than my old one.", opts: ["lighter", "light", "lightest", "more light"], ans: 0, tag: "比較級", why: "有 than 就要用比較級。light 是單音節字，直接加 -er 變 lighter，不加 more。" },
+    { q: "This is ___ restaurant in our town.", opts: ["the most popular", "more popular", "popular", "most popularer"], ans: 0, tag: "最高級", why: "in our town 表示範圍，用最高級；popular 是三音節字，要用 the most popular。" },
+    { q: "Your idea sounds ___ . Let's try it.", opts: ["great", "greatly", "to be great", "greater"], ans: 0, tag: "連綴動詞", why: "sound / look / taste / smell / feel 是連綴動詞，後面接形容詞，不接副詞。" },
+    { q: "The teacher had us ___ the classroom after the party.", opts: ["clean", "to clean", "cleaning", "cleaned"], ans: 0, tag: "使役動詞 have", why: "have someone + 原形動詞 表示「要某人做某事」。記 make / let / have 都接原形。" },
+    { q: "I saw him ___ into the convenience store a minute ago.", opts: ["go", "to go", "went", "goes"], ans: 0, tag: "感官動詞", why: "see someone + 原形動詞，表示看到整個動作發生。going 也可以，但 to go 和過去式都不行。" },
+    { q: "She hurt ___ when she was cutting the onions.", opts: ["herself", "her", "hers", "she"], ans: 0, tag: "反身代名詞", why: "主詞和受詞是同一人時，受詞用反身代名詞 herself。" },
+    { q: "___ of the students in my class likes the new seat plan.", opts: ["None", "No one of", "Any", "Both"], ans: 0, tag: "不定代名詞", why: "none of + 複數名詞 表示「沒有一個」，動詞可用單數 likes。no one 不能接 of。" },
+    { q: "If you ___ now, you will catch the last train.", opts: ["leave", "will leave", "left", "leaving"], ans: 0, tag: "if 條件句", why: "if 子句用現在式 leave，主句用 will。兩邊都放 will 是最常見的錯誤。" }
+  ],
+  cloze: [
+    {
+      title: "兩家飲料店",
+      passage: "There are two drink stores near my school. The one on the left is __1__ than the other, but its bubble tea tastes __2__ . Most students go there after class. The other store is cheaper, and it never makes you __3__ more than five minutes. Last week I tried both. If you ask me which one is better, I will say the busy one. Good drinks are worth the wait, __4__ the line is long.",
+      items: [
+        { opts: ["smaller", "small", "smallest", "more small"], ans: 0, tag: "比較級", why: "有 than 用比較級；small 是單音節，加 -er 變 smaller。" },
+        { opts: ["better", "well", "best", "more good"], ans: 0, tag: "連綴動詞 + 比較級", why: "taste 是連綴動詞接形容詞，而此處有隱含的比較（跟另一家比），用 good 的比較級 better。" },
+        { opts: ["wait", "to wait", "waiting", "waited"], ans: 0, tag: "使役動詞 make", why: "make you + 原形動詞 wait。make 後面不接 to V。" },
+        { opts: ["even if", "so", "because", "but"], ans: 0, tag: "連接詞", why: "「就算排很長也值得」用 even if。because 會變成因為排隊才值得，邏輯不通。" }
+      ]
+    },
+    {
+      title: "地震那天",
+      passage: "Last April, I was doing my homework when I felt the ground __1__ . At first I thought a truck was passing by. Then the lamp on my desk began to move, and I knew it was an earthquake. My mother shouted, \"Get under the table!\" I covered my head with __2__ hands and stayed there. The shaking stopped in twenty seconds, but it felt __3__ than any twenty seconds in my life. If you ever feel the ground move, don't run outside. Protect __4__ first, and wait.",
+      items: [
+        { opts: ["shaking", "to shake", "shook", "shakes"], ans: 0, tag: "感官動詞", why: "feel + 受詞 + V-ing 表示「感覺到某事正在發生」。原形 shake 也通，但 to shake 和過去式一定錯。" },
+        { opts: ["both", "all", "either", "every"], ans: 0, tag: "不定代名詞", why: "手是兩隻，用 both hands。all 用在三者以上，either 是兩者中任一個（單數）。" },
+        { opts: ["longer", "long", "longest", "more long"], ans: 0, tag: "比較級", why: "有 than 用比較級 longer。long 是單音節字，不加 more。" },
+        { opts: ["yourself", "you", "yours", "myself"], ans: 0, tag: "反身代名詞", why: "這句是對讀者說的祈使句，主詞是省略的 you，所以受詞用 yourself。" }
+      ]
+    },
+    {
+      title: "少用塑膠",
+      passage: "Plastic bags are cheap and light, so people use __1__ every day. But they do not break down easily. Scientists say if we __2__ using so much plastic, there will be more plastic than fish in the ocean by 2050. The good news is that small changes help. Bring your own bag, and it will keep you __3__ money, too. Not only stores __4__ also schools in Taiwan now ask people to bring their own cups.",
+      items: [
+        { opts: ["them", "it", "they", "themselves"], ans: 0, tag: "代名詞", why: "指前面的 plastic bags（複數），當動詞 use 的受詞，所以用受格 them。" },
+        { opts: ["keep", "will keep", "kept", "keeping"], ans: 0, tag: "if 條件句", why: "if 子句用現在簡單式 keep，主句才用 will。另外 keep 後面接動名詞 using。" },
+        { opts: ["saving", "save", "to save", "saved"], ans: 0, tag: "keep + V-ing", why: "keep someone + V-ing 表示「讓某人持續做某事」，這裡是持續省錢。" },
+        { opts: ["but", "and", "or", "so"], ans: 0, tag: "not only...but also", why: "固定句型 not only A but also B。注意這裡 A 和 B 是兩個名詞（stores / schools）。" }
+      ]
+    }
+  ],
+  reading: [
+    {
+      title: "三款外套比較",
+      passage: "Winter Sale — Three Coats\n\nA. Snow Light — $1,200. Weight: 400 g. Warm enough for Taipei winter. Not for rain.\nB. City Walker — $1,800. Weight: 650 g. Waterproof. Two big pockets.\nC. Mountain Pro — $3,500. Weight: 900 g. Waterproof and the warmest of the three. Good for high mountains.\n\nCustomer notes:\n\"B is heavier than A, but I don't mind. The pockets are useful.\" — Ming\n\"C is the most expensive one, but I hike every month, so it is worth the price.\" — Ruby\n\"A looks the best, and it is also the cheapest. I only walk to the MRT.\" — Jack",
+      items: [
+        { q: "Which coat is the lightest?", opts: ["Snow Light.", "City Walker.", "Mountain Pro.", "They are the same."], ans: 0, tag: "比較資訊", why: "Snow Light 400 g，比 650 g 和 900 g 都輕。lightest 就是最輕。" },
+        { q: "Mia wants a coat for rainy days, but she doesn't want to pay more than $2,000. Which should she buy?", opts: ["City Walker.", "Snow Light.", "Mountain Pro.", "None of them."], ans: 0, tag: "條件篩選", why: "要防水又要兩千以內：A 不防水，C 要三千五，只有 B（$1,800，waterproof）符合兩個條件。" },
+        { q: "Why does Ruby think Mountain Pro is worth the price?", opts: ["Because she hikes every month.", "Because it is the lightest.", "Because it is on sale.", "Because it has two pockets."], ans: 0, tag: "理解原因", why: "她說 I hike every month, so it is worth the price。口袋是 B 的特點。" }
+      ]
+    },
+    {
+      title: "紅火蟻",
+      passage: "Red fire ants are small, but they are among the most dangerous ants in the world. They came to Taiwan about twenty years ago, probably in boxes from other countries. Now they live in parks, farms, and even school playgrounds.\n\nIf you touch their nest, hundreds of ants will come out at once. Their bite feels like fire, and your skin may swell for days. Some people feel dizzy or sick after many bites.\n\nWhat should you do? First, don't step on the nest. It looks like a small hill of soft soil. If an ant bites you, wash the place with water and keep it clean. Don't break the skin, or it may get worse. If you feel dizzy, see a doctor right away.\n\nFarmers in the south say fire ants are harder to kill than other ants, because one nest can have more than one queen.",
+      items: [
+        { q: "How did red fire ants come to Taiwan?", opts: ["Probably in boxes from other countries.", "They have always lived here.", "Farmers brought them in.", "They flew from the south."], ans: 0, tag: "找細節", why: "第一段寫 probably in boxes from other countries。probably 表示是推測，但那就是文章給的答案。" },
+        { q: "What does a fire ant nest look like?", opts: ["A small hill of soft soil.", "A hole in a tree.", "A pile of leaves.", "A hard black ball."], ans: 0, tag: "找細節", why: "第三段寫 It looks like a small hill of soft soil。這類細節題答案通常就在 looks like 後面。" },
+        { q: "Why are fire ants hard to kill?", opts: ["One nest may have several queens.", "They can fly very fast.", "They live under water.", "They only come out at night."], ans: 0, tag: "理解原因", why: "最後一段說 one nest can have more than one queen，所以殺不完。" }
+      ]
+    },
+    {
+      title: "一封道歉信",
+      passage: "Dear Mr. Huang,\n\nI am writing to say sorry. Yesterday afternoon, my friends and I were playing baseball behind the school. I hit the ball too hard, and it broke the window of your car. I didn't tell you right away because I was afraid. My mother said that running away makes a small problem bigger, and she was right.\n\nI will pay for the window myself. I have saved three thousand dollars from my Chinese New Year money. If it is not enough, I will wash cars on weekends until I pay it all back.\n\nI am also sorry that we played so close to the parking lot. We will move to the far side of the playground from now on.\n\nYours truly,\nChen Wei",
+      items: [
+        { q: "Why didn't Chen Wei tell Mr. Huang at once?", opts: ["He was afraid.", "He didn't know whose car it was.", "His mother told him not to.", "He didn't see the window break."], ans: 0, tag: "理解原因", why: "信裡寫 I didn't tell you right away because I was afraid。媽媽其實是叫他不要逃避。" },
+        { q: "What will Chen Wei do if his money is not enough?", opts: ["Wash cars on weekends.", "Ask his mother to pay.", "Sell his baseball glove.", "Move to another school."], ans: 0, tag: "找細節", why: "If it is not enough, I will wash cars on weekends。注意 if 條件句後面才是他的做法。" },
+        { q: "What is Chen Wei's main purpose in this letter?", opts: ["To say sorry and offer to pay.", "To ask for money.", "To invite Mr. Huang to a game.", "To explain the rules of baseball."], ans: 0, tag: "主旨", why: "全信兩個重點：道歉與賠錢。問 main purpose 要看整體，不是只看某一句。" }
+      ]
+    }
+  ]
+};

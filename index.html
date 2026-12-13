@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>國三英文模考 · 依冊次出卷</title>
+<meta name="description" content="依課本冊次範圍出卷的國三英文模擬考，強調克漏字、片語與閱讀測驗，作答後才能揭曉解答並附中文說明。">
+<meta name="theme-color" content="#2f6f5e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" id="homeBtn" type="button">
+    <span class="brand-mark">模</span>
+    <span class="brand-text">國三英文模考</span>
+  </button>
+  <div class="topbar-right">
+    <span class="timer" id="timer" hidden></span>
+    <button class="icon-btn" id="fontBtn" type="button" title="調整字級">A<sup>+</sup></button>
+  </div>
+</header>
+
+<!-- ───────── 首頁：設定考卷 ───────── -->
+<main id="setupView" class="view">
+  <section class="hero">
+    <h1>今天要考哪些範圍？</h1>
+    <p class="hero-sub">選到哪一冊，題目就只會出到那一冊。克漏字、片語、閱讀測驗是重點，每題都有中文說明。</p>
+  </section>
+
+  <section class="block">
+    <h2 class="block-title">一、範圍</h2>
+    <div class="range-grid" id="rangeGrid"></div>
+  </section>
+
+  <section class="block">
+    <h2 class="block-title">二、題型</h2>
+    <div class="chip-row" id="modeRow">
+      <button class="chip" data-mode="mock" type="button">
+        <strong>完整模考</strong><small>片語 + 文法 + 克漏字 + 閱讀，計時</small>
+      </button>
+      <button class="chip" data-mode="phrase" type="button">
+        <strong>片語單練</strong><small>一題一個片語或介系詞</small>
+      </button>
+      <button class="chip" data-mode="cloze" type="button">
+        <strong>克漏字單練</strong><small>整篇文章挖空</small>
+      </button>
+      <button class="chip" data-mode="reading" type="button">
+        <strong>閱讀單練</strong><small>長文、表格、書信</small>
+      </button>
+      <button class="chip" data-mode="grammar" type="button">
+        <strong>文法單練</strong><small>句型與時態</small>
+      </button>
+    </div>
+  </section>
+
+  <section class="block" id="sizeBlock">
+    <h2 class="block-title">三、份量</h2>
+    <div class="chip-row small" id="sizeRow"></div>
+  </section>
+
+  <section class="block">
+    <h2 class="block-title">四、解答方式</h2>
+    <div class="radio-list" id="strictRow">
+      <label class="radio-item">
+        <input type="radio" name="strict" value="1" checked>
+        <span>
+          <strong>模考模式</strong>
+          <small>全部寫完、按下交卷後才能看解答。最接近段考。</small>
+        </span>
+      </label>
+      <label class="radio-item">
+        <input type="radio" name="strict" value="0">
+        <span>
+          <strong>邊做邊看</strong>
+          <small>每題選完答案後，才會出現「看解答」。沒選就看不到。</small>
+        </span>
+      </label>
+    </div>
+  </section>
+
+  <div class="start-bar">
+    <button class="primary-btn" id="startBtn" type="button">開始作答</button>
+    <p class="start-note" id="startNote"></p>
+  </div>
+
+  <section class="block" id="wrongBookBlock" hidden>
+    <h2 class="block-title">錯題本</h2>
+    <p class="muted" id="wrongBookInfo"></p>
+    <div class="btn-row">
+      <button class="ghost-btn" id="retryWrongBtn" type="button">重練錯題</button>
+      <button class="ghost-btn danger" id="clearWrongBtn" type="button">清空錯題本</button>
+    </div>
+  </section>
+
+  <section class="block" id="historyBlock" hidden>
+    <h2 class="block-title">最近紀錄</h2>
+    <ul class="history" id="historyList"></ul>
+  </section>
+
+  <section class="block">
+    <h2 class="block-title">說明</h2>
+    <div class="note-card">
+      <p><strong>為什麼選「前幾冊」？</strong>三版本（康軒、翰林、南一）的文法進度一致，差別只在課名與排序。所以用冊次切範圍，三個版本都能用。段考通常切第五冊 L1–L2、L3–L4、L5–L6，想只練最新進度就選「六冊全部」再做單項練習。</p>
+      <p><strong>答案看不到是正常的。</strong>解答與說明在檔案裡是加密的，網頁原始碼裡找不到，必須先選答案才會解開。</p>
+      <p><strong>做錯的題目會自動進錯題本</strong>，存在這台裝置的瀏覽器裡，換裝置不會同步。</p>
+    </div>
+  </section>
+</main>
+
+<!-- ───────── 作答頁 ───────── -->
+<main id="examView" class="view" hidden>
+  <div class="exam-head">
+    <div>
+      <h1 class="exam-title" id="examTitle">模擬考</h1>
+      <p class="exam-sub" id="examSub"></p>
+    </div>
+  </div>
+  <div id="paper" class="paper"></div>
+  <div class="submit-bar">
+    <button class="primary-btn" id="submitBtn" type="button">交卷看成績</button>
+    <button class="ghost-btn" id="quitBtn" type="button">放棄這份考卷</button>
+  </div>
+</main>
+
+<!-- ───────── 成績頁 ───────── -->
+<main id="resultView" class="view" hidden>
+  <section class="score-card">
+    <p class="score-label">得分</p>
+    <p class="score-num"><span id="scoreNum">0</span><small>分</small></p>
+    <p class="score-detail" id="scoreDetail"></p>
+  </section>
+  <section class="block">
+    <h2 class="block-title">分項表現</h2>
+    <div id="breakdown" class="breakdown"></div>
+  </section>
+  <div class="btn-row wide">
+    <button class="primary-btn" id="reviewBtn" type="button">逐題看解答</button>
+    <button class="ghost-btn" id="againBtn" type="button">再出一份同範圍</button>
+    <button class="ghost-btn" id="backHomeBtn" type="button">回首頁</button>
+  </div>
+</main>
+
+<div class="sticky-progress" id="progressBar" hidden>
+  <div class="sticky-progress-fill" id="progressFill"></div>
+  <span class="sticky-progress-text" id="progressText"></span>
+</div>
+
+<script src="data/bank.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

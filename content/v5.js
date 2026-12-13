@@ -1,0 +1,116 @@
+// 第五冊（九上）現在完成式、分詞當形容詞、被動語態、附加問句、間接問句與名詞子句、關係代名詞
+module.exports = {
+  vol: 5,
+  label: "第五冊（九上）",
+  focus: "現在完成式、分詞當形容詞、被動語態、附加問句、間接問句、關係代名詞",
+  phrase: [
+    { q: "Have you ever ___ to a live concert?", opts: ["been", "gone", "go", "being"], ans: 0, tag: "have been to", why: "have been to 是「曾經去過（已回來）」，用在經驗。have gone to 是「去了還沒回來」，不能跟 ever 問經驗連用。" },
+    { q: "I ___ my homework yet. Give me ten more minutes.", opts: ["haven't finished", "didn't finish", "don't finish", "haven't finish"], ans: 0, tag: "現在完成式 yet", why: "yet 用在現在完成式的否定與疑問句，表示「還沒」。完成式是 have + 過去分詞 finished。" },
+    { q: "Are you interested ___ joining the volunteer club?", opts: ["in", "on", "at", "to"], ans: 0, tag: "be interested in", why: "be interested in + 名詞或動名詞。注意 in 是介系詞，後面動詞要變 V-ing。" },
+    { q: "The news was so ___ that nobody wanted to talk.", opts: ["shocking", "shocked", "shock", "to shock"], ans: 0, tag: "分詞當形容詞", why: "修飾「事物令人…」用現在分詞 shocking；shocked 是「人感到震驚」。這組 -ing / -ed 是九上必考。" },
+    { q: "Many people were ___ in the accident, but no one died.", opts: ["injured", "injuring", "injure", "injury"], ans: 0, tag: "被動語態", why: "人「被弄傷」用被動 were injured。injury 是名詞，injuring 是主動的進行。" },
+    { q: "This song is well known ___ young people in Taiwan.", opts: ["to", "by", "for", "with"], ans: 0, tag: "be known to", why: "be known to + 人 是「為某些人所熟知」；be known for 是「以…聞名」，be known as 是「被稱為」。" },
+    { q: "He has worked here ___ 2020.", opts: ["since", "for", "from", "in"], ans: 0, tag: "since / for", why: "since + 時間點（2020），for + 一段時間（three years）。兩者都搭現在完成式。" },
+    { q: "The woman ___ is talking to my mother is our new neighbor.", opts: ["who", "which", "whom", "whose"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（the woman），在關係子句裡當主詞（is talking），所以用主格 who。" },
+    { q: "Do you know ___ the meeting will start?", opts: ["when", "when will", "will when", "that when will"], ans: 0, tag: "間接問句", why: "間接問句的語序是「疑問詞 + 主詞 + 動詞」，不能再倒裝，所以是 when the meeting will start。" },
+    { q: "This is the restaurant ___ we ate last weekend.", opts: ["where", "which", "who", "when"], ans: 0, tag: "關係副詞", why: "先行詞是地方且後面句子完整（we ate），要用 where。若用 which，後面要寫 which we ate at。" },
+    { q: "He didn't pass the test, ___ he?", opts: ["did", "didn't", "does", "was"], ans: 0, tag: "附加問句", why: "附加問句要「前否後肯」，而且助動詞跟著前句（didn't pass → did he）。" },
+    { q: "The old bridge ___ down last year.", opts: ["was taken", "took", "has taken", "takes"], ans: 0, tag: "被動語態", why: "橋是被拆的，而且 last year 是過去，所以用過去式被動 was taken down。" },
+    { q: "I have known Peter ___ we were in kindergarten.", opts: ["since", "for", "when", "until"], ans: 0, tag: "since 子句", why: "since 也可以接一個過去式子句，表示「自從…以來」，主句用現在完成式。" },
+    { q: "She is used ___ early because she walks her dog before school.", opts: ["to getting up", "to get up", "getting up", "get up"], ans: 0, tag: "be used to V-ing", why: "be used to + V-ing 是「習慣於」。used to + 原形 才是「過去曾經」，兩者別混。" },
+    { q: "The book ___ cover is red belongs to Jenny.", opts: ["whose", "which", "who", "that"], ans: 0, tag: "關係代名詞所有格", why: "cover 是書的封面，表示所屬關係，用 whose。whose 也能用在「物」的先行詞。" },
+    { q: "Rice ___ in many Asian countries.", opts: ["is grown", "grows", "is growing", "has grown"], ans: 0, tag: "被動語態", why: "米是被種的，主詞是物、動作來自他人，用被動 is grown。這題常見的錯誤是選主動的 grows。" }
+  ],
+  grammar: [
+    { q: "I ___ this movie three times. It's still my favorite.", opts: ["have seen", "saw", "see", "am seeing"], ans: 0, tag: "現在完成式經驗", why: "three times 強調到現在累積的次數，用現在完成式 have seen。若句中有明確過去時間才用過去式。" },
+    { q: "The window ___ by the strong wind last night.", opts: ["was broken", "broke", "has broken", "is broken"], ans: 0, tag: "過去式被動", why: "by the strong wind 指出動作者，last night 是過去，所以用 was + 過去分詞。" },
+    { q: "The movie was ___ . I almost fell asleep.", opts: ["boring", "bored", "bore", "to bore"], ans: 0, tag: "分詞當形容詞", why: "電影令人無聊，用現在分詞 boring。I was bored 才是人感到無聊。" },
+    { q: "You have finished your report, ___ you?", opts: ["haven't", "have", "didn't", "don't"], ans: 0, tag: "附加問句", why: "前肯後否，助動詞用 have → haven't you。" },
+    { q: "Can you tell me ___ ?", opts: ["where the restroom is", "where is the restroom", "the restroom where is", "where is restroom"], ans: 0, tag: "間接問句", why: "問句被放進句子裡當受詞時要改成陳述語序：where + 主詞 + 動詞。" },
+    { q: "Students ___ come late will not be allowed in.", opts: ["who", "which", "whose", "whom"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（Students），關係子句裡缺主詞，所以用 who。" },
+    { q: "This is the phone ___ I bought last month.", opts: ["that", "who", "whose", "where"], ans: 0, tag: "關係代名詞受格", why: "先行詞是物，在子句裡當 bought 的受詞，用 that 或 which（受格可省略）。" },
+    { q: "He has lived in Taichung ___ five years.", opts: ["for", "since", "from", "in"], ans: 0, tag: "for / since", why: "five years 是一段時間長度，用 for。since 要接 2021 之類的時間點。" },
+    { q: "Nobody knows ___ the old man lives alone.", opts: ["why", "why does", "that why", "because"], ans: 0, tag: "名詞子句", why: "名詞子句當 knows 的受詞，用「疑問詞 + 主詞 + 動詞」。because 不能當名詞子句的開頭接在 know 後面。" },
+    { q: "These photos ___ by my sister two years ago.", opts: ["were taken", "took", "are taken", "have taken"], ans: 0, tag: "被動語態", why: "照片是被拍的，複數主詞 + 過去時間，所以是 were taken。" }
+  ],
+  cloze: [
+    {
+      title: "外送 App 改變了什麼",
+      passage: "Food delivery apps __1__ very popular in Taiwan in the past few years. With one phone, hot food can __2__ to your door in thirty minutes. But some restaurant owners are not happy. \"The app takes thirty percent of every order,\" says Mr. Wu, __3__ noodle shop has been open for twenty years. \"I have to raise my prices.\" Riders are not always happy, either. Many of them say the pay is __4__ than it was two years ago.",
+      items: [
+        { opts: ["have become", "became", "become", "are becoming"], ans: 0, tag: "現在完成式", why: "in the past few years 是從過去到現在的一段時間，固定搭配現在完成式。" },
+        { opts: ["be delivered", "deliver", "be delivering", "delivered"], ans: 0, tag: "被動 + 助動詞", why: "can 後面接原形，而食物是「被送」，所以是 can be delivered。" },
+        { opts: ["whose", "who", "which", "that"], ans: 0, tag: "關係代名詞所有格", why: "麵店是吳先生的，表示所屬，用 whose。who 後面要接動詞，不能接名詞 noodle shop。" },
+        { opts: ["lower", "low", "lowest", "more low"], ans: 0, tag: "比較級", why: "有 than 用比較級；low 是單音節字，加 -er 變 lower。" }
+      ]
+    },
+    {
+      title: "被救的狗",
+      passage: "Last winter, a small brown dog __1__ near the river by two high school students. The dog was thin and __2__ , and it could not walk. The students took it to an animal hospital. \"Do you know how much the treatment __3__ ?\" the doctor asked them. They didn't have enough money, so they asked their classmates for help. In two weeks, they collected eight thousand dollars. The dog, __4__ they named Lucky, now lives with one of the students.",
+      items: [
+        { opts: ["was found", "found", "has found", "finds"], ans: 0, tag: "被動語態", why: "狗是被發現的，而且句尾有 by two students，所以用過去式被動 was found。" },
+        { opts: ["frightened", "frightening", "fright", "frighten"], ans: 0, tag: "分詞當形容詞", why: "狗是「感到害怕」的那一方，用過去分詞 frightened。frightening 是「令人害怕的」。" },
+        { opts: ["costs", "cost it", "does it cost", "it costs"], ans: 0, tag: "間接問句", why: "Do you know how much... 是間接問句，要用陳述語序 how much the treatment costs。" },
+        { opts: ["which", "who", "whose", "where"], ans: 0, tag: "關係代名詞受格", why: "先行詞是狗（物），在子句裡當 named 的受詞，用 which 或 that。who 用在人。" }
+      ]
+    },
+    {
+      title: "一則假消息",
+      passage: "Last month, a photo of a huge wave __1__ on social media. The words under it said a big storm was coming to Taipei. Many people were __2__ , and some ran to buy water and bread. But the photo was actually taken in Japan in 2011. Do you know __3__ you can check a photo like this? You can put it into an image search website. Information __4__ comes from no clear source should always be checked twice.",
+      items: [
+        { opts: ["was shared", "shared", "has shared", "shares"], ans: 0, tag: "被動語態", why: "照片是被分享的，過去時間，所以用 was shared。" },
+        { opts: ["worried", "worrying", "worry", "to worry"], ans: 0, tag: "分詞當形容詞", why: "人感到擔心用過去分詞 worried。worrying 是「令人擔心的」，用來形容事情。" },
+        { opts: ["how", "how do", "that how", "what"], ans: 0, tag: "間接問句", why: "間接問句用「疑問詞 + 主詞 + 動詞」：how you can check。不能再加助動詞 do。" },
+        { opts: ["that", "who", "whose", "what"], ans: 0, tag: "關係代名詞主格", why: "先行詞 Information 是物，在子句裡當主詞（comes），所以用 that 或 which。" }
+      ]
+    },
+    {
+      title: "同學訪談",
+      passage: "A: You have been in this school for three years, __1__ you?\nB: Yes. I came here in 2023.\nA: Which teacher __2__ you the most?\nB: Ms. Lin, __3__ taught me math in the seventh grade. I was really __4__ in her class at first, but she never gave up on me.\nA: That's nice. Do you know where she teaches now?\nB: In Hualien, I heard.",
+      items: [
+        { opts: ["haven't", "have", "didn't", "don't"], ans: 0, tag: "附加問句", why: "前句是肯定的 have been，附加問句要否定且用同一個助動詞 → haven't you。" },
+        { opts: ["has helped", "helped", "help", "is helping"], ans: 0, tag: "現在完成式", why: "問到目前為止誰幫助最多，用現在完成式 has helped。主詞 Which teacher 視為單數。" },
+        { opts: ["who", "which", "whose", "whom"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（Ms. Lin），在子句裡當主詞（taught），所以用 who。" },
+        { opts: ["lost", "losing", "lose", "loss"], ans: 0, tag: "分詞當形容詞", why: "feel / be lost 是「感到茫然」，人用過去分詞 lost。" }
+      ]
+    }
+  ],
+  reading: [
+    {
+      title: "校園問卷結果",
+      passage: "Survey: How do ninth graders in our school study English?\n(312 students answered)\n\nWatching shows with English subtitles — 41%\nUsing a cellphone app — 27%\nGoing to a cram school — 19%\nReading English stories — 9%\nOther — 4%\n\nTwo comments from students:\n\"I have used three apps this year. The one I like best tests me with ten words a day. It takes five minutes, so I never skip it.\" — a boy in Class 9-3\n\"My cram school teacher gives us a reading test every week. The tests are tiring, but my reading speed has gotten much faster since September.\" — a girl in Class 9-7",
+      items: [
+        { q: "What is the most common way students study English?", opts: ["Watching shows with English subtitles.", "Using a cellphone app.", "Going to a cram school.", "Reading English stories."], ans: 0, tag: "讀圖表", why: "41% 是最高的比例。看百分比題先找最大的數字，再對回項目名稱。" },
+        { q: "Why does the boy in Class 9-3 never skip the app?", opts: ["Because it only takes five minutes.", "Because it is free.", "Because his teacher checks it.", "Because it teaches grammar."], ans: 0, tag: "理解原因", why: "It takes five minutes, so I never skip it，so 前面就是理由。" },
+        { q: "What has happened to the girl in Class 9-7 since September?", opts: ["She reads faster than before.", "She stopped going to the cram school.", "She started using an app.", "She got tired of English."], ans: 0, tag: "現在完成式理解", why: "my reading speed has gotten much faster since September。現在完成式表示「從九月到現在的變化」。" }
+      ]
+    },
+    {
+      title: "被遺忘的女工程師",
+      passage: "In 1969, when the first people landed on the moon, the computer program they used was written by a team led by a woman named Margaret Hamilton. At that time, few women worked with computers, and her name was not well known to the public.\n\nHamilton was often asked why she brought her young daughter to the office at night. She said she had to keep testing the program. One day, her daughter pressed some keys in the wrong order and the test program stopped working. Hamilton told her boss that the same thing could happen in space. Her boss said astronauts would never make such a mistake. Hamilton still wrote a note about it. A few years later, on a real flight, an astronaut pressed the wrong key, and her note saved the mission.\n\nIn 2016, Hamilton was given the Presidential Medal of Freedom. She was eighty years old. \"I have never thought of myself as a hero,\" she said. \"I just didn't want the program to fail.\"",
+      items: [
+        { q: "Why did Hamilton bring her daughter to the office?", opts: ["Because she had to keep testing the program.", "Because her daughter liked computers.", "Because there was no one at home.", "Because her boss asked her to."], ans: 0, tag: "找細節", why: "文章寫 She said she had to keep testing the program。其他選項文中都沒有依據。" },
+        { q: "What did Hamilton's boss think about her worry?", opts: ["He thought astronauts would not make that mistake.", "He agreed with her at once.", "He asked her to write a program for it.", "He told her to stop working at night."], ans: 0, tag: "找細節", why: "Her boss said astronauts would never make such a mistake，表示他不認為那會發生。" },
+        { q: "What can we learn from this story?", opts: ["A small worry can be worth writing down.", "Children should not go to offices.", "Computers in 1969 were cheap.", "Women were paid more than men then."], ans: 0, tag: "主旨推論", why: "她的筆記後來救了任務，重點是不要忽視小問題。其他三個與文意無關或文中沒說。" }
+      ]
+    },
+    {
+      title: "網購退貨規定",
+      passage: "ShopFast — Return Rules\n\n1. Most items can be returned within seven days after they are received.\n2. The item must not be used, and the box must be kept.\n3. Food, drinks, and underwear cannot be returned.\n4. If the item was broken when it arrived, take a photo first. We will pay for the shipping.\n5. If you simply changed your mind, you must pay $80 for shipping.\n6. Money will be returned to you within fourteen days after we get the item.\n\nOur service line is open from 9 a.m. to 6 p.m., Monday to Friday.",
+      items: [
+        { q: "Ken bought a jacket. It arrived today, but he doesn't like the color. What must he do if he returns it?", opts: ["Pay $80 for shipping.", "Pay nothing.", "Send a photo first.", "Wait for seven days."], ans: 0, tag: "條件判讀", why: "不喜歡顏色屬於 changed your mind，依第 5 條要付 80 元運費。第 4 條的免運只適用於「收到就是壞的」。" },
+        { q: "Which item can NOT be returned?", opts: ["A box of cookies.", "A pair of shoes.", "A school bag.", "A water bottle."], ans: 0, tag: "找細節", why: "第 3 條寫食物不能退，餅乾是食物。另外三樣都不在禁止清單上。" },
+        { q: "How long must a customer wait to get the money back?", opts: ["Up to fourteen days after ShopFast gets the item.", "Seven days after the order.", "Fourteen days after the order.", "Within 24 hours."], ans: 0, tag: "數字細節", why: "第 6 條寫 within fourteen days after we get the item。七天是退貨申請的期限，不是退款時間。" }
+      ]
+    },
+    {
+      title: "新創字與表情符號",
+      passage: "Every year, new words are added to English dictionaries. Some of them come from technology, like \"selfie\" and \"unfriend.\" Others come from young people's daily talk.\n\nEmojis are different. They are not words, but they do a word's job. A study in 2021 found that messages with emojis were read as friendlier than messages without them. The same sentence, \"OK,\" can feel cold alone but warm with a smiling face after it.\n\nStill, emojis can cause trouble. The same picture does not mean the same thing everywhere. In some countries, a thumbs-up means \"good job.\" In others, it can be rude. A worker in Canada once lost a case in court because a thumbs-up he sent was taken as a yes to a contract.\n\nSo before you send that little picture to someone older or to someone from another country, think twice about what it may mean to them.",
+      items: [
+        { q: "Where do words like \"selfie\" come from, according to the passage?", opts: ["Technology.", "Court cases.", "Dictionaries.", "Other languages."], ans: 0, tag: "找細節", why: "第一段寫 Some of them come from technology, like \"selfie\"。" },
+        { q: "What did the 2021 study find?", opts: ["Messages with emojis felt friendlier.", "Emojis are real words.", "Young people use fewer emojis.", "\"OK\" is always rude."], ans: 0, tag: "找細節", why: "messages with emojis were read as friendlier than messages without them。" },
+        { q: "Why does the writer mention the worker in Canada?", opts: ["To show that an emoji can be understood in a different way.", "To show that courts do not like emojis.", "To explain how to write a contract.", "To prove that emojis are useful at work."], ans: 0, tag: "推論寫作目的", why: "這個例子放在「同一個圖在不同地方意思不同」之後，是用來支持那個論點。問 why mention 要看例子前面那句主張。" }
+      ]
+    }
+  ]
+};

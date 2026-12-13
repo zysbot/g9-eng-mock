@@ -1,0 +1,97 @@
+// 第六冊（九下）as soon as / as long as / while、too...to、so...that、either or / neither nor、附和句、片語動詞、總複習
+module.exports = {
+  vol: 6,
+  label: "第六冊（九下）",
+  focus: "連接詞總整理、too...to、so...that、either / neither、附和句、片語動詞",
+  phrase: [
+    { q: "I will call you ___ I get to the station.", opts: ["as soon as", "as long as", "as well as", "as far as"], ans: 0, tag: "as soon as", why: "as soon as 是「一…就…」。as long as 是「只要」，as well as 是「以及」，意思都不合。" },
+    { q: "You can borrow my notes ___ you give them back tomorrow.", opts: ["as long as", "as soon as", "even though", "so that"], ans: 0, tag: "as long as", why: "as long as 表示條件「只要」。這句是借筆記的條件，不是時間先後。" },
+    { q: "The soup was ___ hot to drink, so I waited a while.", opts: ["too", "so", "very", "enough"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V 是「太…以致於不能…」。so 要搭 that 子句，very 不能接 to V。" },
+    { q: "He was ___ tired that he fell asleep on the sofa.", opts: ["so", "too", "very", "such"], ans: 0, tag: "so...that", why: "so + 形容詞 + that + 子句。too 後面不接 that，such 後面要接名詞（such a tired boy）。" },
+    { q: "Neither my brother ___ I like durian.", opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "固定句型 neither A nor B（兩者都不）。either 才搭 or。" },
+    { q: "You can pay ___ by cash or by credit card.", opts: ["either", "neither", "both", "not only"], ans: 0, tag: "either...or", why: "有 or 就要配 either。both 要搭 and，not only 要搭 but also。" },
+    { q: "I don't like horror movies. — ___ .", opts: ["Neither do I", "So do I", "Neither I do", "So am I"], ans: 0, tag: "附和句", why: "對方是否定句，附和要用 Neither + 助動詞 + 主詞，而且要倒裝 → Neither do I。" },
+    { q: "She has already handed in her report. — ___ .", opts: ["So have I", "So do I", "Neither have I", "So I have"], ans: 0, tag: "附和句", why: "對方用現在完成式的肯定句，附和用 So + have + 主詞，助動詞要跟著前句。" },
+    { q: "Please look ___ my dog while I'm away.", opts: ["after", "for", "at", "up"], ans: 0, tag: "look after", why: "look after 是「照顧」。look for 是找，look up 是查（字典），look at 是看。" },
+    { q: "We ran out ___ paper right before the test.", opts: ["of", "for", "with", "in"], ans: 0, tag: "run out of", why: "run out of 是「用完、耗盡」，of 不能省略。" },
+    { q: "He turned ___ the job because the pay was too low.", opts: ["down", "off", "into", "up"], ans: 0, tag: "turn down", why: "turn down 是「拒絕」（也可以是調小聲）。turn off 是關掉，turn into 是變成。" },
+    { q: "Don't put ___ your homework until the last day.", opts: ["off", "on", "out", "away"], ans: 0, tag: "put off", why: "put off 是「拖延」。put on 是穿上，put away 是收起來。" },
+    { q: "I came ___ an old photo while I was cleaning my desk.", opts: ["across", "over", "into", "along"], ans: 0, tag: "come across", why: "come across 是「偶然發現、碰見」。come over 是過來，come along 是一起來。" },
+    { q: "She grew ___ in Tainan and moved to Taipei after college.", opts: ["up", "on", "out", "into"], ans: 0, tag: "grow up", why: "grow up 是「長大」。注意跟 grow 單獨用（種植、成長）意思不同。" },
+    { q: "Please ___ off your shoes before you come in.", opts: ["take", "call", "put", "turn"], ans: 0, tag: "take off", why: "take off 是「脫掉」。call off 是取消，put off 是延期，turn off 是關掉，都不能用在鞋子。" },
+    { q: "___ I was waiting for the bus, I read two chapters of my book.", opts: ["While", "As soon as", "Because", "Until"], ans: 0, tag: "while", why: "while 引導一段持續的時間，搭配進行式 was waiting。as soon as 是瞬間，意思不合。" }
+  ],
+  grammar: [
+    { q: "Moai statues ___ by people all over the world for many years.", opts: ["have been visited", "have visited", "were visiting", "visit"], ans: 0, tag: "現在完成被動", why: "for many years 要用現在完成式，而雕像是被參觀的，所以是 have been + 過去分詞。" },
+    { q: "This question is too hard ___ .", opts: ["to answer", "answering", "answer", "answered"], ans: 0, tag: "too...to", why: "too + 形容詞 + to + 原形動詞。這個句型本身就有否定意味，不用再加 not。" },
+    { q: "It was ___ a boring speech that half of the students fell asleep.", opts: ["such", "so", "too", "very"], ans: 0, tag: "such...that", why: "such + a/an + 形容詞 + 名詞 + that。如果要用 so，就要寫 so boring a speech。" },
+    { q: "My sister can play the piano, and ___ .", opts: ["so can I", "so I can", "I can so", "neither can I"], ans: 0, tag: "附和句", why: "肯定附和用 so + 助動詞 + 主詞，要倒裝。so I can 是「我確實可以」的強調，語意不同。" },
+    { q: "He is a famous writer, ___ he?", opts: ["isn't", "doesn't", "is", "wasn't"], ans: 0, tag: "附加問句", why: "前句用 be 動詞 is 的肯定，附加問句用 isn't he。助動詞要跟著前句的動詞類型。" },
+    { q: "I have been studying English ___ seven years.", opts: ["for", "since", "in", "from"], ans: 0, tag: "for + 期間", why: "seven years 是一段長度用 for；since 接時間點。" },
+    { q: "Either you or your brother ___ to help Mom tonight.", opts: ["has", "have", "having", "are"], ans: 0, tag: "either...or 的動詞", why: "either A or B 當主詞時，動詞跟著較近的 B（your brother，單數），所以用 has。" },
+    { q: "Neither of the answers ___ correct.", opts: ["is", "are", "be", "were"], ans: 0, tag: "neither of", why: "neither of + 複數名詞，動詞用單數 is（正式用法）。這題在段考常被考。" },
+    { q: "By the time we arrived, the show ___ already started.", opts: ["had", "has", "have", "was"], ans: 0, tag: "過去完成式", why: "表演在我們抵達之前就開始，比過去更早的動作用過去完成式 had + 過去分詞。" },
+    { q: "The homework ___ in before Friday, or you will lose points.", opts: ["must be handed", "must hand", "must handing", "must to hand"], ans: 0, tag: "助動詞 + 被動", why: "作業是被交的，助動詞 must 後面接 be + 過去分詞。" }
+  ],
+  cloze: [
+    {
+      title: "一則被取消的旅行",
+      passage: "Our class trip to Green Island __1__ off last week because of the typhoon. We had planned it for three months, so everyone was disappointed. \"We will go __2__ the sea is safe again,\" our teacher said. Some students wanted to go anyway, but the ferry was __3__ dangerous to take. Neither the teacher __4__ the parents would agree to that. In the end, we watched a film about the island in the classroom.",
+      items: [
+        { opts: ["was called", "called", "has called", "is calling"], ans: 0, tag: "被動 + 片語動詞", why: "旅行是被取消的，過去時間，所以是 was called off。片語動詞變被動時，介副詞 off 留在後面。" },
+        { opts: ["as soon as", "as long as", "while", "though"], ans: 0, tag: "as soon as", why: "「海一安全就去」用 as soon as 表示一…就…。" },
+        { opts: ["too", "so", "very", "such"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V：太危險以致不能搭。so 要配 that 子句。" },
+        { opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "Neither A nor B 是固定搭配，表示兩者都不同意。" }
+      ]
+    },
+    {
+      title: "專心的方法",
+      passage: "Many students say they can focus __1__ in the morning nor at night. If that sounds like you, try this. Put your phone in another room __2__ you sit down. Then work for twenty-five minutes and rest for five. The method is __3__ simple that anyone can try it today. My friend Ray has used it since September, and his grades have gone __4__ a lot. I have tried it too, and so has my sister.",
+      items: [
+        { opts: ["neither", "either", "both", "not only"], ans: 0, tag: "neither...nor", why: "後面有 nor，前面就要用 neither，組成 neither A nor B（兩者都不）。either 要配 or，both 要配 and。" },
+        { opts: ["as soon as", "as long as", "because", "so that"], ans: 0, tag: "as soon as", why: "「一坐下來就把手機放到別的房間」用 as soon as 表示緊接的時間。" },
+        { opts: ["so", "too", "very", "such"], ans: 0, tag: "so...that", why: "so + 形容詞 + that + 子句。such 後面需要名詞。" },
+        { opts: ["up", "on", "off", "out"], ans: 0, tag: "go up", why: "go up 是「上升、提高」，用來講成績進步。go off 是響起或走掉，go out 是外出。" }
+      ]
+    },
+    {
+      title: "感謝那些幫過你的人",
+      passage: "Last month, our school started a project called \"Thank You Notes.\" Each student wrote to someone __1__ had helped them. I wrote to Mr. Chang, the guard at the back gate. He has stood there every morning __2__ I was in the seventh grade. When it rains, he lends umbrellas to students who forget theirs, and he never asks for them __3__ . My note was short, but he read it twice and smiled. \"__4__ the note is from a student, it means a lot,\" he said.",
+      items: [
+        { opts: ["who", "which", "whose", "what"], ans: 0, tag: "關係代名詞主格", why: "先行詞 someone 是人，子句裡缺主詞，用 who。" },
+        { opts: ["since", "for", "while", "until"], ans: 0, tag: "since 子句", why: "主句是現在完成式 has stood，後面接「自從我七年級以來」，用 since。" },
+        { opts: ["back", "up", "off", "over"], ans: 0, tag: "ask back", why: "ask for them back 是「要回來」。這裡強調他從不催還傘。" },
+        { opts: ["As long as", "As soon as", "So that", "Even"], ans: 0, tag: "as long as", why: "「只要是學生寫的，就很有意義」用 As long as 表示條件。" }
+      ]
+    }
+  ],
+  reading: [
+    {
+      title: "一則新聞與兩則留言",
+      passage: "News: A video of a stray dog \"saving\" a child at a beach in Yilan has been shared more than two hundred thousand times this week. In the video, a dog runs into the water and pulls a boy's shirt. The boy walks back to the beach. Many people called the dog a hero.\n\nComment 1 (Lin): I was there that day. The water was shallow, and the boy's father was only three meters away. The dog often plays like that with everyone. Please don't make a story out of nothing.\n\nComment 2 (Amy): Even if the boy was not in danger, the video made thousands of people smile. Is that not enough? But I agree that we should not call it a rescue.\n\nEditor's note: We have added Lin's information to the article. We are sorry that our first title said \"Dog Saves Boy from Drowning.\"",
+      items: [
+        { q: "What does Lin say about the video?", opts: ["The boy was not really in danger.", "The dog belongs to her.", "The video was made by a company.", "The water was very deep."], ans: 0, tag: "找觀點", why: "她說水很淺、爸爸就在三公尺外，意思是男孩並沒有危險。" },
+        { q: "What do Lin and Amy agree on?", opts: ["The event should not be called a rescue.", "The dog is a hero.", "The video should be deleted.", "The boy's father was wrong."], ans: 0, tag: "比較觀點", why: "Amy 最後說 I agree that we should not call it a rescue，這是兩人唯一的共識。這類題要找兩段裡重疊的部分。" },
+        { q: "Why did the editor write the note?", opts: ["Because the first title was not accurate.", "Because Lin asked for money.", "Because the video was deleted.", "Because the dog was taken home."], ans: 0, tag: "理解目的", why: "編輯為第一版標題「救人」道歉，並補上 Lin 的說法，表示承認原標題不準確。" }
+      ]
+    },
+    {
+      title: "科技垃圾",
+      passage: "Every year, the world throws away more than fifty million tons of electronic waste — old phones, computers, and TVs. Only about one fifth of it is collected and used again. The rest is burned or buried, and the metals inside can make the soil and water dirty for years.\n\nThe strange thing is that e-waste is not really waste. One ton of old phones holds more gold than one ton of rock from a gold mine. Some companies in Japan have started to take gold and silver out of old machines. The medals of the 2020 Tokyo Olympics were made from metals taken from used phones and small machines given by people all over Japan.\n\nSo what can one student do? Don't put old batteries in the trash can; most convenience stores take them. If your phone still works, give it to someone who needs it. And before you buy a new one, ask yourself a simple question: is the old one really broken, or do I just want a new color?",
+      items: [
+        { q: "How much e-waste is used again?", opts: ["About twenty percent.", "About fifty percent.", "More than half.", "Almost none."], ans: 0, tag: "數字換算", why: "one fifth 是五分之一，也就是百分之二十。這類題要把分數換成百分比。" },
+        { q: "Why does the writer mention the Tokyo Olympics?", opts: ["To show that metals in old machines can be used again.", "To show that Japan won many medals.", "To explain how gold mines work.", "To ask people to watch the games."], ans: 0, tag: "推論寫作目的", why: "獎牌的例子緊接在「日本公司從舊機器取出金銀」之後，是用來證明回收金屬可行。" },
+        { q: "Which does the writer suggest students do?", opts: ["Take old batteries to a convenience store.", "Burn old machines carefully.", "Buy a new phone every year.", "Keep all old phones at home."], ans: 0, tag: "找建議", why: "最後一段寫 most convenience stores take them（電池）。文章也建議把還能用的手機送人，不是留著。" }
+      ]
+    },
+    {
+      title: "畢業前的信",
+      passage: "To the person who will sit at this desk next year,\n\nI am leaving this note in the drawer because I have wanted to read one like it for three years. Nobody left me anything, so I am starting it.\n\nFirst, the window next to you will not close all the way in winter. Bring a thick jacket in December, or you will be too cold to write.\n\nSecond, the school library is quiet after four o'clock. I did most of my work there. Neither my house nor the classroom was quiet enough for me.\n\nThird, you will meet a teacher who talks very fast. Don't be afraid to raise your hand. I waited until the second semester to ask my first question, and I still think about how much time I wasted.\n\nLast, as long as you try, nobody here will laugh at you. I was wrong about that for a whole year.\n\nGood luck.\nA ninth grader, June",
+      items: [
+        { q: "Why did the writer leave this note?", opts: ["Because nobody left one for them.", "Because a teacher asked them to.", "Because they lost something in the drawer.", "Because they will come back next year."], ans: 0, tag: "理解原因", why: "Nobody left me anything, so I am starting it——他想開始一個自己當年沒收到的傳統。" },
+        { q: "Where did the writer usually study?", opts: ["In the school library.", "At home.", "In the classroom.", "At a cram school."], ans: 0, tag: "找細節", why: "I did most of my work there（指圖書館）。家裡和教室都被他說不夠安靜。" },
+        { q: "What does the writer regret?", opts: ["Waiting too long to ask questions.", "Not joining a club.", "Sitting next to the window.", "Leaving the note too late."], ans: 0, tag: "情感推論", why: "I still think about how much time I wasted 表達後悔太晚舉手發問。regret 類的題目要找表示遺憾的句子。" }
+      ]
+    }
+  ]
+};
