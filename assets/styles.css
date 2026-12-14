@@ -332,7 +332,7 @@ input{accent-color:var(--accent)}
 @media(min-width:850px){
 .qcard.group{display:grid;grid-template-columns:1fr 1fr;column-gap:1.4rem;align-items:start}
 .group-title{grid-column:1/-1}
-.group .passage{grid-column:1;grid-row:2/6;position:sticky;top:8rem;max-height:calc(100vh - 13rem);overflow:auto}
+.group .passage{grid-column:1;grid-row:2/span var(--question-count,4);position:sticky;top:8rem;max-height:calc(100vh - 13rem);overflow:auto}
 .group .qitem{grid-column:2}
 }
 @media(min-width:850px){#examView{max-width:70rem}.qcard:not(.group){max-width:46rem;width:100%;margin:auto}.group{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.btn-row{flex-wrap:wrap}.paper{grid-template-columns:minmax(0,1fr)}.opt{width:100%}

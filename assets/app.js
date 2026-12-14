@@ -379,26 +379,24 @@
     `;
   }
 
-  function renderClozeGroup(group, secKey) {
+  function renderClozeGroup(group, firstNumber) {
     let passage = escapeHtml(group.p);
     group.b.forEach((_, i) => {
       const n = i + 1;
       const qid = `${group.i}-${i}`;
       const picked = state.answers[qid];
       const revealed = state.revealed[qid];
-      let shown = `(${n})`;
+      let shown = `(${firstNumber ? firstNumber + i : n})`;
       if (revealed) {
         const payload = answerKey(group.b[i], qid);
         shown = group.b[i].o[payload.a];
-      } else if (picked != null) {
-        shown = `(${n})`;
       }
       passage = passage.replace(`__${n}__`, `<span class="blank${picked != null || revealed ? ' filled' : ''}" data-blankref="${qid}">${escapeHtml(shown)}</span>`);
     });
 
     const items = group.b.map((it, i) => {
       const qid = `${group.i}-${i}`;
-      return renderSingleItem(it, qid, `(${i + 1})`);
+      return renderSingleItem(it, qid, firstNumber ? firstNumber + i : `(${i + 1})`);
     }).join('');
 
     return `
@@ -414,10 +412,10 @@
     return group.gloss ? `<p class="word-note">字詞提示　${escapeHtml(group.gloss)}</p>` : "";
   }
 
-  function renderReadingGroup(group) {
-    const items = group.b.map((it, i) => renderSingleItem(it, `${group.i}-${i}`, `(${i + 1})`)).join('');
+  function renderReadingGroup(group, firstNumber) {
+    const items = group.b.map((it, i) => renderSingleItem(it, `${group.i}-${i}`, firstNumber ? firstNumber + i : `(${i + 1})`)).join('');
     return `
-      <div class="qcard group" data-group="${group.i}">
+      <div class="qcard group" data-group="${group.i}" style="--question-count:${group.b.length}">
         <p class="group-title">${escapeHtml(group.title)} <span class="tagline">第${group.vol}冊</span></p>
         <div class="passage"><div class="en">${escapeHtml(group.p)}</div>${renderGloss(group)}</div>
         ${items}
@@ -429,16 +427,19 @@
     const paper = state.paper;
     const el = $('#paper');
     let html = '';
+    let firstNumber = paper.live ? 1 : 0;
     paper.sections.forEach(sec => {
       const hasContent = (sec.items && sec.items.length) || (sec.groups && sec.groups.length);
       if (!hasContent) return;
       html += `<div class="section-head"><h2>${sec.title}</h2><span>${sec.items ? sec.items.length + ' 題' : sec.groups.reduce((a, g) => a + g.b.length, 0) + ' 題'}</span></div>`;
       if (sec.items) {
-        html += `<div class="qcard">` + sec.items.map((it, i) => renderSingleItem(it, it.i, i + 1)).join('') + `</div>`;
+        html += `<div class="qcard">` + sec.items.map((it, i) => renderSingleItem(it, it.i, (firstNumber || 1) + i)).join('') + `</div>`;
+        if (firstNumber) firstNumber += sec.items.length;
       }
       if (sec.groups) {
         sec.groups.forEach(g => {
-          html += sec.key === 'cloze' ? renderClozeGroup(g, sec.key) : renderReadingGroup(g);
+          html += sec.key === 'cloze' ? renderClozeGroup(g, firstNumber) : renderReadingGroup(g, firstNumber);
+          if (firstNumber) firstNumber += g.b.length;
         });
       }
     });
@@ -506,7 +507,7 @@
     for (const sec of state.paper.sections) {
       if (sec.items) {
         const it = sec.items.find(x => x.i === qid);
-        if (it) return { item: it, kind: sec.key };
+        if (it) return { item: it, kind: it.kind ?? sec.key };
       }
       if (sec.groups) {
         for (const g of sec.groups) {

@@ -27,7 +27,7 @@ function extractQuestions(paper) {
   ));
 }
 
-test('practice fits the 20-question plan, retains correct shuffled keys, and withholds explanations until allowed', async t => {
+test('practice fits the full CAP plan, retains correct shuffled keys, and withholds explanations until allowed', async t => {
   const call = await start(t, fixtureModel());
   assert.equal((await call('round', { ...config, code: 'invalid' })).status, 401);
   assert.equal((await call('round', config, { Origin: 'https://example.org' })).status, 403);
@@ -36,10 +36,13 @@ test('practice fits the 20-question plan, retains correct shuffled keys, and wit
   const { id, paper, history, ...rest } = await generation.json();
   const questions = extractQuestions(paper);
   assert.deepEqual(rest, {});
-  assert.deepEqual(paper.sections.map(s => s.items?.length ?? s.groups.map(g => g.b.length)), [6, 3, [2], [3, 3, 3]]);
-  assert.equal(questions.length, 20);
-  assert.equal(history.length, 13);
-  for (const q of questions) assert.deepEqual(Object.keys(q).filter(key => !['i', 'vol', 'q', 'o'].includes(key)), []);
+  assert.deepEqual(paper.sections.map(s => s.items?.length ?? s.groups.map(g => g.b.length)), [19, [2, 2, 3, 2, 3, 3, 5], [4]]);
+  assert.deepEqual(questions.flatMap((q, i) => q.kind === 'grammar' ? [i + 1] : []), [8, 9, 11, 12, 16, 17, 19]);
+  assert.equal(questions.filter(q => q.kind === 'phrase').length, 12);
+  assert.equal(questions.length, 43);
+  assert.equal(history.length, 27);
+  assert.deepEqual(paper.sections[2].groups[0].p.match(/__\d+__/g), ['__1__', '__2__', '__3__', '__4__']);
+  for (const q of questions) assert.deepEqual(Object.keys(q).filter(key => !['i', 'vol', 'q', 'o', 'kind'].includes(key)), []);
 
   const [{ i: qid }] = questions;
   assert.equal((await call('reveal', { id, qid, picked: 0 })).status, 403);
@@ -48,7 +51,7 @@ test('practice fits the 20-question plan, retains correct shuffled keys, and wit
   const result = await call('submit', { id, picks });
   assert.equal(result.status, 200);
   const { keys } = await result.json();
-  assert.equal(Object.keys(keys).length, 20);
+  assert.equal(Object.keys(keys).length, 43);
   assert.equal(questions[0].o[keys[qid].a], 'get up');
 
   const practice = await call('round', { ...config, mode: 'auto' });
@@ -90,7 +93,7 @@ test('a failed block can be regenerated and checked again', async () => {
   const round = await generateRound({
     range: { single: 2, max: 5 }, history: { hashes: [], recent: [] }, ask, signal: AbortSignal.timeout(10000)
   });
-  assert.equal(Object.keys(round.answers).length, 20);
+  assert.equal(Object.keys(round.answers).length, 43);
   assert.equal(clozeDrafts, 2);
 });
 

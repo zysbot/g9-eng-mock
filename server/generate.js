@@ -1,7 +1,7 @@
 'use strict';
 
 const { createHash, randomUUID, randomInt } = require('node:crypto');
-const { plans, benchmark, describeScope, selectedBooks } = require('./scope');
+const { plans, grammarPositions, benchmark, describeScope, selectedBooks } = require('./scope');
 
 const str = { type: 'string' };
 const int = { type: 'integer' };
@@ -45,23 +45,23 @@ function isText(value, min, max) {
 }
 
 function validateDraft(draft, plan, ranges) {
-  const { kind, count } = plan;
+  const { key, kind, count } = plan;
   if (!draft || !Array.isArray(draft.items) || draft.items.length !== count) throw new Error('Unexpected number of questions');
   const { title, passage, gloss, items } = draft;
   if (kind === 'singles') {
     if (title !== '' || passage !== '' || gloss !== '') throw new Error('Standalone question section includes a passage');
   } else {
     if (!isText(title, 2, 60) || !isText(passage, 80, 1700) || !isText(gloss, 0, 280)) throw new Error('Invalid passage text');
-    const blanks = passage.match(/_+/g) ?? [];
-    const expected = kind === 'cloze' ? ['__1__', '__2__'] : [];
-    if (kind === 'cloze' && (blanks.length !== 4 || (passage.match(/__\d+__/g) ?? []).join(',') !== expected.join(','))) throw new Error('Missing or unexpected cloze blanks');
-    if (kind === 'reading' && blanks.length) throw new Error('Reading passage contains blanks');
+    const blanks = passage.match(/__\d+__/g) ?? [];
+    const otherUnderscores = /_/.test(passage.replace(/__\d+__/g, ''));
+    const expected = kind === 'cloze' ? Array.from({ length: count }, (_, i) => `__${i + 1}__`) : [];
+    if (otherUnderscores || blanks.join(',') !== expected.join(',')) throw new Error('Missing or unexpected passage blanks');
   }
-  for (const [i, item] of items.entries()) {
+  for (const item of items) {
     const book = ranges.find(book => book.vol === item?.vol);
     if (!book || !isText(item.tag, 1, 50)) throw new Error('Topic is outside the selected books');
     if (kind === 'singles') {
-      const tags = i < 6 ? book.vocabularyTags : book.grammarTags;
+      const tags = key === 'phrase' ? book.vocabularyTags : book.grammarTags;
       if (!tags.includes(item.tag)) throw new Error('The standalone topic is outside the allowed tags');
       if (!isText(item.q, 10, 450) || (item.q.match(/_+/g) ?? []).join() !== '___') throw new Error('A standalone question needs one blank');
     } else if (kind === 'reading') {
@@ -175,14 +175,19 @@ async function generateRound({ range, history, ask, signal }) {
   const settled = await Promise.allSettled(plans.map(plan => makeBlock(plan, { range, history, seed }, ask, signal, used)));
   const failed = settled.find(result => result.status === 'rejected');
   if (failed) throw failed.reason;
-  const [singles, cloze, ...reading] = settled.map(result => result.value);
+  const [phrase, grammar, ...passages] = settled.map(result => result.value);
+  const cloze = passages.pop();
   const id = 'live-' + seed;
   const answers = {};
   const paperHistory = [];
-  const standalone = singles.items.map((item, i) => {
+  const vocabularyItems = phrase.items.values();
+  const grammarItems = grammar.items.values();
+  const standalone = Array.from({ length: phrase.items.length + grammar.items.length }, (_, i) => {
     const itemId = id + '-q' + i;
+    const isGrammar = grammarPositions.has(i + 1);
+    const item = (isGrammar ? grammarItems : vocabularyItems).next().value;
     paperHistory.push({ hash: fingerprint(item.q), kind: 'singles', text: item.q });
-    return { i: itemId, vol: item.vol, ...packItem(item, itemId, answers) };
+    return { i: itemId, vol: item.vol, kind: isGrammar ? 'grammar' : 'phrase', ...packItem(item, itemId, answers) };
   });
   function packPassage(group, kind, i) {
     const groupId = id + '-' + kind[0] + i;
@@ -195,10 +200,9 @@ async function generateRound({ range, history, ask, signal }) {
   return {
     id,
     paper: { sections: [
-      { key: 'phrase', title: '字彙與片語', items: standalone.slice(0, 6) },
-      { key: 'grammar', title: '文法句型', items: standalone.slice(6) },
-      { key: 'cloze', title: '克漏字', groups: [packPassage(cloze, 'cloze', 0)] },
-      { key: 'reading', title: '閱讀測驗', groups: reading.map((group, i) => packPassage(group, 'reading', i)) }
+      { key: 'singles', title: '單題', items: standalone },
+      { key: 'reading', title: '篇章理解', groups: passages.map((group, i) => packPassage(group, 'reading', i)) },
+      { key: 'cloze', title: '克漏字', groups: [packPassage(cloze, 'cloze', 0)] }
     ] },
     answers,
     history: paperHistory

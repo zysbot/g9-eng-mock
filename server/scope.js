@@ -27,12 +27,20 @@ const books = grammarByBook.map((grammar, i) => {
   };
 });
 
+// Item classifications and group sizes follow the 115 CAP reading booklet.
+const grammarPositions = new Set([8, 9, 11, 12, 16, 17, 19]);
+
 const plans = [
-  { key: 'singles', kind: 'singles', count: 9, guide: '6 道字彙題（包含片語、搭配及語境辨義）和 3 道文法題。先字彙後文法。情境、線索位置和考點要多樣。' },
-  { key: 'cloze', kind: 'cloze', count: 2, guide: '一篇有前後連貫性的文章，兩道空格按順序為 __1__ 和 __2__，各出現一次。兩題都要用語境，至少一題須用空格所在句之外的線索。各空的正解應可分別作答。' },
-  { key: 'reading1', kind: 'reading', count: 3, guide: '以有事件變化的故事或日記為主，涵蓋細節及人物觀點、行動理由或指涉辨識。' },
-  { key: 'reading2', kind: 'reading', count: 3, guide: '用公告、活動安排、表格或步驟等實用文本。保留必要欄位和換行，至少一題要比較、歸類或整合不同欄位。' },
-  { key: 'reading3', kind: 'reading', count: 3, guide: '用短篇說明文或兩段對話，涵蓋主旨與段落關係、因果、用意或有根據的推論。' }
+  { key: 'phrase', kind: 'singles', count: 12, guide: '字彙與片語。分散考點，依自然語境考單字詞義、片語或搭配，可涵蓋不同詞性與不同線索位置。' },
+  { key: 'grammar', kind: 'singles', count: 7, guide: '文法。用真實短對話或一兩句情境考句型、時態或指涉，依所選冊次出多種考點。' },
+  { key: 'reading1', kind: 'reading', count: 2, guide: '簡短的不連續文本，如食譜、說明清單或步驟。用清楚的分行讓考生擷取資訊。' },
+  { key: 'reading2', kind: 'reading', count: 2, guide: '短敘事或生活對話。題目可用行動或對話推論人物、從上下文辨認詞義。' },
+  { key: 'reading3', kind: 'reading', count: 3, guide: '參觀資訊、活動規則或時程表。保留分行，至少一題要把兩項資訊合起來，應用到具體情境。' },
+  { key: 'reading4', kind: 'reading', count: 2, guide: '有轉折的短文。以大意、段落連貫或指涉出題，細節用來支持整體理解。' },
+  { key: 'reading5', kind: 'reading', count: 3, guide: '一封信、通知或人物回憶。從文中提取細節，再用行為或事件前後推論，而非全組都直抄原句。' },
+  { key: 'reading6', kind: 'reading', count: 3, guide: '適齡的新知短文、事物形成過程或生活觀察。用文字步驟或有標籤的資料呈現，涵蓋主旨、比對或因果推論。' },
+  { key: 'reading7', kind: 'reading', count: 5, guide: '兩篇對同一議題有不同觀點的短文，各自標明說話者。五題分散涉及語境辨義、論點、指涉、用意與跨文比較。至少一題必須整合兩篇的資訊。' },
+  { key: 'cloze', kind: 'cloze', count: 4, guide: '一篇有前後連貫性的文章，依序用 __1__、__2__、__3__、__4__，各出現一次。用字義、句意與情節發展選最符合全文的答案，至少一題要跨句找線索。各空應可獨立作答。' }
 ];
 
 const benchmark = `115 年會考閱讀：字彙 12、語法 7、理解 7 篇 20 題、克漏字 1 篇 4 題。
@@ -60,4 +68,4 @@ function describeScope(range) {
   });
 }
 
-module.exports = { plans, benchmark, selectedBooks, describeScope };
+module.exports = { plans, grammarPositions, benchmark, selectedBooks, describeScope };
