@@ -158,7 +158,7 @@ module.exports.phrase.push(...[
 module.exports.cloze.push(...[
   {
     "title": "早餐小店",
-    "passage": "My uncle __1__ a breakfast shop near our school. He opens it at six every morning. Yesterday I __2__ him there for the first time. At seven, a girl asked for two sandwiches and a little __3__. I gave her two sandwiches and a big cup of milk. “Oh, that's too __4__!” she said. “Can I have a small cup?”",
+    "passage": "My uncle __1__ a breakfast shop near our school. He opens it at six every morning. Yesterday I __2__ him there for the first time. At seven, a girl asked for two sandwiches and a little __3__. I gave her two sandwiches and a big cup of milk. “That is the right drink, but it's too __4__!” she said. “Can I have a small cup?”",
     "items": [
       {
         "opts": [
@@ -186,7 +186,7 @@ module.exports.cloze.push(...[
         "opts": ["milk","water","tea","juice"],
         "ans": 0,
         "tag": "數量與語境",
-        "why": "這四種飲料都可以用 a little 表示一點。下一句寫店員端來 a big cup of milk，女孩只要求換小杯，沒有說飲料種類拿錯。"
+        "why": "這四種飲料都可以用 a little 表示一點。下一句寫店員端來 a big cup of milk，女孩說飲料種類對，只要求換小杯，因此她點的就是牛奶。"
       },
       {
         "opts": [
@@ -197,7 +197,7 @@ module.exports.cloze.push(...[
         ],
         "ans": 3,
         "tag": "不可數名詞",
-        "why": "下一句 Can I have a small cup? 表示嫌杯裡的牛奶太多。問液體多少用 much。若在數幾個杯子，才用 many。"
+        "why": "下一句 Can I have a small cup? 表示嫌杯裡的牛奶太多。這裡用 too much 描述杯裡的牛奶太多。many 和 few 用於可數複數。下一句要小杯，說的是份量，short 不合。"
       }
     ]
   }
@@ -1283,8 +1283,8 @@ module.exports.reading.push({
 });
 
 module.exports.reading.push({
-  "title": "週記裡兩次說「自由」",
-  "passage": "Tai and Mo visited a model train show last Saturday. “It’s free after two,” Tai said before they left. They got there at one o’clock. A sign said the ticket was NT$50 until two. Tai sat on a bench.\n\nMo looked at his watch. “I’m free now, but I have to work at three. If we wait until two, we have only thirty minutes inside. The bus to work leaves at two thirty.” Tai looked at the first room. It had only a few trains, but it was the room he wanted to see. “Let's pay and go in now,” he said.",
+  "title": "兩句 free，兩種意思",
+  "passage": "Tai and Mo visited a model train show last Saturday. “It’s free after two,” Tai said before they left. They got there at one o’clock. A sign said the ticket was NT$50 until two. Tai sat on a bench.\n\nMo looked at his watch. “I’m free now, but I have to work at three. We can wait until two. Then we have only thirty minutes inside. The bus to work leaves at two thirty.” Tai looked at the first room. It had only a few trains, but it was the room he wanted to see. “Let's pay and go in now,” he said.",
   "gloss": "free 有空的／免費的；display 展示",
   "items": [
     {
@@ -1314,14 +1314,14 @@ module.exports.reading.push({
     {
       "q": "Why does Tai decide to pay for a ticket?",
       "opts": [
-        "Going in now lets them use more of the time they have.",
+        "They can start their visit one hour earlier.",
         "Paying helps them take a later bus to Mo’s job.",
         "He learns that the first room opens only after two.",
         "He wants to see every train before any other visitor does."
       ],
       "ans": 0,
       "tag": "理解原因",
-      "why": "等到兩點免費時只剩半小時，提早入場較從容，而且 Tai 想看的就在第一間。付款不會改公車時間，未說第一間延後開放或要先於所有訪客看完。"
+      "why": "兩人一點到，買票可立即進場；等免費入場要到兩點。提前一小時可多用一些參觀時間，公車班次不變。文中也未說第一間較晚開放或要比別人先看完。"
     }
   ]
 });

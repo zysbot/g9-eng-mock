@@ -430,3 +430,19 @@ input{accent-color:var(--accent)}
 #generationDialog::backdrop{background:rgba(0,0,0,.45)}
 #generationTitle{font-size:1.2rem; margin:0 0 .4rem}
 #generationDialog button{margin-top:.5rem}
+
+/* Local practice and reports */
+#focusHeading{margin:.1rem 0 .35rem;font-size:1.2rem}
+.profile-tools{margin-top:.75rem}
+.profile-tools summary,.cap-reference summary{cursor:pointer;color:var(--accent)}
+.import-profile{display:grid;gap:.2rem;color:var(--ink);font:inherit}
+.import-profile input{max-width:min(100%,15rem);font:inherit}
+.unsure{display:inline-flex;align-items:center;gap:.3rem;color:var(--ink-soft);font-size:.88em;margin:.35rem 0}
+.cap-reference{font-size:.9em;margin:.35rem 0}
+.cap-reference p{margin:.3rem 0}
+#parentDialog{width:min(36rem,calc(100% - 2rem));border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);color:var(--ink);padding:1rem;box-shadow:var(--shadow)}
+#parentDialog::backdrop{background:rgba(0,0,0,.45)}
+#parentTitle{font-size:1.25rem;margin:0 0 .25rem}
+#parentSummary{box-sizing:border-box;width:100%;min-height:13rem;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);border-radius:.5rem;padding:.6rem;font:inherit;resize:vertical}

@@ -239,7 +239,8 @@ module.exports.grammar.push({"q": "A: My hands are full. Can you open the door f
 
 module.exports.cloze.push({
   "title": "失物桌",
-  "passage": "At our school play, Sam cannot find his red hat. “__1__,” says his friend Jo. There are three things on the Lost and Found table: a blue hat, a red bag, and a black coat.\n\n“__2__ these your things?” asks the teacher. Sam looks at the red bag. “The bag is not mine,” he says. Then Jo sees a red hat on Sam’s head. “Sam, look in the glass by the door!” Sam looks. __3__.\n\nThe teacher smiles. “Please __4__ the blue hat here. It is for the next student.”",
+  "passage": "At our school play, Sam cannot find his red hat. “__1__,” says his friend Jo. There are three things on the Lost and Found table: a blue hat, a red bag, and a black coat.\n\n“__2__ these your things?” asks the teacher. Sam looks at the red bag. “The bag is not mine,” he says. Then Jo sees a red hat on Sam’s head. “Sam, look in the mirror by the door!” Sam looks. __3__.\n\nThe teacher smiles. “Please __4__ the blue hat here. It is for the next student.”",
+      gloss: "mirror 鏡子",
   "gloss": "Lost and Found 失物招領；glass 玻璃",
   "items": [
     {
@@ -273,7 +274,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "用後文排除",
-      "why": "Jo 已經看見紅帽在 Sam 頭上，叫 Sam 看門旁的玻璃。玻璃讓他看到帽子就在自己頭上。"
+      "why": "Jo 看到紅帽在 Sam 頭上，請他照門旁的鏡子。桌上只有藍帽，紅袋也不是 Sam 的，反射中看到的是他戴著的紅帽。"
     },
     {
       "opts": [
@@ -1211,18 +1212,18 @@ module.exports.reading.push({
       "q": "What does “right” mean in Jill’s answer?",
       "opts": [
         "It matches the color of her book.",
-        "It is on her right-hand side.",
+        "It is on Jill’s right.",
         "It is the only one on the table.",
         "It has Tim’s name on the front."
       ],
       "ans": 0,
       "tag": "根據對話推論",
-      "why": "right 在這指顏色線索判對，兩本都綠；緊接 but 請再看圖案。這裡沒在談左右、桌上只剩一本或封面的名字。"
+      "why": "Jill 先說 “The green cover is right”，表示綠色確實符合她的書。下一句請老師看圖，因為貓圖屬於 Tim。左右、桌上只剩一本和封面姓名都沒有文內依據。"
     },
     {
       "q": "Why does Ms. Wu give the book to Tim?",
       "opts": [
-        "The picture fits his book even though the color fits both.",
+        "Both books are green, but the cat is on Tim’s book.",
         "The little dog on Jill’s book belongs to him.",
         "Jill says she wants a book with a different color.",
         "Tim already has both books in his school bag."

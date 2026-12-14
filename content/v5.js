@@ -713,7 +713,7 @@ module.exports.reading.push(...[
 
 module.exports.cloze.push({
   "title": "一分鐘的雨聲",
-  "passage": "The science club has collected short recordings of rain __1__ we first met in September. We want to know why the same rain sounds different in different places. Last Friday we used two phones of the same kind. At 2:10, one phone __2__ under the roof by the gate. The other was left in the open, at the same height. They recorded the same minute of rain.\n\nThe rain sounded louder in the recording made under the roof. Eva said, “It must have rained harder near that phone.” Then she saw the video. Water was falling from the edge of the roof onto the ground beside the phone. “__3__,” she said. “Let's try again. This time both phones should be under the same kind of cover.”\n\nWe kept the first two recordings, but we changed the name of the file from “Which place had more rain?” to “__4__” The file still showed us something worth hearing.",
+  "passage": "The science club has collected short recordings of rain __1__ we first met in September. We want to know why the same rain sounds different in different places. Last Friday we used two phones of the same kind. At 2:10, one phone __2__ under the roof by the gate. The other was left in the open, at the same height. They recorded the same minute of rain.\n\nThe rain sounded louder in the recording made under the roof. Eva said, “I’m sure it rained harder near that phone.” Then she saw the video. Water was falling from the edge of the roof onto the ground beside the phone. “__3__,” she said. “Let's try again. This time both phones should be under the same kind of cover.”\n\nWe kept the first two recordings, but we changed the name of the file from “Which place had more rain?” to “__4__.” The file still showed us something worth hearing.",
   "gloss": "recording 錄音；roof 屋頂",
   "items": [
     {
@@ -751,14 +751,14 @@ module.exports.cloze.push({
     },
     {
       "opts": [
-        "How the place changed the sound",
+        "How the same rain sounded in two places",
         "Why the second phone recorded no rain",
         "Where the stronger rain always falls",
         "How to keep rain out of both phones"
       ],
       "ans": 0,
       "tag": "文章結尾",
-      "why": "錄音能呈現同一分鐘在不同位置的聲音差別。兩台都有錄到，聲音大不能證明雨總下得較大，重命名也不是在教人保護手機。"
+      "why": "兩台錄下同一分鐘的雨聲，差別是其中一台在屋簷下。標題可以描述兩處聽起來有何不同，但資料無法證明哪裡總是下得更大。兩台都錄到雨聲，文章也沒有談防水。"
     }
   ]
 });
@@ -1126,7 +1126,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "從事件推論行為目的",
-      "why": "九月清單能提供接近首日的物品數，補足年末清單的時點缺口。聽錄音、刪引述和刊物販售日期均與此無關。"
+      "why": "年末有 200 個碗，首日有多少個，還需要當時的證據。九月清單可能補上接近首日的資料。這不會改善錄音，也不是為了刪除引述或查雜誌開賣日期。"
     }
   ]
 });

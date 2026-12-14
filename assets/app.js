@@ -10,6 +10,12 @@
   const $$ = (sel, el) => Array.from((el || document).querySelectorAll(sel));
   const LS_KEY = 'g9em.v1';
   const LIVE_API = window.G9_LIVE_API;
+  const PROFILE_KEY = 'g9em.profiles.v1';
+  const MAX_ATTEMPTS = 120;
+  const profiles = loadProfiles();
+  let profile = profiles.current;
+  let catalog;
+  let bankEntries;
 
   // ---------- 解密（與 tools/build.js 的 seal() 對稱） ----------
   const SALT = 'g9em-v1';
@@ -45,15 +51,36 @@
   }
 
   // ---------- 本機儲存 ----------
-  function loadStore() {
-    try {
-      const s = JSON.parse(localStorage.getItem(LS_KEY)) || {};
-      return { wrong: s.wrong || {}, wrongGroups: s.wrongGroups || {}, history: s.history || [], seen: s.seen || {}, flagged: s.flagged || {}, liveHistory: s.liveHistory || { hashes: [], recent: [] } };
-    } catch (e) { return { wrong: {}, wrongGroups: {}, history: [], seen: {}, flagged: {}, liveHistory: { hashes: [], recent: [] } }; }
+  function readLocal(key) {
+    try { return JSON.parse(localStorage.getItem(key)); }
+    catch { return null; }
   }
+
+  function loadProfiles() {
+    const saved = readLocal(PROFILE_KEY);
+    if (Array.isArray(saved?.ids) && saved.ids.includes(saved.current)) {
+      const numbers = saved.numbers ?? Object.fromEntries(saved.ids.map((id, i) => [id, i + 1]));
+      return { ...saved, numbers, nextNumber: saved.nextNumber ?? Math.max(...Object.values(numbers)) + 1 };
+    }
+    return { current: 'default', ids: ['default'], numbers: { default: 1 }, nextNumber: 2 };
+  }
+
+  function profileKey(id) { return id === 'default' ? LS_KEY : LS_KEY + '.' + id; }
+
+  function loadStore(id = profile) {
+    const s = readLocal(profileKey(id)) ?? {};
+    return {
+      wrong: s.wrong || {}, wrongGroups: s.wrongGroups || {}, history: s.history || [],
+      seen: s.seen || {}, flagged: s.flagged || {}, attempts: s.attempts || [],
+      liveHistory: s.liveHistory || { hashes: [], recent: [] }
+    };
+  }
+
   function saveStore(s) {
-    try { localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch (e) { /* 存不了就算了 */ }
+    try { localStorage.setItem(profileKey(profile), JSON.stringify(s)); }
+    catch { $('#storageWarning').hidden = false; }
   }
+
   let store = loadStore();
 
   // ---------- 狀態 ----------
@@ -69,6 +96,8 @@
     timerId: null,
     seconds: 0,
     retryWrong: false,
+    focusSize: 0,
+    unsure: new Set(),
     generating: null,
     grading: false,
     revealing: new Set()
@@ -160,6 +189,13 @@
 
   function buildPaper() {
     if (state.retryWrong) return buildWrongPaper();
+    if (state.focusSize) {
+      const limits = state.focusSize === 12 ? [3, 2, 1, 1] : [11, 8, 3, 4];
+      const plans = Object.keys(SECTIONS).map((kind, i) => ({
+        kind, ...SECTIONS[kind], limit: limits[i], entries: shuffle(pool(state.vol, kind))
+      }));
+      return focusPractice.select(plans, state.focusSize, store, catalog, pastStats);
+    }
     const sections = paperPlan().map(({ kind, title, grouped, entries, limit }) => {
       const picked = takeFresh(entries, limit);
       return { key: kind, title, [grouped ? 'groups' : 'items']: picked };
@@ -334,6 +370,122 @@
     `).join('');
   }
 
+  function syncWrongBook() {
+    for (const [id, { kind, vol, item }] of bankEntries) {
+      if (item.b && store.wrongGroups[id]) store.wrongGroups[id] = { kind, vol, group: item };
+      if (!item.b && store.wrong[id]) store.wrong[id] = { kind, vol, item };
+    }
+  }
+
+  function renderProfile() {
+    const select = $('#profileSelect');
+    select.replaceChildren(...profiles.ids.map(id => new Option('練習檔 ' + profiles.numbers[id], id)));
+    select.value = profile;
+    $('#profileLabel').textContent = select.selectedOptions[0]?.textContent ?? '';
+  }
+
+  function showSetup() {
+    switchView('setupView');
+    updateStartNote();
+    renderWrongBook();
+    renderHistory();
+    renderFlagged();
+    renderProfile();
+  }
+
+  function chooseProfile(id) {
+    profile = id;
+    profiles.current = id;
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profiles)); }
+    catch { $('#storageWarning').hidden = false; }
+    store = loadStore();
+    syncWrongBook();
+    showSetup();
+  }
+
+  function addProfile() {
+    const id = crypto.randomUUID();
+    profiles.ids.push(id);
+    profiles.numbers[id] = profiles.nextNumber++;
+    chooseProfile(id);
+  }
+
+  function backupProfile() {
+    const archive = {
+      version: 1,
+      attempts: store.attempts,
+      wrong: Object.keys(store.wrong).filter(id => catalog.has(id)),
+      wrongGroups: Object.keys(store.wrongGroups).filter(id => bankEntries.has(id)),
+      seen: Object.entries(store.seen).filter(([id]) => bankEntries.has(id))
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(archive)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'g9-練習檔.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function importProfile(event) {
+    const [file] = event.target.files;
+    event.target.value = '';
+    if (!file) return;
+    try {
+      if (file.size > 1024 * 1024) throw new Error();
+      const archive = JSON.parse(await file.text());
+      if (archive?.version !== 1 || !['attempts', 'wrong', 'wrongGroups', 'seen'].every(key => Array.isArray(archive[key]))) throw new Error();
+      const now = Date.now();
+      const attempts = archive.attempts.slice(-MAX_ATTEMPTS).flatMap(round => {
+        if (!Number.isSafeInteger(round?.at) || round.at <= 0 || round.at > now || !Array.isArray(round.items)) return [];
+        const items = new Map();
+        for (const item of round.items) {
+          if (Array.isArray(item) && catalog.has(item[0]) && [0, 1, 2].includes(item[1])) items.set(item[0], item[1]);
+        }
+        return items.size ? [{ at: round.at, items: [...items] }] : [];
+      }).sort((a, b) => a.at - b.at);
+      const seen = archive.seen.filter(pair => Array.isArray(pair) && bankEntries.has(pair[0]) &&
+        Number.isSafeInteger(pair[1]) && pair[1] > 0 && pair[1] <= now);
+      if ($('#setupView').hidden) return;
+      addProfile();
+      store.attempts = attempts;
+      store.seen = Object.fromEntries(seen);
+      for (const id of archive.wrong) {
+        const entry = bankEntries.get(id);
+        if (entry && !entry.item.b) store.wrong[id] = entry;
+      }
+      for (const id of archive.wrongGroups) {
+        const entry = bankEntries.get(id);
+        if (entry?.item.b) store.wrongGroups[id] = { kind: entry.kind, vol: entry.vol, group: entry.item };
+      }
+      saveStore(store);
+      renderWrongBook();
+      toast('已匯入成新的練習檔');
+    } catch { toast('無法匯入。請選擇本站匯出的練習檔。'); }
+  }
+
+  function showParentSummary() {
+    $('#parentSummary').value = focusPractice.summary(store.attempts, catalog, store.flagged);
+    $('#parentCopyStatus').textContent = '';
+    $('#parentDialog').showModal();
+  }
+
+  function focusText(paper) {
+    const { mix, names } = paper.focus;
+    const total = mix.wrong + mix.related + mix.general;
+    let text = `共 ${total} 題：之前答錯 ${mix.wrong} 題、同考點新題 ${mix.related} 題、範圍複習 ${mix.general} 題。`;
+    if (names.length) text += ' 這回練習：' + names.join('、') + '。';
+    if (!(mix.wrong + mix.related)) text += ' 目前按冊次複習。交卷結果會用來挑選下一回的題目。';
+    return text;
+  }
+
+  function startFocus(size) {
+    if (state.grading || state.generating) return;
+    state.round = 0;
+    state.retryWrong = false;
+    state.focusSize = size;
+    startExam();
+  }
+
   // ================= 渲染：考卷 =================
   function escapeHtml(s) {
     return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -364,12 +516,14 @@
       </button>`;
     }).join('');
 
+    const unsure = !revealed && catalog.has(qid) ? `<label class="unsure"><input type="checkbox" data-unsure ${state.unsure.has(qid) ? 'checked' : ''}> 這題我不確定</label>` : '';
     const qtext = item.q ? `<p class="qtext"><span class="qnum">${numLabel}</span><span class="qbody en">${escapeHtml(item.q)}</span></p>` : `<p class="qtext"><span class="qnum">${numLabel}</span><span class="qbody">${escapeHtml(item.qzh || '')}</span></p>`;
 
     return `
       <div class="qitem" data-qid="${qid}">
         ${qtext}
         <div class="opts">${opts}</div>
+        ${unsure}
         <div class="reveal-row" ${locked || state.auto || revealed ? "hidden" : ""}>
           ${revealed ? '' : `<button class="reveal-btn" type="button" data-reveal="${qid}" ${canReveal ? '' : 'disabled'}>看解答</button>`}
           ${!canReveal && !revealed ? `<span class="reveal-hint">${locked ? '交卷後才能看解答' : '先選一個答案'}</span>` : ''}
@@ -469,6 +623,8 @@
           if (state.auto) revealAnswer(qid);
         });
       });
+      const confidence = $('[data-unsure]', card);
+      if (confidence) confidence.onchange = () => confidence.checked ? state.unsure.add(qid) : state.unsure.delete(qid);
       const revealBtn = $('[data-reveal]', card);
       if (revealBtn) revealBtn.addEventListener('click', () => {
         if (state.strict || state.answers[qid] == null) return;
@@ -498,7 +654,7 @@
       }
     }
     state.revealed[qid] = true;
-    if (!id) recordAnswerResult(qid);
+    if (!id) { recordAnswerResult(qid); saveStore(store); }
     rerenderQitem(qid);
     refreshBlankPreview(qid);
   }
@@ -550,6 +706,7 @@
         </div>
         <p>正解是 <span class="ex-ans">${optionLetter(payload.a)}. ${escapeHtml(found.item.o[payload.a])}</span></p>
         <p>${escapeHtml(payload.w)}</p>
+        ${state.paper.focus ? capReference(qid) : ''}
         <p class="ex-flag">${store.flagged[qid]
           ? '<span class="flagged-note">已回報，謝謝。這題會重新檢查。</span>'
           : `<button type="button" class="flag-btn" data-flag="${qid}">這題怪怪的</button>`}</p>
@@ -575,6 +732,19 @@
       showExplain(qid, card);
       toast('已記下這題，回首頁可以看到清單');
     });
+  }
+
+  function capReference(qid) {
+    const ref = catalog.get(qid)?.reference;
+    if (!ref) return '';
+    const data = pastStats[115];
+    const i = ref - 1;
+    const options = data.optAll[i].map((rate, index) => optionLetter(index) + ' ' + rate.toFixed(2) + '%');
+    return `<details class="cap-reference"><summary>會考參照 · 115 年閱讀第 ${ref} 題</summary>
+      <p>${escapeHtml(pastObjectives[data.obj[i]])}。這些統計來自該道會考真題。</p>
+      <p>通過率 ${(data.p[i] * 100).toFixed(2)}% · 鑑別度 ${data.d[i].toFixed(2)}</p>
+      <p>全體選答率 ${options.join('、')}</p>
+      <a href="https://cap.rcpet.edu.tw/examination.html" target="_blank" rel="noopener">官方題本與數據</a></details>`;
   }
 
   function refreshBlankPreview(qid) {
@@ -619,7 +789,6 @@
         delete store.wrong[key];
       }
     }
-    saveStore(store);
   }
 
   function updateProgress() {
@@ -653,12 +822,14 @@
     const ids = allQids();
     let correct = 0;
     const byKind = {};
+    const recorded = [];
     ids.forEach(qid => {
       const found = findItemByQid(qid);
       if (!found) return;
       const payload = answerKey(found.item, qid);
       const ok = state.answers[qid] === payload.a;
       if (ok) correct++;
+      if (catalog.has(qid)) recorded.push([qid, ok ? (state.unsure.has(qid) ? 2 : 1) : 0]);
       const kind = found.kind;
       byKind[kind] = byKind[kind] || { total: 0, correct: 0 };
       byKind[kind].total++;
@@ -666,6 +837,9 @@
       state.revealed[qid] = true; // 交卷後全部視為已揭曉，review 頁才看得到
       recordAnswerResult(qid);
     });
+    if (recorded.length) {
+      store.attempts = [...store.attempts, { at: Date.now(), items: recorded }].slice(-MAX_ATTEMPTS);
+    }
     return { total: ids.length, correct, byKind };
   }
 
@@ -678,7 +852,10 @@
     const fresh = isLive ? g.total : roundCoverage(state.paper).fresh;
     if (!state.retryWrong && !isLive) rememberRound();
     $('#roundResultNote').hidden = state.retryWrong;
-    $('#roundResultNote').textContent = state.retryWrong ? '' : isLive ? '下一回合會依同樣範圍重新命題。' : nextRoundText();
+    $('#roundResultNote').textContent = state.paper.focus ? focusText(state.paper) :
+      state.retryWrong ? '' : isLive ? '下一回合會依同樣範圍重新命題。' : nextRoundText();
+    $('#resultFocus').hidden = !!state.paper.focus;
+    $('#againBtn').textContent = state.paper.focus ? '繼續弱點加強' : '下一回合 · 同範圍與題型';
     $('#againBtn').hidden = state.retryWrong;
     $('#reviewAgainBtn').hidden = state.retryWrong;
     $('#roundMix').textContent = state.retryWrong ? '' : `第 ${state.round} 回合 · 新題 ${fresh} 題 · 複習 ${g.total - fresh} 題`;
@@ -710,6 +887,7 @@
   }
 
   function modeLabel() {
+    if (state.paper.focus) return state.focusSize === 12 ? '今日 12 題' : '弱點加強';
     if (state.paper.live) return '即時命題';
     return { mock: '混合模考', phrase: '片語單練', cloze: '克漏字單練', reading: '閱讀單練', grammar: '文法單練' }[state.mode];
   }
@@ -749,7 +927,7 @@
   async function startExam() {
     if (state.generating) return;
     const reveal = $('input[name="strict"]:checked').value;
-    if (state.retryWrong || !$('#liveMode').checked) return openPaper(buildPaper(), reveal);
+    if (state.focusSize || state.retryWrong || !$('#liveMode').checked) return openPaper(buildPaper(), reveal);
     const code = $('#liveCode').value.trim();
     if (!code) {
       toast('請先輸入班級練習代碼');
@@ -779,6 +957,7 @@
     state.paper = paper;
     state.answers = {};
     state.revealed = {};
+    state.unsure = new Set();
     const ids = allQids();
     if (!ids.length) {
       toast('這個範圍目前沒有符合的題目，換個題型試試');
@@ -793,6 +972,8 @@
     $('#reviewAgainBtn').hidden = true;
     $('#examTitle').textContent = state.retryWrong ? '錯題重練' : `${(state.single ? '第' + state.single + '冊' : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}・第 ${state.round} 回合`;
     $('#examSub').textContent = state.strict ? '全部作答完後交卷才能看解答' : state.auto ? '選完立即解析，無法改答' : '選好後按「看解答」，揭曉前可改答';
+    $('#focusPaperNote').hidden = !paper.focus;
+    $('#focusPaperNote').textContent = paper.focus ? focusText(paper) : '';
     state.reviewing = false;
     $('#submitBtn').hidden = false;
     $('#quitBtn').textContent = '放棄這份考卷';
@@ -835,11 +1016,48 @@
   }
 
   function bindStaticEvents() {
+    window.addEventListener('storage', event => {
+      if (event.key !== profileKey(profile)) return;
+      store = loadStore();
+      syncWrongBook();
+      if (!$('#setupView').hidden) {
+        renderWrongBook();
+        renderHistory();
+        renderFlagged();
+      }
+    });
     $('#liveMode').onchange = () => updateStartNote();
     $('#cancelGeneration').onclick = () => state.generating?.abort();
     $('#generationDialog').addEventListener('cancel', () => state.generating?.abort());
-    $('#startBtn').addEventListener('click', () => { state.round = 0; state.retryWrong = false; startExam(); });
-    $('#homeBtn').addEventListener('click', () => { if (!$('#examView').hidden && !state.reviewing && !confirm('離開會放棄本次作答，確定回首頁？')) return; stopTimer(); switchView('setupView'); updateStartNote(); renderWrongBook(); renderHistory(); renderFlagged(); });
+    $('#startBtn').addEventListener('click', () => { state.round = 0; state.retryWrong = false; state.focusSize = 0; startExam(); });
+    $('#focusShort').onclick = () => startFocus(12);
+    $('#focusFull').onclick = $('#resultFocus').onclick = () => startFocus(43);
+    $('#openParent').onclick = $('#resultParent').onclick = showParentSummary;
+    $('#profileSelect').onchange = event => chooseProfile(event.target.value);
+    $('#newProfile').onclick = addProfile;
+    $('#exportProfile').onclick = backupProfile;
+    $('#importProfile').onchange = importProfile;
+    $('#clearProfile').onclick = () => {
+      if (!confirm('刪除這份練習檔在此瀏覽器中的錯題與作答紀錄？')) return;
+      try { localStorage.removeItem(profileKey(profile)); }
+      catch { $('#storageWarning').hidden = false; return; }
+      if (profiles.ids.length > 1) {
+        profiles.ids = profiles.ids.filter(id => id !== profile);
+        delete profiles.numbers[profile];
+      }
+      chooseProfile(profiles.ids[0]);
+    };
+    $('#copyParent').onclick = async () => {
+      const box = $('#parentSummary');
+      try {
+        await navigator.clipboard.writeText(box.value);
+        $('#parentCopyStatus').textContent = '已複製，可以貼給家長。';
+      } catch {
+        box.select();
+        $('#parentCopyStatus').textContent = '已選取摘要，請手動複製。';
+      }
+    };
+    $('#homeBtn').addEventListener('click', () => { if (!$('#examView').hidden && !state.reviewing && !confirm('離開會放棄本次作答，確定回首頁？')) return; stopTimer(); showSetup(); });
     $('#submitBtn').addEventListener('click', async () => {
       if (state.grading || state.revealing.size) return;
       const ids = allQids();
@@ -872,7 +1090,7 @@
         switchView('resultView');
         return;
       }
-      if (confirm('放棄這份考卷，不計入成績？')) { stopTimer(); switchView('setupView'); }
+      if (confirm('放棄這份考卷，不計入成績？')) { stopTimer(); showSetup(); }
     });
     function review(errors) {
       $('#filters').hidden = false;
@@ -908,8 +1126,8 @@
     $('#total').textContent = BANK.total;
     $('#againBtn').addEventListener('click', startExam);
     $('#reviewAgainBtn').addEventListener('click', startExam);
-    $('#backHomeBtn').addEventListener('click', () => { switchView('setupView'); updateStartNote(); renderWrongBook(); renderHistory(); renderFlagged(); });
-    $('#retryWrongBtn').addEventListener('click', () => { state.retryWrong = true; startExam(); });
+    $('#backHomeBtn').addEventListener('click', showSetup);
+    $('#retryWrongBtn').addEventListener('click', () => { state.retryWrong = true; state.focusSize = 0; startExam(); });
     $('#copyFlaggedBtn').addEventListener('click', async () => {
       const text = flaggedAsText();
       try {
@@ -932,7 +1150,7 @@
       }
     });
     $('#clearWrongBtn').addEventListener('click', () => {
-      if (confirm('清空整個錯題本？')) { store.wrong = {}; store.wrongGroups = {}; saveStore(store); renderWrongBook(); }
+      if (confirm('清空錯題本？要一併刪除歷次作答，可刪除練習檔。')) { store.wrong = {}; store.wrongGroups = {}; saveStore(store); renderWrongBook(); }
     });
     $('#fontBtn').addEventListener('click', () => {
       const body = document.body;
@@ -945,10 +1163,13 @@
   // ================= 初始化 =================
   function init() {
     if (!BANK) { $('#paper').textContent = '題庫載入失敗。'; return; }
-    for (const v of BANK.vols) {
-      for (const x of [...v.phrase,...v.grammar]) if (store.wrong[x.i]) store.wrong[x.i].item = {...x,vol:v.vol};
-      for (const x of [...v.cloze,...v.reading]) if (store.wrongGroups[x.i]) store.wrongGroups[x.i].group = {...x,vol:v.vol};
-    }
+    catalog = focusPractice.catalogFor(BANK.vols, answerKey);
+    bankEntries = new Map();
+    BANK.vols.forEach(book => Object.keys(SECTIONS).forEach(kind => book[kind].forEach(entry => {
+      bankEntries.set(entry.i, { kind, vol: book.vol, item: { ...entry, vol: book.vol } });
+    })));
+    syncWrongBook();
+    renderProfile();
     $('#liveBlock').hidden = !LIVE_API;
     $('#liveMode').checked = false;
     renderRangeGrid();

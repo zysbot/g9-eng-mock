@@ -7,7 +7,7 @@
 <meta name="description" content="依課本冊次範圍出卷的國三英文模擬考，強調克漏字、片語與閱讀測驗，作答後才能揭曉解答並附中文說明。">
 <meta name="theme-color" content="#2f6f5e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
-<link rel="stylesheet" href="assets/styles.css?v=live-cap-43">
+<link rel="stylesheet" href="assets/styles.css?v=focused-review">
 </head>
 <body>
 <header class="topbar">
@@ -48,6 +48,28 @@
     <h2 class="block-title">一、範圍</h2>
     <label class="setting">練習範圍 <select id="single"><option value="">累積複習</option><option value="1">只練第 1 冊（七上）</option><option value="2">只練第 2 冊（七下）</option><option value="3">只練第 3 冊（八上）</option><option value="4">只練第 4 冊（八下）</option><option value="5">只練第 5 冊（九上）</option><option value="6">只練第 6 冊（九下）</option></select></label>
     <div class="range-grid" id="rangeGrid"></div>
+  </section>
+
+  <section class="block note-card" aria-labelledby="focusHeading">
+    <h2 id="focusHeading">我的弱點練習</h2>
+    <p class="muted">使用上方冊次。解答方式可在下方調整。交卷後，系統會依這份練習檔的錯題與考點調整下一回。</p>
+    <div class="btn-row">
+      <button class="primary-btn" id="focusShort" type="button">今天練 12 題</button>
+      <button class="ghost-btn" id="focusFull" type="button">用我的錯題出一回 · 43 題</button>
+      <button class="ghost-btn" id="openParent" type="button">家長摘要</button>
+    </div>
+    <details class="profile-tools">
+      <summary>管理<span id="profileLabel">練習檔</span></summary>
+      <p class="muted">錯題、歷次作答與分析存在這個瀏覽器，無須姓名或帳號。共用裝置時，請先切換練習檔。</p>
+      <label class="setting">目前使用 <select id="profileSelect"></select></label>
+      <div class="btn-row">
+        <button class="ghost-btn" id="newProfile" type="button">新增練習檔</button>
+        <button class="ghost-btn" id="exportProfile" type="button">備份原創練習</button>
+        <label class="import-profile">匯入成新練習檔<input id="importProfile" type="file" accept=".json,application/json"></label>
+        <button class="ghost-btn danger" id="clearProfile" type="button">刪除這份練習檔</button>
+      </div>
+    </details>
+    <p class="muted" id="storageWarning" role="status" hidden>瀏覽器目前無法保存紀錄。本次作答仍可繼續。</p>
   </section>
 
   <section class="block" id="modeBlock">
@@ -132,7 +154,7 @@
     <div class="note-card">
       <p><strong>冊次依教材進度</strong>。康軒、翰林、南一的單元順序可能不同，單冊也會複習前面已學的內容。<a href="https://github.com/zysbot/g9-eng-mock/blob/main/docs/question-sources.md" target="_blank" rel="noopener">出題依據 ↗</a></p>
       <p>三版逐課詞彙以各校採用的教材為準。本站為公開練習，解答依所選模式在作答後顯示。</p>
-      <p><strong>做錯的題目會自動進錯題本</strong>，存在這台裝置的瀏覽器裡，換裝置不會同步。</p>
+      <p><strong>做錯的題目會自動進錯題本</strong>，存在這台裝置的瀏覽器裡，換裝置時可以從練習檔設定匯出、匯入。</p>
     </div>
   </section>
 </main>
@@ -145,6 +167,7 @@
       <p class="exam-sub" id="examSub"></p>
     </div>
   </div>
+  <p id="focusPaperNote" class="muted" hidden></p>
   <div id="filters" hidden><label><input type="checkbox" id="errors"> 只看錯題</label> <label><input type="checkbox" id="compact"> 只看答案</label></div>
   <div id="paper" class="paper"></div>
   <div class="submit-bar">
@@ -168,6 +191,8 @@
   </section>
   <div class="btn-row wide">
     <button class="primary-btn" id="againBtn" type="button">下一回合 · 同範圍與題型</button>
+    <button class="ghost-btn" id="resultFocus" type="button">依錯題出一回</button>
+    <button class="ghost-btn" id="resultParent" type="button">家長摘要</button>
     <button class="ghost-btn" id="reviewBtn" type="button">逐題看解答</button>
     <button class="ghost-btn" id="wrongReview" type="button">只看本次錯題</button>
     <button class="ghost-btn" id="backHomeBtn" type="button">回首頁</button>
@@ -186,8 +211,21 @@
   <button class="ghost-btn" id="cancelGeneration" type="button">取消這次出題</button>
 </dialog>
 
+<dialog id="parentDialog" aria-labelledby="parentTitle">
+  <h2 id="parentTitle">家長摘要</h2>
+  <p class="muted">先預覽，再決定要不要分享。摘要只包含這份練習檔的原創練習紀錄。</p>
+  <textarea id="parentSummary" aria-label="家長摘要內容" readonly></textarea>
+  <div class="btn-row">
+    <button class="primary-btn" id="copyParent" type="button">複製摘要</button>
+    <form method="dialog"><button class="ghost-btn" type="submit">關閉</button></form>
+  </div>
+  <p class="muted" id="parentCopyStatus" role="status"></p>
+</dialog>
+
 <script src="assets/live-config.js?v=live-practice"></script>
-<script src="data/bank.js?v=969-textbook-scope"></script>
-<script src="assets/app.js?v=live-cap-43"></script>
+<script src="data/bank.js?v=focused-review"></script>
+<script src="assets/past-stats.js?v=cap115"></script>
+<script src="assets/focus-practice.js?v=1"></script>
+<script src="assets/app.js?v=focused-review"></script>
 </body>
 </html>

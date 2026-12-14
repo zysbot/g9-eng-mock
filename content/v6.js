@@ -791,12 +791,12 @@ module.exports.cloze.push({
 
 module.exports.cloze.push({
   "title": "兩支溫度計少了一個數",
-  "passage": "Our science teacher gave both teams the same job: find out how quickly two tanks of water get warm outside. Group A took a first reading. When Group B came out, its thermometer was still in the classroom. By the time the group found it, its tank had already been in the sun for ten minutes. __1__.\n\nAt the end of the hour, the water was 27°C in each tank. Hao had not written down the first temperature for Group B. “Neither __2__,” said Rin. She added a blank on their record where the number should have been. “We can say that the tanks ended at the same temperature, __3__.”\n\nThey left the blank on the sheet. On the back they wrote what should change the next time. In the next test, __4__.",
+  "passage": "Our science teacher gave both teams the same job: find out how quickly two tanks of water get warm outside. Group A took a first reading. When Group B came out, its thermometer was still in the classroom. The group found it ten minutes after they put the tank in the sun. __1__.\n\nAt the end of the hour, the water was 27°C in each tank. Hao did not write down the first temperature for Group B. “Neither __2__,” said Rin. She added a blank on their record where the number should have been. “We can say that the tanks ended at the same temperature, __3__.”\n\nThey left the blank on the sheet. On the back they wrote what should change the next time. In the next test, __4__.",
   "gloss": "thermometer 溫度計；tank 容器",
   "items": [
     {
       "opts": [
-        "The group had missed the starting measurement",
+        "The group missed the starting measurement",
         "Its water was already warmer than A’s at the end",
         "The two tanks could not be placed in the same room",
         "The teacher had asked the group to leave its tank inside"
@@ -812,9 +812,9 @@ module.exports.cloze.push({
         "have I",
         "do I"
       ],
-      "ans": 0,
+      "ans": 1,
       "tag": "否定附和",
-      "why": "Hao 那時沒有先記下，前句用 had not written down，Rin 在過去敘事中附和用 Neither had I。did 對應簡單過去；have 和 do 都是現在視點。"
+      "why": "前句用 did not write down，Rin 附和自己也沒有記下，所以是 Neither did I。had 對應過去完成式，have 對應現在完成式，do 對應現在簡單式。"
     },
     {
       "opts": [
@@ -1104,11 +1104,11 @@ module.exports.reading.push({
         "What color the tree had before the first repainting.",
         "Whether the later picture showed the tree in blue.",
         "Whether the wall already showed a tall tree in the earlier picture.",
-        "Which photo was taken closer to the time of the repairs."
+        "Which of the photos shows the tree painted green."
       ],
       "ans": 0,
       "tag": "證據界線",
-      "why": "最早現有照片也在重新上色之後，無法得知原色。圖可看見樹和後期藍色，日期相對順序明示。"
+      "why": "較早的照片已註明 “After the first repainting”，因此兩張都無法證明第一次重漆前的顏色。照片直接顯示較早是綠色、有一棵樹，較晚是藍色。"
     }
   ]
 });

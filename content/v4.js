@@ -285,7 +285,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "前後句對照",
-      "why": "前一句是八人能讀較大張。Only four 補上另一張的結果，所以是四人能讀較小張。"
+      "why": "前一句說八人能讀較大張，Only four 接著補較小張的結果。十人都站在同一處，第二次測試也沒有把海報放在校門口。"
     },
     {
       "opts": [
@@ -1274,13 +1274,13 @@ module.exports.reading.push({
       "q": "Which fact can the team support with what they have?",
       "opts": [
         "A leaf print is on the surface of the stone.",
-        "The stone's leaf came from a school tree.",
+        "The leaf came from a tree in the school yard.",
         "The print is exactly two hundred years old.",
         "A teacher brought this stone into the school yard."
       ],
       "ans": 0,
       "tag": "結果與證據",
-      "why": "展品可直接看出葉印。發現地未必是來源；沒有定年；有些石頭外來也不能指這一塊。"
+      "why": "展品上可直接看到葉印。紀錄只有石頭發現的地點，沒說葉子的來源或年代。老師只說有些石頭從別處搬來，沒有證據是這一枚。"
     },
     {
       "q": "Why does it matter that some stones came from other places?",

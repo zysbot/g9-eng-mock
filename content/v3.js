@@ -265,7 +265,7 @@ module.exports.cloze.push({
 
 module.exports.cloze.push({
   "title": "錄錯班級了",
-  "passage": "Our class decided __1__ short messages for the school radio show. I made a message about our book sale. While I __2__ it on my phone, my friend Eva came in and said, “Class 803 is giving a show at noon tomorrow!” I did not stop the phone. It kept recording.\n\nThat afternoon, I sent the recording to the radio team. Just before the show, the team called me. “Your message has two different parts. __3__?”\n\nI listened to the recording. They were right. The last part was Eva’s news, not mine. I called Eva first. __4__. Later, the team played two short messages, one for my book sale and one for Eva’s class show.",
+  "passage": "Our class decided __1__ short messages for the school radio show. I made a message about our book sale. While I __2__ it on my phone, my friend Eva came in and said, “Class 803 is giving a show at noon tomorrow!” I did not stop the phone. It kept recording.\n\nThat afternoon, I sent the recording to the radio team. Just before the show, the team called me. “Your message has two different parts. We need to know what to play. __3__?”\n\nI listened to the recording. They were right. The last part was Eva’s news, not mine. I called Eva first. __4__. Later, the team played two short messages, one for my book sale and one for Eva’s class show.",
   "items": [
     {
       "opts": [
@@ -298,7 +298,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "解決段落中的疑問",
-      "why": "廣播組碰到的是同一檔裡兩段不同消息。下一段主角檢查兩段的來源，證實對方是在問兩段是否都該播。"
+      "why": "廣播組碰到的是同一檔裡兩段不同消息。廣播組說要確認播什麼，後面主角也重聽，發現有一則是 Eva 的消息。買書、回家時間和帶手機去 803 都無法釐清兩段是否該播。"
     },
     {
       "opts": [
