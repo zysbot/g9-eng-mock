@@ -1,6 +1,6 @@
 /* 國三英文模考 — 邏輯
  * 資料來源：window.BANK（由 tools/build.js 從 content/v*.js 編譯）
- * 每一題的正解/說明都是加密字串，必須先作答才解得開，避免原始碼裡直接看到答案。
+ * 一般作答畫面按解答模式揭曉答案。靜態題庫的答案與解說隨公開題庫提供。
  */
 (function () {
   'use strict';
@@ -18,7 +18,7 @@
   let catalog;
   let bankEntries;
 
-  // ---------- 解密（與 tools/build.js 的 seal() 對稱） ----------
+  // ---------- 還原編碼（與 tools/build.js 的 seal() 對稱） ----------
   const SALT = 'g9em-v1';
   function fnv1a(str) {
     let h = 0x811c9dc5;
@@ -226,14 +226,14 @@
 
   function getDraft() {
     const draft = readLocal(draftKey());
-    return draft?.built === BANK.built && !!draft.audit === REVIEW_ROUTE && Array.isArray(draft.sections) &&
+    return draft && !!draft.audit === REVIEW_ROUTE && Array.isArray(draft.sections) &&
       draft.sections.every(section => Array.isArray(section) && section.length === 2) ? draft : null;
   }
 
   function saveDraft() {
     if (!isDraftPaper() || state.reviewing || $('#examView').hidden) return;
     const draft = {
-      built: BANK.built,
+      format: 2,
       audit: !!state.paper.audit,
       focus: state.paper.focus,
       range: { single: state.single, vol: state.vol, mode: state.mode, size: state.size, focusSize: state.focusSize },
@@ -241,7 +241,7 @@
       timed: !REVIEW_ROUTE && $('#timed').checked,
       round: state.round,
       seconds: !$('#timer').hidden ? Math.floor((Date.now() - state.timerStart) / 1000) : state.seconds,
-      sections: state.paper.sections.map(sec => [sec.key, (sec.items ?? sec.groups).map(item => item.i)]),
+      sections: state.paper.sections.map(sec => [sec.key, sec.items ?? sec.groups]),
       answers: state.answers, revealed: state.revealed, unsure: [...state.unsure]
     };
     try { localStorage.setItem(draftKey(), JSON.stringify(draft)); }
@@ -261,19 +261,32 @@
     }
   }
 
+  function isDraftEntry(entry, grouped) {
+    const hasOptions = item => Array.isArray(item?.o) && item.o.length === 4 &&
+      item.o.every(option => typeof option === 'string') && typeof item.s === 'string';
+    if (!/^v[1-6]-[pgcr][0-9]+$/.test(entry?.i) || !Number.isInteger(entry.vol)) return false;
+    if (grouped) {
+      return typeof entry.title === 'string' && typeof entry.p === 'string' &&
+        Array.isArray(entry.b) && entry.b.length > 0 && entry.b.every(hasOptions);
+    }
+    return hasOptions(entry) && typeof entry.q === 'string';
+  }
+
   function resumeDraft() {
     const draft = getDraft();
     if (!draft) return;
-    const sections = draft.sections.flatMap(([key, ids]) => {
-      if (!Object.hasOwn(SECTIONS, key) || !Array.isArray(ids)) return [];
+    const sections = draft.sections.flatMap(([key, saved]) => {
+      if (!Object.hasOwn(SECTIONS, key) || !Array.isArray(saved)) return [];
       const { title, grouped } = SECTIONS[key];
-      const entries = ids.map(id => bankEntries.get(id)).filter(entry => entry?.kind === key).map(entry => entry.item);
-      return entries.length === ids.length ? [{ key, title, [grouped ? 'groups' : 'items']: entries }] : [];
+      // Earlier drafts recorded only IDs. This release preserves their question text and option order.
+      const entries = draft.format === 2 ? saved : saved.map(id => bankEntries.get(id)?.item);
+      return entries.every(entry => isDraftEntry(entry, grouped))
+        ? [{ key, title, [grouped ? 'groups' : 'items']: entries }] : [];
     });
     if (sections.length !== draft.sections.length || !sections.length) {
       clearDraft();
       renderDraftStatus();
-      toast('這份練習的題庫版本已更新，請重新開卷。');
+      toast('這份作答暫存已無法還原，請重新開卷。');
       return;
     }
     const range = draft.range;

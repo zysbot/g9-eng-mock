@@ -38,7 +38,7 @@
 
 [線上作答](https://zysbot.github.io/g9-eng-mock/?review=1)與[純文字題本](https://zysbot.github.io/g9-eng-mock/review-paper.txt)使用相同的 12 道第五冊原創題、題號與選項順序。先獨立作答，交卷後從「查看審查紀錄」核對作答、正解及中文說明。審查卷的作答紀錄和一般練習分開。
 
-原創題庫模考、弱點練習和審查卷可暫停，重新整理後從「繼續未完成的作答」接續。同一練習檔的原創模考與弱點練習共用一份暫存。暫存保留在當前瀏覽器，適用於同版本題庫。
+原創題庫模考、弱點練習和審查卷可暫停，重新整理後從「繼續未完成的作答」接續。同一練習檔的原創模考與弱點練習共用一份暫存。暫存保留在同一瀏覽器。開卷時的題目與選項順序會一起保存，題庫更新後可用同一份考卷續答。
 
 ## 即時命題試用版
 
@@ -47,7 +47,7 @@
 ## 本機開發
 
 ```bash
-npm run build   # 把 content/v*.js 的明文題庫編譯、加密成 data/bank.js
+npm run build   # 把 content/v*.js 的明文題庫編譯成 data/bank.js
 python3 -m http.server 8080   # 或任何靜態伺服器
 ```
 
@@ -59,14 +59,14 @@ python3 -m http.server 8080   # 或任何靜態伺服器
 2. 跑 `npm run build`，它會：
    - 檢查格式（選項數、空格數、解說是否齊全）
    - 打散選項順序
-   - 把正解與解說加密寫進 `data/bank.js`
+   - 把正解與解說編碼寫進 `data/bank.js`
 3. `data/bank.js` 是建置產物，不要手動改它。
 
 ## 目錄結構
 
 ```
 content/v1.js … v6.js   # 明文題庫（唯一需要手動維護的地方）
-tools/build.js          # 驗證 + 加密 + 編譯
+tools/build.js          # 驗證 + 編碼 + 編譯
 data/bank.js            # 編譯產物，網頁實際讀取的檔案
 index.html / assets/    # 網頁前端
 past.html               # 歷屆會考頁

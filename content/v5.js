@@ -532,7 +532,7 @@ module.exports.phrase.push({
   ],
   "ans": 0,
   "tag": "put off",
-  "why": "活動改到下週三，是「延期」。put away 是收起物件，不能表達改期。"
+  "why": "活動還會舉行，只是延到下週三，所以用 put off。put away 是把東西收好，fill in 可指填寫表格，cut up 是切成小塊，三者都無法表達活動改期。"
 });
 
 module.exports.grammar.push({
@@ -1102,7 +1102,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "評估證據",
-      "why": "廚師把數量當作猜測，Ken 卻要寫成確定的 200。其他三項與他的句子內容不同。"
+      "why": "廚師說 “Two hundred? Maybe.”，表示 200 只是估計。Ken 的筆記卻把它寫成確定的首日用量。筆記沒用廚師人數來推算，也沒寫少於 100；「第一天」交代的是時間，問題在於他把碗數寫得太確定。"
     },
     {
       "q": "What does the old list establish?",
@@ -1180,5 +1180,5 @@ module.exports.grammar.push({
   ],
   "ans": 0,
   "tag": "關係代名詞所有格",
-  "why": "handle 是袋子的一部分，whose 加名詞表所有，且後文用 is 描述把手。which 或 who 不能表此處所有關係；where 指地點。"
+  "why": "要拿的是「把手完好的那個袋子」。whose handle 表示「這個袋子的把手」。whose 可以指人，也可以指物。which 可指物，但單用 which 接在 handle 前無法表示所屬；who 指人，where 指地點。"
 });
