@@ -8,6 +8,8 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('node:child_process');
+const reviewPacket = require('../assets/review-packet');
 
 const ROOT = path.join(__dirname, '..');
 const SALT = 'g9em-v1';
@@ -153,6 +155,18 @@ fs.writeFileSync(
   '/* 由 tools/build.js 產生，請不要直接改這個檔案。要改題目請改 content/v*.js 後重新執行 npm run build。 */\n' +
   'window.BANK = ' + JSON.stringify(payload) + ';\n'
 );
+
+const reviewText = execFileSync(process.execPath, [
+  path.join(__dirname, 'review-packet.js'), '--numbered', ...reviewPacket.entries
+], { encoding: 'utf8' });
+if (reviewText.match(/^### /gm)?.length !== 12) throw new Error('固定審查卷須維持 12 題。');
+fs.writeFileSync(path.join(ROOT, 'review-paper.txt'), [
+  '國三英文練習站｜固定審查卷 R' + reviewPacket.version,
+  '第五冊，共 12 題。每題選一個答案。題組的空格與題號一一對應。',
+  '網站作答與批改：https://zysbot.github.io/g9-eng-mock/?review=' + reviewPacket.version,
+  '題號用於回報問題。請先獨立作答，再於網站交卷查看解說。',
+  '', reviewText
+].join('\n'));
 
 const sum = vols.map(v => `  第${v.vol}冊：片語 ${v.phrase.length}／文法 ${v.grammar.length}／克漏字 ${v.cloze.length} 篇 ${v.cloze.reduce((a, c) => a + c.b.length, 0)} 題／閱讀 ${v.reading.length} 篇 ${v.reading.reduce((a, c) => a + c.b.length, 0)} 題`).join('\n');
 console.log(`驗證通過，共 ${total} 題\n${sum}\n已寫入 data/bank.js`);

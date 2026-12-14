@@ -7,7 +7,7 @@
 <meta name="description" content="依課本冊次範圍出卷的國三英文模擬考，強調克漏字、片語與閱讀測驗，作答後才能揭曉解答並附中文說明。">
 <meta name="theme-color" content="#2f6f5e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
-<link rel="stylesheet" href="assets/styles.css?v=focused-review">
+<link rel="stylesheet" href="assets/styles.css?v=review-ready">
 </head>
 <body>
 <header class="topbar">
@@ -28,6 +28,20 @@
     <p class="hero-sub">依冊次複習，或按年度練習會考英語閱讀與聽力。</p>
   </section>
 
+  <section class="block note-card" id="reviewSetup" hidden>
+    <h2>固定審查卷 · 12 題</h2>
+    <p>第五冊的片語、文法、克漏字及閱讀。交卷後可檢查每題的作答、正解和中文說明。</p>
+    <div class="btn-row">
+      <button class="primary-btn" id="startReview" type="button">開始審查卷</button>
+      <a href="review-paper.txt">純文字題本</a>
+      <a href="index.html">一般練習</a>
+    </div>
+  </section>
+  <section class="block note-card" id="resumeBlock" hidden>
+    <p id="draftDetail"></p>
+    <button class="primary-btn" id="resumeExam" type="button">繼續未完成的作答</button>
+  </section>
+  <div id="regularSetup">
   <nav class="practice-switch" aria-label="練習來源">
     <a href="index.html" aria-current="page"><strong>原創模擬</strong><small>按冊次或題型練習</small></a>
     <a href="past.html"><strong>歷屆會考</strong><small>按年度作答並對答案</small></a>
@@ -157,6 +171,7 @@
       <p><strong>做錯的題目會自動進錯題本</strong>，存在這台裝置的瀏覽器裡，換裝置時可以從練習檔設定匯出、匯入。</p>
     </div>
   </section>
+  </div>
 </main>
 
 <!-- ───────── 作答頁 ───────── -->
@@ -167,6 +182,7 @@
       <p class="exam-sub" id="examSub"></p>
     </div>
   </div>
+  <p id="draftWarning" class="muted" role="status" hidden>這次無法暫存作答。請在離開頁面前完成交卷。</p>
   <p id="focusPaperNote" class="muted" hidden></p>
   <div id="filters" hidden><label><input type="checkbox" id="errors"> 只看錯題</label> <label><input type="checkbox" id="compact"> 只看答案</label></div>
   <div id="paper" class="paper"></div>
@@ -180,7 +196,7 @@
 <!-- ───────── 成績頁 ───────── -->
 <main id="resultView" class="view" hidden>
   <section class="score-card">
-    <p class="score-label">得分</p>
+    <p class="score-label" id="scoreLabel" tabindex="-1">得分</p>
     <p class="score-num"><span id="scoreNum">0</span><small>分</small></p>
     <p class="score-detail" id="scoreDetail"></p>
     <p class="score-detail" id="roundMix"></p>
@@ -193,6 +209,7 @@
     <button class="primary-btn" id="againBtn" type="button">下一回合 · 同範圍與題型</button>
     <button class="ghost-btn" id="resultFocus" type="button">依錯題出一回</button>
     <button class="ghost-btn" id="resultParent" type="button">家長摘要</button>
+    <button class="ghost-btn" id="copyReview" type="button" hidden>查看審查紀錄</button>
     <button class="ghost-btn" id="reviewBtn" type="button">逐題看解答</button>
     <button class="ghost-btn" id="wrongReview" type="button">只看本次錯題</button>
     <button class="ghost-btn" id="backHomeBtn" type="button">回首頁</button>
@@ -222,10 +239,21 @@
   <p class="muted" id="parentCopyStatus" role="status"></p>
 </dialog>
 
+<dialog id="reviewDialog" aria-labelledby="reviewDialogTitle">
+  <h2 id="reviewDialogTitle">本卷審查紀錄</h2>
+  <textarea id="reviewRecord" aria-label="本卷作答、正解與解說" readonly></textarea>
+  <div class="btn-row">
+    <button class="ghost-btn" id="copyReviewText" type="button">複製紀錄</button>
+    <form method="dialog"><button class="ghost-btn" type="submit">關閉</button></form>
+  </div>
+  <p class="muted" id="reviewCopyStatus" role="status"></p>
+</dialog>
+
 <script src="assets/live-config.js?v=live-practice"></script>
 <script src="data/bank.js?v=focused-review"></script>
 <script src="assets/past-stats.js?v=cap115"></script>
 <script src="assets/focus-practice.js?v=1"></script>
-<script src="assets/app.js?v=focused-review"></script>
+<script src="assets/review-packet.js?v=1"></script>
+<script src="assets/app.js?v=review-ready"></script>
 </body>
 </html>

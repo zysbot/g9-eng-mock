@@ -1,0 +1,154 @@
+國三英文練習站｜固定審查卷 R1
+第五冊，共 12 題。每題選一個答案。題組的空格與題號一一對應。
+網站作答與批改：https://zysbot.github.io/g9-eng-mock/?review=1
+題號用於回報問題。請先獨立作答，再於網站交卷查看解說。
+
+# 原創題試答本
+
+## v5-p28
+
+### 1. v5-p28　A: Did the science fair happen today? B: No. It was ___ until next Wednesday. Too many teams were still getting ready.
+
+- A. put away
+
+- B. filled in
+
+- C. put off
+
+- D. cut up
+
+## v5-p30
+
+### 2. v5-p30　Ms. Ho moved to Tainan last year, but we still keep in ___ with her by email.
+
+- A. hand
+
+- B. time
+
+- C. mind
+
+- D. touch
+
+## v5-p34
+
+### 3. v5-p34　The old path is ___ wet leaves, so we can hardly see the stones on it. The new path is clear.
+
+- A. built from
+
+- B. lit by
+
+- C. covered with
+
+- D. open to
+
+## v5-g14
+
+### 4. v5-g14　I can't find the class photos. Can you tell me ___? They should be somewhere in this building.
+
+- A. how old the photos are
+
+- B. where are the photos
+
+- C. when the photos were taken
+
+- D. where the photos are
+
+## v5-g25
+
+### 5. v5-g25　The two blue bags look the same, but only one has a torn handle. Take the bag ___ handle is still in good condition.
+
+- A. who
+
+- B. whose
+
+- C. which
+
+- D. where
+
+## v5-c9　一分鐘的雨聲
+
+The science club has collected short recordings of rain （6） we first met in September. We want to know why the same rain sounds different in different places. Last Friday we used two phones of the same kind. At 2:10, one phone （7） under the roof by the gate. The other was left in the open, at the same height. They recorded the same minute of rain.
+
+The rain sounded louder in the recording made under the roof. Eva said, “I’m sure it rained harder near that phone.” Then she saw the video. Water was falling from the edge of the roof onto the ground beside the phone. “（8）,” she said. “Let's try again. This time both phones should be under the same kind of cover.”
+
+We kept the first two recordings, but we changed the name of the file from “Which place had more rain?” to “（9）.” The file still showed us something worth hearing.
+
+recording 錄音；roof 屋頂
+
+### 6. v5-c9-0　（6）
+
+- A. during
+
+- B. for
+
+- C. since
+
+- D. ago
+
+### 7. v5-c9-1　（7）
+
+- A. has placed
+
+- B. was placing
+
+- C. places
+
+- D. was placed
+
+### 8. v5-c9-2　（8）
+
+- A. This video proves that the second phone was broken
+
+- B. I need to think about what was near the phone
+
+- C. Now I know it rained harder all over the school
+
+- D. The phones must have stopped at different times
+
+### 9. v5-c9-3　（9）
+
+- A. How the same rain sounded in two places
+
+- B. Why the second phone recorded no rain
+
+- C. Where the stronger rain always falls
+
+- D. How to keep rain out of both phones
+
+## v5-r17　那個本來有問號的句子
+
+An oral history team asked a retired cook about the first lunch served at their school. Ken's notes said “200 bowls on the first day.” He wanted to print that number in the school magazine. Yu played the recording again. The cook had said, “Two hundred? Maybe. I remember using every bowl we had.”
+
+The team found an old list of kitchen tools. It said the school owned 200 bowls at the end of that year. The list did not say how many bowls the school owned in September. They printed: “The cook remembers using every bowl on the first day.” They added a question for readers who might have a list from September.
+
+oral history 口述歷史
+
+### 10. v5-r17-0　What was the main problem with Ken’s proposed sentence?
+
+- A. It used the number of cooks to count the bowls.
+
+- B. It made a guess sound like a known number.
+
+- C. It claimed fewer than a hundred bowls were served.
+
+- D. It said the school had never served lunch before.
+
+### 11. v5-r17-1　What does the old list establish?
+
+- A. The number of bowls at one later point in the year.
+
+- B. The number of students who ate that first lunch.
+
+- C. The number of bowls used on the first day of school.
+
+- D. The names of people who carried bowls in September.
+
+### 12. v5-r17-2　Why did the team ask readers for a September list?
+
+- A. It would let them remove the cook’s words from the story.
+
+- B. It would make the cook’s recording easier to hear.
+
+- C. It might provide evidence that the year-end list cannot.
+
+- D. It could show when the magazine first went on sale.

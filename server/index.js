@@ -9,7 +9,7 @@ const { generateRound, fingerprint } = require('./generate');
 const { makeModel } = require('./model');
 
 const root = resolve(__dirname, '..');
-const MIME = { '.js': 'application/javascript', '.html': 'text/html', '.css': 'text/css', '.webp': 'image/webp' };
+const MIME = { '.js': 'application/javascript', '.html': 'text/html', '.css': 'text/css', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp' };
 const ROUND_TTL = 6 * 60 * 60 * 1000;
 const MAX_ROUNDS = 800;
 const MAX_BODY = 420_000;
@@ -109,7 +109,7 @@ async function servePage(res, path, method) {
     return res.end(method === 'HEAD' ? undefined : 'window.G9_LIVE_API = location.origin;\n');
   }
   if (path === '/') path = '/index.html';
-  if (!/^\/(?:index\.html|past\.html|assets\/[a-z.-]+\.(?:js|css)|data\/bank\.js|papers\/\d{3}\/p\d{2}\.webp)$/.test(path)) {
+  if (!/^\/(?:index\.html|past\.html|review-paper\.txt|assets\/[a-z.-]+\.(?:js|css)|data\/bank\.js|papers\/\d{3}\/p\d{2}\.webp)$/.test(path)) {
     throw new RequestError(404, '找不到這個頁面。');
   }
   const file = resolve(root, '.' + path);

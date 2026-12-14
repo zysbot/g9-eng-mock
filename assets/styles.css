@@ -440,9 +440,13 @@ input{accent-color:var(--accent)}
 .unsure{display:inline-flex;align-items:center;gap:.3rem;color:var(--ink-soft);font-size:.88em;margin:.35rem 0}
 .cap-reference{font-size:.9em;margin:.35rem 0}
 .cap-reference p{margin:.3rem 0}
-#parentDialog{width:min(36rem,calc(100% - 2rem));border:1px solid var(--line);border-radius:var(--radius);
+#parentDialog,#reviewDialog{width:min(36rem,calc(100% - 2rem));border:1px solid var(--line);border-radius:var(--radius);
   background:var(--card);color:var(--ink);padding:1rem;box-shadow:var(--shadow)}
-#parentDialog::backdrop{background:rgba(0,0,0,.45)}
+#parentDialog::backdrop,#reviewDialog::backdrop{background:rgba(0,0,0,.45)}
 #parentTitle{font-size:1.25rem;margin:0 0 .25rem}
-#parentSummary{box-sizing:border-box;width:100%;min-height:13rem;border:1px solid var(--line);
+#parentSummary,#reviewRecord{box-sizing:border-box;width:100%;min-height:13rem;border:1px solid var(--line);
   background:var(--paper);color:var(--ink);border-radius:.5rem;padding:.6rem;font:inherit;resize:vertical}
+
+#reviewSetup h2{margin:0 0 .3rem;font-size:1.2rem}
+#reviewSetup p,#draftDetail{margin:.25rem 0 .75rem}
+.review-id{font-size:.82em;color:var(--ink-soft)}
