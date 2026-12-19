@@ -1,0 +1,22 @@
+[
+  {"id":"s1-p1","chosen":1,"alternatives":[],"reason":"come up with + 構想／標題是固定搭配。"},
+  {"id":"s1-g7","chosen":2,"alternatives":[],"reason":"that 指先行詞 novel 並作 borrowed 的受詞。"},
+  {"id":"s1-c0-1","chosen":1,"alternatives":[0],"reason":"is no longer 是常規語序，但 no longer is 在此仍可作較有標記的語序。"},
+  {"id":"s1-r1-0","chosen":3,"alternatives":[],"reason":"第一條規則要求至少三人，兩人不能預約。"},
+  {"id":"s2-p11","chosen":2,"alternatives":[1],"reason":"come across 和 run across 都能表示偶然發現物品。"},
+  {"id":"s2-g2","chosen":0,"alternatives":[],"reason":"than any other summer 需要比較級 hotter。"},
+  {"id":"s2-w1-0","chosen":8,"alternatives":[],"reason":"pay attention to 是固定搭配，attention 唯一符合。"},
+  {"id":"s2-b1-1","chosen":1,"alternatives":[],"reason":"後句 bus stop 的例子說明利用上下文推測，其他句子分別承接口音、語調及結論。"},
+  {"id":"s3-p19","chosen":0,"alternatives":[],"reason":"以歸還椅子為免費使用的條件，後面為完整子句。"},
+  {"id":"s3-c1-1","chosen":2,"alternatives":[],"reason":"No matter how much money 表無論能找到多少錢；其餘形成不合文法的結構。"},
+  {"id":"s3-r6-1","chosen":2,"alternatives":[],"reason":"首輪問卷只寄給曾參加者，因此沒參加過的人被排除。"},
+  {"id":"s3-w0-3","chosen":1,"alternatives":[8],"reason":"variables might affect the results 很自然，但 explain the results 也成立；第六格 small differences might affect/explain these results 同樣可互換，整組也不能消歧。"},
+  {"id":"s4-g8","chosen":2,"alternatives":[],"reason":"與過去事實相反的假設語氣省略 if 時使用 Had + 主詞 + 過去分詞。"},
+  {"id":"s4-s0-3","chosen":3,"alternatives":[],"reason":"poor bus service／car is not a luxury 直接解釋前句沒有選擇的駕駛人。其他選項雖可描述批評，缺乏直接銜接。"},
+  {"id":"s4-b1-1","chosen":2,"alternatives":[],"reason":"同一地點不同角度的兩張照片只呈現部分場景，直接接續攝影者選擇如何塑造證據。"},
+  {"id":"s4-r4-0","chosen":3,"alternatives":[],"reason":"第一段明示聲源位置和音量維持一致。"},
+  {"id":"s5-p3","chosen":0,"alternatives":[],"reason":"address the root causes 表示處理根本原因；respond/reply 需 to，answer 此處搭配不自然。"},
+  {"id":"s5-g6","chosen":1,"alternatives":[],"reason":"Learning that... 為主動分詞構句，主詞 family 得知客滿後改開車。"},
+  {"id":"s5-c2-1","chosen":0,"alternatives":[],"reason":"hoping for... 是修飾 translator 的主動分詞片語，解釋其動機。"},
+  {"id":"s5-r5-3","chosen":0,"alternatives":[],"reason":"全文對比預約數與實際使用數，末段明確指出兩者不同。"}
+]
