@@ -162,3 +162,19 @@ test('指考 110：題數、選項數與批改文字正確', { skip: !JSDOM && '
   assert.ok(first.classList.contains('past-wrong'));
   assert.match(first.querySelector('.past-correction').textContent, new RegExp(`正解 ${exam.answers[0]}`));
 });
+
+// 093–097 答案 PDF 包含多個科目，必須選英文考科頁，不得混入國文答案。
+test("早期指考：依官方英文考科完整答案表校驗", () => {
+  const official = {
+    93: "BABDCDBBAADBCDAACDBBCABCDBACDBGCEAJBFDHIDBEACDACCBDBBACC",
+    94: "CADCDCBDCBBACBDBCDBAACBDABDCACFAJICDHGEBCBEADCDBCDABCDBA",
+    95: "DBBDBAABCACBADBACCBAACBDCCCABDABEHIDCJGFCEADBCDBDCDABACD",
+    96: "CBACDDBABDBCABACBCADBBDCACDCABEBGCDIFJAHBDAECDDACADBBCDD",
+    97: "DBADBABCCDDCBDACDAACACBDABABCDCHGDFBJIEAAEDCBDADADCBCCBB",
+  };
+  for (const e of loadExams().filter(x => x.exam === "ast" && x.year <= 97)) {
+    assert.strictEqual(e.answers, official[e.year]);
+  }
+  const e93 = loadExams().find(x => x.exam === "ast" && x.year === 93);
+  assert.strictEqual(e93.groups[0][0], 16);
+});
