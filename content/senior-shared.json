@@ -474,6 +474,122 @@
           }
         ],
         "distractors": []
+      },
+      {
+        "title": "紙盒的第二次使用",
+        "gloss": "gloss: packaging 包裝；container 容器；instruction 說明",
+        "passage": "A group of students received a large delivery of books for their classroom. After unpacking the books, they were left with several cardboard boxes. Rather than throw them away, the class decided to find ways to make them __1__ again. One group wanted to make storage containers for art supplies, while another planned to use the boxes to display its science projects.\n\nThe students first checked the boxes carefully. Those with wet or damaged bottoms were not __2__ for holding heavy items. The students chose the strongest boxes for books and used the weaker ones only for light paper materials. They also covered any sharp edges with tape to __3__ the students who would use them.\n\nTo make the new containers easier to use, students put a __4__ of the contents on the front of each one. They added written labels, too, because not every object could be easily __5__ from a drawing. The teacher asked them to place the containers at heights that all students could __6__.\n\nAfter a few weeks, the teacher invited the class to __7__ the arrangement. Several boxes had remained in good condition, but one had begun to break. The class decided to __8__ that box with a stronger one. Their project helped them understand that reuse involves more than finding another __9__ for an old object. It also requires checking whether the object remains __10__ to touch, with no sharp edges or loose parts.",
+        "items": [
+          {
+            "answer": "useful",
+            "why": "拆書後找方法讓紙箱再次有用，make them useful；形容詞作受詞補語。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "suitable",
+            "why": "濕損底部不適合重物，suitable for。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "protect",
+            "why": "膠帶覆蓋銳邊是保護使用者，protect students。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "picture",
+            "why": "盒前放內容圖片，後文另加文字標籤，picture。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "identified",
+            "why": "物品不一定能依繪圖辨識，could be identified。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "reach",
+            "why": "置於全員能搆到的高度，reach。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "review",
+            "why": "一段時間後重新檢視配置，review arrangement。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "replace",
+            "why": "破損盒用較強盒更換，replace A with B。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "function",
+            "why": "舊物的新功能，another function。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "safe",
+            "why": "無尖銳邊緣或鬆動部件才可安全碰觸，safe to touch。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      },
+      {
+        "title": "讓故事被聽見",
+        "gloss": "gloss: recording 錄音；background 背景；volume 音量",
+        "passage": "For a language project, a class decided to produce short audio stories for younger students. Each group chose a story and asked one person to read it aloud. At first, the recordings were made in an ordinary classroom, but the students soon discovered that voices from the hallway were often louder than the reader. These unexpected sounds made it difficult for listeners to __1__ on the story.\n\nThe class found a quieter room and placed a notice outside asking others not to enter during recordings. They also made sure that the reader sat at a comfortable __2__ from the microphone. If the reader was too close, some sounds became unpleasantly loud; if too far away, the voice was difficult to __3__.\n\nAfter each recording, the group invited two younger students to listen. The listeners were encouraged to give __4__ rather than simply say whether they liked the story. Some said that the reader spoke too quickly. Others found certain English words __5__ and asked for help. The class added brief __6__ before the stories and rerecorded several sections at a slower __7__.\n\nWhen the projects were finished, the class placed them in a shared folder so that teachers could __8__ stories for different lessons. Each file had a description of its topic and approximate __9__ in minutes. These details helped teachers __10__ whether a particular recording would fit into their lesson plans.",
+        "items": [
+          {
+            "answer": "concentrate",
+            "why": "背景聲干擾聽者專注，concentrate on。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "distance",
+            "why": "與麥克風維持舒適的距離，後面用過近過遠解釋。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "hear",
+            "why": "距離太遠聲音難聽到，difficult to hear。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "feedback",
+            "why": "聽眾提出具體改進意見，give feedback。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "unfamiliar",
+            "why": "不熟悉部分英文詞因此求助，unfamiliar。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "explanations",
+            "why": "為生詞增加簡短說明，brief explanations。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "pace",
+            "why": "讀太快改以較慢速度，slower pace。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "choose",
+            "why": "老師從資料夾為不同課程選故事，choose。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "length",
+            "why": "以分鐘標示長度，length in minutes。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "decide",
+            "why": "教師據資訊決定是否符合課程，decide whether。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
       }
     ],
     "sentencebank": [
@@ -535,6 +651,66 @@
         ],
         "distractors": [
           "The class agreed that listening to a familiar accent was the only reliable way to understand a speaker."
+        ]
+      },
+      {
+        "title": "沒有紙本說明的展品",
+        "gloss": "gloss: exhibit 展品；interactive 互動的；instruction 指示",
+        "passage": "A small museum invited a group of students to test a new exhibit. The exhibit consisted of wooden shapes that visitors could fit together to make different patterns. The museum had provided a printed set of instructions next to the table. __1__ They seemed to expect the shapes themselves to show them what to do.\n\nSome students discovered an interesting pattern within a minute. Others were not sure whether they were allowed to move the large central piece. __2__ A museum worker noticed that a single missing piece of information had prevented them from exploring freely.\n\nThe worker placed a short message on the central piece: “You may move this piece, too.” __3__ The detailed printed instructions were still available for visitors who wanted to try particular patterns.\n\nAfter comparing the two groups, the museum did not remove the original instructions. __4__ This approach helped beginners start the activity while leaving enough information for those who wanted to explore more complex designs. The workers hoped that the exhibit would now be easier to use without requiring every visitor to read a long explanation first.",
+        "items": [
+          {
+            "answer": "However, most of the students started moving the pieces before reading the instructions.",
+            "why": "However 對照有紙本說明卻先操作；後句說期待形狀提示做法。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "They stopped working and waited for someone to tell them what to do.",
+            "why": "They 回指不確定中心木件可否移動者；後句說缺資訊使探索停頓。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "When another group arrived, all of its members began moving the pieces without asking for help.",
+            "why": "標示新增後，下一組不用詢問即可操作；後面交代詳細說明仍保留。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Instead, it added the brief message in the place where visitors needed it most.",
+            "why": "Instead 承接沒有移除說明的決定，改就地補短訊息，後句呈現兩種協助。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The museum decided to replace the wooden shapes with a video about patterns."
+        ]
+      },
+      {
+        "title": "雨後的校園照片",
+        "gloss": "gloss: reflection 倒影；angle 角度；photographer 攝影者",
+        "passage": "A photography club decided to take pictures of the school after a heavy rain. The teacher asked the students to choose places they passed every day rather than look for unusual locations. __1__ Several students chose the same path near the main building, but their pictures looked surprisingly different.\n\nOne student took a picture of the trees reflected in a puddle. Another focused on drops of water on the handrail beside the path. __2__ The teacher asked the students to explain what had led them to choose those details.\n\nThe first photographer said that she had bent down to see the reflection more clearly. The second had stopped when sunlight made the drops appear unusually bright. __3__ Their classmates began to discuss how position, light, and timing could affect what appears in a photograph.\n\nFor the final exhibition, the club placed the two photographs beside a third picture showing the entire path. __4__ It also helped visitors understand that photographs do not necessarily show everything about a place. They can reveal details that a person walking past might otherwise never notice.",
+        "items": [
+          {
+            "answer": "The challenge was to notice something new in familiar surroundings.",
+            "why": "與 choose places passed every day 相接，任務是在熟悉地點發現新事物。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Although both photographs were taken within a few meters of each other, they directed attention to different details.",
+            "why": "兩照片地點近但焦點不同，承接倒影與水滴例；後問為何選這些細節。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Neither had changed the place itself; they had changed the way they looked at it.",
+            "why": "兩人調姿勢或注意光線而未改場景，後句討論位置與光線。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "This wider view allowed visitors to connect the small details with their original setting.",
+            "why": "第三張全景補位置脈絡，This wider view 明確承接 entire path。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The teacher required every student to take exactly the same photograph from the same position."
         ]
       }
     ]
@@ -656,6 +832,122 @@
           }
         ],
         "distractors": []
+      },
+      {
+        "title": "被改變的觀察時間",
+        "gloss": "gloss: survey 調查；pedestrian 行人；duration 持續時間",
+        "passage": "A group of students wanted to find out how people used a square near their school. They planned to visit every Monday at four in the afternoon and count the number of people sitting on benches. After three visits, the square seemed rather empty. One member suggested that the town should install more interesting features to __1__ visitors.\n\nAnother student questioned whether the group had collected enough __2__ to support this conclusion. The square was surrounded by offices, and employees usually left work after five. It was also close to a market that operated only on weekends. The original observations covered a very __3__ part of the week.\n\nThe group __4__ its plan to include mornings, early evenings, and weekends. It used the same counting method each time to make the results __5__. The students discovered that the benches were often full during weekend mornings. At other times, people passed through the square but rarely __6__ to sit.\n\nIn their final report, they included the __7__ of each observation as well as the time of day. They avoided making a __8__ statement about all visitors because they had only observed the square for a few weeks. Their teacher praised the revised method, but also suggested another possible __9__: observing the area in more than one season. The class agreed that a useful survey should make its __10__ clear instead of presenting a small part of a situation as the whole picture.",
+        "items": [
+          {
+            "answer": "attract",
+            "why": "增設有趣設施意在吸引訪客，attract visitors。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "evidence",
+            "why": "是否足夠證據支持結論，evidence to support。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "limited",
+            "why": "原觀察僅週一下午，時間範圍有限，limited。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "adjusted",
+            "why": "新增其他時段即調整計畫，adjusted。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "comparable",
+            "why": "每次同方法計數使結果可以相互比較，comparable。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "stopped",
+            "why": "pass through 與坐下對照，stopped to sit。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "duration",
+            "why": "每次觀察持續多久，duration，與時間點區別。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "general",
+            "why": "數週資料不足以對所有訪客概括，general statement。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "improvement",
+            "why": "老師再提跨季觀察，是改進建議，improvement。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "limitations",
+            "why": "調查應說明其限制，limitations，與以偏概全對照。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      },
+      {
+        "title": "修復工作中的顏色",
+        "gloss": "gloss: restoration 修復；layer 層；pigment 顏料",
+        "passage": "An art workshop received a painted wooden box that had been used for many years. Parts of its surface were damaged, and the person who owned it asked whether the lost color could be restored. Before beginning the work, the repairer took photographs of every side of the box to __1__ its condition.\n\nDuring the examination, she discovered that the box had been painted more than once. A blue layer covered parts of an earlier green layer. The owner had always known the box as blue and wanted it to remain that color. At the same time, he was __2__ about its earlier appearance. Removing all of the blue paint would reveal the older color but would also __3__ much of the later surface.\n\nThe repairer suggested preserving both layers whenever possible. She would fill damaged areas using material that could be __4__ without harming the original paint if better information became available later. She also planned to paint the filled areas in a way that would make them __5__ as repaired portions when viewed closely.\n\nThe owner agreed. The box still looked mostly blue, but its small green areas remained __6__. A written report explained where repairs had been made and why they were chosen. The repairer did not claim to have __7__ the box's earliest appearance. Instead, she had made a __8__ of the changes it had experienced and tried to __9__ the surviving material. This allowed future owners to make more __10__ decisions about its care.",
+        "items": [
+          {
+            "answer": "document",
+            "why": "各面拍照以記錄當前狀態，document its condition。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "curious",
+            "why": "對早期外觀感好奇，curious about。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "destroy",
+            "why": "去除藍色會破壞後來表層，destroy。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "removed",
+            "why": "若新資訊出現可移除填料而不傷原漆，removed。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "recognizable",
+            "why": "近看能辨識修補位置，recognizable as repaired portions。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "visible",
+            "why": "保留綠區仍能看見，visible。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "recreated",
+            "why": "不宣稱重新創造最初外觀，recreated。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "record",
+            "why": "留下變化的書面紀錄，record。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "preserve",
+            "why": "盡力保存留下的材料，preserve。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "informed",
+            "why": "有紀錄可做更充分知情的決定，informed。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
       }
     ],
     "sentencebank": [
@@ -717,6 +1009,66 @@
         ],
         "distractors": [
           "The viewers agreed that translating every individual word accurately was sufficient to convey the speaker’s message."
+        ]
+      },
+      {
+        "title": "一場改變問題的訪談",
+        "gloss": "gloss: interview 訪談；response 回應；assumption 假設",
+        "passage": "A student interviewed several people who had recently changed their way of traveling to work. She intended to discover why they preferred bicycles to buses. Her first question was, “What do you like most about riding a bicycle?” __1__ One interviewee answered that she did not particularly enjoy cycling but had found it difficult to reach work by bus at the required time.\n\nThe student realized that her question had left little space for answers like this. __2__ Some people still mentioned enjoying exercise, while others spoke about travel time or the availability of services.\n\nThe student then reviewed the interviews she had conducted before changing the question. __3__ She could still use information from those interviews, but she did not simply combine all the responses into one list as if the participants had received the same question.\n\nIn her report, the student explained how and why her question had been revised. __4__ Her teacher pointed out that the change was not something to hide. The process showed that careful interviewers are willing to question their own assumptions as well as investigate the opinions of other people.",
+        "items": [
+          {
+            "answer": "The wording assumed that every person had chosen cycling because they enjoyed it.",
+            "why": "最喜歡哪點預設享受騎車，後面受訪者否定此假設。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "She replaced it with a more open question about the reasons for changing travel methods.",
+            "why": "原問限制回答，改開放式理由問題，後面出現多元說法。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "She marked them separately, because the earlier wording might have influenced the answers.",
+            "why": "them 回指改問前訪談，註記分開因問法影響答案，後文不能直接合併。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Readers could therefore consider the effect of the interview method when interpreting her conclusions.",
+            "why": "報告說明修改原因，therefore 讀者可考量方法影響。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "She removed every interview in which a participant spoke about difficulties with public transport."
+        ]
+      },
+      {
+        "title": "多出來的布料",
+        "gloss": "gloss: textile 紡織品；pattern 版型；offcut 裁剪剩料",
+        "passage": "A design class was asked to make fabric bags using only material left over from previous projects. Each student received several pieces of different shapes and sizes. Many students immediately drew their usual bag pattern on paper. __1__ Some students considered joining many small pieces together, but this would take more time than they had.\n\nThe teacher asked them to look briefly at the material before deciding on a final design. __2__ A triangular piece could serve as a pocket rather than being trimmed away to create a regular shape.\n\nThe students began designing different types of bags to suit the material they had received. One student made a tall bag for carrying a water bottle. Another created a flat container for notebooks. __3__ They also had enough time to strengthen the handles.\n\nAt the end of the class, the teacher arranged the bags beside photographs of the pieces of fabric from which they had been made. __4__ The class understood that a limitation could sometimes become a source of ideas rather than merely making a familiar design more difficult to produce.",
+        "items": [
+          {
+            "answer": "They then discovered that few of the pieces were large enough to fit the pattern.",
+            "why": "then 承接先畫常用版型，卻發現剩料尺寸不足，後句考慮拼接。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "A long narrow piece, for instance, could become the side of a small bag instead of being cut into a square.",
+            "why": "for instance 舉觀察材料再設計之例，後句三角布料並列。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Both were able to use large parts of their original pieces without producing many new offcuts.",
+            "why": "Both 指兩位依布形設計不同袋子的學生，保留材質減少新剩料。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "This display revealed a relationship between the starting materials and the completed designs.",
+            "why": "This display 指成品與原材料照片並排，呈現限制和創作關係。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The teacher required the class to buy new fabric whenever a piece did not match its first design."
         ]
       }
     ]
@@ -838,6 +1190,122 @@
           }
         ],
         "distractors": []
+      },
+      {
+        "title": "一張沒有百分比的圖",
+        "gloss": "gloss: percentage 百分比；proportion 比例；scale 刻度",
+        "passage": "A student newspaper published a chart showing the number of students attending after-school clubs in two years. The chart used tall bars to __1__ an increase in participation. A reader wrote to the newspaper to point out that the total student population had also grown. The same increase in the number of participants might not indicate that clubs had become more __2__.\n\nThe editor asked the reporter to find the total number of students in each year. When the __3__ of students joining clubs was calculated, the results showed only a small change. The original counts were correct, but the chart did not provide enough context for readers to __4__ them properly.\n\nThe newspaper published a second chart with the total numbers and participation percentages displayed together. The editor also made sure that the vertical scale began at zero so that the difference would not appear __5__ than it really was. A short note __6__ the charts, describing how the new figures had been calculated.\n\nThe editor did not delete the original counts, because they were still useful in planning the number of rooms needed for clubs. The percentage, on the other hand, was better __7__ to comparing participation rates between years. The two measures answered different __8__. The reporter learned to __9__ changes in total numbers from changes in the share of a population. He hoped to make future charts more __10__ by showing the relevant background alongside the results.",
+        "items": [
+          {
+            "answer": "illustrate",
+            "why": "圖表長條用來呈現人數增加，illustrate an increase。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "popular",
+            "why": "參與數增不表示社團相對更受歡迎，more popular。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "proportion",
+            "why": "需計參與人數占全體學生的比例，proportion。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "interpret",
+            "why": "缺背景導致難以正確解讀數據，interpret them properly。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "larger",
+            "why": "從零起刻度避免差值視覺上被放大，larger than。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "accompanied",
+            "why": "短說明配在圖表旁，accompanied the charts。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "suited",
+            "why": "比例較適於比較參與率，be suited to。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "questions",
+            "why": "總人數與比例各回答不同問題，questions。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "distinguish",
+            "why": "distinguish A from B 區分絕對量與占比。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "informative",
+            "why": "補上相關背景讓圖表提供更多有用資訊，more informative。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      },
+      {
+        "title": "為什麼不應把平均當成每個人",
+        "gloss": "gloss: average 平均；distribution 分布；extreme 極端的",
+        "passage": "A community center tested a new reservation system for its meeting rooms. The staff measured how long users waited for a booking to be confirmed. The first report said that the average waiting time had __1__ from ten minutes to seven. At first, the manager considered this a clear improvement and prepared to introduce the system at other locations.\n\nA staff member suggested looking more closely at the individual waiting times. The records __2__ that most users received a confirmation within five minutes, but a small group waited for more than thirty minutes. These users had requested rooms with special equipment that required extra checking. Their longer waits were almost __3__ by the improved average.\n\nThe manager asked the staff to __4__ requests into two categories depending on the type of room needed. They calculated the average for each category and noted the longest waiting time in both. The new figures gave a more __5__ picture of the system's performance. They showed that ordinary bookings had become faster, whereas bookings requiring extra checks had not improved at the same __6__.\n\nRather than abandoning the system, the center introduced a separate procedure for checking equipment. It continued to __7__ the waiting times for both groups. The manager explained that the original average had not been __8__; it had answered only one question about the system. Further information was needed to __9__ who was still experiencing delays and to __10__ the cause of those delays.",
+        "items": [
+          {
+            "answer": "decreased",
+            "why": "平均等待10降至7分鐘，decreased。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "revealed",
+            "why": "紀錄揭露少數人等待超過30分鐘，revealed that。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "hidden",
+            "why": "少數極長等待被平均改善掩蓋，hidden by。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "separate",
+            "why": "把需求分兩類，separate A into categories。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "detailed",
+            "why": "分組及最長等待提供更詳實圖像，detailed。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "rate",
+            "why": "一般訂房加快、另一類未以同速改善，same rate。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "monitor",
+            "why": "改進後持續監測等待時間，monitor。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "incorrect",
+            "why": "原平均並非錯誤，只回答部分問題，incorrect。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "identify",
+            "why": "辨識哪些人仍受延誤，identify who。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "address",
+            "why": "找出延誤者之後要處理起因，address the cause。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
       }
     ],
     "sentencebank": [
@@ -899,6 +1367,66 @@
         ],
         "distractors": [
           "The curator therefore recommended selecting the photograph with the widest view and treating it as a complete record of the street."
+        ]
+      },
+      {
+        "title": "一本用來修改的使用手冊",
+        "gloss": "gloss: manual 手冊；procedure 程序；revision 修訂",
+        "passage": "A workshop asked an experienced worker to write a manual showing new employees how to prepare a machine for use. The worker listed every step in the order in which he usually performed it. __1__ The new employees had no such experience and sometimes moved to the next step before checking that the previous one had been completed.\n\nInstead of simply adding more words to the manual, the supervisor asked the experienced worker to watch beginners attempting the procedure. __2__ He was able to identify which parts of the procedure required extra explanation and which needed only a brief reminder.\n\nThe revised manual included photographs of the machine in its correct condition at several important stages. __3__ The manual also indicated when help should be requested rather than encouraging employees to guess.\n\nAfter the next training session, the supervisor asked the beginners to mark any remaining difficulties directly in their copies. __4__ The workshop treated the manual as a document that could improve as its users revealed what was missing. The goal was not to make the longest possible set of instructions, but to make it possible for new workers to follow them reliably.",
+        "items": [
+          {
+            "answer": "Because he had used the machine for years, he did not always notice the small checks he made automatically.",
+            "why": "熟手無意識省略小檢查；後句新手沒經驗，直接進下一步。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "He noticed that they paused at points he had considered completely obvious.",
+            "why": "he 指觀察新手的熟手，they 指新手；後句據此區分需要說明、提醒之處。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "These pictures allowed workers to compare what they saw with what should be visible at that point.",
+            "why": "These pictures 回指各階段正確狀態照片，助比對實況。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Their comments would become the basis for another revision.",
+            "why": "Their comments 指新手標困難的回饋；後句手冊隨使用揭露缺漏而改善。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The supervisor decided that the experienced worker should perform all tasks himself instead of training others."
+        ]
+      },
+      {
+        "title": "一份不能直接相加的統計",
+        "gloss": "gloss: category 類別；participant 參與者；overlap 重疊",
+        "passage": "A cultural center wanted to know how many people had attended its free weekend activities. It recorded attendance separately for music performances, craft classes, and talks. At the end of the month, the three lists contained 90, 70, and 50 entries. __1__ The report was shared internally before the center's manager noticed a problem with the wording.\n\nA person who had attended two activities appeared on two lists. __2__ The total might have been exactly 210 people if nobody had attended more than one type of event, but the lists did not establish that.\n\nThe manager did not want to require visitors to give their full names simply to produce a more precise count. __3__ The revised report stated that the activities had recorded 210 visits. It also included the total for each category to help the center plan rooms and materials.\n\nThe staff explained that the distinction could affect how readers understood the center's work. __4__ Neither pattern was automatically more valuable than the other. The report simply needed to make clear what had actually been counted.",
+        "items": [
+          {
+            "answer": "A volunteer added the numbers and reported that 210 different people had participated.",
+            "why": "90+70+50=210，將條目直接當不同人，後句說措辭有問題。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The addition therefore provided the number of recorded visits, not necessarily the number of unique participants.",
+            "why": "一人多活動可重複列入，therefore 總和只能表示參與次數，後句反事實例證。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Instead, the center decided to describe the available information using a more accurate term.",
+            "why": "Instead 接不要求姓名的決定，改用較準確用詞，後文稱210 visits。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "For example, the same audience returning several times and a much larger audience visiting once would produce very different patterns of participation.",
+            "why": "舉例區分重複參與與不同人參與，後句 Neither pattern 回指兩種模式。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The center required all visitors to provide their names before attending any event."
         ]
       }
     ]

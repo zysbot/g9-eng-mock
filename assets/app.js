@@ -300,6 +300,32 @@
     return { sections };
   }
 
+  // 115 學測第壹部分：每回必須同時滿足分項與整篇配額，不能只靠總數 46。
+  function validGsatPaper(paper) {
+    const spec = [['phrase',10,1,4],['cloze',2,5,4],['wordfill',1,10,10],
+      ['sentencebank',1,4,5],['reading',3,4,4]];
+    const ids = new Set();
+    if (paper.sections.length !== spec.length) return false;
+    return spec.every(([kind,units,slots,options],i) => {
+      const sec = paper.sections[i];
+      const entries = slots === 1 ? sec.items : sec.groups;
+      if (sec.key !== kind || !Array.isArray(entries) || entries.length !== units) return false;
+      return entries.every(entry => {
+        if (!entry.i || !(state.single ? entry.vol === state.single : entry.vol <= state.vol)) return false;
+        if (slots !== 1 && (!entry.p || !Array.isArray(entry.b) || entry.b.length !== slots ||
+            ((kind === 'wordfill' || kind === 'sentencebank') && !entry.shared))) return false;
+        const items = slots === 1 ? [entry] : entry.b;
+        return items.every((item,j) => {
+          const id = slots === 1 ? entry.i : entry.i + '-' + j;
+          if (ids.has(id) || !Array.isArray(item.o) || item.o.length !== options ||
+              new Set(item.o).size !== options || !item.s) return false;
+          ids.add(id);
+          return true;
+        });
+      });
+    }) && ids.size === 46;
+  }
+
   function reviewPaper() {
     const sections = KINDS.map(kind => {
       const { title, grouped } = SECTIONS[kind];
@@ -546,6 +572,13 @@
   function nextRoundText() {
     const plan = paperPlan();
     const fresh = plan.filter(({ entries }) => entries.some(entry => !store.seen[entry.i]));
+    if (state.mode === 'gsat') {
+      const fullFresh = Math.min(...plan.map(({ entries, limit }) =>
+        Math.floor(entries.filter(entry => !store.seen[entry.i]).length / limit)));
+      if (fullFresh > 0) return '尚可完成 ' + fullFresh + ' 回完全不重複的 46 題學測選擇題模考。每回維持五大題配額。';
+      if (!fresh.length) return '本範圍的正式題庫已練完。下一回合仍是五大題 46 題，優先複習較久未練的題。';
+      return '本範圍仍有尚未作答的題；下一回合優先出新題，並以較久未練的題補足五大題 46 題。';
+    }
     if (!fresh.length) return '這個範圍與題型已練過一輪。下一回合會重練較久沒做的題。';
     const needsReview = plan.some(({ entries, limit }) =>
       entries.filter(entry => !store.seen[entry.i]).length < Math.min(limit, entries.length)
@@ -571,7 +604,9 @@
       return;
     }
     if (refreshSizes) renderSizeRow();
-    $('#startNote').textContent = '本回合 ' + roundSizeText(state.size) + '。交卷後可用同樣設定繼續。';
+    $('#startNote').textContent = state.mode === 'gsat'
+      ? '每回 46 題：詞彙 10、綜合測驗 10、文意選填 10、篇章結構 4、閱讀 12。混合題與寫作另練。'
+      : '本回合 ' + roundSizeText(state.size) + '。交卷後可用同樣設定繼續。';
     $('#poolNote').textContent = nextRoundText().replaceAll('下一回合', '本回合');
   }
 
@@ -1198,6 +1233,9 @@
       state.retryWrong ? '' : isLive ? '下一回合會依同樣範圍重新命題。' : nextRoundText();
     $('#resultFocus').hidden = !!state.paper.focus || isAudit;
     $('#resultParent').hidden = isAudit;
+    const written = $('#resultWritten');
+    written.hidden = STAGE.key !== 'senior' || state.mode !== 'gsat' || !!state.paper.focus || state.retryWrong || isAudit;
+    if (!written.hidden) written.href = 'senior-written.html?vol=' + (state.single || state.vol);
     $('#copyReview').hidden = !isAudit;
     $('#againBtn').textContent = isAudit ? '重做審查卷' : state.paper.focus ? '繼續弱點加強' : '下一回合 · 同範圍與題型';
     $('#againBtn').hidden = state.retryWrong;
@@ -1206,7 +1244,18 @@
     const score = g.total ? Math.round((g.correct / g.total) * 100) : 0;
     $('#wrongReview').hidden = g.total === g.correct;
     $('#scoreNum').textContent = score;
+    $('#scoreLabel').textContent = STAGE.key === 'senior' && state.mode === 'gsat' && !state.paper.focus && !state.retryWrong && !isAudit ? '答對率換算百分制' : '得分';
     $('#scoreDetail').textContent = `共 ${g.total} 題，答對 ${g.correct} 題。`;
+    const officialScore = $('#scoreOfficial');
+    const official = STAGE.key === 'senior' && state.mode === 'gsat' && !state.paper.focus &&
+      !state.retryWrong && !isAudit && !isLive && validGsatPaper(state.paper);
+    officialScore.hidden = !official;
+    if (official) {
+      const points = Object.entries(g.byKind).reduce((sum,[kind,result]) =>
+        sum + result.correct * (kind === 'sentencebank' || kind === 'reading' ? 2 : 1), 0);
+      officialScore.textContent = (state.strict ? '學測選擇題原始分數：' : '練習原始分數（已可揭曉解答）：') +
+        points + ' / 62 分（不含混合題與寫作，不等同官方級分）';
+    }
     const bd = Object.entries(g.byKind).map(([k, v]) => {
       const pct = v.total ? Math.round((v.correct / v.total) * 100) : 0;
       const cls = pct >= 80 ? '' : pct >= 60 ? 'mid' : 'low';
@@ -1281,7 +1330,7 @@
     if (state.focusSize || state.retryWrong || !$('#liveMode').checked) {
       if (!state.retryWrong && getDraft() && !confirm('開始新卷會取代未交卷的練習。確定繼續？')) return;
       const paper = buildPaper();
-      if (state.mode === 'gsat' && !state.focusSize && !state.retryWrong && paper.sections.reduce((sum,sec)=>sum+(sec.items?.length ?? sec.groups.reduce((n,g)=>n+g.b.length,0)),0)!==46) { toast('這個範圍的完整學測題組尚未載入，請更新頁面或改選綜合練習。'); return; }
+      if (state.mode === 'gsat' && !state.focusSize && !state.retryWrong && !validGsatPaper(paper)) { toast('這個範圍的完整學測題組尚未載入，請更新頁面或改選綜合練習。'); return; }
       return openPaper(paper, reveal);
     }
     const code = $('#liveCode').value.trim();
