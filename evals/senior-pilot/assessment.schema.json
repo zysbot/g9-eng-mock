@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Senior English item evaluation",
+  "type": "object",
+  "properties": {
+    "sourceCommit": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "string"
+    },
+    "reviewMode": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "book": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "phrase",
+              "grammar",
+              "cloze",
+              "structure",
+              "reading",
+              "wordfill",
+              "sentencebank"
+            ]
+          },
+          "selectedAnswer": {
+            "type": "string"
+          },
+          "storedAnswer": {
+            "type": "string"
+          },
+          "keyMatch": {
+            "type": "boolean"
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "uniqueAnswer": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "ambiguous",
+              "review"
+            ]
+          },
+          "explanation": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "revise"
+            ]
+          },
+          "tag": {
+            "type": "string"
+          },
+          "scopeTag": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          },
+          "externalCurriculumScope": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "pass",
+              "fail"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "none",
+              "medium",
+              "high"
+            ]
+          },
+          "answerReason": {
+            "type": "string"
+          },
+          "issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "suggestedRevision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "referenceUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "book",
+          "kind",
+          "selectedAnswer",
+          "storedAnswer",
+          "keyMatch",
+          "alternatives",
+          "uniqueAnswer",
+          "explanation",
+          "tag",
+          "scopeTag",
+          "externalCurriculumScope",
+          "severity",
+          "answerReason",
+          "issue",
+          "suggestedRevision",
+          "referenceUrl"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sourceCommit",
+    "seed",
+    "reviewMode",
+    "items"
+  ],
+  "additionalProperties": false
+}
