@@ -2,29 +2,32 @@
   'use strict';
 
   const byId = id => document.getElementById(id);
+  const examSelect = byId('pastExam');
   const yearSelect = byId('pastYear');
   const answerForm = byId('pastAnswerForm');
   const answers = byId('pastAnswers');
   let exam;
-  let picks = {}; // keyed by question number -> string (single letter) or array (Q49 multi-select)
+  let picks = {}; // 題號 -> 單選字母，或混合題的字母陣列
   let submitted = false;
 
-  const LETTERS = 'ABCDEFGHIJ';
-  const pageUrl = (year, page) => `papers-senior/${year}/p${String(page).padStart(2, '0')}.webp`;
-  const selectedExam = () => pastSeniorExams.find(entry => entry.year === Number(yearSelect.value));
-  const storageKey = () => `g9em.cap.senior.${exam.year}`;
+  const LETTERS = 'ABCDEFGHIJKL';
+  const EXAM_NAME = { gsat: '學測', ast: '指考' };
+  const OFFICIAL = 'https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634';
+  const pageUrl = (entry, page) => `papers-senior/${entry.exam}/${String(entry.year).padStart(3, '0')}/p${String(page).padStart(2, '0')}.webp`;
+  const examsOf = kind => pastSeniorExams.filter(entry => entry.exam === kind);
+  const selectedExam = () => examsOf(examSelect.value).find(entry => entry.year === Number(yearSelect.value));
+  const storageKey = () => `g9em.cap.senior.${exam.exam}.${exam.year}`;
 
-  // 每題可選字母數：1~20、31~46 為 4 選 1（A~D），21~30 為 10 選 1（A~J）。
+  // 每題可選字母數由 choiceRanges 決定（詞彙／閱讀 4 選 1；文意選填、篇章結構另有較多選項）。
   function optionsFor(num) {
     const range = exam.choiceRanges.find(([from, to]) => num >= from && num <= to);
-    const count = range ? range[2] : 4;
-    return LETTERS.slice(0, count).split('');
+    return LETTERS.slice(0, range ? range[2] : 4).split('');
   }
 
   function itemList() {
     const list = [];
-    for (let n = 1; n <= 46; n++) list.push({ num: n, mixed: false });
-    list.push({ num: exam.mixed.q, mixed: true, options: exam.mixed.options });
+    for (let n = 1; n <= exam.items; n++) list.push({ num: n, mixed: false });
+    if (exam.mixed) list.push({ num: exam.mixed.q, mixed: true, options: exam.mixed.options });
     return list;
   }
 
@@ -41,19 +44,28 @@
     catch { /* Practice still works with local storage disabled. */ }
   }
 
+  function answeredCount(entry) {
+    const list = itemList();
+    return list.filter(item => {
+      const value = picks[item.num];
+      return item.mixed ? Array.isArray(value) && value.length > 0 : !!value;
+    }).length;
+  }
+
   function updateMeta() {
     const entry = selectedExam();
-    const s = entry.standards;
-    byId('pastMeta').textContent = `西元 ${entry.year + 1911} 年 · 可作答 47 題（含 1 題多選）· 當年度英文五標 頂${s.top}／前${s.upper}／均${s.mean}／後${s.lower}／底${s.bottom}`;
+    if (!entry) return;
+    const parts = [`西元 ${entry.year + 1911} 年`, `可作答 ${entry.items + (entry.mixed ? 1 : 0)} 題`];
+    if (entry.mixed) parts[1] += '（含 1 題多選）';
+    if (entry.standards) {
+      const s = entry.standards;
+      parts.push(`當年度英文五標 頂${s.top}／前${s.upper}／均${s.mean}／後${s.lower}／底${s.bottom}`);
+    }
+    byId('pastMeta').textContent = parts.join(' · ');
   }
 
   function updateProgress() {
-    const total = itemList().length;
-    const count = itemList().filter(item => {
-      const v = picks[item.num];
-      return item.mixed ? Array.isArray(v) && v.length > 0 : !!v;
-    }).length;
-    byId('pastProgress').textContent = `已答 ${count} / ${total} 題`;
+    byId('pastProgress').textContent = `已答 ${answeredCount()} / ${itemList().length} 題`;
   }
 
   function renderPaper() {
@@ -64,8 +76,8 @@
       figure.className = 'paper-page';
       figure.id = `paperPage${page}`;
       const img = document.createElement('img');
-      img.src = pageUrl(exam.year, page);
-      img.alt = `${exam.year} 年學測英文題本第 ${page} 頁`;
+      img.src = pageUrl(exam, page);
+      img.alt = `${exam.year} 年${EXAM_NAME[exam.exam]}英文題本第 ${page} 頁`;
       img.loading = page > 2 ? 'lazy' : 'eager';
       img.decoding = 'async';
       const caption = document.createElement('figcaption');
@@ -137,9 +149,12 @@
     picks = readDraft();
     resetResult();
     byId('pastWork').hidden = false;
-    byId('pastTitle').textContent = `${exam.year} 年學測 · 英文`;
-    byId('pastPaperLink').href = 'https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634';
+    byId('pastTitle').textContent = `${exam.year} 年${EXAM_NAME[exam.exam]} · 英文`;
+    byId('pastPaperLink').href = OFFICIAL;
     byId('paperPanel').open = true;
+    byId('seniorResultNote').textContent = exam.nonSelective
+      ? `第 ${exam.nonSelective.join('、')} 題為非選擇題，不列入本頁計分，請對照官方試題本自行作答練習。`
+      : '本卷非選擇題（中譯英、英文作文）不列入本頁計分，請對照官方試題本自行練習。';
     renderPaper();
     renderAnswers();
     byId('pastTitle').focus();
@@ -147,27 +162,27 @@
 
   function findGap() {
     const list = itemList();
-    const index = list.findIndex(item => {
-      const v = picks[item.num];
-      return item.mixed ? !(Array.isArray(v) && v.length) : !v;
+    const next = list.find(item => {
+      const value = picks[item.num];
+      return item.mixed ? !(Array.isArray(value) && value.length) : !value;
     });
-    if (index === -1) {
+    if (!next) {
       byId('pastSubmit').focus();
       return;
     }
-    const row = answers.querySelector(`[data-num="${list[index].num}"] input`);
-    if (row) row.focus();
-    updateProgress();
+    const input = answers.querySelector(`[data-num="${next.num}"] input`);
+    if (input) input.focus();
+    byId('pastProgress').textContent = `第 ${next.num} 題尚未作答 · 已答 ${answeredCount()} / ${list.length} 題`;
   }
 
   function grade() {
     if (submitted) return;
     const list = itemList();
-    const unanswered = list.some(item => {
-      const v = picks[item.num];
-      return item.mixed ? !(Array.isArray(v) && v.length) : !v;
+    const missing = list.some(item => {
+      const value = picks[item.num];
+      return item.mixed ? !(Array.isArray(value) && value.length) : !value;
     });
-    if (unanswered) { findGap(); return; }
+    if (missing) { findGap(); return; }
     submitted = true;
     let correct = 0;
     list.forEach(item => {
@@ -176,10 +191,9 @@
       let yourAnswer;
       let keyAnswer;
       if (item.mixed) {
-        const picked = [...picks[item.num]].sort().join('');
+        yourAnswer = [...picks[item.num]].sort().join('');
         keyAnswer = [...exam.mixed.answer].sort().join('');
-        yourAnswer = picked;
-        ok = picked === keyAnswer;
+        ok = yourAnswer === keyAnswer;
       } else {
         yourAnswer = picks[item.num];
         keyAnswer = exam.answers[item.num - 1];
@@ -192,15 +206,15 @@
       const correction = row.querySelector('.past-correction');
       correction.textContent = `${ok ? '答對' : '答錯'} · 你的答案 ${yourAnswer} · 正解 ${keyAnswer}`;
       correction.hidden = false;
-      const note = pastSeniorExplanations[exam.year]?.[item.num - 1];
+      const note = pastSeniorExplanations[exam.exam]?.[exam.year]?.[item.num - 1];
       const explanation = row.querySelector('.past-explanation');
       explanation.textContent = note ? '本站解說　' + note : '';
       explanation.hidden = !note;
     });
-    const total = list.length;
-    byId('pastScore').textContent = `答對 ${correct} / ${total} 題（不含第 47、48、50 題非選擇題）`;
-    const s = exam.standards;
-    byId('pastCompare').textContent = `${exam.year} 年英文考科五標（級分制）：頂標 ${s.top}、前標 ${s.upper}、均標 ${s.mean}、後標 ${s.lower}、底標 ${s.bottom}。本頁答對題數僅供對答案參考，無法直接換算級分。`;
+    byId('pastScore').textContent = `答對 ${correct} / ${list.length} 題`;
+    byId('pastCompare').textContent = exam.standards
+      ? `${exam.year} 年英文考科五標（級分制）：頂標 ${exam.standards.top}、前標 ${exam.standards.upper}、均標 ${exam.standards.mean}、後標 ${exam.standards.lower}、底標 ${exam.standards.bottom}。本頁答對題數僅供對答案參考，無法直接換算級分。`
+      : '本頁答對題數僅供對答案參考，當年度成績標準待補。';
     byId('pastSubmit').hidden = true;
     byId('pastGap').hidden = true;
     byId('pastRetry').hidden = false;
@@ -220,14 +234,16 @@
   }
 
   function updateYears() {
-    const rememberedYear = yearSelect.value;
-    const exams = [...pastSeniorExams].reverse();
-    yearSelect.replaceChildren(...exams.map(entry => new Option(`${entry.year} 年學測`, entry.year)));
-    if (exams.some(entry => String(entry.year) === rememberedYear)) yearSelect.value = rememberedYear;
+    const remembered = yearSelect.value;
+    const list = [...examsOf(examSelect.value)].reverse();
+    const label = EXAM_NAME[examSelect.value];
+    yearSelect.replaceChildren(...list.map(entry => new Option(`${entry.year} 年${label}`, entry.year)));
+    if (list.some(entry => String(entry.year) === remembered)) yearSelect.value = remembered;
     updateMeta();
   }
 
   updateYears();
+  examSelect.addEventListener('change', updateYears);
   yearSelect.addEventListener('change', updateMeta);
   byId('pastSetup').addEventListener('submit', event => {
     event.preventDefault();
@@ -238,8 +254,7 @@
     if (submitted || !input.matches('.past-options input')) return;
     const num = Number(input.dataset.num);
     if (input.dataset.mixed) {
-      const checked = [...answers.querySelectorAll(`input[name="mix${num}"]:checked`)].map(i => i.value);
-      picks[num] = checked;
+      picks[num] = [...answers.querySelectorAll(`input[name="mix${num}"]:checked`)].map(i => i.value);
     } else {
       picks[num] = input.value;
     }
