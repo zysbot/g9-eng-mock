@@ -4,22 +4,22 @@ module.exports = {
   label: "第三冊（八上）",
   focus: "從屬連接詞、過去進行式、不定詞與動名詞、未來式、花費句型、問路",
   phrase: [
-    { q: "It took me two hours ___ the report last night.", opts: ["to finish", "finishing", "finish", "finished"], ans: 0, tag: "It takes + to V", why: "花費時間句型是 It takes + 人 + 時間 + to + 原形動詞。這個句型只配不定詞，不能接動名詞。" },
+    { practiceKind: "grammar", q: "It took me two hours ___ the report last night.", opts: ["to finish", "finishing", "finish", "finished"], ans: 0, tag: "It takes + to V", why: "花費時間句型是 It takes + 人 + 時間 + to + 原形動詞。這個句型只配不定詞，不能接動名詞。" },
     { q: "I spent three hundred dollars ___ this T-shirt.", opts: ["on", "for", "in", "to"], ans: 0, tag: "spend on", why: "spend + 錢 + on + 名詞，或 spend + 錢 + (in) V-ing。主詞必須是人。" },
     { q: "This bike ___ me five thousand dollars.", opts: ["cost", "spent", "paid", "took"], ans: 0, tag: "cost", why: "cost 的主詞是「物」，表示某物花某人多少錢。spend 和 pay 主詞要是人，take 用在時間。" },
     { q: "First I went to the station. Then I took a train ___ Hualien.", opts: ["to","at","on","by"], ans: 0, tag: "交通目的地", why: "句子說明火車的目的地。to Hualien 是「前往花蓮」。" },
-    { q: "We took the bus, but Dad decided ___ home on foot.", opts: ["to go","going","goes","went"], ans: 0, tag: "decide to", why: "decide 表示做了選擇。後面要用 to 加原形，選 to go。" },
+    { practiceKind: "grammar", q: "We took the bus, but Dad decided ___ home on foot.", opts: ["to go","going","goes","went"], ans: 0, tag: "decide to", why: "decide 表示做了選擇。後面要用 to 加原形，選 to go。" },
     { q: "The post office is ___ the bank and the bookstore.", opts: ["between", "among", "next", "across"], ans: 0, tag: "位置介系詞", why: "between A and B 表示位於這兩個店家之間。next 要加 to，across 要加 from。" },
-    { q: "My uncle decided ___ a small coffee shop next year.", opts: ["to open", "opening", "open", "opens"], ans: 0, tag: "decide to V", why: "decide 後面固定接不定詞 to + 原形動詞。enjoy、finish、practice 才接動名詞。" },
-    { q: "She is good at drawing, and she enjoys ___ comics on weekends.", opts: ["reading", "to read", "read", "reads"], ans: 0, tag: "enjoy + V-ing", why: "enjoy 後面只能接動名詞 V-ing。注意 be good at 後面也是動名詞（drawing）。" },
-    { q: "I was only halfway through washing the dishes. ___ I was washing a plate, the phone rang.", opts: ["While","Unless","So","Although"], ans: 0, tag: "while 表同步", why: "halfway through 表示盤子還沒洗完。電話響時我正在洗盤子，While 接上同時進行的背景。Unless 表條件，不能表達這個時間關係。" },
+    { practiceKind: "grammar", q: "My uncle decided ___ a small coffee shop next year.", opts: ["to open", "opening", "open", "opens"], ans: 0, tag: "decide to V", why: "decide 後面固定接不定詞 to + 原形動詞。enjoy、finish、practice 才接動名詞。" },
+    { practiceKind: "grammar", q: "She is good at drawing, and she enjoys ___ comics on weekends.", opts: ["reading", "to read", "read", "reads"], ans: 0, tag: "enjoy + V-ing", why: "enjoy 後面只能接動名詞 V-ing。注意 be good at 後面也是動名詞（drawing）。" },
+    { practiceKind: "grammar", q: "I was only halfway through washing the dishes. ___ I was washing a plate, the phone rang.", opts: ["While","Unless","So","Although"], ans: 0, tag: "while 表同步", why: "halfway through 表示盤子還沒洗完。電話響時我正在洗盤子，While 接上同時進行的背景。Unless 表條件，不能表達這個時間關係。" },
     { q: "The last student is leaving the classroom. Please ___ the lights to save power.", opts: ["turn off","turn on","look at","wait for"], ans: 0, tag: "turn off", why: "最後一位學生要離開，目的是省電，所以要關燈。turn on 會把燈打開，和目的相反。" },
     { q: "We are looking forward ___ our new classmate next week.", opts: ["to meeting", "to meet", "meeting", "for meeting"], ans: 0, tag: "look forward to", why: "look forward to 的 to 是介系詞，後面接動名詞 meeting，這是最常被寫錯的一題。" },
-    { q: "He didn't study hard, ___ he failed the test.", opts: ["so", "because", "but", "or"], ans: 0, tag: "so / because", why: "前面是原因，後面是結果，用 so。如果要用 because，順序要反過來：He failed the test because he didn't study hard." },
+    { practiceKind: "grammar", q: "He didn't study hard, ___ he failed the test.", opts: ["so", "because", "but", "or"], ans: 0, tag: "so / because", why: "前面是原因，後面是結果，用 so。如果要用 because，順序要反過來：He failed the test because he didn't study hard." },
     { q: "Please pay ___ to the teacher's instructions.", opts: ["attention", "mind", "eyes", "care"], ans: 0, tag: "pay attention to", why: "「注意」是 pay attention to。take care of 是照顧，never mind 是不要緊，都不是這個意思。" },
-    { q: "They are going to ___ a picnic this Sunday.", opts: ["have", "has", "having", "had"], ans: 0, tag: "be going to", why: "be going to 後面一定接原形動詞 have。have a picnic 是「去野餐」的固定說法。" },
-    { q: "We plan ___ a trip to Hualien this winter vacation.", opts: ["to take", "taking", "take", "took"], ans: 0, tag: "plan to V", why: "plan 後面固定接不定詞 to take，跟 decide、want、hope 是同一類動詞。" },
-    { q: "She practices ___ the piano for an hour every day.", opts: ["playing", "to play", "play", "plays"], ans: 0, tag: "practice + V-ing", why: "practice 後面固定接動名詞 V-ing，跟 enjoy、finish 是同一類。" },
+    { practiceKind: "grammar", q: "They are going to ___ a picnic this Sunday.", opts: ["have", "has", "having", "had"], ans: 0, tag: "be going to", why: "be going to 後面一定接原形動詞 have。have a picnic 是「去野餐」的固定說法。" },
+    { practiceKind: "grammar", q: "We plan ___ a trip to Hualien this winter vacation.", opts: ["to take", "taking", "take", "took"], ans: 0, tag: "plan to V", why: "plan 後面固定接不定詞 to take，跟 decide、want、hope 是同一類動詞。" },
+    { practiceKind: "grammar", q: "She practices ___ the piano for an hour every day.", opts: ["playing", "to play", "play", "plays"], ans: 0, tag: "practice + V-ing", why: "practice 後面固定接動名詞 V-ing，跟 enjoy、finish 是同一類。" },
     { q: "I’m going to wait for you ___ the library door.", opts: ["at","of","into","by of"], ans: 0, tag: "地點介系詞", why: "at 可以指出等候的確切地點。這裡說的是圖書館門口。" },
     { q: "I got ___ on my way to the museum, so I was late.", opts: ["lost", "losing", "lose", "loses"], ans: 0, tag: "get lost", why: "get lost 是「迷路」，lost 在這裡是過去分詞當形容詞，跟 get 一起用。" },
     { q: "My mother is worried ___ my grades this semester.", opts: ["about", "for", "with", "at"], ans: 0, tag: "be worried about", why: "be worried about 是「擔心…」，about 後面接擔心的對象。" },
@@ -519,6 +519,7 @@ module.exports.grammar.push({
 });
 
 module.exports.phrase.push({
+  "practiceKind": "grammar",
   "q": "Nia wants to get better at music, but she has only ten free minutes each morning. She uses those minutes to practice ___ the guitar.",
   "opts": [
     "playing",
@@ -571,6 +572,7 @@ module.exports.phrase.push({
 });
 
 module.exports.phrase.push({
+  "practiceKind": "grammar",
   "q": "My bike has a flat tire. It will take me forty minutes ___ to the park on foot.",
   "opts": [
     "to get",
@@ -584,6 +586,7 @@ module.exports.phrase.push({
 });
 
 module.exports.phrase.push({
+  "practiceKind": "grammar",
   "q": "I enjoy ___ pictures on Sundays, but today I am helping clean the room instead.",
   "opts": [
     "taking",

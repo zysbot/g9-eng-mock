@@ -326,7 +326,7 @@ input{accent-color:var(--accent)}
 .passage,.qtext,.opt .text{font-size:calc(var(--fs) + 1px);line-height:1.72}
 .explain{font-size:var(--fs)}
 .opt{min-height:48px}
-.compact .explain p:last-child{display:none}
+.compact .ex-reason,.compact .ex-tag,.compact .cap-reference,.compact .ex-flag{display:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(prefers-color-scheme:light){:root{--ink-faint:#58646a}}
 @media(min-width:850px){

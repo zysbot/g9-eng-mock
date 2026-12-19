@@ -4,21 +4,21 @@ module.exports = {
   label: "第四冊（八下）",
   focus: "比較級與最高級、連綴動詞、感官與使役動詞、反身代名詞、if 條件句",
   phrase: [
-    { q: "This bag is not as ___ as that one. I'll take the cheaper one.", opts: ["expensive", "more expensive", "most expensive", "expensiver"], ans: 0, tag: "as...as", why: "as...as 中間一定放原級形容詞。not as expensive as 就是「沒有…那麼貴」。" },
-    { q: "Of all the dishes on the table, the fish soup smells ___.", opts: ["the best","more good","goodest","well"], ans: 0, tag: "最高級", why: "Of all... 表示三者以上比較，用最高級 the best。smell 是連綴動詞，後面本來該接形容詞，但 best 是 good 的最高級，形容詞用法成立。" },
-    { q: "My father ___ in the park than I do. He takes only ten minutes to finish two rounds.", opts: ["runs faster","runs fastest","runs fast","runs more fast"], ans: 0, tag: "副詞比較級", why: "than I do 表示兩人比較跑步速度。fast 的比較級直接加 er。" },
-    { q: "The movie made me ___ . I couldn't stop my tears.", opts: ["cry", "to cry", "crying", "cried"], ans: 0, tag: "使役動詞 make", why: "主動句 made me cry 表示電影讓我哭。make + 人 + 原形動詞。若改成被動，會寫 I was made to cry。" },
-    { q: "I heard someone ___ my name, so I turned around.", opts: ["call", "to call", "called", "calls"], ans: 0, tag: "感官動詞", why: "感官動詞 hear / see / feel / watch 後面接原形動詞（看到完整動作）或 V-ing（正在進行）。to call 不行。" },
-    { q: "Help ___ to some fruit. There's plenty.", opts: ["yourself", "you", "yours", "myself"], ans: 0, tag: "反身代名詞", why: "Help yourself (to) 是請人自己取用的固定說法。對方是 you，反身代名詞用 yourself。" },
-    { q: "I need two baskets. One is for apples and the ___ is for oranges.", opts: ["other","another","others","else"], ans: 0, tag: "one … the other", why: "明確的兩個籃子中，先提一個，再用 the other 指另一個。" },
-    { q: "If it ___ tomorrow, we will put off the game.", opts: ["rains","will rain","rained","raining"], ans: 0, tag: "if 條件句", why: "if 條件句講未來，if 子句用現在簡單式，主句才用 will。這是最常考的時態陷阱。" },
-    { q: "Please speak more ___. I can’t follow you.", opts: ["slowly","slowness","slowed","slowly enough of"], ans: 0, tag: "副詞比較級", why: "more slowly 表示「更慢地」，修飾 speak。" },
-    { q: "A cold wind came through the open door, so Bo ___ his coat before going out.", opts: ["put on","took off","put away","sold"], ans: 0, tag: "put on", why: "出門前遇到冷風，Bo 要先把外套穿上。took off 是脫掉，put away 是把外套收好。" },
-    { q: "My little sister made this card by ___.", opts: ["herself","hers","her","she"], ans: 0, tag: "反身代名詞", why: "by herself 在這句表示「自己完成」。用她的反身代名詞 herself，前面是 by。" },
+    { practiceKind: "grammar", q: "This bag is not as ___ as that one. I'll take the cheaper one.", opts: ["expensive", "more expensive", "most expensive", "expensiver"], ans: 0, tag: "as...as", why: "as...as 中間一定放原級形容詞。not as expensive as 就是「沒有…那麼貴」。" },
+    { practiceKind: "grammar", q: "Of all the dishes on the table, the fish soup smells ___.", opts: ["the best","more good","goodest","well"], ans: 0, tag: "最高級", why: "Of all the dishes 表明要在所有菜裡選出聞起來最香的一道。smell 在這裡描述湯聞起來的樣子，good 的最高級是 the best。" },
+    { practiceKind: "grammar", q: "My father ___ in the park than I do. He takes only ten minutes to finish two rounds.", opts: ["runs faster","runs fastest","runs fast","runs more fast"], ans: 0, tag: "副詞比較級", why: "than I do 表示兩人比較跑步速度。fast 的比較級直接加 er。" },
+    { practiceKind: "grammar", q: "The movie made me ___ . I couldn't stop my tears.", opts: ["cry", "to cry", "crying", "cried"], ans: 0, tag: "使役動詞 make", why: "主動句 made me cry 表示電影讓我哭。make + 人 + 原形動詞。若改成被動，會寫 I was made to cry。" },
+    { practiceKind: "grammar", q: "I heard someone ___ my name, so I turned around.", opts: ["call", "to call", "called", "calls"], ans: 0, tag: "感官動詞", why: "hear + 人 + 原形動詞可用來描述聽到一個動作發生。這裡是聽到有人叫自己的名字，所以用 call。to call 和帶時態的 called、calls 都不合這個句型。" },
+    { practiceKind: "grammar", q: "Help ___ to some fruit. There's plenty.", opts: ["yourself", "you", "yours", "myself"], ans: 0, tag: "反身代名詞", why: "Help yourself (to) 是請人自己取用的固定說法。對方是 you，反身代名詞用 yourself。" },
+    { practiceKind: "grammar", q: "I need two baskets. One is for apples and the ___ is for oranges.", opts: ["other","another","others","else"], ans: 0, tag: "one … the other", why: "明確的兩個籃子中，先提一個，再用 the other 指另一個。" },
+    { practiceKind: "grammar", q: "If it ___ tomorrow, we will put off the game.", opts: ["rains","will rain","rained","raining"], ans: 0, tag: "if 條件句", why: "if 條件句講未來，if 子句用現在簡單式，主句才用 will。這是最常考的時態陷阱。" },
+    { practiceKind: "grammar", q: "Please speak more ___. I can’t follow you.", opts: ["slowly","slowness","slowed","slowly enough of"], ans: 0, tag: "副詞比較級", why: "more slowly 表示「更慢地」，修飾 speak。" },
+    { q: "A cold wind came through the open door, so Bo ___ his coat before going out.", opts: ["put on","took off","put away","sold"], ans: 0, tag: "put on", why: "冷風從門口吹進來，Bo 出門前會穿上外套，用 put on。took off 是脫下，put away 是收起來，sold 是賣掉。" },
+    { practiceKind: "grammar", q: "My little sister made this card by ___.", opts: ["herself","hers","her","she"], ans: 0, tag: "反身代名詞", why: "by herself 在這句表示「自己完成」。用她的反身代名詞 herself，前面是 by。" },
     { q: "The baby fell ___ while his mother was singing.", opts: ["asleep", "sleep", "sleepy", "sleeping"], ans: 0, tag: "fall asleep", why: "fall asleep 是「睡著」，asleep 是形容詞。fall 在這裡是連綴動詞，所以不能接動詞 sleep。" },
-    { q: "Running every day keeps me ___ .", opts: ["healthy", "health", "healthily", "to health"], ans: 0, tag: "keep + 形容詞", why: "keep someone + 形容詞 表示「使某人保持某狀態」，要用形容詞 healthy。health 是名詞。" },
-    { q: "Tim practiced every day before the race. Of the three brothers, he worked the ___.", opts: ["hardest","harder","hard","more hard"], ans: 0, tag: "副詞最高級", why: "the 加上 hard 的最高級 hardest，表示三人中練得最努力。" },
-    { q: "Our room was cold. Dad wanted to keep it ___, so he closed the window.", opts: ["warm","warmly","warmth","warming"], ans: 0, tag: "keep + 受詞 + 形容詞", why: "keep it warm 是讓房間保持溫暖。warm 在這裡描述 it 的狀態。" },
+    { practiceKind: "grammar", q: "Running every day keeps me ___ .", opts: ["healthy", "health", "healthily", "to health"], ans: 0, tag: "keep + 形容詞", why: "keep someone + 形容詞 表示「使某人保持某狀態」，要用形容詞 healthy。health 是名詞。" },
+    { practiceKind: "grammar", q: "Tim practiced every day before the race. Of the three brothers, he worked the ___.", opts: ["hardest","harder","hard","more hard"], ans: 0, tag: "副詞最高級", why: "the 加上 hard 的最高級 hardest，表示三人中練得最努力。" },
+    { practiceKind: "grammar", q: "Our room was cold. Dad wanted to keep it ___, so he closed the window.", opts: ["warm","warmly","warmth","warming"], ans: 0, tag: "keep + 受詞 + 形容詞", why: "keep it warm 是讓房間保持溫暖。warm 在這裡描述 it 的狀態。" },
     { q: "My grandfather is ___ able to climb stairs easily.", opts: ["no longer", "no more", "not longer", "any more"], ans: 0, tag: "no longer", why: "no longer 表示「不再」。這裡放在 is 後面。也可以寫 My grandfather isn’t able to climb stairs easily anymore." },
     { q: "This phone case is ___ to mine, but the color is different.", opts: ["similar", "same", "alike", "like"], ans: 0, tag: "be similar to", why: "be similar to 是「和…相似」的固定用法。" },
     { q: "This new desk costs $1,000. I have only $800. I need ___ $200 more.", opts: ["at least","no more of","in least","by most"], ans: 0, tag: "at least", why: "還差 200 元才付得出桌子的價格。at least 就是至少，200 元是下限。" },
@@ -30,7 +30,7 @@ module.exports = {
     { q: "Your idea sounds ___ . Let's try it.", opts: ["great","greatly","to be great","greatness"], ans: 0, tag: "連綴動詞", why: "sound / look / taste / smell / feel 是連綴動詞，後面接形容詞，不接副詞。" },
     { q: "The teacher had us ___ the classroom after the party.", opts: ["clean","to clean","cleans","cleaned"], ans: 0, tag: "使役動詞 have", why: "have someone + 原形動詞 表示「要某人做某事」。記 make / let / have 都接原形。" },
     { q: "I saw him ___ into the convenience store a minute ago.", opts: ["go", "to go", "went", "goes"], ans: 0, tag: "感官動詞", why: "see someone + 原形動詞，表示看到整個動作發生。going 也可以，但 to go 和過去式都不行。" },
-    { q: "She hurt ___ when she was cutting the onions.", opts: ["herself", "her", "hers", "she"], ans: 0, tag: "反身代名詞", why: "切洋蔥的是 she，受傷的也是自己，因此用 herself。her 會指另一個女性，或放在名詞前表示「她的」。" },
+    { q: "Nina was alone in the kitchen when she hurt ___ while cutting onions.", opts: ["herself", "her", "hers", "she"], ans: 0, tag: "反身代名詞", why: "Nina 一個人在廚房，切洋蔥時傷到自己。同一個人既是動作的主詞，也是受詞，這裡用反身代名詞 herself。her 在這裡會指另一個人。" },
     { q: "___ of the students in my class likes the new seat plan.", opts: ["None", "No one of", "Any", "Both"], ans: 0, tag: "不定代名詞", why: "none of + 複數名詞 表示「沒有一個」，動詞可用單數 likes。no one 不能接 of。" },
     { q: "If you ___ now, you will catch the last train.", opts: ["leave", "will leave", "left", "leaving"], ans: 0, tag: "if 條件句", why: "if 子句用現在式 leave，主句用 will。兩邊都放 will 是最常見的錯誤。" },
     { q: "I solved problem A in one minute. Problem B took me ten minutes, and I still needed help. For me, problem B was ___.", opts: ["more difficult than problem A","easier than problem A","just as easy as problem A","the only one I could solve alone"], ans: 0, tag: "比較級與語意", why: "兩題都由同一個人作答。A 一分鐘就解決，B 用了十分鐘還要人幫，因此 B 較難。最後一項說能獨立解出 B，也和 still needed help 衝突。" },
@@ -504,6 +504,7 @@ module.exports.grammar.push({
 });
 
 module.exports.phrase.push({
+  "practiceKind": "grammar",
   "q": "When the three clocks rang, Ben woke up in ten seconds, Ann in twenty, and Lu in forty. Lu woke up ___.",
   "opts": [
     "the latest",
@@ -530,6 +531,7 @@ module.exports.phrase.push({
 });
 
 module.exports.phrase.push({
+  "practiceKind": "grammar",
   "q": "I have two keys for the office, and I gave one to May. I still have ___.",
   "opts": [
     "the other",
@@ -556,6 +558,7 @@ module.exports.phrase.push({
 });
 
 module.exports.phrase.push({
+  "practiceKind": "grammar",
   "q": "There are flies in the hall. I’ll open the cake box each time I take out a cake. Please keep ___ when I am not taking a cake out.",
   "opts": [
     "the box closed",

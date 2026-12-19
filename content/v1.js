@@ -518,13 +518,13 @@ module.exports.phrase.push({
   "q": "Lia is at the school gate. Her father is at work. She holds her phone to her ear and says, “Hi, Dad.” How are they talking? They are talking ___.",
   "opts": [
     "on the phone",
-    "on a video call",
+    "by email",
     "in the same room",
     "in class"
   ],
   "ans": 0,
   "tag": "on the phone",
-  "why": "題目問兩人怎麼交談。Lia 把手機靠耳朵，人在校門口，爸爸人在工作，on the phone 表通電話。沒說兩人透過畫面見面，也沒有在同一間房或在上課。"
+  "why": "題目問兩人怎麼交談。Lia 把手機靠耳朵，人在校門口，爸爸人在工作，on the phone 表通電話。她直接對著手機說話，所以不是在寫電子郵件。兩人在不同地方，也沒有在上課。"
 });
 
 module.exports.phrase.push({

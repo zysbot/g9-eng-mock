@@ -5,13 +5,13 @@ module.exports = {
   focus: "連接詞總整理、too...to、so...that、either / neither、附和句、片語動詞",
   phrase: [
     { q: "I will call you ___ I get to the station.", opts: ["as soon as","as much","as well as","as far as"], ans: 0, tag: "as soon as", why: "到站這個動作一發生就打電話，用 as soon as。這裡談時間點；as far as 可用於距離或所知範圍。" },
-    { q: "You can borrow my notes on one condition. You can keep them tonight ___ you give them back tomorrow.", opts: ["as long as","so that","as soon as","unless"], ans: 0, tag: "as long as", why: "on one condition 指借筆記有一個條件，也就是明天還。unless 會把條件反過來。" },
-    { q: "The soup was ___ hot to drink, so I waited a while.", opts: ["too", "so", "very", "enough"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V 是「太…以致於不能…」。so 要搭 that 子句，very 不能接 to V。" },
-    { q: "He was ___ tired that he fell asleep on the sofa.", opts: ["so", "too", "very", "such"], ans: 0, tag: "so...that", why: "so + 形容詞 + that + 子句。too 後面不接 that，such 後面要接名詞（such a tired boy）。" },
-    { q: "Neither my brother ___ I like durian.", opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "固定句型 neither A nor B（兩者都不）。either 才搭 or。" },
-    { q: "You can pay ___ in cash or by credit card.", opts: ["either", "neither", "both", "not only"], ans: 0, tag: "either...or", why: "有 or 就要配 either。both 要搭 and，not only 要搭 but also。" },
-    { q: "A: I don’t like scary movies. B: Same here. ___.", opts: ["Neither do I", "So do I", "Neither I do", "So am I"], ans: 0, tag: "附和句", why: "對方是否定句，附和要用 Neither + 助動詞 + 主詞，而且要倒裝 → Neither do I。" },
-    { q: "She has already handed in her report. — ___ .", opts: ["So have I", "So do I", "Neither have I", "So I have"], ans: 0, tag: "附和句", why: "對方用現在完成式的肯定句，附和用 So + have + 主詞，助動詞要跟著前句。" },
+    { q: "You can borrow my notes on one condition. You can keep them tonight ___ you give them back tomorrow.", opts: ["as long as","so that","as soon as","unless"], ans: 0, tag: "as long as", why: "on one condition 指借筆記有一個條件，也就是明天還。as long as 是「只要」。as soon as 說的是時間，so that 引出目的，unless 會把歸還這個條件反過來。" },
+    { practiceKind: "grammar", q: "The soup was ___ hot to drink, so I waited a while.", opts: ["too", "so", "very", "enough"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V 是「太…以致於不能…」。so 要搭 that 子句，very 不能接 to V。" },
+    { practiceKind: "grammar", q: "He was ___ tired that he fell asleep on the sofa.", opts: ["so", "too", "very", "such"], ans: 0, tag: "so...that", why: "後半句交代累到什麼程度：他在沙發上睡著了。用 so tired that 表示「累到……」。too tired to 接原形動詞，such 要搭名詞詞組，例如 such a tiring day。" },
+    { practiceKind: "grammar", q: "Neither my brother ___ I like durian.", opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "固定句型 neither A nor B（兩者都不）。either 才搭 or。" },
+    { practiceKind: "grammar", q: "You can pay ___ in cash or by credit card.", opts: ["either", "neither", "both", "not only"], ans: 0, tag: "either...or", why: "現金、信用卡任選一種都可以，可用 either A or B 表示。單用 or 也能連接兩種方式。both 要搭 and，neither 和 not only 在這類成對句型中分別搭 nor 和 but also。" },
+    { practiceKind: "grammar", q: "A: I don’t like scary movies. B: Same here. ___.", opts: ["Neither do I", "So do I", "Neither I do", "So am I"], ans: 0, tag: "附和句", why: "對方是否定句，附和要用 Neither + 助動詞 + 主詞，而且要倒裝 → Neither do I。" },
+    { practiceKind: "grammar", q: "She has already handed in her report. — ___ .", opts: ["So have I", "So do I", "Neither have I", "So I have"], ans: 0, tag: "附和句", why: "對方用現在完成式的肯定句，附和用 So + have + 主詞，助動詞要跟著前句。" },
     { q: "I’ll be away for three days. Could you ___ my dog and give her food every morning?", opts: ["look after","look for","look at","look up"], ans: 0, tag: "look after", why: "離家三天，需要有人每天餵狗，說的是照顧牠。look for 是到處找牠，沒有餵食照料的意思。" },
     { q: "We ran out ___ paper right before the test.", opts: ["of", "for", "with", "in"], ans: 0, tag: "run out of", why: "run out of 是「用完、耗盡」，of 不能省略。" },
     { q: "He turned ___ the job because the pay was too low.", opts: ["down", "off", "into", "up"], ans: 0, tag: "turn down", why: "turn down 是「拒絕」（也可以是調小聲）。turn off 是關掉，turn into 是變成。" },
@@ -19,7 +19,7 @@ module.exports = {
     { q: "I came ___ an old photo while I was cleaning my desk.", opts: ["across", "over", "into", "along"], ans: 0, tag: "come across", why: "come across 是「偶然發現、碰見」。come over 是過來，come along 是一起來。" },
     { q: "She grew ___ in Tainan and moved to Taipei after college.", opts: ["up", "on", "out", "into"], ans: 0, tag: "grow up", why: "grow up 是「長大」。注意跟 grow 單獨用（種植、成長）意思不同。" },
     { q: "Please ___ off your shoes before you come in.", opts: ["take", "call", "put", "turn"], ans: 0, tag: "take off", why: "take off 是「脫掉」。call off 是取消，put off 是延期，turn off 是關掉，都不能用在鞋子。" },
-    { q: "___ I was waiting for the bus, I read two chapters of my book.", opts: ["While","As soon as","During","Until"], ans: 0, tag: "while", why: "while 引導一段持續的時間，搭配進行式 was waiting。as soon as 是瞬間，意思不合。" },
+    { practiceKind: "grammar", q: "___ I was waiting for the bus, I read two chapters of my book.", opts: ["While","As soon as","During","Until"], ans: 0, tag: "while", why: "while 引導一段持續的時間，搭配進行式 was waiting。as soon as 是瞬間，意思不合。" },
     { q: "He wanted to be a doctor, but he ___ up becoming a teacher.", opts: ["ended", "finished", "stopped", "turned"], ans: 0, tag: "end up V-ing", why: "end up + V-ing 是「最後演變成…」的固定說法。" },
     { q: "I finally figured ___ how to fix the bike.", opts: ["out", "up", "off", "into"], ans: 0, tag: "figure out", why: "figure out 是「想通、弄清楚」。" },
     { q: "The teacher pointed ___ three mistakes in my writing.", opts: ["out","up","away","off"], ans: 0, tag: "point out", why: "point out 是「指出」。" },
@@ -696,7 +696,7 @@ module.exports.reading.push(...[
         "opts": ["Asking about hours is less useful than asking about difficulties.", "Seventh graders should not come to the question hour.", "Six hours a week is not enough to stay in the club.", "Students who practice at home usually leave the club."],
         "ans": 0,
         "tag": "推敲話中用意",
-        "why": "他把「問時數的人後來都沒再回來」和「留下來的人問哪一段難」擺在一起，等於暗示該問的是內容而不是時數。他沒有說七年級不該發問，也沒有談時數夠不夠。"
+        "why": "Jun 對照兩群人問的問題，暗示先弄清楚練習哪裡難，比只問每週幾小時更有幫助。他只分享觀察，沒說問時數會使人退出，也沒談在家練習或六小時夠不夠。"
       },
       {
         "q": "How is Kai's answer different from the other two?",

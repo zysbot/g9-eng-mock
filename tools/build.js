@@ -124,9 +124,15 @@ function compile(stage) {
         const id = `${stage.prefix}${v}-${kind[0]}${i}`;
         checkItem(id, it, true);
         checkTagScope(v, id, it.tag);
+        // 改歸練習題型時保留原題號，讓既有錯題、進度與選項順序仍能對上。
+        const practiceKind = it.practiceKind ?? kind;
+        if (!stage.single.includes(practiceKind)) {
+          problems.push(`${id}: 練習題型 ${practiceKind} 不是此學制的單題題型`);
+          return;
+        }
         const sh = shuffleOpts(it.opts, it.ans, id);
         // h 是考點的雜湊，只用來讓同一回合不要抽到兩題同考點，看不出考點本身。
-        out[kind].push({ i: id, q: it.q, o: sh.opts, h: fnv1a(it.tag) % 100000, s: seal({ a: sh.ans, w: it.why, t: it.tag }, id) });
+        out[practiceKind].push({ i: id, q: it.q, o: sh.opts, h: fnv1a(it.tag) % 100000, s: seal({ a: sh.ans, w: it.why, t: it.tag }, id) });
         total++;
       });
     });

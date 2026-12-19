@@ -562,7 +562,8 @@
     const block = $('#wrongBookBlock');
     if (!totalQ) { block.hidden = true; return; }
     block.hidden = false;
-    $('#wrongBookInfo').textContent = `目前累積 ${totalQ} 題錯題（含 ${groups.length} 篇克漏字／閱讀），涵蓋 ${vols.size} 個冊次。`;
+    $('#wrongBookInfo').textContent = `可重練 ${totalQ} 題，涵蓋 ${vols.size} 個冊次。單題錯題 ${single.length} 題。` +
+      (groups.length ? `另有 ${groups.length} 篇曾答錯的題組，重練時會作答整篇（共 ${groupQCount} 小題）。` : '');
   }
 
   function renderFlagged() {
@@ -953,7 +954,7 @@
           <span class="ex-tag">${escapeHtml(payload.t)}</span>
         </div>
         <p>正解是 <span class="ex-ans">${optionLetter(payload.a)}. ${escapeHtml(found.item.o[payload.a])}</span></p>
-        <p>${escapeHtml(payload.w)}</p>
+        <p class="ex-reason">${escapeHtml(payload.w)}</p>
         ${state.paper.focus ? capReference(qid) : ''}
         ${state.paper.audit ? '' : `<p class="ex-flag">${store.flagged[qid]
           ? '<span class="flagged-note">已回報，謝謝。這題會重新檢查。</span>'
