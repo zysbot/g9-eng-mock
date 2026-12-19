@@ -7,7 +7,7 @@
 <meta name="description" content="依課本冊次範圍出卷的國三英文模擬考，強調克漏字、片語與閱讀測驗，作答後才能揭曉解答並附中文說明。">
 <meta name="theme-color" content="#2f6f5e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
-<link rel="stylesheet" href="assets/styles.css?v=junior-preflight">
+<link rel="stylesheet" href="assets/styles.css?v=senior-shared-1">
 </head>
 <body>
 <header class="topbar">
@@ -47,6 +47,7 @@
     <a href="index.html" aria-current="page"><strong>原創模擬</strong><small>按冊次或題型練習</small></a>
     <a href="past.html" id="pastLink"><strong>歷屆會考</strong><small>按年度作答並對答案</small></a>
   </nav>
+  <nav id="seniorWrittenLink" class="practice-switch" hidden aria-label="高三寫作練習"><a href="senior-written.html"><strong>混合題與寫作</strong><small>簡答・複選・中譯英・英文作文</small></a></nav>
   <p class="muted">原創題庫 <b id="total"></b> 題，每題附中文解說。</p>
 
   <section class="block note-card" id="liveBlock" hidden>
@@ -152,7 +153,7 @@
     <h2 class="block-title">說明</h2>
     <div class="note-card">
       <p id="juniorNote" hidden><strong>冊次依教材進度</strong>。康軒、翰林、南一的單元順序可能不同，單冊也會複習前面已學的內容。三版逐課詞彙以各校採用的教材為準。<a href="https://github.com/zysbot/g9-eng-mock/blob/main/docs/question-sources.md" target="_blank" rel="noopener">出題依據 ↗</a></p>
-      <p id="seniorNote" hidden><strong>高中英文只有三家四個版本</strong>（三民、三民乙版、翰林、龍騰），而且部定必修只到英文5（高三上 2 學分）。課綱在高中階段不列逐課文法，所以本站的冊次是依學測評量重點與四版共同主題歸納，不等於某一版的課次。<a href="https://github.com/zysbot/g9-eng-mock/blob/main/docs/senior-question-sources.md" target="_blank" rel="noopener">出題依據 ↗</a></p>
+      <p id="seniorNote" hidden><strong>高中英文只有三家四個版本</strong>（三民、三民乙版、翰林、龍騰），而且部定必修只到英文5（高三上 2 學分）。「學測選擇題模考」依 115 年起五大題 46 題配比（不含混合題、翻譯作文）。課綱在高中階段不列逐課文法，所以本站的冊次是依學測評量重點與四版共同主題歸納，不等於某一版的課次。<a href="https://github.com/zysbot/g9-eng-mock/blob/main/docs/senior-question-sources.md" target="_blank" rel="noopener">出題依據 ↗</a></p>
       <p>本站為公開練習，解答依所選模式在作答後顯示。</p>
       <p><strong>做錯的題目會自動進錯題本</strong>，存在這台裝置的瀏覽器裡，換裝置時可以從練習檔設定匯出、匯入。</p>
     </div>
@@ -257,10 +258,10 @@
 
 <script src="assets/live-config.js?v=live-practice"></script>
 <script src="data/bank.js?v=junior-preflight"></script>
-<script src="data/bank-senior.js?v=senior-460-1"></script>
+<script src="data/bank-senior.js?v=senior-600-1"></script>
 <script src="assets/past-stats.js?v=cap115"></script>
-<script src="assets/focus-practice.js?v=junior-preflight"></script>
+<script src="assets/focus-practice.js?v=senior-shared-1"></script>
 <script src="assets/review-packet.js?v=1"></script>
-<script src="assets/app.js?v=junior-preflight"></script>
+<script src="assets/app.js?v=senior-shared-1"></script>
 </body>
 </html>

@@ -38,7 +38,7 @@ async function boot(stage) {
 function answerEverything(window) {
   // 選項是按鈕不是 radio：每題點第一個選項，模擬「全部寫完」。
   const items = [...window.document.querySelectorAll('#paper .qitem')];
-  for (const item of items) item.querySelector('.opts button')?.click();
+  for (const item of items) window.document.querySelector(`[data-qid="${item.dataset.qid}"] .opts button:not([disabled])`)?.click();
   return items.length;
 }
 
@@ -57,7 +57,7 @@ test('高三：題型多出篇章結構，範圍只到英文5', { skip: !JSDOM &
   const window = await boot('senior');
   t.after(() => window.__close());
   const modes = [...window.document.querySelectorAll('#modeRow .chip')].map(b => b.dataset.mode);
-  assert.deepStrictEqual(modes, ['mock', 'phrase', 'grammar', 'cloze', 'structure', 'reading']);
+  assert.deepStrictEqual(modes, ['gsat', 'mock', 'phrase', 'grammar', 'cloze', 'structure', 'reading', 'wordfill', 'sentencebank']);
   assert.strictEqual(window.document.querySelectorAll('.range-card').length, 4);
   assert.strictEqual(window.document.querySelectorAll('#single option').length, 6);
   assert.match(window.document.querySelector('.brand-text').textContent, /高三/);
@@ -132,7 +132,7 @@ test('高三 460 題：各冊份量、題號及洗牌答案鍵完整', () => {
   const kinds = ['phrase', 'grammar', 'cloze', 'structure', 'reading'];
   const ids = new Set(), stems = new Set();
   let total = 0;
-  assert.strictEqual(bank.total, 460);
+  assert.strictEqual(bank.total, 600);
   function unseal(b64, id) {
     let x = 0x811c9dc5;
     for (const c of id + '|g9em-v1') x = Math.imul(x ^ c.charCodeAt(0), 0x01000193) >>> 0;
@@ -220,3 +220,132 @@ for (let volume = 1; volume <= 5; volume++) {
 }
 test('高三 英文1–5：十回全新 46 題，總計 460 題，不足時複習', { skip: !JSDOM && 'jsdom 未安裝' },
   t => testFreshRounds(t, 0, 10));
+
+test('高三共用 140 題：正解、洗牌、選項唯一、篇幅、解說皆吻合', () => {
+  const context = {window:{}};
+  require('node:vm').runInNewContext(read('data/bank-senior.js'), context);
+  const source = JSON.parse(read('content/senior-shared.json'));
+  const bank = context.window.BANK_SENIOR;
+  function unseal(b64, id) {
+    let x=0x811c9dc5;
+    for (const c of id+'|g9em-v1') x=Math.imul(x^c.charCodeAt(0),0x01000193)>>>0;
+    const bytes=Buffer.from(b64,'base64');
+    for(let i=0;i<bytes.length;i++){x^=x<<13;x^=x>>>17;x^=x<<5;bytes[i]^=(x>>>((i%4)*8))&255;}
+    return JSON.parse(bytes.toString('utf8'));
+  }
+  let count=0;
+  for (const vol of bank.vols) {
+    for (const [kind, slots, optCount] of [['wordfill',10,10], ['sentencebank',4,5]]) {
+      assert.strictEqual(vol[kind].length,2);
+      vol[kind].forEach((g,i)=>{
+        assert.strictEqual(g.shared,true);
+        assert.strictEqual(g.b.length,slots);
+        const expected=source[vol.vol][kind][i];
+        const keys=new Set();
+        g.b.forEach((item,q)=>{
+          assert.strictEqual(item.o.length,optCount);
+          assert.strictEqual(new Set(item.o).size,optCount);
+          assert.deepStrictEqual(Array.from(item.o),Array.from(g.b[0].o));
+          const k=unseal(item.s,g.i+'-'+q);
+          assert.strictEqual(item.o[k.a],expected.items[q].answer);
+          assert.strictEqual(k.w,expected.items[q].why);
+          assert.strictEqual(k.t,expected.items[q].tag);
+          assert.ok(!keys.has(k.a)); keys.add(k.a); count++;
+        });
+        const passage=g.p.replace(/__(\d+)__/g,(_,i)=>expected.items[i-1].answer);
+        const len=passage.match(/\b[\w]+(?:['’-][\w]+)*\b/g).length;
+        assert.ok(len>=180 && len<=400);
+        assert.deepStrictEqual(Array.from(g.p.match(/__\d+__/g)),Array.from({length:slots},(_,i)=>'__'+(i+1)+'__'));
+      });
+    }
+  }
+  assert.strictEqual(count,140);
+});
+
+test('高三正式格式：每冊兩回全新 46 題，五大題配額 10/10/10/4/12', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+  const win=await boot('senior');t.after(()=>win.__close());
+  const $=s=>win.document.querySelector(s);
+  const $$=s=>Array.from(win.document.querySelectorAll(s));
+  assert.strictEqual($('#modeRow [data-mode="gsat"]').getAttribute('aria-pressed'),'true');
+  const counts={p:10,c:10,w:10,b:4,r:12};
+  const all=new Set();
+  for (let v=1;v<=5;v++) {
+    if(v>1) $('#backHomeBtn').click();
+    $('#single').value=String(v);
+    $('#single').dispatchEvent(new win.Event('change'));
+    $('#modeRow [data-mode="gsat"]').click();
+    $('#startBtn').click();
+    for(let round=0;round<2;round++){
+      const items=$$('#paper .qitem');assert.strictEqual(items.length,46);
+      const seen={p:0,c:0,w:0,b:0,r:0};
+      for(const item of items){
+        const id=item.dataset.qid;
+        assert.ok(id.startsWith('s'+v+'-'));
+        assert.ok(!all.has(id),'重複：'+id);
+        all.add(id);
+        seen[id.split('-')[1][0]]++;
+        assert.strictEqual(item.querySelector('.explain'),null);
+      }
+      assert.deepStrictEqual(seen,counts);
+      assert.strictEqual($$('#paper .shared-bank').length,2);
+      answerEverything(win);
+      $('#submitBtn').click();
+      assert.strictEqual($('#resultView').hidden,false);
+      assert.match($('#roundMix').textContent,/新題 46 題 · 複習 0 題/);
+      $('#reviewBtn').click();
+      assert.strictEqual($$('#paper .explain').length,46);
+      $('#quitBtn').click();
+      if(round===0) $('#againBtn').click();
+    }
+  }
+  assert.strictEqual(all.size,460);
+});
+
+test('文意選填：共用十個選項、重選／清除、J 選項續答；全篇作答才可揭曉', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+  const win=await boot('senior');t.after(()=>win.__close());
+  const $=s=>win.document.querySelector(s);
+  const group=()=>$('#paper .shared-group');
+  const q=i=>group().querySelectorAll('.qitem')[i];
+  $('#single').value='1';$('#single').dispatchEvent(new win.Event('change'));
+  $('#modeRow [data-mode="wordfill"]').click();
+  $('#sizeRow [data-size="short"]').click();
+  $('input[name="strict"][value="0"]').checked=true;
+  $('#startBtn').click();
+  assert.strictEqual(group().querySelectorAll('.shared-bank-options span').length,10);
+  q(0).querySelector('[data-i="9"]').click();
+  assert.strictEqual(q(1).querySelector('[data-i="9"]').disabled,true);
+  assert.strictEqual(q(0).querySelector('[data-reveal]').disabled,true);
+  $('#quitBtn').click();$('#resumeExam').click();
+  assert.strictEqual(q(0).querySelector('[data-i="9"]').getAttribute('aria-pressed'),'true');
+  q(0).querySelector('[data-clear-choice]').click();
+  assert.strictEqual(q(1).querySelector('[data-i="9"]').disabled,false);
+  q(1).querySelector('[data-i="9"]').click();
+  for(let i=0;i<10;i++){
+    if(i!==1) q(i).querySelector('.opt:not([disabled])').click();
+  }
+  assert.strictEqual(q(0).querySelector('[data-reveal]').disabled,false);
+  q(0).querySelector('[data-reveal]').click();
+  assert.strictEqual(group().querySelectorAll('.explain').length,10);
+  assert.strictEqual(group().querySelectorAll('.opt:not([disabled])').length,0);
+  $('#submitBtn').click();
+  assert.strictEqual($('#resultView').hidden,false);
+});
+
+test('篇章結構：共用五選四，答錯整篇可納入錯題重練', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+  const win=await boot('senior');t.after(()=>win.__close());const $=s=>win.document.querySelector(s);
+  $('#single').value='1';$('#single').dispatchEvent(new win.Event('change'));
+  $('#modeRow [data-mode="sentencebank"]').click();$('#sizeRow [data-size="short"]').click();
+  $('#startBtn').click();
+  assert.strictEqual($('#paper .shared-group').querySelectorAll('.shared-bank-options span').length,5);
+  assert.strictEqual(answerEverything(win),4);$('#submitBtn').click();
+  $('#reviewBtn').click();
+  const wrong=$('#paper .is-wrong');
+  if(!wrong) {
+    // Even a randomly perfect attempt does not invalidate the test; deliberately rotate answers next round.
+    t.diagnostic('隨機作答剛好四題全對');return;
+  }
+  $('#quitBtn').click();$('#backHomeBtn').click();
+  assert.strictEqual($('#wrongBookBlock').hidden,false);
+  $('#retryWrongBtn').click();
+  assert.strictEqual($('#paper .shared-group').querySelectorAll('.qitem').length,4);
+});

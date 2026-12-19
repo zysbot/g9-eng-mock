@@ -105,7 +105,7 @@ const focusPractice = (() => {
   }
 
   function select(plans, total, store, catalog, stats, now = Date.now()) {
-    const slotTarget = total === 12 ? { wrong: 3, related: 5, general: 4 } : { wrong: 9, related: 17, general: 17 };
+    const slotTarget = total === 12 ? { wrong: 3, related: 5, general: 4 } : { wrong: 9, related: 17, general: total - 26 };
     const mix = { wrong: 0, related: 0, general: 0 };
     const eligible = new Set(plans.flatMap(plan => plan.entries.map(item => item.i)));
     const inRange = meta => eligible.has(meta.entryId);

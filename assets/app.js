@@ -72,19 +72,24 @@
         phrase: { title: '詞彙與搭配詞', grouped: false, hint: '學測第一大題的單題' },
         grammar: { title: '語法與句構', grouped: false, hint: '假設語氣、倒裝、分詞構句' },
         cloze: { title: '綜合測驗', grouped: true, hint: '整篇克漏字，每篇 5 格' },
-        structure: { title: '篇章結構', grouped: true, hint: '把句子放回段落' },
-        reading: { title: '閱讀測驗', grouped: true, hint: '長文、圖表、書信' }
+        structure: { title: '篇章結構基礎', grouped: true, hint: '獨立四選一練習' },
+        reading: { title: '閱讀測驗', grouped: true, hint: '長文、圖表、書信' },
+        wordfill: { title: '文意選填', grouped: true, hint: '十選十，每詞限用一次' },
+        sentencebank: { title: '篇章結構', grouped: true, hint: '五選四，每句限用一次' }
       },
       // 長回合刻意等於學測第壹部分：詞彙 10 + 語法 5 + 綜合測驗 2 篇 + 篇章結構 1 篇 + 閱讀 4 篇 = 46 題。
       roundSizes: {
         mock: [[5, 3, 1, 0, 1], [8, 4, 1, 1, 2], [10, 5, 2, 1, 4]],
+        gsat: [[10, 2, 1, 1, 3], [10, 2, 1, 1, 3], [10, 2, 1, 1, 3]],
         phrase: [8, 14, 20],
         grammar: [6, 10, 14],
         cloze: [1, 2, 3],
         structure: [1, 2, 3],
-        reading: [1, 2, 4]
+        reading: [1, 2, 4],
+        wordfill: [1, 2, 3],
+        sentencebank: [1, 2, 3]
       },
-      focusLimits: { short: [4, 2, 1, 0, 1], full: [10, 5, 2, 1, 4] },
+      focusLimits: { short: [4, 2, 1, 0, 1, 0, 0], full: [10, 0, 2, 0, 3, 1, 1] },
       ranges: [
         { max: 2, title: '英文1–2', sub: '高一上下' },
         { max: 3, title: '英文1–3', sub: '高一到高二上' },
@@ -192,7 +197,7 @@
   // ---------- 狀態 ----------
   const state = {
     vol: STAGE.defaultVol,
-    mode: 'mock',
+    mode: STAGE.key === 'senior' ? 'gsat' : 'mock',
     size: 'mid',
     strict: true,
     round: 0,
@@ -218,6 +223,8 @@
   const SECTIONS = STAGE.sections;
   const RANGE_LABELS = STAGE.ranges;
   const KINDS = Object.keys(SECTIONS);
+  const GSAT_KINDS = ['phrase', 'cloze', 'wordfill', 'sentencebank', 'reading'];
+  const MOCK_KINDS = KINDS.filter(k => k !== 'wordfill' && k !== 'sentencebank');
 
   // ================= 範圍資料彙整 =================
   function volsUpTo(max) { return BANK.vols.filter(v => v.vol <= max); }
@@ -265,11 +272,12 @@
   function paperPlan(size = state.size) {
     const index = ROUND_KEYS.indexOf(size);
     const sizes = ROUND_SIZES[state.mode][index];
-    const kinds = state.mode === 'mock' ? KINDS : [state.mode];
+    const mixed = state.mode === 'mock' || state.mode === 'gsat';
+    const kinds = state.mode === 'gsat' ? GSAT_KINDS : state.mode === 'mock' ? MOCK_KINDS : [state.mode];
     return kinds.map((kind, i) => ({
       kind,
       ...SECTIONS[kind],
-      limit: state.mode === 'mock' ? sizes[i] : sizes,
+      limit: mixed ? sizes[i] : sizes,
       entries: pool(state.vol, kind)
     }));
   }
@@ -351,16 +359,19 @@
   }
 
   function isDraftEntry(entry, grouped) {
-    const hasOptions = item => Array.isArray(item?.o) && item.o.length === 4 &&
+    const hasOptions = item => Array.isArray(item?.o) && [4, 5, 10].includes(item.o.length) &&
       item.o.every(option => typeof option === 'string') && typeof item.s === 'string';
     const prefix = STAGE.key === 'junior' ? 'v' : 's';
     if (!STAGE.singleOptions.some(([vol]) => vol === entry?.vol) ||
-        !new RegExp(`^${prefix}${entry.vol}-[pgcsr][0-9]+$`).test(entry.i ?? '')) return false;
+        !new RegExp(`^${prefix}${entry.vol}-[pgcsrbw][0-9]+$`).test(entry.i ?? '')) return false;
     if (grouped) {
       return typeof entry.title === 'string' && typeof entry.p === 'string' &&
-        Array.isArray(entry.b) && entry.b.length > 0 && entry.b.every(hasOptions);
+        Array.isArray(entry.b) && entry.b.length > 0 && entry.b.every(hasOptions) &&
+        (entry.shared ? entry.b.every(it => JSON.stringify(it.o) === JSON.stringify(entry.b[0].o)) &&
+          ((entry.b.length === 10 && entry.b[0].o.length === 10) || (entry.b.length === 4 && entry.b[0].o.length === 5))
+          : entry.b.every(it => it.o.length === 4));
     }
-    return hasOptions(entry) && typeof entry.q === 'string';
+    return hasOptions(entry) && entry.o.length === 4 && typeof entry.q === 'string';
   }
 
   function resumeDraft() {
@@ -385,7 +396,7 @@
     state.vol = RANGE_LABELS.some(({ max }) => max === range?.vol) ? range.vol : STAGE.defaultVol;
     state.mode = Object.hasOwn(ROUND_SIZES, range?.mode) ? range.mode : 'mock';
     state.size = ROUND_KEYS.includes(range?.size) ? range.size : 'mid';
-    state.focusSize = [12,43].includes(range?.focusSize) ? range.focusSize : 0;
+    state.focusSize = [12,43,46].includes(range?.focusSize) ? range.focusSize : 0;
     state.round = Math.max(0, (Number.isSafeInteger(draft.round) ? draft.round : 1) - 1);
     state.retryWrong = false;
     $('#single').value = state.single || '';
@@ -428,17 +439,12 @@
   }
 
   function buildWrongPaper() {
-    const entries = Object.values(store.wrong);
-    const phrase = entries.filter(e => e.kind === 'phrase').map(e => e.item);
-    const grammar = entries.filter(e => e.kind === 'grammar').map(e => e.item);
-    const cloze = Object.values(store.wrongGroups).filter(g => g.kind === 'cloze').map(g => g.group);
-    const reading = Object.values(store.wrongGroups).filter(g => g.kind === 'reading').map(g => g.group);
-    return { sections: [
-      { key: 'phrase', title: '片語與介系詞（錯題）', items: phrase },
-      { key: 'grammar', title: '文法句型（錯題）', items: grammar },
-      { key: 'cloze', title: '克漏字（錯題所在篇章，整篇重作）', groups: cloze },
-      { key: 'reading', title: '閱讀測驗（錯題所在篇章，整篇重作）', groups: reading }
-    ] };
+    return { sections: KINDS.map(kind => ({
+      key: kind, title: SECTIONS[kind].title + '（錯題）',
+      ...(SECTIONS[kind].grouped
+        ? {groups: Object.values(store.wrongGroups).filter(g => g.kind === kind).map(g => g.group)}
+        : {items: Object.values(store.wrong).filter(e => e.kind === kind).map(e => e.item)})
+    })) };
   }
 
   // ================= 渲染：設定頁 =================
@@ -462,11 +468,12 @@
   // 題型按鈕依學制的 sections 產生：國三四種、高三五種（多了篇章結構）。
   function renderModeRow() {
     const el = $('#modeRow');
-    const mockHint = KINDS.map(kind => SECTIONS[kind].title).join(' + ');
-    const chips = [{ mode: 'mock', title: '混合模考', hint: mockHint }].concat(
+    const mockHint = MOCK_KINDS.map(kind => SECTIONS[kind].title).join(' + ');
+    const chips = [{ mode: 'mock', title: STAGE.key === 'senior' ? '綜合練習' : '混合模考', hint: mockHint }].concat(
       KINDS.filter(kind => pool(RANGE_LABELS[RANGE_LABELS.length - 1].max, kind).length)
         .map(kind => ({ mode: kind, title: SECTIONS[kind].title + '單練', hint: SECTIONS[kind].hint || '' }))
     );
+    if (STAGE.key === 'senior') chips.unshift({mode: 'gsat', title: '學測選擇題模考', hint: '115 年起五大題・46 題（不含混合與非選）'});
     if (!chips.some(chip => chip.mode === state.mode)) state.mode = 'mock';
     el.innerHTML = chips.map(chip =>
       `<button class="chip" data-mode="${chip.mode}" type="button" aria-pressed="${chip.mode === state.mode}"><strong>${chip.title}</strong><small>${chip.hint}</small></button>`
@@ -521,6 +528,11 @@
 
   function renderSizeRow() {
     const el = $('#sizeRow');
+    if (state.mode === 'gsat') {
+      state.size = 'full';
+      el.innerHTML = '<span class="chip" aria-pressed="true">正式選擇題規格 · 46 題</span>';
+      return;
+    }
     el.innerHTML = ROUND_KEYS.map((key, index) =>
       `<button type="button" class="chip" data-size="${key}" aria-pressed="${state.size === key}"><strong>${ROUND_LABELS[index]} · ${roundSizeText(key)}</strong></button>`
     ).join('');
@@ -733,7 +745,7 @@
     return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   }
 
-  function optionLetter(i) { return ['A', 'B', 'C', 'D'][i]; }
+  function optionLetter(i) { return Number.isInteger(i) && i >= 0 && i < 26 ? String.fromCharCode(65 + i) : '—'; }
 
   function renderSingleItem(item, qid, numLabel, group) {
     const picked = state.answers[qid];
@@ -741,19 +753,22 @@
     const locked = state.strict; // 模考模式：交卷前不給看
     const canReveal = (picked != null) && !locked;
 
+    const sharedIds = group?.shared ? group.b.map((_, i) => group.i + '-' + i) : [];
+    const groupComplete = !group?.shared || sharedIds.every(id => state.answers[id] != null);
     const opts = item.o.map((text, i) => {
       let cls = 'opt';
       let mark = '';
       if (revealed) {
         const payload = answerKey(item, qid);
-        if (i === payload.a) { cls += ' is-right'; mark = '✓ 正解'; }
+        if (i === payload.a) { cls += ' is-right'; mark = group?.shared ? '✓' : '✓ 正解'; }
         else if (i === picked) { cls += ' is-wrong'; mark = '✕'; }
       } else if (picked === i) {
         cls += '';
       }
       const pressed = picked === i;
-      return `<button class="${cls}" type="button" data-i="${i}" aria-pressed="${pressed}" ${revealed ? 'disabled' : ''}>
-        <span class="letter">${optionLetter(i)}</span><span class="text en">${escapeHtml(text)}</span>
+      const taken = !revealed && group?.shared && sharedIds.some(id => id !== qid && state.answers[id] === i);
+      return `<button class="${cls}" type="button" data-i="${i}" aria-pressed="${pressed}" ${revealed || taken ? 'disabled' : ''} aria-label="${optionLetter(i)}. ${escapeHtml(text)}${taken ? '（已用）' : ''}">
+        <span class="letter">${optionLetter(i)}</span><span class="text en">${group?.shared ? '' : escapeHtml(text)}</span>
         ${mark ? `<span class="mark">${mark}</span>` : ''}
       </button>`;
     }).join('');
@@ -767,10 +782,11 @@
         ${qtext}
         ${group ? '<button class="passage-nav" type="button" data-open-passage>看題組原文</button>' : ''}
         ${state.paper.audit ? `<p class="review-id">題號 ${escapeHtml(qid)}</p>` : ''}
-        <div class="opts">${opts}</div>
+        <div class="opts${group?.shared ? ' shared-picks' + (revealed ? ' shared-reviewed' : '') : ''}">${opts}</div>
+        ${group?.shared && picked != null ? `<p class="shared-choice">已選：${optionLetter(picked)}. ${escapeHtml(item.o[picked])} ${revealed ? '' : '<button type="button" class="passage-nav" data-clear-choice>清除</button>'}</p>` : ''}
         ${unsure}
         <div class="reveal-row" ${locked || state.auto || revealed ? "hidden" : ""}>
-          ${revealed ? '' : `<button class="reveal-btn" type="button" data-reveal="${qid}" ${canReveal ? '' : 'disabled'}>看解答</button>`}
+          ${revealed ? '' : `<button class="reveal-btn" type="button" data-reveal="${qid}" ${canReveal && groupComplete ? '' : 'disabled'}>${group?.shared ? '看整篇解答' : '看解答'}</button>`}
           ${!canReveal && !revealed ? `<span class="reveal-hint">${locked ? '交卷後才能看解答' : '先選一個答案'}</span>` : ''}
         </div>
         <div class="explain-slot"></div>
@@ -786,6 +802,7 @@
       const picked = state.answers[qid];
       const revealed = state.revealed[qid];
       let shown = `(${firstNumber ? firstNumber + i : n})`;
+      if (group.shared && picked != null && !revealed) shown = optionLetter(picked) + '. ' + group.b[i].o[picked];
       if (revealed) {
         const payload = answerKey(group.b[i], qid);
         shown = group.b[i].o[payload.a];
@@ -799,8 +816,9 @@
     }).join('');
 
     return `
-      <div class="qcard group" data-group="${group.i}">
+      <div class="qcard group${group.shared ? ' shared-group' : ''}" data-group="${group.i}" style="--question-count:${group.b.length}">
         ${renderPassage(group, passage)}
+        ${group.shared ? `<div class="shared-bank"><strong>共用選項 · 每項限用一次${group.b.length === 4 ? '（五選四）' : '（十選十）'}</strong><div class="shared-bank-options">${group.b[0].o.map((o,i) => `<span class="en${group.b.some((_,j) => state.answers[group.i + '-' + j] === i) ? ' used' : ''}" data-bank-index="${i}">${optionLetter(i)}. ${escapeHtml(o)}</span>`).join('')}</div><p class="muted">作答區點選字母，已使用的選項會鎖定；可清除或修改原答案。練習模式須全篇作答後一起揭曉。</p></div>` : ''}
         ${items}
       </div>
     `;
@@ -843,7 +861,7 @@
       }
       if (sec.groups) {
         sec.groups.forEach(g => {
-          html += sec.key === 'cloze' ? renderClozeGroup(g, firstNumber) : renderReadingGroup(g, firstNumber);
+          html += (sec.key === 'cloze' || sec.key === 'structure' || g.shared) ? renderClozeGroup(g, firstNumber) : renderReadingGroup(g, firstNumber);
           firstNumber += g.b.length;
         });
       }
@@ -872,14 +890,33 @@
       $$('.opt', card).forEach(btn => {
         btn.addEventListener('click', () => {
           if (state.revealed[qid] || state.revealing.has(qid) || state.grading) return;
-          state.answers[qid] = Number(btn.dataset.i);
-          state.lastQuestion = qid;
-          rerenderQitem(qid);
-          updateProgress();
-          if (state.auto) revealAnswer(qid);
-          else saveDraft();
+          const found = findItemByQid(qid);
+          const next = Number(btn.dataset.i);
+          if (found.group?.shared) {
+            const ids = found.group.b.map((_, i) => found.group.i + '-' + i);
+            if (ids.some(id => id !== qid && state.answers[id] === next)) return;
+            state.answers[qid] = next;
+            state.lastQuestion = qid;
+            refreshSharedGroup(found.group, qid);
+            if (state.auto && !state.strict && ids.every(id => state.answers[id] != null)) ids.forEach(revealAnswer);
+            else saveDraft();
+          } else {
+            state.answers[qid] = next;
+            state.lastQuestion = qid;
+            rerenderQitem(qid);
+            updateProgress();
+            if (state.auto) revealAnswer(qid);
+            else saveDraft();
+          }
         });
       });
+      const clear = $('[data-clear-choice]', card);
+      if (clear) clear.onclick = () => {
+        const found = findItemByQid(qid);
+        if (state.revealed[qid] || !found?.group?.shared) return;
+        delete state.answers[qid]; state.lastQuestion = qid;
+        refreshSharedGroup(found.group, qid); saveDraft();
+      };
       const confidence = $('[data-unsure]', card);
       if (confidence) confidence.onchange = () => {
         state.lastQuestion = qid;
@@ -890,9 +927,26 @@
       const revealBtn = $('[data-reveal]', card);
       if (revealBtn) revealBtn.addEventListener('click', () => {
         if (state.strict || state.answers[qid] == null) return;
-        revealAnswer(qid);
+        const group = findItemByQid(qid)?.group;
+        if (group?.shared) {
+          const ids = group.b.map((_, i) => group.i + '-' + i);
+          if (ids.every(id => state.answers[id] != null)) ids.forEach(revealAnswer);
+        } else revealAnswer(qid);
       });
     });
+  }
+
+  function refreshSharedGroup(group, qid) {
+    const card = $$('#paper [data-group]').find(el => el.dataset.group === group.i);
+    const first = Number($('.qnum', card).textContent);
+    const active = document.activeElement?.dataset.i;
+    card.outerHTML = renderClozeGroup(group, first);
+    const next = $$('#paper [data-group]').find(el => el.dataset.group === group.i);
+    bindPaperEvents($$('.qitem', next));
+    const activeItem = questionCard(qid);
+    const target = active != null ? $(`.opt[data-i="${active}"]`, activeItem) : $('.qtext', activeItem);
+    target?.focus({preventScroll: true});
+    updateProgress();
   }
 
   async function revealAnswer(qid) {
@@ -1129,7 +1183,7 @@
     return { total: ids.length, correct, byKind };
   }
 
-  const KIND_LABEL = { phrase: '片語與介系詞', grammar: '文法句型', cloze: '克漏字', reading: '閱讀測驗' };
+  const KIND_LABEL = Object.fromEntries(Object.entries(SECTIONS).map(([kind, {title}]) => [kind, title]));
 
   function showResult() {
     stopTimer();
@@ -1181,7 +1235,7 @@
   function modeLabel() {
     if (state.paper.focus) return state.focusSize === 12 ? '今日 12 題' : '弱點加強';
     if (state.paper.live) return '即時命題';
-    return state.mode === 'mock' ? '混合模考' : (SECTIONS[state.mode]?.title || '') + '單練';
+    return state.mode === 'gsat' ? '學測選擇題模考' : state.mode === 'mock' ? (STAGE.key === 'senior' ? '綜合練習' : '混合模考') : (SECTIONS[state.mode]?.title || '') + '單練';
   }
 
   // ================= 視圖切換 =================
@@ -1226,7 +1280,9 @@
     const reveal = $('input[name="strict"]:checked').value;
     if (state.focusSize || state.retryWrong || !$('#liveMode').checked) {
       if (!state.retryWrong && getDraft() && !confirm('開始新卷會取代未交卷的練習。確定繼續？')) return;
-      return openPaper(buildPaper(), reveal);
+      const paper = buildPaper();
+      if (state.mode === 'gsat' && !state.focusSize && !state.retryWrong && paper.sections.reduce((sum,sec)=>sum+(sec.items?.length ?? sec.groups.reduce((n,g)=>n+g.b.length,0)),0)!==46) { toast('這個範圍的完整學測題組尚未載入，請更新頁面或改選綜合練習。'); return; }
+      return openPaper(paper, reveal);
     }
     const code = $('#liveCode').value.trim();
     if (!code) {
@@ -1267,7 +1323,7 @@
     if (draft) {
       for (const id of ids) {
         const choice = draft.answers?.[id];
-        if (Number.isInteger(choice) && choice >= 0 && choice < 4) state.answers[id] = choice;
+        if (Number.isInteger(choice) && choice >= 0 && choice < findItemByQid(id).item.o.length) state.answers[id] = choice;
         if (state.answers[id] != null && draft.revealed?.[id] === true && reveal !== '1') state.revealed[id] = true;
       }
       state.unsure = new Set(ids.filter(id => draft.unsure?.includes(id)));
@@ -1429,7 +1485,7 @@
     $('#generationDialog').addEventListener('cancel', () => state.generating?.abort());
     $('#startBtn').addEventListener('click', () => { state.round = 0; state.retryWrong = false; state.focusSize = 0; startExam(); });
     $('#focusShort').onclick = () => startFocus(12);
-    $('#focusFull').onclick = $('#resultFocus').onclick = () => startFocus(43);
+    $('#focusFull').onclick = $('#resultFocus').onclick = () => startFocus(STAGE.key === 'senior' ? 46 : 43);
     $('#openParent').onclick = $('#resultParent').onclick = showParentSummary;
     $('#profileSelect').onchange = event => chooseProfile(event.target.value);
     $('#newProfile').onclick = addProfile;
@@ -1581,6 +1637,13 @@
     }
     const seniorNote = $('#seniorNote');
     if (seniorNote) seniorNote.hidden = STAGE.key !== 'senior';
+    if (STAGE.key === 'senior') {
+      $('#focusFull').textContent = '用我的錯題出一回 · 46 題';
+      $('#seniorWrittenLink').hidden = false;
+      $('#pastLink strong')?.remove();
+      const pastLabel = document.createElement('strong'); pastLabel.textContent = '歷屆學測／指考';
+      $('#pastLink').prepend(pastLabel);
+    }
     const juniorNote = $('#juniorNote');
     if (juniorNote) juniorNote.hidden = STAGE.key !== 'junior';
     $$('[data-stage-exam]').forEach(el => { el.textContent = STAGE.exam; });

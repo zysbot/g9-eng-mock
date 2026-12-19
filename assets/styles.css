@@ -470,3 +470,29 @@ input{accent-color:var(--accent)}
 #reviewSetup h2{margin:0 0 .3rem;font-size:1.2rem}
 #reviewSetup p,#draftDetail{margin:.25rem 0 .75rem}
 .review-id{font-size:.82em;color:var(--ink-soft)}
+
+/* 學測共用題組：選項出現在同一處，每空做字母選擇。 */
+.shared-bank{border:1px solid var(--line);border-radius:12px;padding:.75rem;margin:0 0 .65rem;background:var(--card)}
+.shared-bank-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.35rem .65rem;margin:.55rem 0}
+.shared-bank-options span{padding:.35rem .5rem;border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
+.shared-bank-options .used{background:var(--accent-soft);color:var(--accent)}
+.shared-picks{grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:.3rem}
+.shared-picks .opt{min-height:44px;align-items:center;justify-content:center;padding:.35rem}
+.shared-picks .opt .text:empty{display:none}
+.shared-picks:not(.shared-reviewed) .opt[disabled]{opacity:.38}
+.shared-reviewed .opt{gap:.15rem}.shared-reviewed .opt .mark{margin:0}
+.shared-choice{font-size:.9rem;margin:.4rem 0;color:var(--accent)}
+.shared-choice button{margin-left:.5rem}
+.shared-group .passage .blank{max-width:100%;white-space:normal;text-align:left;display:inline;overflow-wrap:anywhere;padding:0 .3em}
+@media(min-width:850px){
+  .shared-group .shared-bank{grid-column:2;grid-row:2}
+  .shared-group .passage{grid-row:2/span calc(var(--question-count,10) + 1)}
+}
+/* 高三混合與寫作 */
+.written-answer{display:block;width:100%;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:.65rem;font:inherit;color:var(--ink);background:var(--paper);line-height:1.6}
+.written-option{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem;border:1px solid var(--line);border-radius:8px;margin:.4rem 0;cursor:pointer}
+.written-option input{margin-top:.4rem;flex-shrink:0}
+.written-copy{white-space:pre-wrap;overflow-wrap:anywhere;padding:.6rem;background:var(--paper);border-radius:8px}
+.written-comparison{margin:.75rem 0}
+#writtenFeedback{scroll-margin-top:4rem}
+#written fieldset{border:0;margin:0;padding:.75rem 0;min-width:0}

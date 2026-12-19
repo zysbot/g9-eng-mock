@@ -1,0 +1,912 @@
+{
+  "1": {
+    "wordfill": [
+      {
+        "title": "圖書館的交換書架",
+        "gloss": "second-hand 二手的；shelf 書架；label 標籤",
+        "passage": "When a small library noticed that many readers had books they no longer needed, it set aside a shelf near the entrance. The plan was quite __1__: visitors could leave a book and take another one home without paying. At first, however, the staff encountered a __2__. Some people left bags containing torn magazines, while others took ten books at a time. To make the system work for everyone, the librarian decided to __3__ a few rules.\n\nEach book had to be clean and in good __4__. Readers were asked to put children's books on the lower shelf so that young visitors could __5__ them easily. A volunteer checked the shelf every afternoon and recorded the __6__ of books that came in or went out.\n\nAfter a month, the library discovered an unexpected __7__. The visitors often wrote short notes about books they enjoyed and left the notes for the next reader. These little messages helped people __8__ stories that matched their interests. Some parents even came with their children after school to talk about what they had read. The exchange had become more than a way to __9__ money. It gave neighbors a chance to share ideas, meet one another, and __10__ a stronger community around reading.",
+        "items": [
+          {
+            "answer": "simple",
+            "why": "形容詞，冒號後僅列出留下與取走書籍的簡單辦法。不是描述破損或交換數量。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "problem",
+            "why": "後句說明有人帶破刊物、有人一次拿十本，造成運作困難。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "introduce",
+            "why": "introduce a few rules 指制定並開始施行規則；此處需要不定詞原形動詞。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "condition",
+            "why": "in good condition 表示狀況良好，與前面 clean 一起限定可留下的書。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "reach",
+            "why": "低層書架讓年紀小的訪客伸手可及，reach 後接書籍 them。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "number",
+            "why": "the number of books 指進出書籍的數量；後面記錄進出量。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "benefit",
+            "why": "unexpected benefit 是未預期的好處；下文分享心得、建立人際連結。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "choose",
+            "why": "訊息幫助讀者選擇符合興趣的故事，help someone choose 的句型。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "save",
+            "why": "save money 指省錢，前段說交換書不必付費。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "build",
+            "why": "build a stronger community 指逐步建立更緊密的社群，全文最後由省錢延伸到連結。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      },
+      {
+        "title": "走路上學的觀察筆記",
+        "gloss": "crossing 行人穿越處；route 路線；pavement 人行道",
+        "passage": "A group of students decided to make a map for newcomers who planned to walk to their school. They began by following three different routes from the train station. Although one path looked shorter on their phones, it was not always the most __1__ choice. On rainy days, water collected on a large part of the pavement, leaving very little space to walk.\n\nThe students took pictures and kept a daily __2__ of the things that made each route easy or difficult. They also measured the time needed to __3__ a busy street near the station. Sometimes they had to wait for almost two minutes before the light changed. They discovered that a slightly longer road could actually help people __4__ the crowded crossing.\n\nWhen the group finished its first map, a teacher offered some useful __5__. Instead of giving every walker the same direction, the map could show the __6__ of each route. One path passed several shops where people could buy breakfast. Another had trees that provided __7__ in the summer.\n\nThe students added small __8__ for shops, trees, and crossings. They printed the map and invited classmates to test it. A final __9__ was made after they received feedback. The finished project reminded them that a map should not simply copy the streets; it should __10__ readers make informed decisions.",
+        "items": [
+          {
+            "answer": "convenient",
+            "why": "短路線雨天積水難走，not always the most convenient 指不一定最方便。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "record",
+            "why": "keep a daily record of 指每天留下觀察紀錄，與拍照並列。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "cross",
+            "why": "cross a busy street 是穿越繁忙街道，後文等待紅綠燈。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "avoid",
+            "why": "較長道路能繞過擁擠穿越處，avoid 接名詞。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "advice",
+            "why": "老師給予如何改善地圖的建議；advice 為不可數名詞。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "advantages",
+            "why": "下文分別列商店與樹蔭，是各路線的優點。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "shade",
+            "why": "樹木夏天提供陰涼 shade，providing shade 是常見搭配。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "symbols",
+            "why": "以小圖示表示商店、樹和穿越處；地圖使用符號。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "version",
+            "why": "收到意見後製作最終版本，不是路線本身。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "help",
+            "why": "help readers make decisions 指幫助讀者判斷，結合全文用途。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      }
+    ],
+    "sentencebank": [
+      {
+        "title": "記住新名字",
+        "gloss": "pronounce 發音；name tag 名牌",
+        "passage": "On the first afternoon of a summer art course, the teacher asked everyone to introduce themselves. The class had thirty people, and most of them felt a little nervous. Some names were easy to remember, but others were unfamiliar. __1__ Instead, she divided the class into pairs and gave each pair a large piece of paper.\n\nEvery student drew an object that represented something important to them. A boy who liked cooking drew a bowl of noodles, while a girl who loved music drew a guitar. __2__ In this way, a name became connected with a story as well as a picture. The students later introduced their partners to a different pair.\n\nThe next morning, the teacher tried a small experiment. She put away the name tags and asked students to greet the people they had met. __3__ They could say, for example, that someone was the girl who had drawn the guitar. After a few more conversations, the names came back to them.\n\nThe teacher reminded the class that forgetting a name was not a sign that a person did not care. __4__ Over the following week, the students grew more comfortable with each other and started new conversations.",
+        "items": [
+          {
+            "answer": "The teacher did not ask the students to memorize a long list of names.",
+            "why": "前文說有些名字陌生，後面 Instead 轉而採兩人活動，所以是先否定死背名單。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The two students in each pair then explained their drawings to each other.",
+            "why": "前文每人畫自己的圖，後文 In this way 名字與故事連起來，須有互相解說的步驟。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Many remembered the pictures even before they remembered the names.",
+            "why": "後句以畫吉他的女孩為例，說明先認得圖、才想起人名。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "It was more useful to ask politely than to pretend to know.",
+            "why": "前句說忘名字不代表不關心，結尾鼓勵禮貌詢問。未用選項與已互相解說圖畫矛盾。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The pictures were displayed without their owners giving any explanation."
+        ]
+      },
+      {
+        "title": "雨天的戶外展覽",
+        "gloss": "display 展品；shelter 遮蔽處",
+        "passage": "The students at Pine School had spent three weeks preparing an outdoor photography show. They had chosen pictures, placed labels next to them, and invited their families. On the morning of the show, dark clouds appeared over the school. The teacher wondered if the exhibition should be canceled. __1__ There was enough space, and the pictures would remain dry.\n\nHowever, moving the show created a new challenge. Families normally entered the school through the main gate and walked directly to the garden. __2__ The class made two signs explaining the change and asked a volunteer to wait near the entrance.\n\nSoon the rain began to fall. Rather than keeping people outside, the walkway gave them a comfortable place to talk. A student even noticed that people spent more time looking at the photographs because they could not hurry back into the rain. __3__ They decided to include more seats and arrange the pictures in small groups so visitors could discuss them.\n\nBy the end of the afternoon, almost everyone who had promised to attend had arrived. __4__ It had encouraged the class to notice how the space around a photograph could influence the experience of viewing it.",
+        "items": [
+          {
+            "answer": "The students suggested moving the show into the covered walkway instead.",
+            "why": "前說可能取消，後說空間足且照片不淋濕，instead 提出替代方案。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "They would not necessarily pass the new exhibition area.",
+            "why": "They 指前句家人，動線原通花園未必會路過走廊，才需要告示與志工。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "That observation gave the class an idea for the next show.",
+            "why": "That observation 指停留時間變長，後句 They decided 說明下次布置的具體改良。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The change of location had produced more than just a dry exhibition.",
+            "why": "結尾由保護照片延伸到空間影響觀看經驗；多數訪客到場，未用句主張雨中回原花園，與實際搬至遮蔽走廊矛盾。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The class decided that the original garden would offer a more comfortable place to discuss the photographs during the rain."
+        ]
+      }
+    ]
+  },
+  "2": {
+    "wordfill": [
+      {
+        "title": "修理站怎麼運作",
+        "gloss": "volunteer 志工；appliance 家用電器；repair kit 修理工具",
+        "passage": "Once a month, a community center opens a repair station for people whose everyday objects have stopped working. Visitors can __1__ a broken lamp, a school bag, or a toy, and volunteers help them discover whether it can be fixed. The station does not __2__ that every item will work again. Instead, its goal is to teach visitors basic repair skills and reduce the amount of waste.\n\nBefore examining an object, volunteers ask its owner to describe the __3__. A bag may have a loose handle rather than a broken zipper, for example. This conversation helps them identify which tools and materials are __4__. Objects that need professional electrical work are not repaired at the station; their owners receive information about where to get proper assistance.\n\nThe volunteers encourage members of the public to take an active __5__. They explain each safe step and let the owner practice simple tasks such as sewing a button. This way, the visitor is less __6__ on someone else the next time a similar problem occurs.\n\nThe center keeps a list of items that have been successfully __7__ and those that cannot be used again. It shares the __8__ with the neighborhood at the end of each year. The records help people understand the __9__ of looking after objects. The station shows that a modest project can __10__ how a community thinks about waste.",
+        "items": [
+          {
+            "answer": "bring",
+            "why": "bring a broken lamp 等指帶壞掉物品到修理站。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "promise",
+            "why": "後接 that 子句，站方不保證每樣物品可修復。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "damage",
+            "why": "owner describe the damage，後舉鬆掉提把而非拉鍊損壞。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "necessary",
+            "why": "辨認哪些工具材料是「必要的」，作 are 的主詞補語。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "role",
+            "why": "take an active role 指親自參與，而非僅讓志工代修。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "dependent",
+            "why": "less dependent on 指下次減少依賴別人，前句說親自練習。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "repaired",
+            "why": "have been successfully repaired 為完成式被動，表示已成功修妥。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "results",
+            "why": "分享的是清單記錄的成果 results，並非工具或損傷。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "value",
+            "why": "the value of looking after objects 指維護物品所帶來的價值。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "influence",
+            "why": "influence how a community thinks 表示改變社區對廢棄物的看法。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      },
+      {
+        "title": "從樹木認識城市",
+        "gloss": "urban 都市的；species 物種；trunk 樹幹",
+        "passage": "A science teacher asked her students to study the trees that grew along the streets around their school. Many of the students had walked past these trees for years without paying much __1__ to them. The teacher gave each group a simple guide and asked them to __2__ at least three kinds of trees.\n\nThe students soon learned that a tree's leaves could provide valuable __3__. Some leaves had smooth edges, while others had shapes that looked like teeth. The groups drew pictures and measured the trunks without removing any leaves or damaging the trees. They also __4__ which trees stood near buildings and which grew in open areas.\n\nAfter looking at everyone's work, the class noticed that the streets with large trees often felt __5__ than those with little shade. The teacher explained that the study was too small to prove the exact __6__ of trees on temperature. However, the information could be useful when planning a more detailed investigation.\n\nThe class used a digital map to __7__ the location of each tree. As they worked, they __8__ that some of the trees were older than the school itself. The project changed their __9__ of familiar streets. They began to see the trees as living things with a long history, instead of simply a __10__ to their daily journey.",
+        "items": [
+          {
+            "answer": "attention",
+            "why": "pay attention to 是注意某事；先前常路過卻未留意。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "identify",
+            "why": "依圖鑑辨認至少三種樹，identify 強調辨識種類。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "clues",
+            "why": "葉片形狀是辨識種類的線索，provide valuable clues。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "noted",
+            "why": "和 drew、measured 並列過去式，記下樹木生長位置的資訊。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "cooler",
+            "why": "than 為比較級線索，large trees 樹蔭多帶來較涼感受。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "effect",
+            "why": "the effect of trees on temperature 指樹木對溫度造成的影響。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "mark",
+            "why": "mark the location 在數位地圖上標示位置。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "realized",
+            "why": "後面 that 子句是學生新發現的事實，realized 表察覺。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "view",
+            "why": "change one's view of 指改變對熟悉街景的看法。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "background",
+            "why": "不再視樹木為通勤時沒有注意的背景，與 living things 對照。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      }
+    ],
+    "sentencebank": [
+      {
+        "title": "一張更公平的班級問卷",
+        "gloss": "survey 問卷；option 選項；bias 偏誤",
+        "passage": "A class wanted to choose an activity for its final afternoon together. Its leader wrote a short survey asking, “Would you like to have a wonderful picnic in the park or stay in a boring classroom?” Nearly every student selected the picnic. __1__ The wording made one answer sound much more attractive than the other.\n\nThe leader rewrote the question, simply offering an outdoor picnic and an indoor activity. The students were also invited to suggest other ideas. __2__ A few suggested a movie, and others wanted to organize a board-game competition.\n\nThe class then collected information about how much each activity would cost, how long it would take, and whether everyone could participate. __3__ A picnic was still popular, but the group now understood why some students preferred an indoor activity if it rained.\n\nInstead of choosing a single plan without any discussion, the class voted for a picnic with an indoor alternative. __4__ The leader learned that a question can influence the answers people give, even when everyone answers honestly.",
+        "items": [
+          {
+            "answer": "One student pointed out that the two choices had not been described in the same way.",
+            "why": "前文問卷將一個選項寫成 wonderful、另一個 boring，後文 The wording 說明偏差。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "This time, some people proposed activities that had not been included at first.",
+            "why": "前句允許提出其他點子，後句列電影和桌遊，正是新增提案。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The new details allowed students to judge the proposals on a similar basis.",
+            "why": "The new details 指成本、時間、參與條件；相同基準方便公平比較。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The survey had helped them make a decision only after its design was improved.",
+            "why": "投票選出雨天備案，末句反思問法影響答案；未用句說首次問卷足以定案，與後續改善問卷的經驗相反。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The leader concluded that the results of the first survey alone were sufficient to settle the question."
+        ]
+      },
+      {
+        "title": "聽懂不同的口音",
+        "gloss": "accent 口音；recording 錄音",
+        "passage": "An English class began a project in which students listened to recordings of speakers from several countries. At first, some students understood recordings by familiar speakers but had trouble with others. They asked the teacher whether there was a single correct accent that everyone should copy. __1__ She asked them to focus first on understanding the message.\n\nThe groups listened to short conversations about daily life, school, and travel. They wrote down words they recognized and discussed words they had missed. __2__ A description of a bus stop, for example, helped them predict that the next sentence would mention a bus or a journey.\n\nThe teacher also asked students to observe how speakers changed their voices to show surprise or to check information. __3__ The students began to listen not just for vocabulary, but for the purpose of each sentence.\n\nAt the end of the project, the class listened again to several of the first recordings. Most students felt more comfortable, although they still found some voices difficult. __4__ They decided to continue listening to a variety of speakers during the rest of the term.",
+        "items": [
+          {
+            "answer": "The teacher explained that English is used in many different communities.",
+            "why": "回應是否只有唯一正確口音，後句改為先理解訊息。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "They discovered that the meaning of a sentence could sometimes be inferred without catching every word.",
+            "why": "後句公車站提供推測線索，是不必掌握每個字仍可推論語意的實例。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "These features gave them further clues about what the speakers meant.",
+            "why": "These features 指聲音表驚訝或確認訊息，後句從詞彙轉向目的。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "They had gained strategies for dealing with unfamiliar speech, not a guarantee of immediate understanding.",
+            "why": "前句有進步仍有困難，後續繼續接觸多種口音；未用句把熟悉口音當成唯一方式，恰與此相反。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The class agreed that listening to a familiar accent was the only reliable way to understand a speaker."
+        ]
+      }
+    ]
+  },
+  "3": {
+    "wordfill": [
+      {
+        "title": "為什麼比較之前要設定基準",
+        "gloss": "benchmark 比較基準；interval 間隔；variable 變因",
+        "passage": "The students in a science club wanted to find out which of two paper designs could carry more weight. In their first test, each group built a bridge using a different design. The first bridge held twelve blocks, while the second held fifteen. The club was ready to __1__ a winner when a student noticed that the two groups had used different amounts of paper.\n\nThe club decided to establish a common __2__ before trying again. Each group would receive exactly the same amount of material, and every bridge would span the same distance. They also agreed to add the blocks at regular intervals to make the __3__ consistent. This new plan reduced the number of variables that might __4__ the results.\n\nThe students tested each design three times. They found that one design generally held more weight, but there was some __5__ even among bridges with the same design. Small differences in how the folds were made might __6__ these results.\n\nInstead of recording only the best result, the club decided to __7__ all the measurements in its report. The students calculated an average for each design and described the limits of their __8__. Their report did not claim that one design would __9__ be better. It explained what the results supported under the conditions of their test. The club's most important discovery was about making a fair __10__, rather than simply building a strong bridge.",
+        "items": [
+          {
+            "answer": "announce",
+            "why": "announce a winner 表公布勝方，當時第二座承重較多但材料量不同。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "standard",
+            "why": "common standard 表相同基準，後句規定相同材料量與跨度。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "procedure",
+            "why": "規律時間放積木讓試驗程序一致，procedure 指一套操作步驟。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "affect",
+            "why": "減少可能影響結果的變因，affect 為及物動詞。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "variation",
+            "why": "同款設計結果仍有差異，variation 描述結果波動。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "explain",
+            "why": "前面的微小摺法差異為結果差異提供可能解釋。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "include",
+            "why": "與只記最好成績對比，include all the measurements 收錄全部測量。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "experiment",
+            "why": "描述實驗的限制，不把有限試驗推廣成一般結論。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "always",
+            "why": "did not claim... always be better，否定在任何情況下必定勝出。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "comparison",
+            "why": "公平比較是全文主旨：先建立共同基準、再比較結果。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      },
+      {
+        "title": "從社區口述歷史查核資料",
+        "gloss": "oral history 口述歷史；archive 檔案；contradict 牴觸",
+        "passage": "A group of students interviewed older residents about a market that had once stood near their school. The residents' descriptions were rich in details: the smell of bread in the morning, the sounds of people talking, and the colors of the shop signs. However, their accounts did not always __1__. One resident remembered that the market had closed in 1985, while another thought it had remained open until 1989.\n\nThe students decided to search the local __2__ for photographs, newspaper reports, and maps. They found a newspaper article dated 1987 which mentioned a market in the same area. But the article did not __3__ its exact location. It was possible that the reporter was writing about another market nearby.\n\nRather than treating the article as final __4__, the group looked for further evidence. They discovered a map from 1988 showing that the old market building was still standing. This supported the possibility that the building had __5__ beyond 1985, but it did not show whether customers were still entering it.\n\nIn their exhibition, the students carefully __6__ confirmed facts from uncertain memories. They also displayed the residents' various __7__ alongside the historical documents. Visitors could examine how the sources __8__ without being asked to choose one resident as right and another as wrong. The students concluded that people's memories remain __9__ even when particular dates are uncertain. History, they explained, depends on carefully evaluating the __10__ available.",
+        "items": [
+          {
+            "answer": "agree",
+            "why": "兩位居民對關閉年份說法不一，not always agree 指未必一致。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "archive",
+            "why": "後接 photographs、newspapers、maps，檔案庫是查歷史資料的場所。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "specify",
+            "why": "文章提到同區市場但未具體指明位置，specify its exact location。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "proof",
+            "why": "final proof 指充分定論；文章位置模糊，仍需找證據。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "survived",
+            "why": "survived beyond 1985 指建築仍存在於該年之後。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "distinguished",
+            "why": "distinguish A from B 區分已確認事實與不確定記憶。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "accounts",
+            "why": "居民陳述的不同版本，與 historical documents 並列。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "differed",
+            "why": "讀者可研究各來源彼此不同之處，呼應 agree 的否定。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "valuable",
+            "why": "即使日期不確定，記憶仍有歷史價值，讓步關係。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "evidence",
+            "why": "evaluate the evidence 指評估手頭的證據，是歷史查核核心。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      }
+    ],
+    "sentencebank": [
+      {
+        "title": "看似完美的試驗結果",
+        "gloss": "trial 試驗；measurement 測量；repeat 重做",
+        "passage": "A class tested a new way of keeping classroom plants healthy. It placed one plant near the window and another near the door. Both received the same amount of water. After a week, the plant by the window looked healthier, so the group concluded that the window was the better location. __1__ The group realized that it had not documented the condition of either plant before the experiment.\n\nThe students repeated the test with a larger number of plants of the same kind. First, they measured each plant and photographed its leaves. __2__ This reduced the chance that an initial difference would influence the final comparison.\n\nAt the end of the second test, most of the plants by the window had grown more quickly than those by the door. However, two plants near the door had grown faster than several window plants. __3__ They included both the typical result and exceptions in their report.\n\nThe class now understood that a good experiment did not guarantee a simple answer. __4__ The teacher invited other groups to repeat the test and see whether they obtained similar findings.",
+        "items": [
+          {
+            "answer": "Their teacher asked whether the two plants had been equally healthy at the beginning.",
+            "why": "後句承認沒記錄測試前健康程度，接續老師對初始條件的追問。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "They then assigned the plants to the two locations without choosing the healthiest ones for either place.",
+            "why": "先量測拍照，再不偏向分配，下一句 This 說明降低起始差異影響。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The students therefore reported the general pattern rather than claiming that every plant responded in the same way.",
+            "why": "前有多數趨勢及少數例外，therefore 引出不過度概括的報告方式。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "It made the reasons for any conclusion easier to examine.",
+            "why": "It 指 good experiment，後句可讓別組重做檢查；未用句刪除不符合趨勢的數據，與保留例外矛盾。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "To obtain a clearer conclusion, the group removed all measurements that did not fit the overall pattern."
+        ]
+      },
+      {
+        "title": "兩種翻譯方式",
+        "gloss": "subtitle 字幕；literal 字面的；context 語境",
+        "passage": "A school film club decided to add English subtitles to a short video in which students thanked their teachers. Two members volunteered to translate the interviews. One tried to translate every Chinese expression literally, while the other concentrated on what each speaker wanted to communicate. __1__ For instance, an informal expression of gratitude sounded unusually stiff when each word was translated separately.\n\nNeither translator wanted to remove the students' original personalities. They tested both versions by inviting students who knew only English to watch short sections of the film. __2__ Other viewers found the freer translation clear but said that an important detail seemed to be missing.\n\nThe club compared the feedback and revised the subtitles together. In some cases, an accurate translation could preserve both the original detail and the intended effect. __3__ They considered the speaker's tone, the relationship between the people, and the amount of time available to read the subtitle.\n\nThe finished film did not follow either method in every sentence. __4__ The group later kept both early drafts as examples for new club members.",
+        "items": [
+          {
+            "answer": "Their first drafts differed most when an expression had a meaning beyond its individual words.",
+            "why": "前文兩人翻譯方法不同，後句舉逐字翻謝意變生硬的例子。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Some viewers understood the literal words but misunderstood why the speaker had used them.",
+            "why": "試播結果有兩類回饋，下一句 Other viewers 對應另一譯法的不足。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "In other cases, the translators needed to make a choice based on the context.",
+            "why": "In some cases 與 In other cases 呼應，後列語調、關係及觀看時間為判斷依據。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "It showed that translation involves decisions about what a particular audience needs to understand.",
+            "why": "前句成品非一種譯法到底，末句保留初稿供學習；未用句與試播回饋有理解困難矛盾。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The viewers agreed that translating every individual word accurately was sufficient to convey the speaker’s message."
+        ]
+      }
+    ]
+  },
+  "4": {
+    "wordfill": [
+      {
+        "title": "通知是否真的傳到每個人",
+        "gloss": "distribution 分布；accessible 易取得的；channel 管道",
+        "passage": "A community theater started sending all event notices through a digital message service. The staff believed it would make communication faster and more __1__. During the first month, the number of printed announcements fell sharply, and the theater saved money on paper.\n\nAttendance at several performances, however, was lower than the staff had __2__. A volunteer spoke with people who had often attended in the past. Some were unaware that new performances had been scheduled. They either did not use the digital service or had __3__ notifications because they received too many messages from other groups.\n\nThe staff realized that sending a notice was not the same as ensuring its __4__ to the intended audience. They gathered information about how different visitors usually learned of events and found considerable __5__ among age groups. Some read messages on their phones, while others preferred a large notice at a familiar public location.\n\nThe theater decided to __6__ the digital service but restore a small number of printed notices. The printed versions contained only essential details, while online posts provided further __7__ and links for registration. The staff also created a weekly summary so interested people could follow events without receiving constant alerts.\n\nAfter another three months, the theater reviewed its __8__ records and invited feedback. Although the new approach required slightly more work, it made announcements more __9__ to a wider range of people. The experience showed the staff that communication can be judged not only by speed but also by its __10__.",
+        "items": [
+          {
+            "answer": "efficient",
+            "why": "與 faster 並列，紙張成本降低，efficient 指高效率。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "expected",
+            "why": "lower than the staff had expected 表出席比預期低。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "disabled",
+            "why": "因訊息過多關閉通知，disable notifications。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "delivery",
+            "why": "sending 與 ensuring delivery 對照：送出不等於實際傳達給讀者。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "differences",
+            "why": "不同族群接收管道不同，後句舉手機與實體告示對照。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "retain",
+            "why": "保留數位服務且恢復少量紙本，but 後補充另一管道。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "information",
+            "why": "further information 表額外資訊，和註冊連結搭配。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "attendance",
+            "why": "review attendance records 比較到場人數，回應第二段低出席問題。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "accessible",
+            "why": "多管道讓更廣人群有機會取得公告，accessible to。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "reach",
+            "why": "結尾以傳達涵蓋範圍而非僅速度評估溝通。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      },
+      {
+        "title": "數據的選擇會改變故事",
+        "gloss": "indicator 指標；absolute 絕對的；percentage 百分比",
+        "passage": "Two school clubs organized separate events to collect used books. Club A collected 120 books, while Club B collected 90. The school newsletter was about to describe Club A as the more __1__ group. A teacher suggested that the editor look at the totals in context before making that judgment.\n\nClub A had been collecting books for four weeks, whereas Club B had completed its project in two. The number of volunteers was also __2__. Club A had twelve volunteers and Club B had six. If the clubs were compared by books per volunteer, Club B had actually collected more.\n\nThe editor discovered that the __3__ of indicator could change the conclusion. Total books measured the overall amount collected, while books per week measured the speed of the activity. Books per volunteer gave some information about the __4__ of the average volunteer. None of these figures alone could provide a complete __5__ of how the events had been organized.\n\nThe newsletter ultimately decided to __6__ all three comparisons. It also mentioned that Club A had arranged a wider variety of collection points, while Club B had focused on one neighborhood. These __7__ helped readers interpret the numbers instead of assuming that a higher score always meant better performance.\n\nThe editor's revised article avoided making a single __8__ of the clubs. It emphasized their shared effort and explained that the most __9__ way to compare results depended on the purpose of the comparison. The editor learned that statistics are useful only when readers understand what they actually __10__.",
+        "items": [
+          {
+            "answer": "successful",
+            "why": "原本以120大於90認定A更成功，後文質疑單靠總數。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "different",
+            "why": "both duration and number of volunteers different，後句列12與6。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "choice",
+            "why": "choice of indicator 指挑選哪一種指標，會影響結論。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "contribution",
+            "why": "每位志工平均收書數可估個人平均貢獻，不是總額。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "picture",
+            "why": "a complete picture 表完整理解事件，單一圖數不足。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "present",
+            "why": "三種比較一併呈現，而不只刊登總量。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "details",
+            "why": "收書點範圍及社區策略是額外背景細節。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "ranking",
+            "why": "不把兩社團排成唯一高下，avoid making a ranking。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "appropriate",
+            "why": "最適當方式取決於比較目的，呼應各指標用途。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "measure",
+            "why": "要理解統計量測的究竟是什麼，measure 作及物動詞。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      }
+    ],
+    "sentencebank": [
+      {
+        "title": "一座不只看排隊長度的車站",
+        "gloss": "queue 隊伍；capacity 容量；distribution 分布",
+        "passage": "A bus station introduced a new arrangement for people waiting to buy tickets. There used to be a single long line leading to three windows. The station replaced it with three shorter lines, one for each window. A manager initially believed that the new system was faster because none of the lines looked as long as before. __1__ The number of people could be the same even when they were divided into smaller groups.\n\nA researcher observed both systems during similar periods of the day. She recorded when each passenger arrived and when they completed their purchase. __2__ If a person ahead of them needed special assistance, their entire line slowed down, even while another window became free.\n\nThe station manager considered this finding together with feedback from passengers. Several complained that they had chosen a line which looked quick but later became the slowest. __3__ People wanted to know whether choosing a particular line would put them at a disadvantage.\n\nThe station returned to a single queue but made its entrance wider and added signs showing estimated waiting times. __4__ The manager agreed that a visibly short line was not sufficient evidence of an effective service.",
+        "items": [
+          {
+            "answer": "However, the length of a single line did not reveal the total amount of time passengers spent waiting.",
+            "why": "However 推翻前文「看起來短就是快」，後句說明分成多隊人數可相同。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Her measurements showed that the three-line system sometimes produced longer waits for individual passengers.",
+            "why": "前記錄到達與完成時間，後句舉某隊被特殊需求延誤的原因。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The problem was not simply the average waiting time but also the uncertainty that passengers experienced.",
+            "why": "前有選錯隊的抱怨，後有希望避免劣勢的不確定性。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The revised solution addressed both the distribution of waiting time and the way passengers perceived it.",
+            "why": "回單隊改善等待分配、標估時改善預期；未用句說多隊穩定更快，牴觸實際觀察到的個人等待延長。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The researcher therefore concluded that the shorter individual lines were reliably faster than a single line."
+        ]
+      },
+      {
+        "title": "如何閱讀一張古老照片",
+        "gloss": "caption 圖說；perspective 觀點；archive 檔案",
+        "passage": "An archive displayed photographs of a city's streets taken over a period of fifty years. One photograph showed a wide road almost empty of people, and a visitor concluded that the area had been quiet in the past. The exhibition curator invited the visitor to look at the information printed below the picture. __1__ It was therefore unlikely to show what the street looked like during a busy working day.\n\nThe curator also explained that the person behind the camera had chosen a particular location and direction. Another photograph of the same road, taken at a different angle, included several buildings that were invisible in the first picture. __2__ A photographer's choices could shape the evidence without making the photograph false.\n\nThe archive included maps and personal accounts to help visitors interpret the images. A map revealed that the empty-looking street actually led to a popular market. __3__ Together, the sources gave a richer impression of local life.\n\nThe curator never asked visitors to distrust all photographs. Instead, she suggested that they consider how and why each image had been made. __4__ The display encouraged visitors to examine the source as well as the scene itself.",
+        "items": [
+          {
+            "answer": "The photograph had been taken early on a Sunday morning.",
+            "why": "後句 It was therefore unlikely 表拍攝於非忙碌時段，因而不代表工作日。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Each photograph recorded a real scene but only part of what existed.",
+            "why": "相同街道因拍攝角度有不同建物入鏡，後句解釋不等於造假。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The accounts from shop owners described activity that happened outside the time and place captured in the picture.",
+            "why": "地圖與個人敘述都是輔證，後句 Together 統整來源。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "A photograph becomes more informative when readers understand the limits of what it shows.",
+            "why": "結尾強調理解來源與取景限制，而不是一律不信；未用句宣稱較廣視角足以提供完整紀錄，與文章證據限制相悖。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The curator therefore recommended selecting the photograph with the widest view and treating it as a complete record of the street."
+        ]
+      }
+    ]
+  },
+  "5": {
+    "wordfill": [
+      {
+        "title": "預測與實際發生的事",
+        "gloss": "forecast 預測；assumption 假設；interval 區間",
+        "passage": "When a town planned to build a new bicycle lane, transport researchers prepared an estimate of how many people might use it. Their calculation relied on several __1__. They expected travel patterns to remain similar to those of the previous year and assumed that the lane would be open throughout the week.\n\nSix months after the lane opened, the actual number of cyclists was lower than the estimate. Some members of the town council called the original study a __2__. The researchers argued that differences between predictions and observations were often useful, provided that the reasons for the differences were __3__.\n\nTheir follow-up study revealed that nearby construction work had temporarily blocked an entrance to the lane. It also found that many residents were unaware of where the lane began and ended. Both factors could have __4__ to the gap between the projected and recorded figures.\n\nRather than discarding the model completely, the researchers decided to __5__ it. They incorporated more detailed information about the entrances and separated short-term disruptions from long-term travel patterns. They also published a range of possible future numbers instead of a single figure. That range reflected the __6__ in their estimates.\n\nThe council accepted that a forecast should not be regarded as a __7__. It could serve as a tool for planning, but its usefulness depended on how clearly its limitations were __8__. The revised report was more __9__ precisely because it was less definite. The case illustrates the importance of making predictions __10__ on the circumstances that produced them.",
+        "items": [
+          {
+            "answer": "assumptions",
+            "why": "後兩句列旅運不變及車道全週開放兩項假設，assumptions 為預測前提。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "failure",
+            "why": "委員因實際低於預估而判研究失敗，後文研究者反駁此種簡化評斷。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "investigated",
+            "why": "provided that 表條件，須調查預測落差原因；were investigated 是被動。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "contributed",
+            "why": "contribute to 指促成，施工與居民不知出入口可能造成落差。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "revise",
+            "why": "Rather than discarding 表非全棄模型，改為修訂；後列納入更多資料。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "uncertainty",
+            "why": "改報告可能範圍而非單點，反映估計的不確定性。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "guarantee",
+            "why": "預測不該視為保證，對照實際結果可能不同。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "communicated",
+            "why": "限制必須清楚傳達，were communicated 被動，受詞語意正確。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "informative",
+            "why": "較不武斷卻提供更多可判斷資訊，informative 精確貼合。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "conditional",
+            "why": "conditional on 指取決於條件，預測依建立它的情境而成立。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      },
+      {
+        "title": "觀察者也會改變被觀察的事",
+        "gloss": "observation 觀察；participant 參與者；distort 扭曲",
+        "passage": "A museum wanted to know how visitors normally moved through its galleries. It assigned several trained observers to stand near the entrances, note the order in which visitors approached the paintings, and record how long they stayed. The staff hoped the resulting information would __1__ which exhibits attracted the greatest interest.\n\nDuring an early trial, a researcher noticed that visitors sometimes changed their behavior when they saw someone taking notes. They looked at paintings for a longer time and appeared to follow the guidebook more closely. These reactions raised a concern: the observation itself might __2__ the pattern the museum wanted to study.\n\nThe researchers redesigned the study in a way that protected visitors' privacy. They counted visits to each room without recording names or individual movements, and they publicly explained the __3__ of the study. In a separate survey, volunteers were invited to describe their usual museum habits.\n\nThe two sources did not produce __4__ results. The room counts suggested that a small exhibition near the entrance received many visits. However, survey responses indicated that visitors often __5__ a larger exhibition farther inside. The difference was not entirely __6__. A room may receive many visitors because of its convenient location rather than because it contains the most popular work.\n\nThe museum therefore avoided drawing a broad __7__ from either source alone. It treated the counts as evidence of actual movement and the survey as evidence of reported __8__. The museum used both to __9__ its layout. By taking the study's limits seriously, staff developed a more __10__ understanding of what visitors did and why.",
+        "items": [
+          {
+            "answer": "reveal",
+            "why": "研究希望揭示哪些展覽吸引最多注意，reveal 後接 which 名詞子句。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "distort",
+            "why": "被觀察時改變行為會扭曲原本想觀察的模式，而非自然行為本身。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "purpose",
+            "why": "公開說明研究目的，保障知情與隱私。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "identical",
+            "why": "not identical 表非相同；下一句分別列計數與問卷不同結果。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "preferred",
+            "why": "問卷顯示較偏好較大展覽，與實際經過人數對照。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "surprising",
+            "why": "not entirely surprising，後文解釋區位也影響到訪數，差異不意外。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "conclusion",
+            "why": "avoid drawing a broad conclusion，避免以單一資料概括所有。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "preferences",
+            "why": "reported preferences 指受訪者所說偏好；與 actual movement 並列。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "improve",
+            "why": "兩種資訊用來改善空間布局，與開頭研究用途一致。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "nuanced",
+            "why": "nuanced understanding 表細緻、不單一化的理解，承認資料限制。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      }
+    ],
+    "sentencebank": [
+      {
+        "title": "同一個數字可能有兩種解讀",
+        "gloss": "attendance 出席；denominator 分母；indicator 指標",
+        "passage": "A city reported that the number of people using its public libraries had risen by twenty percent in a year. A newspaper described the figure as evidence that the city's reading programs had been remarkably effective. The library director welcomed the news, but she warned that the number required some context. __1__ The increase might therefore reflect a change in the number of places available rather than a change in individual reading habits.\n\nThe director asked the research team to examine the visits per branch, as well as the overall total. __2__ This finding did not mean that the reading programs had been unsuccessful. It did mean that the original percentage could not demonstrate their impact on its own.\n\nThe researchers then looked at other measures: repeat visits, participation in reading events, and the number of books borrowed per visitor. These indicators addressed different questions about how the libraries were being used. __3__ A children's activity, for example, might increase interest in books even if it did not immediately increase the total number of visits.\n\nIn its annual report, the city kept the twenty-percent figure and provided the additional measures beside it. __4__ The report encouraged readers to distinguish the expansion of public services from changes in users' behavior.",
+        "items": [
+          {
+            "answer": "During the same year, the library network had opened two new branches.",
+            "why": "說明同年服務據點增加，下一句因此引入新據點可能解釋增幅。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The team found that visits had risen considerably at the new branches but had remained fairly stable at most older locations.",
+            "why": "前按各分館檢驗，後說不能單靠總增幅證明活動成效，正需要這種結果對照。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "No single measure captured all the possible benefits of a reading program.",
+            "why": "前列不同指標，後舉活動可能提高興趣但未立即增加人次，說明一項數值有限。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The revised presentation did not diminish the achievement; it clarified what could reasonably be claimed.",
+            "why": "保留原數加情境資料，結尾區分擴點與行為改變；未用句未獲任何證據且過度絕對。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The team concluded that visits per branch were the only indicator needed to evaluate the reading programs."
+        ]
+      },
+      {
+        "title": "將正確預測與正確解釋區分",
+        "gloss": "prediction 預測；mechanism 機制；correlation 相關",
+        "passage": "Two students attempted to predict the number of visitors to a school garden on different afternoons. One built a model based on the weather forecast, while the other used the school timetable. To their surprise, both models gave fairly accurate predictions during the first month. __1__ On most days, afternoon sports activities took place only when the weather was favorable.\n\nThe students investigated the timetable more closely. They learned that the garden stood beside the path students used on their way to the sports field. __2__ In other words, the weather might affect the number indirectly through the school's decisions.\n\nThey wanted to compare the models under different conditions. During examination week, the school canceled outdoor sports even on sunny afternoons. __3__ The timetable model continued to predict a decline in garden visits, while the weather model produced several high estimates.\n\nThe students did not conclude that weather was irrelevant under all circumstances. For example, comfortable weather could still encourage some people to sit outside. __4__ They added both weather and school activities to a revised model and planned to test it during another month.",
+        "items": [
+          {
+            "answer": "The agreement between the predictions, however, did not demonstrate that both models had identified the same cause.",
+            "why": "前兩模型都預測準，however 區分預測準與原因相同，後句指出晴天與體育課相關。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "A link between fine weather and garden visits could thus have arisen from the schedule of school activities.",
+            "why": "花園旁是前往運動場路徑，因此晴天與造訪的相關可能來自課程安排；In other words 重述間接機制。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "This change provided a useful opportunity to separate the two possible explanations.",
+            "why": "考試週晴天仍取消活動，讓天氣與課表不再同變，後列不同預測。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "What they had shown was narrower: the two models had relied on a relationship that might change in a new situation.",
+            "why": "前說不能推論天氣一律無關，後兩因素納入模型；未用句宣稱天氣任何時候都不影響造訪，與前句反例相矛盾。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "Because the timetable model performed better during examination week, they concluded that weather could never influence garden visits."
+        ]
+      }
+    ]
+  }
+}

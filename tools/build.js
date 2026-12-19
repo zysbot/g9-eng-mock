@@ -84,7 +84,7 @@ const STAGES = [
     prefix: 's',
     vols: 5,
     single: ['phrase', 'grammar'],
-    grouped: ['cloze', 'structure', 'reading'],
+    grouped: ['cloze', 'structure', 'reading', 'wordfill', 'sentencebank'],
     scopeFile: 'tag-scope-senior.json',
     out: 'bank-senior.js',
     global: 'BANK_SENIOR'
@@ -172,6 +172,39 @@ function compile(stage) {
       });
       out.reading.push({ i: `${stage.prefix}${v}-r${pi}`, title: p.title, p: p.passage, ...(p.gloss ? { gloss: p.gloss } : {}), b: items });
     });
+
+    // 學測文意選填及五選四：整組共用一份已洗牌的選項，答案索引唯一。
+    if (stage.key === 'senior') {
+      const authored = require('../content/senior-shared.json')[String(v)];
+      for (const [kind, slots, optionCount, prefix] of [
+        ['wordfill', 10, 10, 'w'], ['sentencebank', 4, 5, 'b']
+      ]) {
+        for (const [pi, p] of (authored[kind] || []).entries()) {
+          const id = `s${v}-${prefix}${pi}`;
+          const expected = Array.from({length: slots}, (_, i) => `__${i+1}__`);
+          const blanks = p.passage.match(/__\d+__/g) || [];
+          const all = [...p.items.map(it => it.answer), ...(p.distractors || [])];
+          if (p.items.length !== slots || all.length !== optionCount ||
+              all.some(x => typeof x !== 'string' || !x.trim()) || new Set(all.map(x => x.trim().toLowerCase())).size !== optionCount ||
+              JSON.stringify(blanks) !== JSON.stringify(expected)) {
+            problems.push(id + ': 共用選項數、答案唯一性或空格不符');
+            continue;
+          }
+          const filled = p.passage.replace(/__(\d+)__/g, (_, n) => p.items[n-1].answer);
+          const words = filled.match(/\b[\w]+(?:['’-][\w]+)*\b/g) || [];
+          if (words.length < 180 || words.length > 400) problems.push(id + ': 選文須 180–400 字，現為 ' + words.length);
+          const options = shuffleOpts(all, 0, id).opts;
+          const items = p.items.map((it, i) => {
+            const qid = id + '-' + i;
+            if (!it.why || it.why.length < 15) problems.push(qid + ': 缺少解說');
+            checkTagScope(v, qid, it.tag);
+            total++;
+            return {o: options, s: seal({a: options.indexOf(it.answer), w: it.why, t: it.tag}, qid)};
+          });
+          out[kind].push({i: id, title: p.title, p: p.passage, gloss: p.gloss, shared: true, b: items});
+        }
+      }
+    }
 
     vols.push(out);
   }

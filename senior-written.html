@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="高三英文混合題、中譯英與作文原創練習。"><title>高三英文 · 混合與寫作</title>
+<link rel="stylesheet" href="assets/styles.css?v=senior-shared-1">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html?stage=senior"><span class="brand-mark">模</span><span class="brand-text">高三英文練習</span></a></header>
+<main class="view" id="written">
+  <section class="hero"><h1>混合題與寫作</h1><p class="hero-sub">依 115 年起的學測評量方向，練習資訊擷取、複選、簡答、中譯英與英文作文。</p></section>
+  <nav class="practice-switch" aria-label="練習來源"><a href="index.html?stage=senior"><strong>回選擇題模考</strong><small>五大題・46 題</small></a><a href="past-senior.html"><strong>歷屆學測／指考</strong><small>按年度作答</small></a></nav>
+  <p class="muted">填空及複選可核對答案；簡答、翻譯及作文提供範例與自我檢查要點，不以字串比對或 AI 冒充正式閱卷。請勿輸入姓名等個人資料。作答僅留在此瀏覽器的目前練習檔。</p>
+  <label class="setting">選擇冊次 <select id="writtenVolume"></select></label>
+  <p id="writtenStatus" role="status" aria-live="polite">載入中…</p>
+  <form id="writtenForm" hidden>
+    <div id="writtenPaper"></div>
+    <section class="block btn-row">
+      <button type="submit" class="primary-btn" id="writtenReview">完成作答・看解說與範例</button>
+      <button type="button" class="ghost-btn" id="writtenReset">清除此冊作答</button>
+    </section>
+  </form>
+  <section id="writtenFeedback" class="block" hidden aria-live="polite"></section>
+  <div class="btn-row" id="writtenNextRow" hidden><button class="primary-btn" id="writtenNext" type="button">下一冊練習</button><a class="ghost-btn" href="index.html?stage=senior">返回選擇題模考</a></div>
+</main>
+<script src="assets/senior-written.js?v=1"></script>
+</body></html>
