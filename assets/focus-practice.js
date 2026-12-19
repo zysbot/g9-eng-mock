@@ -39,11 +39,12 @@ const focusPractice = (() => {
   };
   const byTag = new Map(passageSkills.flatMap(([name, num, tags]) => tags.map(tag => [tag, { name, num }])));
 
-  function catalogFor(volumes, decode) {
+  // kindList 讓高三題庫的「篇章結構」也能納入索引；預設維持國三的四種題型。
+  function catalogFor(volumes, decode, kindList = kinds) {
     const catalog = new Map();
     for (const book of volumes) {
-      for (const kind of kinds) {
-        for (const entry of book[kind]) {
+      for (const kind of kindList) {
+        for (const entry of (book[kind] || [])) {
           (entry.b ?? [entry]).forEach((item, i) => {
             const id = entry.b ? entry.i + '-' + i : entry.i;
             const raw = decode(item, id).t?.trim() || '';
