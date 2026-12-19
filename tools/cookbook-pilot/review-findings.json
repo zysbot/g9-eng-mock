@@ -1,0 +1,168 @@
+[
+  {
+    "severity": "ambiguous",
+    "items": [
+      {
+        "id": "s2-phrase-9",
+        "answer": "As",
+        "alternative": "So",
+        "context": "___ far as the schedule is concerned, nothing will change before the holiday."
+      }
+    ],
+    "reason": "As far as / So far as 都可。原解說甚至誤稱不能換成 so。",
+    "suggestion": "將 So 改為 About，改正解說。",
+    "query": "as far as so far as concerned"
+  },
+  {
+    "severity": "ambiguous",
+    "items": [
+      {
+        "id": "s2-phrase-11",
+        "answer": "came",
+        "alternative": "ran",
+        "context": "While cleaning the attic, she ___ across a letter her grandfather had written in 1965."
+      }
+    ],
+    "reason": "came across 或 ran across 都有偶然發現的含義。",
+    "suggestion": "將 ran 改為 turned。",
+    "query": "run across come across"
+  },
+  {
+    "severity": "ambiguous",
+    "items": [
+      {
+        "id": "s4-phrase-5",
+        "answer": "counter",
+        "alternative": "contrary",
+        "context": "Her findings run ___ to everything the textbook says."
+      }
+    ],
+    "reason": "run counter to 與 run contrary to 都可成立。",
+    "suggestion": "將 contrary 換成 unrelated；改正原解說。",
+    "query": "run contrary to counter"
+  },
+  {
+    "severity": "ambiguous",
+    "items": [
+      {
+        "id": "s4-phrase-14",
+        "answer": "With",
+        "alternative": "In",
+        "context": "___ regard to the proposed schedule change, the committee will vote next Monday."
+      }
+    ],
+    "reason": "With regard to 與 In regard to 都可。",
+    "suggestion": "將 In 換成 At。",
+    "query": "in regard to with regard to"
+  },
+  {
+    "severity": "ambiguous",
+    "items": [
+      {
+        "id": "s2-grammar-7",
+        "answer": "whether",
+        "alternative": "that",
+        "context": "Nobody was sure ___ the flight would be delayed again."
+      }
+    ],
+    "reason": "was not sure whether…表示不確定是否發生，was not sure that…表示對此事未有把握，兩者都合文法。",
+    "suggestion": "用明確的 or not 限定答案，例如 whether or not the flight would be delayed。",
+    "query": ""
+  },
+  {
+    "severity": "ambiguous",
+    "items": [
+      {
+        "id": "s3-grammar-6",
+        "answer": "whichever",
+        "alternative": "whatever",
+        "context": "Choose ___ dessert you like best; they are all included in the price."
+      }
+    ],
+    "reason": "whichever 與 whatever dessert you like best 均可；後句提到有限選項不足以排除 whatever。",
+    "suggestion": "將 whatever 換成 whoever else 等不適合修飾 dessert 的選項，再校對選項。",
+    "query": "whatever whichever choice"
+  },
+  {
+    "severity": "ambiguous",
+    "items": [
+      {
+        "id": "s4-grammar-5",
+        "answer": "Were it not",
+        "alternative": "If not",
+        "context": "___ for her quick thinking, the small fire could have spread to the whole kitchen."
+      }
+    ],
+    "reason": "If not for her quick thinking 與 Were it not for her quick thinking 都可接此句。後者搭配過去結果較有爭議。",
+    "suggestion": "改成 Had it not been for，去除 If not 選項，保留明確過去反事實。",
+    "query": ""
+  },
+  {
+    "severity": "ambiguous",
+    "items": [
+      {
+        "id": "s2-wordfill-1-3",
+        "answer": "noted",
+        "alternative": "realized",
+        "context": "They also __4__ which trees"
+      },
+      {
+        "id": "s2-wordfill-1-7",
+        "answer": "realized",
+        "alternative": "noted",
+        "context": "they __8__ that some of the trees"
+      }
+    ],
+    "reason": "noted which trees / realized that 可互換成 realized which trees / noted that；兩個完整配置均可。",
+    "suggestion": "第4格改成填研究紀錄的可見動作，第8格改成明確突然領悟的語境，驗證互換不再成立。",
+    "query": ""
+  },
+  {
+    "severity": "ambiguous",
+    "items": [
+      {
+        "id": "s3-wordfill-0-3",
+        "answer": "affect",
+        "alternative": "explain",
+        "context": "variables that might __4__ the results"
+      },
+      {
+        "id": "s3-wordfill-0-5",
+        "answer": "explain",
+        "alternative": "affect",
+        "context": "Small differences in how the folds were made might __6__ these results"
+      }
+    ],
+    "reason": "affect / explain 兩空可互換，兩個完整配置均成立。",
+    "suggestion": "第6格改成 explain why ...，保留第4格 affect。",
+    "query": ""
+  },
+  {
+    "severity": "review",
+    "items": [
+      {
+        "id": "s1-grammar-1",
+        "answer": "checking",
+        "alternative": "to check",
+        "context": "He stopped ___ his phone and looked up at the sign."
+      }
+    ],
+    "reason": "stopped checking 與 stopped to check 都能構成自然事件敘述；前者較符合抬頭語境，但後者不能完全排除。",
+    "suggestion": "補入 was checking her/his phone 的先前動作，明確表示停止原動作。",
+    "query": ""
+  },
+  {
+    "severity": "review",
+    "items": [
+      {
+        "id": "s1-cloze-0-1",
+        "answer": "is no longer",
+        "alternative": "no longer is",
+        "context": "__2__ enough"
+      }
+    ],
+    "reason": "is no longer 常規語序；no longer is 在有標記的語境也可能成立，解說太絕對。",
+    "suggestion": "替換 no longer is 干擾項。",
+    "query": "no longer position be"
+  }
+]
