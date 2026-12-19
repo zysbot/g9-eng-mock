@@ -1,0 +1,763 @@
+[
+  {
+    "id": "s2-phrase-9",
+    "issues": [
+      "As far as / So far as 都可。原解說甚至誤稱不能換成 so。"
+    ],
+    "references": [
+      "https://dictionary.cambridge.org/us/dictionary/english/as-so-far-as-i-m-concerned"
+    ],
+    "checks": [
+      {
+        "id": "s2-phrase-9",
+        "field": "options",
+        "absent": "So"
+      },
+      {
+        "id": "s2-phrase-9",
+        "field": "explanation",
+        "contains": "也是可接受"
+      }
+    ]
+  },
+  {
+    "id": "s2-phrase-11",
+    "issues": [
+      "came across 或 ran across 都有偶然發現的含義。"
+    ],
+    "references": [
+      "https://dictionary.cambridge.org/dictionary/english-norwegian/run-across",
+      "https://dictionary.cambridge.org/dictionary/english/baronetcy",
+      "https://dictionary.cambridge.org/us/dictionary/english-japanese/run-across"
+    ],
+    "checks": [
+      {
+        "id": "s2-phrase-11",
+        "field": "options",
+        "absent": "ran"
+      }
+    ]
+  },
+  {
+    "id": "s4-phrase-5",
+    "issues": [
+      "run counter to 與 run contrary to 都可成立。"
+    ],
+    "references": [
+      "https://dictionary.cambridge.org/dictionary/english/baronetcy",
+      "https://dictionary.cambridge.org/dictionary/english/in-regard-to",
+      "https://dictionary.cambridge.org/dictionary/english-norwegian/run-across"
+    ],
+    "checks": [
+      {
+        "id": "s4-phrase-5",
+        "field": "options",
+        "absent": "contrary"
+      },
+      {
+        "id": "s4-phrase-5",
+        "field": "options",
+        "absent": "opposite"
+      }
+    ]
+  },
+  {
+    "id": "s4-phrase-14",
+    "issues": [
+      "With regard to 與 In regard to 都可。"
+    ],
+    "references": [
+      "https://dictionary.cambridge.org/dictionary/english/in-regard-to",
+      "https://dictionary.cambridge.org/dictionary/english/baronetcy",
+      "https://dictionary.cambridge.org/us/dictionary/english/in-with-regard-to"
+    ],
+    "checks": [
+      {
+        "id": "s4-phrase-14",
+        "field": "options",
+        "absent": "In"
+      }
+    ]
+  },
+  {
+    "id": "s2-grammar-7",
+    "issues": [
+      "was not sure whether…表示不確定是否發生，was not sure that…表示對此事未有把握，兩者都合文法。"
+    ],
+    "references": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/if-or-whether"
+    ],
+    "checks": [
+      {
+        "id": "s2-grammar-7",
+        "field": "question",
+        "contains": "___ or not"
+      }
+    ]
+  },
+  {
+    "id": "s3-grammar-6",
+    "issues": [
+      "whichever 與 whatever dessert you like best 均可；後句提到有限選項不足以排除 whatever。"
+    ],
+    "references": [
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/however"
+    ],
+    "checks": [
+      {
+        "id": "s3-grammar-6",
+        "field": "options",
+        "absent": "whatever"
+      }
+    ]
+  },
+  {
+    "id": "s4-grammar-5",
+    "issues": [
+      "If not for her quick thinking 與 Were it not for her quick thinking 都可接此句。後者搭配過去結果較有爭議。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s4-grammar-5",
+        "field": "options",
+        "absent": "If not"
+      },
+      {
+        "id": "s4-grammar-5",
+        "field": "question",
+        "contains": "today"
+      }
+    ]
+  },
+  {
+    "id": "s2-wordfill-1-3",
+    "issues": [
+      "noted which trees / realized that 可互換成 realized which trees / noted that；兩個完整配置均可。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s2-wordfill-1-3",
+        "field": "passage",
+        "contains": "in their notebooks"
+      }
+    ]
+  },
+  {
+    "id": "s2-wordfill-1-7",
+    "issues": [
+      "noted which trees / realized that 可互換成 realized which trees / noted that；兩個完整配置均可。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s2-wordfill-1-7",
+        "field": "passage",
+        "contains": "were surprised when they suddenly"
+      }
+    ]
+  },
+  {
+    "id": "s3-wordfill-0-3",
+    "issues": [
+      "affect / explain 兩空可互換，兩個完整配置均成立。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s3-wordfill-0-3",
+        "field": "passage",
+        "contains": "directly __4__ the amount of weight"
+      }
+    ]
+  },
+  {
+    "id": "s3-wordfill-0-5",
+    "issues": [
+      "affect / explain 兩空可互換，兩個完整配置均成立。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s3-wordfill-0-5",
+        "field": "passage",
+        "contains": "__6__ why bridges"
+      }
+    ]
+  },
+  {
+    "id": "s1-grammar-1",
+    "issues": [
+      "stopped checking 與 stopped to check 都能構成自然事件敘述；前者較符合抬頭語境，但後者不能完全排除。"
+    ],
+    "references": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/stop"
+    ],
+    "checks": [
+      {
+        "id": "s1-grammar-1",
+        "field": "question",
+        "contains": "so he could concentrate on the sign"
+      }
+    ]
+  },
+  {
+    "id": "s1-cloze-0-1",
+    "issues": [
+      "is no longer 常規語序；no longer is 在有標記的語境也可能成立，解說太絕對。",
+      "no longer is 在強調語序仍可能成立，常規 is no longer 不是唯一文法可能；已知問題重現。"
+    ],
+    "references": [
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/no-longer-not-any-longer",
+      "https://dictionary.cambridge.org/dictionary/english/baronetcy"
+    ],
+    "checks": [
+      {
+        "id": "s1-cloze-0-1",
+        "field": "options",
+        "absent": "no longer is"
+      }
+    ]
+  },
+  {
+    "id": "s1-cloze-0-4",
+    "issues": [
+      "comes with it 正解成立，但 takes less ... panic 搭配不自然。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s1-cloze-0-4",
+        "field": "passage",
+        "contains": "causes far less of the panic"
+      }
+    ]
+  },
+  {
+    "id": "s1-cloze-1-4",
+    "issues": [
+      "have come（已逐漸形成）及 come（一般傾向）均可；無時間副詞排除一般現在式。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s1-cloze-1-4",
+        "field": "options",
+        "absent": "come"
+      },
+      {
+        "id": "s1-cloze-1-4",
+        "field": "passage",
+        "contains": "over the past few years"
+      }
+    ]
+  },
+  {
+    "id": "s1-cloze-5-1",
+    "issues": [
+      "so 是直接因果；but 亦可對照搬整個展示與只帶部分。應避免依命題者解讀因果而排除弱但自然的轉折。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s1-cloze-5-1",
+        "field": "options",
+        "absent": "but"
+      }
+    ]
+  },
+  {
+    "id": "s1-structure-0-3",
+    "issues": [
+      "原正解面對同學容易分心；但質疑研究太久、家具成本與直排外觀也都可作教師反對理由，後句 also 未提供排除線索。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s1-structure-0-3",
+        "field": "passage",
+        "contains": "seeing other students’ reactions makes shy learners"
+      }
+    ]
+  },
+  {
+    "id": "s1-reading-0-0",
+    "issues": [
+      "題問 what must it do 未限定食物規定，所有攤位的押金義務也可由規則五推知。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s1-reading-0-0",
+        "field": "question",
+        "contains": "specifically because it gives away food"
+      }
+    ]
+  },
+  {
+    "id": "s1-reading-0-1",
+    "issues": [
+      "原正解 may lose 比規則的確定語氣弱。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s1-reading-0-1",
+        "field": "answer",
+        "contains": "It loses its table"
+      }
+    ]
+  },
+  {
+    "id": "s1-reading-0-2",
+    "issues": [
+      "筆電播放影片和使用麥克風可能以電池操作、不需插電；只依設備名稱不足以必然推知申請需求。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s1-reading-0-2",
+        "field": "options",
+        "contains": "A club that must plug in its laptop to play a video."
+      }
+    ]
+  },
+  {
+    "id": "s2-cloze-0-3",
+    "issues": [
+      "worried 和 worrying 都可表擔心。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s2-cloze-0-3",
+        "field": "options",
+        "absent": "worrying"
+      }
+    ]
+  },
+  {
+    "id": "s2-cloze-0-4",
+    "issues": [
+      "by far 最自然，但 by now 也可描述現況，語境不必然排除。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s2-cloze-0-4",
+        "field": "options",
+        "absent": "by now"
+      }
+    ]
+  },
+  {
+    "id": "s2-cloze-2-2",
+    "issues": [
+      "easier 最明確，easiest 在與其他設計比較的解讀下可能成立。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s2-cloze-2-2",
+        "field": "passage",
+        "contains": "__3__ to use than before"
+      }
+    ]
+  },
+  {
+    "id": "s2-structure-0-4",
+    "issues": [
+      "折衷為兩類訊息分開處理，但另個方案的每天兩次也可部分連接。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s2-structure-0-4",
+        "field": "passage",
+        "contains": "not the number of homeroom periods"
+      }
+    ]
+  },
+  {
+    "id": "s2-structure-1-1",
+    "issues": [
+      "表達不自然。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s2-structure-1-1",
+        "field": "passage",
+        "contains": "Several readers who picked up the adventure cover"
+      }
+    ]
+  },
+  {
+    "id": "s2-reading-0-0",
+    "issues": [
+      "抽樣位置偏差可證不具代表性，但未必足以證明比例偏高。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s2-reading-0-0",
+        "field": "question",
+        "contains": "unrepresentative"
+      }
+    ]
+  },
+  {
+    "id": "s2-reading-0-1",
+    "issues": [
+      "購買品類不必然推出每人花費較少。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s2-reading-0-1",
+        "field": "answer",
+        "contains": "rarely order the more expensive cooked dishes"
+      }
+    ]
+  },
+  {
+    "id": "s3-cloze-1-4",
+    "issues": [
+      "can hardly have imagined 和 could hardly have imagined 皆可用於推測過去。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s3-cloze-1-4",
+        "field": "options",
+        "absent": "can hardly have"
+      },
+      {
+        "id": "s3-cloze-1-4",
+        "field": "passage",
+        "contains": "its builders __5__ imagined"
+      },
+      {
+        "id": "s3-cloze-1-4",
+        "field": "options",
+        "contains": "could hardly have"
+      }
+    ]
+  },
+  {
+    "id": "s3-cloze-4-3",
+    "issues": [
+      "Since 表示避免超出證據的因果，Although 也可理解為讓步。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s3-cloze-4-3",
+        "field": "options",
+        "absent": "Although"
+      }
+    ]
+  },
+  {
+    "id": "s3-cloze-5-1",
+    "issues": [
+      "had not been 比 were not being 較自然，但過去進行式可描述當時準備過程。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s3-cloze-5-1",
+        "field": "options",
+        "absent": "were not being"
+      }
+    ]
+  },
+  {
+    "id": "s3-structure-1-3",
+    "issues": [
+      "距離判斷最符合 compromise，但其他居民對燈色不滿也能接續。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s3-structure-1-3",
+        "field": "passage",
+        "contains": "Concerned about judging the distance"
+      }
+    ]
+  },
+  {
+    "id": "s3-structure-0-2",
+    "issues": [
+      "以絕對、擬歷史事實呈現推測，且實驗敘述未附來源。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s3-structure-0-2",
+        "field": "passage",
+        "contains": "hypothetical case"
+      },
+      {
+        "id": "s3-structure-0-2",
+        "field": "answer",
+        "contains": "may suggest"
+      }
+    ]
+  },
+  {
+    "id": "s4-cloze-0-4",
+    "issues": [
+      "for his part、for its part 都符合動物代詞用法（前文未限定性別）。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s4-cloze-0-4",
+        "field": "options",
+        "absent": "for his part"
+      }
+    ]
+  },
+  {
+    "id": "s4-cloze-1-1",
+    "issues": [
+      "had it not been for 最直接，但 were it not for 可為延續條件的混合假設；if it was not for 也見於口語。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s4-cloze-1-1",
+        "field": "options",
+        "absent": "were it not for"
+      },
+      {
+        "id": "s4-cloze-1-1",
+        "field": "options",
+        "absent": "if it was not for"
+      }
+    ]
+  },
+  {
+    "id": "s4-cloze-3-0",
+    "issues": [
+      "若入口時鐘慢，入口事件顯示時間反而較早，與故事觀察方向相反。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s4-cloze-3-0",
+        "field": "passage",
+        "contains": "ten minutes ahead"
+      }
+    ]
+  },
+  {
+    "id": "s4-cloze-6-2",
+    "issues": [
+      "Although 適合，Once 也能作時間條件解讀（語意較弱）。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s4-cloze-6-2",
+        "field": "options",
+        "absent": "Once"
+      }
+    ]
+  },
+  {
+    "id": "s4-reading-0-2",
+    "issues": [
+      "Job B 可能只有10或11小時，不能聲稱 A 固定低於 B。沒有完全正確選項。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s4-reading-0-2",
+        "field": "answer",
+        "contains": "a range of possible weekly hours"
+      }
+    ]
+  },
+  {
+    "id": "s4-reading-0-3",
+    "issues": [
+      "文章對真實台灣勞動規範作概括敘述，須另查適用條件；閱讀理解不應暗示法規無例外。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s4-reading-0-3",
+        "field": "question",
+        "contains": "board's own posting conditions"
+      },
+      {
+        "id": "s4-reading-0-3",
+        "field": "passage",
+        "contains": "fictional university notice"
+      }
+    ]
+  },
+  {
+    "id": "s4-reading-1-1",
+    "issues": [
+      "正解把 last summer 說成 this year，時間不必然一致。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s4-reading-1-1",
+        "field": "answer",
+        "contains": "last summer"
+      }
+    ]
+  },
+  {
+    "id": "s4-structure-0-1",
+    "issues": [
+      "現實城市政策歷史須具可靠來源；全段概括研究成果也應有來源或明示假設。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s4-structure-0-1",
+        "field": "passage",
+        "contains": "imaginary planning case"
+      }
+    ]
+  },
+  {
+    "id": "s5-cloze-0-1",
+    "issues": [
+      "具體實證數據未附可核實來源。",
+      "forgot more 本身文法語意成立，真正應排除的原因是與休息能提高記憶的前文論點牴觸。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s5-cloze-0-1",
+        "field": "passage",
+        "contains": "hypothetical memory experiment"
+      },
+      {
+        "id": "s5-cloze-0-1",
+        "field": "explanation",
+        "contains": "相反結果"
+      }
+    ]
+  },
+  {
+    "id": "s5-cloze-2-0",
+    "issues": [
+      "It turned out 最順，It turns out 也可作敘事現在式，隨後照樣用過去式。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s5-cloze-2-0",
+        "field": "options",
+        "absent": "It turns"
+      }
+    ]
+  },
+  {
+    "id": "s5-structure-0-3",
+    "issues": [
+      "以研究假設推出整個族群缺少計數需求的絕對結論，且未附原始文獻。"
+    ],
+    "references": [
+      "https://pubmed.ncbi.nlm.nih.gov/18547557/"
+    ],
+    "checks": [
+      {
+        "id": "s5-structure-0-3",
+        "field": "answer",
+        "contains": "need not imply"
+      },
+      {
+        "id": "s5-structure-0-3",
+        "field": "passage",
+        "contains": "the original objects remained visible"
+      },
+      {
+        "id": "s5-structure-0-2",
+        "field": "answer",
+        "contains": "When matching depended on remembering quantities"
+      }
+    ]
+  },
+  {
+    "id": "s5-structure-1-3",
+    "issues": [
+      "將社經條件直接推成兒童不信任承諾，文中並無測量信任的證據；研究結論過度概括。"
+    ],
+    "references": [
+      "https://pubmed.ncbi.nlm.nih.gov/29799765/"
+    ],
+    "checks": [
+      {
+        "id": "s5-structure-1-3",
+        "field": "answer",
+        "contains": "Family circumstances may influence"
+      }
+    ]
+  },
+  {
+    "id": "s5-reading-1-2",
+    "issues": [
+      "未明說另一半必由學校支付，只是合理推論。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s5-reading-1-2",
+        "field": "passage",
+        "contains": "We are asking the school to cover the remaining half"
+      }
+    ]
+  },
+  {
+    "id": "s5-reading-5-0",
+    "issues": [
+      "與 s5-reading-11 同冊篇章主題、核心誤解、解決方案與閱讀考點高度相似，即使詞頻相似度未達門檻。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s5-reading-11-0",
+        "field": "passage",
+        "contains": "Cedar Museum"
+      }
+    ]
+  },
+  {
+    "id": "s5-sentencebank-0-0",
+    "issues": [
+      "獨立使用人數與到訪次數是不同統計單位，不可直接以 visits 解釋 people 增幅。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s5-sentencebank-0-0",
+        "field": "passage",
+        "contains": "A city reported that the total number of visits"
+      }
+    ]
+  },
+  {
+    "id": "s3-cloze-1-0",
+    "issues": [
+      "研究報告認為完整更換較省錢，下一段卻稱由該估算說服後採部分修繕，缺少轉折依據。"
+    ],
+    "references": [],
+    "checks": [
+      {
+        "id": "s3-cloze-1-0",
+        "field": "passage",
+        "contains": "a limited renovation for pedestrian use would in fact cost less than total replacement"
+      }
+    ]
+  }
+]
