@@ -27,11 +27,12 @@
     <section class="block" aria-labelledby="pastHeading">
       <h2 id="pastHeading" class="block-title">歷屆學測英文試卷</h2>
       <form id="pastSetup">
+        <label class="setting" for="pastExam">考試 <select id="pastExam"><option value="gsat">學測</option><option value="ast">指考</option></select></label>
         <label class="setting" for="pastYear">年度 <select id="pastYear"></select></label>
         <p class="muted" id="pastMeta"></p>
         <button class="primary-btn" type="submit">開啟試卷與答題卡</button>
       </form>
-      <p class="muted past-help">目前收錄 111～115 學年度（108 課綱新型學測）共 5 份。第 1～46 題（詞彙、綜合測驗、文意選填、篇章結構、閱讀測驗、混合題選擇部分）可在本頁作答對答案；第 47、48、50 題為非選擇題（簡答／填空），不列入本頁計分，請對照官方試題自行練習。<a href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634" target="_blank" rel="noopener">官方歷屆試題與答案 ↗</a></p>
+      <p class="muted past-help">學測收錄 111～115 學年度（108 課綱新型學測）共 5 份；指考收錄 093～110 學年度共 18 份（111 學年度起指考改為分科測驗，英文不再考）。選擇題（詞彙、綜合測驗、文意選填、篇章結構、閱讀測驗）皆可在本頁作答對答案；學測第 47、48、50 題為非選擇題（簡答／填空），不列入本頁計分，請對照官方試題自行練習。<a href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634" target="_blank" rel="noopener">官方歷屆試題與答案 ↗</a></p>
     </section>
     <section id="pastWork" hidden aria-labelledby="pastTitle">
       <h2 id="pastTitle" tabindex="-1"></h2>
@@ -55,7 +56,7 @@
               <label><input type="checkbox" id="pastOnlyWrong"> 只看錯題</label>
             </p>
             <p id="pastEmpty" hidden class="muted">沒有符合這個條件的題目。</p>
-            <p class="muted" id="seniorResultNote">第 47、48、50 題為非選擇題，不列入本頁計分，請對照官方試題本自行作答練習。</p>
+            <p class="muted" id="seniorResultNote"></p>
           </div>
           <form id="pastAnswerForm">
             <div id="pastAnswers"></div>
