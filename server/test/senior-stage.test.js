@@ -122,3 +122,101 @@ for (const stage of ['junior', 'senior']) {
     assert.strictEqual($('#resultView').hidden, true);
   });
 }
+
+// Every compiled answer must still correspond to the original answer text,
+// including grouped questions; validate the explanation and tag independently.
+test('高三 460 題：各冊份量、題號及洗牌答案鍵完整', () => {
+  const context = { window: {} };
+  require('node:vm').runInNewContext(read('data/bank-senior.js'), context);
+  const bank = context.window.BANK_SENIOR;
+  const kinds = ['phrase', 'grammar', 'cloze', 'structure', 'reading'];
+  const ids = new Set(), stems = new Set();
+  let total = 0;
+  assert.strictEqual(bank.total, 460);
+  function unseal(b64, id) {
+    let x = 0x811c9dc5;
+    for (const c of id + '|g9em-v1') x = Math.imul(x ^ c.charCodeAt(0), 0x01000193) >>> 0;
+    const bytes = Buffer.from(b64, 'base64');
+    x = x || 0x9e3779b9;
+    for (let i = 0; i < bytes.length; i++) {
+      x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+      bytes[i] ^= (x >>> ((i % 4) * 8)) & 0xff;
+    }
+    return JSON.parse(bytes.toString('utf8'));
+  }
+  function check(id, actual, expected) {
+    assert.ok(!ids.has(id), '重複題號 ' + id);
+    ids.add(id);
+    assert.strictEqual(new Set(actual.o).size, 4, id);
+    const key = unseal(actual.s, id);
+    assert.strictEqual(actual.o[key.a], expected.opts[expected.ans], id);
+    assert.strictEqual(key.w, expected.why, id);
+    assert.strictEqual(key.t, expected.tag, id);
+    if (/^s\d+-[pg]\d+$/.test(id)) {
+      assert.ok(!stems.has(actual.q), '重複單題 ' + id);
+      stems.add(actual.q);
+    }
+    total++;
+  }
+  for (const volume of bank.vols) {
+    const source = require('../../content/s' + volume.vol);
+    assert.deepStrictEqual(kinds.map(k => volume[k].length), [20, 10, 4, 2, 8]);
+    for (const kind of kinds) {
+      volume[kind].forEach((entry, i) => {
+        const original = source[kind][i];
+        if (!entry.b) return check(entry.i, entry, original);
+        assert.strictEqual(entry.b.length, kind === 'reading' ? 4 : 5);
+        assert.strictEqual(entry.p, original.passage);
+        entry.b.forEach((item, j) => check(entry.i + '-' + j, item, original.items[j]));
+      });
+    }
+  }
+  assert.strictEqual(total, 460);
+});
+
+async function testFreshRounds(t, single, rounds) {
+  const window = await boot('senior');
+  t.after(() => window.__close());
+  const { document } = window;
+  const $ = selector => document.querySelector(selector);
+  if (single) {
+    $('#single').value = String(single);
+    $('#single').dispatchEvent(new window.Event('change'));
+  } else {
+    $('.range-card[data-max="5"]').click();
+  }
+  $('#modeRow [data-mode="mock"]').click();
+  $('#sizeRow [data-size="full"]').click();
+  $('#startBtn').click();
+  const seen = new Set();
+  for (let r = 1; r <= rounds; r++) {
+    const items = [...document.querySelectorAll('#paper .qitem')];
+    assert.strictEqual(items.length, 46);
+    assert.ok(items.every(q => !q.querySelector('.explain')), '交卷前不得顯示解說');
+    for (const item of items) {
+      assert.ok(!seen.has(item.dataset.qid), '提前重複：' + item.dataset.qid);
+      seen.add(item.dataset.qid);
+      if (single) assert.ok(item.dataset.qid.startsWith('s' + single + '-'));
+    }
+    answerEverything(window);
+    $('#submitBtn').click();
+    assert.strictEqual($('#resultView').hidden, false);
+    assert.match($('#roundMix').textContent, /新題 46 題 · 複習 0 題/);
+    $('#reviewBtn').click();
+    assert.strictEqual(document.querySelectorAll('#paper .explain').length, 46);
+    $('#quitBtn').click();
+    assert.strictEqual($('#resultView').hidden, false);
+    if (r < rounds) $('#againBtn').click();
+  }
+  assert.strictEqual(seen.size, rounds * 46);
+  $('#againBtn').click();
+  assert.strictEqual(answerEverything(window), 46);
+  $('#submitBtn').click();
+  assert.match($('#roundMix').textContent, /新題 0 題 · 複習 46 題/);
+}
+for (let volume = 1; volume <= 5; volume++) {
+  test('高三 英文' + volume + '：兩回全新 46 題，第三回複習', { skip: !JSDOM && 'jsdom 未安裝' },
+    t => testFreshRounds(t, volume, 2));
+}
+test('高三 英文1–5：十回全新 46 題，總計 460 題，不足時複習', { skip: !JSDOM && 'jsdom 未安裝' },
+  t => testFreshRounds(t, 0, 10));
