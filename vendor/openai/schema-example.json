@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "sentiment": {
+      "type": "string",
+      "description": "overall label: positive / negative / neutral"
+    },
+    "confidence": {
+      "type": "number",
+      "description": "confidence score 0-1"
+    },
+    "emotions": {
+      "type": "array",
+      "description": "list of dominant emotions (e.g. joy, anger)",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "sentiment",
+    "confidence",
+    "emotions"
+  ],
+  "additionalProperties": false
+}
