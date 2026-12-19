@@ -59,7 +59,8 @@ test('高三：題型多出篇章結構，範圍只到英文5', { skip: !JSDOM &
   assert.strictEqual(window.document.querySelectorAll('.range-card').length, 4);
   assert.strictEqual(window.document.querySelectorAll('#single option').length, 6);
   assert.match(window.document.querySelector('.brand-text').textContent, /高三/);
-  assert.strictEqual(window.document.querySelector('#pastLink').hidden, true);
+  assert.strictEqual(window.document.querySelector('#pastLink').hidden, false);
+  assert.strictEqual(window.document.querySelector('#pastLink').getAttribute('href'), 'past-senior.html');
   assert.strictEqual(window.document.querySelector('#liveBlock').hidden, true);
 });
 

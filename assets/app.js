@@ -92,7 +92,7 @@
         { max: 5, title: '英文1–5', sub: '含高三上，學測全範圍' }
       ],
       live: false,
-      pastHref: ''
+      pastHref: 'past-senior.html'
     }
   };
 
