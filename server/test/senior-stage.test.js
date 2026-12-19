@@ -125,14 +125,14 @@ for (const stage of ['junior', 'senior']) {
 
 // Every compiled answer must still correspond to the original answer text,
 // including grouped questions; validate the explanation and tag independently.
-test('高三 460 題：各冊份量、題號及洗牌答案鍵完整', () => {
+test('高三 768 題：各冊份量、題號及洗牌答案鍵完整', () => {
   const context = { window: {} };
   require('node:vm').runInNewContext(read('data/bank-senior.js'), context);
   const bank = context.window.BANK_SENIOR;
   const kinds = ['phrase', 'grammar', 'cloze', 'structure', 'reading'];
   const ids = new Set(), stems = new Set();
   let total = 0;
-  assert.strictEqual(bank.total, 600);
+  assert.strictEqual(bank.total, 768);
   function unseal(b64, id) {
     let x = 0x811c9dc5;
     for (const c of id + '|g9em-v1') x = Math.imul(x ^ c.charCodeAt(0), 0x01000193) >>> 0;
@@ -160,7 +160,7 @@ test('高三 460 題：各冊份量、題號及洗牌答案鍵完整', () => {
   }
   for (const volume of bank.vols) {
     const source = require('../../content/s' + volume.vol);
-    assert.deepStrictEqual(kinds.map(k => volume[k].length), [20, 10, 4, 2, 8]);
+    assert.deepStrictEqual(kinds.map(k => volume[k].length), [1,5].includes(volume.vol) ? [40, 10, 8, 2, 12] : [20, 10, 4, 2, 8]);
     for (const kind of kinds) {
       volume[kind].forEach((entry, i) => {
         const original = source[kind][i];
@@ -171,7 +171,7 @@ test('高三 460 題：各冊份量、題號及洗牌答案鍵完整', () => {
       });
     }
   }
-  assert.strictEqual(total, 460);
+  assert.strictEqual(total, 572);
 });
 
 async function testFreshRounds(t, single, rounds) {
@@ -212,7 +212,10 @@ async function testFreshRounds(t, single, rounds) {
   $('#againBtn').click();
   assert.strictEqual(answerEverything(window), 46);
   $('#submitBtn').click();
-  assert.match($('#roundMix').textContent, /新題 0 題 · 複習 46 題/);
+  const mix = $('#roundMix').textContent.match(/新題 (\d+) 題 · 複習 (\d+) 題/);
+  assert.ok(mix, '須顯示複習題數');
+  assert.strictEqual(Number(mix[1])+Number(mix[2]),46);
+  assert.ok(Number(mix[2])>0, '補充文法及獨立篇章結構耗盡後，部分題目應為複習');
 }
 for (let volume = 1; volume <= 5; volume++) {
   test('高三 英文' + volume + '：兩回全新 46 題，第三回複習', { skip: !JSDOM && 'jsdom 未安裝' },
@@ -221,7 +224,7 @@ for (let volume = 1; volume <= 5; volume++) {
 test('高三 英文1–5：十回全新 46 題，總計 460 題，不足時複習', { skip: !JSDOM && 'jsdom 未安裝' },
   t => testFreshRounds(t, 0, 10));
 
-test('高三共用 140 題：正解、洗牌、選項唯一、篇幅、解說皆吻合', () => {
+test('高三共用 196 題：正解、洗牌、選項唯一、篇幅、解說皆吻合', () => {
   const context = {window:{}};
   require('node:vm').runInNewContext(read('data/bank-senior.js'), context);
   const source = JSON.parse(read('content/senior-shared.json'));
@@ -236,7 +239,7 @@ test('高三共用 140 題：正解、洗牌、選項唯一、篇幅、解說皆
   let count=0;
   for (const vol of bank.vols) {
     for (const [kind, slots, optCount] of [['wordfill',10,10], ['sentencebank',4,5]]) {
-      assert.strictEqual(vol[kind].length,2);
+      assert.strictEqual(vol[kind].length,[1,5].includes(vol.vol)?4:2);
       vol[kind].forEach((g,i)=>{
         assert.strictEqual(g.shared,true);
         assert.strictEqual(g.b.length,slots);
@@ -259,23 +262,40 @@ test('高三共用 140 題：正解、洗牌、選項唯一、篇幅、解說皆
       });
     }
   }
-  assert.strictEqual(count,140);
+  assert.strictEqual(count,196);
 });
 
-test('高三正式格式：每冊兩回全新 46 題，五大題配額 10/10/10/4/12', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+test('高三正式格式：英文1、5各四回，其餘各兩回全新 46 題，五大題配額 10/10/10/4/12', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
   const win=await boot('senior');t.after(()=>win.__close());
   const $=s=>win.document.querySelector(s);
   const $$=s=>Array.from(win.document.querySelectorAll(s));
   assert.strictEqual($('#modeRow [data-mode="gsat"]').getAttribute('aria-pressed'),'true');
   const counts={p:10,c:10,w:10,b:4,r:12};
   const all=new Set();
+  function answerByKey(id, encoded) {
+    let x=0x811c9dc5;
+    for (const c of id+'|g9em-v1') x=Math.imul(x^c.charCodeAt(0),0x01000193)>>>0;
+    const bytes=Buffer.from(encoded,'base64');
+    for(let i=0;i<bytes.length;i++){x^=x<<13;x^=x>>>17;x^=x<<5;bytes[i]^=(x>>>((i%4)*8))&255;}
+    return JSON.parse(bytes.toString('utf8')).a;
+  }
+  const keys=new Map();
+  for(const v of win.BANK_SENIOR.vols) {
+    for(const k of ['phrase','cloze','wordfill','sentencebank','reading']){
+      for(const g of v[k]){
+        if(g.b)g.b.forEach((item,j)=>keys.set(g.i+'-'+j,answerByKey(g.i+'-'+j,item.s)));
+        else keys.set(g.i,answerByKey(g.i,g.s));
+      }
+    }
+  }
   for (let v=1;v<=5;v++) {
     if(v>1) $('#backHomeBtn').click();
     $('#single').value=String(v);
     $('#single').dispatchEvent(new win.Event('change'));
     $('#modeRow [data-mode="gsat"]').click();
     $('#startBtn').click();
-    for(let round=0;round<2;round++){
+    const rounds=[1,5].includes(v)?4:2;
+    for(let round=0;round<rounds;round++){
       const items=$$('#paper .qitem');assert.strictEqual(items.length,46);
       const seen={p:0,c:0,w:0,b:0,r:0};
       for(const item of items){
@@ -288,17 +308,22 @@ test('高三正式格式：每冊兩回全新 46 題，五大題配額 10/10/10/
       }
       assert.deepStrictEqual(seen,counts);
       assert.strictEqual($$('#paper .shared-bank').length,2);
-      answerEverything(win);
+      for(const item of items){
+        const opt=item.querySelector('.opt[data-i="'+keys.get(item.dataset.qid)+'"]');
+        assert.ok(opt && !opt.disabled, item.dataset.qid);
+        opt.click();
+      }
       $('#submitBtn').click();
       assert.strictEqual($('#resultView').hidden,false);
+      assert.match($('#scoreDetail').textContent,/共 46 題，答對 46 題/);
       assert.match($('#roundMix').textContent,/新題 46 題 · 複習 0 題/);
       $('#reviewBtn').click();
       assert.strictEqual($$('#paper .explain').length,46);
       $('#quitBtn').click();
-      if(round===0) $('#againBtn').click();
+      if(round<rounds-1) $('#againBtn').click();
     }
   }
-  assert.strictEqual(all.size,460);
+  assert.strictEqual(all.size,644);
 });
 
 test('文意選填：共用十個選項、重選／清除、J 選項續答；全篇作答才可揭曉', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {

@@ -116,6 +116,122 @@
           }
         ],
         "distractors": []
+      },
+      {
+        "title": "教室中的失物箱",
+        "gloss": "gloss: belongings 個人物品；label 標籤；permission 許可",
+        "passage": "Our class used to have a very messy lost-and-found box. People left pencils, umbrellas, and water bottles in it, but the box was so full that few students could find what they were looking for. The class leader decided to create a simple __1__ to help. First, students would put small items into separate bags. Each bag would have a __2__ showing the date and place where the item was found. Large objects would be kept on a shelf next to the box.\n\nTo protect people's __3__, no student names would be written on the labels. Anyone trying to get an item back would need to __4__ it to the class leader. For example, a person looking for an umbrella might mention its unusual handle. The leader would then __5__ whether the description matched the object. Students would not be able to take items without __6__.\n\nThe class tried the system for a month. During that time, several missing objects were __7__ to their owners. The new arrangement also made it much __8__ to see which items had been in the box for a long time. The leader asked the teacher what to do with these objects. Instead of throwing them away __9__, the teacher suggested making one final announcement. The class agreed to __10__ this procedure until the end of the semester.",
+        "items": [
+          {
+            "answer": "system",
+            "why": "create a system 表建立一套流程；後文列出分類與認領步驟，其他名詞無法概括。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "label",
+            "why": "showing date and place 修飾標籤，label 貼在袋上提供資訊。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "privacy",
+            "why": "不寫名字為保護隱私，protect people's privacy 搭配語境吻合。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "describe",
+            "why": "認領時先描述物件，後文 unusual handle 為例；check 是其後班長核對。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "check",
+            "why": "班長核對描述與物品是否一致，check whether 直接接是否子句。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "permission",
+            "why": "without permission 指未經許可；班長核對後才能領取。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "returned",
+            "why": "物品被歸還給所有者，were returned to their owners 是被動語態。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "easier",
+            "why": "much 修飾比較級，made it easier to see 表讓查看更容易。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "immediately",
+            "why": "不是立刻丟掉，而是最後再公告，因此用表示立即的副詞。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "follow",
+            "why": "follow this procedure 表依照此程序，直到學期結束，與流程實施吻合。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      },
+      {
+        "title": "小小的午間展演",
+        "gloss": "gloss: performance 演出；equipment 設備；reserve 預留",
+        "passage": "The music club wanted to hold a short performance during lunch. It had only twenty minutes, including the time needed to prepare the instruments. To make sure that the event would __1__ on time, club members met before school and placed the equipment in a room next to the hall. They also made a clear __2__ of the jobs that each person needed to do.\n\nThe club did not ask people to buy tickets. Instead, it asked everyone to choose a seat before noon, so it could keep an accurate __3__ of the audience. The first two rows were __4__ for students who needed to sit closer to the stage because of hearing difficulties. The remaining seats were available to everyone else.\n\nAt noon, the doors opened. One member stood outside to __5__ visitors, while another helped them find a seat. A third member made sure that the entrance remained __6__, with no bags or chairs blocking the path. The players were a little __7__ at first, but they soon became more comfortable and enjoyed performing.\n\nAfter the music ended, the club asked the audience to leave a short __8__ on a card. These responses helped the members understand which parts of the performance people liked. They decided to __9__ their arrangements for the next event. The club discovered that a small performance can be __10__ even without a large stage or expensive equipment.",
+        "items": [
+          {
+            "answer": "start",
+            "why": "事先安排器材的目的是準時開始；would start on time。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "list",
+            "why": "列出每人負責的工作，list of the jobs。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "count",
+            "why": "事先選座位用來精確計算觀眾人數，accurate count。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "reserved",
+            "why": "前兩排為特定需求學生保留，were reserved for。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "welcome",
+            "why": "站在門外迎接訪客；welcome visitors。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "clear",
+            "why": "後面明說路徑無阻擋，remain clear 表保留通暢。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "nervous",
+            "why": "at first 與後來 comfortable 對照，表示起初緊張。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "comment",
+            "why": "觀眾在卡片留下短評，後一句 responses 指此回饋。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "improve",
+            "why": "根據回饋改進下次安排，improve arrangements。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "successful",
+            "why": "即使沒有昂貴設備或大舞臺，小型演出仍可成功；be successful。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
       }
     ],
     "sentencebank": [
@@ -177,6 +293,66 @@
         ],
         "distractors": [
           "The class decided that the original garden would offer a more comfortable place to discuss the photographs during the rain."
+        ]
+      },
+      {
+        "title": "一份不同的閱讀筆記",
+        "gloss": "gloss: summary 摘要；detail 細節；connection 關聯",
+        "passage": "At the beginning of the semester, Ryan decided to keep a reading notebook for his English class. At first, he copied sentences from each chapter into the notebook. He believed that a notebook full of words showed how much he had learned. __1__ When a classmate asked about the main idea of a story, Ryan had to open the book again.\n\nHis teacher suggested a different method. She told him to write one question about every chapter before he made any notes. __2__ For example, after reading a story about two brothers, Ryan asked why one brother had decided to leave home. His notes then focused on events that helped him understand that decision.\n\nRyan also started adding his own thoughts in a different color. __3__ If he later found evidence against his first idea, he could change it without changing the original notes.\n\nHis notebook now contains fewer copied sentences than before. __4__ He has learned that a good reading notebook is not simply a smaller copy of a book. It is a tool for thinking about what he has read.",
+        "items": [
+          {
+            "answer": "However, he soon found that he could not explain why he had copied most of them.",
+            "why": "However 轉折原本認為抄很多等於學很多；them 指前文 sentences，後文無法說主旨。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The question would give him a reason to choose some details and leave others out.",
+            "why": "The question 回指先寫的每章問題，後例演示依問題挑選相關事件。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "This helped him tell his own ideas apart from the information given in the book.",
+            "why": "This 指前句不同顏色寫自己想法；後句原始筆記不必修改，正因兩者分開。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Yet he finds it much more useful when he prepares for class discussions.",
+            "why": "Yet 對比字數較少與更有用，接結論筆記功能是思考。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "His teacher also asked him to copy every word that he did not understand."
+        ]
+      },
+      {
+        "title": "走路上學的小計畫",
+        "gloss": "gloss: route 路線；crossing 行人穿越處；volunteer 志願者",
+        "passage": "Several students at Sunny High wanted to walk to school together. Their homes were not all on the same street, so they agreed to meet near a small park. __1__ They expected to spend about fifteen minutes on the walk each morning.\n\nFor the first few days, the students followed the shortest route shown on a map. It took them past a busy road with only one crossing. __2__ Sometimes they arrived at the gate later than students who had chosen a longer path.\n\nThe group decided to test a different route with two extra turns. It passed a quiet street and crossed the busy road at a place with traffic lights. __3__ After using it for a week, the students could predict their arrival time much more easily.\n\nAt the end of the month, they drew a map to share with other students. Instead of labeling their route as the fastest one, they included the places where people could cross the road. __4__ This information would help others decide whether the route suited their own schedules. The group realized that a useful route is not always the shortest line on a map.",
+        "items": [
+          {
+            "answer": "From there, they could follow one route to the school gate.",
+            "why": "there 回指共同集合的公園，後文十五分鐘描述由集合點到校。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Although this way saved time, they often had to wait for traffic.",
+            "why": "Although 對照最短路徑與等車，後文有時比走長路更晚到。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The new walk was slightly longer in distance but more regular in time.",
+            "why": "two extra turns 表距離增加、紅綠燈使時間穩定；後句能預測時間證實。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "They also wrote down the usual meeting and arrival times.",
+            "why": "also 補充地圖資訊；後句 others' schedules 明確承接集合與抵達時間。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "They decided to stop meeting at the park and make the crossing their new meeting place."
         ]
       }
     ]
@@ -844,6 +1020,122 @@
           }
         ],
         "distractors": []
+      },
+      {
+        "title": "老照片的資料庫",
+        "gloss": "gloss: archive 檔案庫；caption 圖片說明；catalogue 目錄",
+        "passage": "An archive received a collection of old photographs from a local family. Many showed public buildings that had changed over the years, but only a few had dates written on the back. The staff wanted to make the collection __1__ online without creating the impression that every photograph had been fully identified.\n\nThey began by examining the physical objects. A few photographs had been __2__ on the same kind of paper and stored in the same envelope. These similarities were useful clues, but they were not enough to __3__ that all the pictures had been taken on the same day. The staff therefore recorded such observations separately from confirmed facts.\n\nNext, volunteers compared the images with maps and building plans. In several cases, they were able to __4__ a street from the position of a tower in the background. When they could not find enough evidence, they entered a range of possible years instead of a __5__ date. Each online entry included a short note explaining how the estimate had been made.\n\nThe archive also invited members of the public to __6__ information. A visitor who recognized a building could send a message, but suggestions would be __7__ before they were added to the catalogue. Incorrect information would not be __8__ simply because a confident person had supplied it. The staff believed that making uncertainty __9__ was an important part of the project. Readers would then be able to __10__ the quality of the information rather than treating every caption as equally reliable.",
+        "items": [
+          {
+            "answer": "available",
+            "why": "make the collection available online 表開放線上使用，與上架計畫對應。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "printed",
+            "why": "照片被印在同種紙上，had been printed on paper，是被動過去完成式。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "establish",
+            "why": "相同紙張線索不足以確立同日拍攝，establish that 引導待證明結論。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "recognize",
+            "why": "依塔的位置辨認街道，recognize a street；不是建立或評估街道。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "precise",
+            "why": "年份區間取代精確日期，range vs precise 形成對照。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "contribute",
+            "why": "邀公眾提供資訊，contribute information；後面說可寄訊息。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "reviewed",
+            "why": "建議納入目錄前先審查，would be reviewed before...。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "accepted",
+            "why": "錯誤資訊不應因提供者自信就被接受；accepted 與 reviewed 分別為採納與審查。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "visible",
+            "why": "公開不確定性使讀者可見資料限制，make uncertainty visible。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "evaluate",
+            "why": "讀者評估資訊可靠性，evaluate the quality；rather than treating equally 提供明確線索。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
+      },
+      {
+        "title": "新工具的試行日",
+        "gloss": "gloss: prototype 原型；instruction 指示；device 裝置",
+        "passage": "A group of students developed a small electronic device to help people find empty study rooms. The first version showed the rooms on a screen with green and red lights indicating whether they were free or occupied. The students were proud of the design, but they wanted to discover how well it would work with people who had not seen it before.\n\nDuring the first trial, each visitor received a short __1__: find an available room on the second floor. The students noticed that several visitors touched the screen repeatedly, even though the device was designed only to __2__ information. Instead of explaining the problem immediately, the researchers watched what the visitors did and wrote down their __3__. This allowed them to notice a pattern they might otherwise have missed.\n\nAfter the trial, they __4__ the screen by removing shapes that looked like buttons. They also added the time of the latest update so that visitors could __5__ whether the information was current. The new version was tested with a different group to avoid the __6__ of previous experience.\n\nThe results showed that fewer people made the same mistake. Nevertheless, the designers were __7__ about claiming that the problem had been solved for everyone. The volunteers were mostly students who were already __8__ with the building. A wider trial might __9__ difficulties experienced by visitors who had never been there. The group decided that testing would remain a continuous __10__, not a single event held at the end of a project.",
+        "items": [
+          {
+            "answer": "task",
+            "why": "冒號後「找空房」是測試者接到的任務 task。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "display",
+            "why": "裝置只顯示資訊，不能觸控，display information。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "observations",
+            "why": "研究員觀察使用者行為並記錄觀察結果，observations。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "modified",
+            "why": "移除看似按鈕圖形即修改螢幕設計，modified。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "determine",
+            "why": "最近更新時間讓人判斷是否為現時資訊，determine whether。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "influence",
+            "why": "換另一組受測者是避免先前經驗的影響，influence of previous experience。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "cautious",
+            "why": "雖錯誤減少仍不宣稱全面解決，cautious about claiming。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "familiar",
+            "why": "受測者多為熟悉大樓的學生，與 never been there 對照。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "reveal",
+            "why": "擴大試驗可能揭露首次到訪者的困難，reveal difficulties。",
+            "tag": "文意選填：語境與詞性"
+          },
+          {
+            "answer": "process",
+            "why": "持續的流程而非單次事件，continuous process 對照 single event。",
+            "tag": "文意選填：語境與詞性"
+          }
+        ],
+        "distractors": []
       }
     ],
     "sentencebank": [
@@ -905,6 +1197,66 @@
         ],
         "distractors": [
           "Because the timetable model performed better during examination week, they concluded that weather could never influence garden visits."
+        ]
+      },
+      {
+        "title": "為什麼保留零件樣本",
+        "gloss": "gloss: manufacturer 製造商；defect 缺陷；batch 批次",
+        "passage": "A small manufacturer noticed that a few of its lamps were being returned because their switches stopped working. The repair team found that the switches looked identical, but some of them had come from a different batch of parts. __1__ It could examine the returned lamps, but it could not easily tell whether a problem existed before the switches were installed.\n\nThe company introduced a new rule. Whenever a new batch of parts arrived, the staff would set aside a small number before beginning production. __2__ If a problem was reported later, the repair team could examine both the used part and the unused sample.\n\nSome workers questioned the rule, since keeping samples meant buying a few more parts than the factory immediately needed. __3__ They might help prevent an unnecessary replacement of every lamp when only one batch was affected.\n\nA few months later, another defect was reported. The repair team compared retained samples with the broken parts and found that several unused switches had the same problem. __4__ The rule had not prevented the defect, but it had improved the company's ability to trace its source.",
+        "items": [
+          {
+            "answer": "Unfortunately, the company had kept no unused examples from either batch for comparison.",
+            "why": "either batch 指前述不同批次；沒有未用樣本才無法判斷安裝前是否有問題。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "These samples would be stored with the date and the supplier's details.",
+            "why": "these samples 承接每批保留零件，記錄日期及供應商讓後續追溯有依據。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The manager replied that the samples were a form of information, not just spare materials.",
+            "why": "回應前句對額外採購成本的疑問，後句說明樣本提供證據、避免全面更換。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The company was therefore able to investigate the batch before deciding how to respond.",
+            "why": "therefore 接續未用樣本同樣有缺陷的發現，說明可先追溯批次再應對。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The company decided that all returned lamps should be repaired without examining any of their parts."
+        ]
+      },
+      {
+        "title": "一份被重新排列的展覽",
+        "gloss": "gloss: chronological 按時序的；theme 主題；context 脈絡",
+        "passage": "An art center planned an exhibition of posters made over a period of fifty years. The first design placed them in chronological order. __1__ The center hoped that this arrangement would make the history of poster design easier to follow.\n\nDuring a trial visit, a teacher asked whether the exhibition could also show how posters addressed similar social needs at different times. She pointed to two posters made thirty years apart that both encouraged people to save water. __2__ The connection between their messages was not immediately visible to visitors.\n\nThe exhibition team proposed a second design that grouped posters by theme. This made comparisons across decades easier, but it raised a new difficulty. __3__ The team did not want a thematic arrangement to hide the historical context.\n\nIn the final exhibition, the posters were grouped by theme, and each room also contained a timeline showing the dates of the displayed works. __4__ The team explained that neither order was the only correct one. The choice of arrangement depended on the questions that visitors were being encouraged to ask.",
+        "items": [
+          {
+            "answer": "Visitors could walk through the rooms and see how lettering, colors, and printing methods had changed over time.",
+            "why": "時序排列讓訪客觀察設計隨時間改變；後句明說便於追蹤歷史。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Under the chronological arrangement, those posters appeared in different rooms.",
+            "why": "those posters 回指相隔三十年的兩張節水海報；後句兩者連結難察覺。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "Without the dates in clear view, visitors might wrongly assume that posters displayed together had been produced at similar times.",
+            "why": "this made comparisons easier but raised difficulty；日期不清易誤解同室作品年代相同，接歷史脈絡顧慮。",
+            "tag": "篇章結構：銜接與推論"
+          },
+          {
+            "answer": "The timeline gave visitors a second way of examining the same objects.",
+            "why": "The timeline 回指最後方案同室新增的時間線，補足主題分類的另一觀察方式。",
+            "tag": "篇章結構：銜接與推論"
+          }
+        ],
+        "distractors": [
+          "The dates on all the posters turned out to be incorrect, so their original order could not be restored."
         ]
       }
     ]
