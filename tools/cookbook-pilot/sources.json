@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/openai/openai-cookbook",
+  "license": "MIT",
+  "files": {
+    "LICENSE": "e5ad2c5aa30343f143a5c418004ca1a8d2cfaff4",
+    "examples/evaluation/use-cases/structured-outputs-evaluation.ipynb": "37c21f450ab599786fea55e81bbb830fa2fc8544",
+    "examples/File_Search_Responses.ipynb": "e8e77f12b774eae51f8fb95a23befe334ca41b8e",
+    "examples/utils/embeddings_utils.py": "3565aaffd8b6daf31c8dc07b73e48d6c1db8071a"
+  }
+}
