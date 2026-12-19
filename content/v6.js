@@ -8,7 +8,7 @@ module.exports = {
     { q: "You can borrow my notes on one condition. You can keep them tonight ___ you give them back tomorrow.", opts: ["as long as","so that","as soon as","unless"], ans: 0, tag: "as long as", why: "on one condition 指借筆記有一個條件，也就是明天還。as long as 是「只要」。as soon as 說的是時間，so that 引出目的，unless 會把歸還這個條件反過來。" },
     { practiceKind: "grammar", q: "The soup was ___ hot to drink, so I waited a while.", opts: ["too", "so", "very", "enough"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V 是「太…以致於不能…」。so 要搭 that 子句，very 不能接 to V。" },
     { practiceKind: "grammar", q: "He was ___ tired that he fell asleep on the sofa.", opts: ["so", "too", "very", "such"], ans: 0, tag: "so...that", why: "後半句交代累到什麼程度：他在沙發上睡著了。用 so tired that 表示「累到……」。too tired to 接原形動詞，such 要搭名詞詞組，例如 such a tiring day。" },
-    { practiceKind: "grammar", q: "Neither my brother ___ I like durian.", opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "固定句型 neither A nor B（兩者都不）。either 才搭 or。" },
+    { practiceKind: "grammar", q: "Neither my brother ___ I like durian.", opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "neither A nor B 表示「A 和 B 都不」。若要表示兩者擇一，可以用 either A or B。" },
     { practiceKind: "grammar", q: "You can pay ___ in cash or by credit card.", opts: ["either", "neither", "both", "not only"], ans: 0, tag: "either...or", why: "現金、信用卡任選一種都可以，可用 either A or B 表示。單用 or 也能連接兩種方式。both 要搭 and，neither 和 not only 在這類成對句型中分別搭 nor 和 but also。" },
     { practiceKind: "grammar", q: "A: I don’t like scary movies. B: Same here. ___.", opts: ["Neither do I", "So do I", "Neither I do", "So am I"], ans: 0, tag: "附和句", why: "對方是否定句，附和要用 Neither + 助動詞 + 主詞，而且要倒裝 → Neither do I。" },
     { practiceKind: "grammar", q: "She has already handed in her report. — ___ .", opts: ["So have I", "So do I", "Neither have I", "So I have"], ans: 0, tag: "附和句", why: "對方用現在完成式的肯定句，附和用 So + have + 主詞，助動詞要跟著前句。" },
@@ -126,7 +126,7 @@ module.exports = {
       gloss: "cram 臨時用功；mock test 模擬考",
       items: [
         { q: "What does the teacher say about sleep?", opts: ["It is as important as reviewing.", "It matters less than reviewing.", "Students should sleep less before the exam.", "Sleep has nothing to do with scores."], ans: 0, tag: "找細節", why: "老師說 Sleep is as important as reviewing。" },
-        { q: "Which student follows the teacher’s advice most closely?", opts: ["A student who reviews after dinner and goes to bed on time.","A student who reviews all night before the exam.","A student who skips breakfast to read an old test.","A student who studies only when feeling too tired to think."], ans: 0, tag: "把建議應用到新情境", why: "老師建議晚餐後趁有精神復習，並提醒睡眠跟復習一樣重要。只有第一種做法同時符合。" },
+        { q: "Which student follows the teacher’s advice most closely?", opts: ["A student who reviews after dinner and goes to bed on time.","A student who reviews all night before the exam.","A student who skips breakfast to read an old test.","A student who studies only when feeling too tired to think."], ans: 0, tag: "把建議應用到新情境", why: "老師建議晚餐後趁有精神複習，並提醒睡眠也很重要。晚餐後複習並準時睡覺，兩項建議都有做到。" },
         { q: "How did the boy who cried during the mock test probably feel after the teacher's talk?", opts: ["Calmer than before.", "More nervous.", "Angry at the teacher.", "Confused about the exam date."], ans: 0, tag: "情緒推論", why: "文章說 Many students felt calmer after hearing this, including a boy who had cried，表示那位男孩聽完後也比較平靜了。" }
       ]
     }
@@ -479,7 +479,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "理解新增資料的目的",
-      "why": "六月比五月更多雨天，降雨可能是少用自來水的原因。之後同時記雨量與用水，才有更多線索。"
+      "why": "文中說五月幾乎沒下雨，六月有六個照顧花園的日子下雨。降雨可能減少自來水用量。下個月把下雨情形和用水量一起記下來，就能多一項線索。"
     },
     {
       "q": "Which title fits the final story best?",
@@ -491,7 +491,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "找出符合證據的摘要",
-      "why": "最終稿保留六月用水較少，並說下月要記錄降雨。只有第一個標題同時保留觀察與原因仍待釐清的狀態。"
+      "why": "最終稿確認六月少用了 40 公升自來水，並打算記錄降雨以查明原因。合適的標題要同時交代用量變少、原因待查。其他標題宣稱花園總能省水、停止記用水量，或整個月沒下雨，都超出了最後一稿。"
     }
   ]
 });
