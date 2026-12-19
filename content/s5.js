@@ -16,7 +16,15 @@ module.exports = {
     { q: "The author ___ her success to the teachers who refused to give up on her.", opts: ["attributes", "contributes", "distributes", "devotes"], ans: 0, tag: "attribute A to B", why: "attribute A to B 是「把 A 歸因於 B」。contribute to 是「對…有貢獻」，devote to 是「致力於」，字形相近但意思不同。" },
     { q: "Volunteers worked through the night, ___ the flood had destroyed most of the records.", opts: ["only to find", "only finding", "only found", "only to finding"], ans: 0, tag: "only to V 結果不定詞", why: "only to + 原形動詞表示「結果卻…」這種出乎意料的結局。這是學測閱讀與翻譯常見的結構。" },
     { q: "Taking notes by hand, ___ typing them, helps most students remember more.", opts: ["as opposed to", "as opposed from", "as opposing to", "in opposed to"], ans: 0, tag: "as opposed to", why: "as opposed to 是「相對於、而非」，後面接名詞或動名詞。這個片語在對比兩種做法的文章裡很常出現。" },
-    { q: "The report is thorough, ___ it is far too long for a press release.", opts: ["albeit", "despite", "nevertheless", "whereas"], ans: 0, tag: "albeit 讓步", why: "albeit 是「雖然」，後面接形容詞或子句片段。despite 是介系詞要接名詞；nevertheless 是副詞不能連接兩個子句；whereas 用於對比兩件並列的事。" }
+    { q: "The report is thorough, ___ it is far too long for a press release.", opts: ["albeit", "despite", "nevertheless", "whereas"], ans: 0, tag: "albeit 讓步", why: "albeit 是「雖然」，後面接形容詞或子句片段。despite 是介系詞要接名詞；nevertheless 是副詞不能連接兩個子句；whereas 用於對比兩件並列的事。" },
+    { q: "The final design was ___ far cry from the sketch the architect first proposed.", opts: ["a", "the", "in", "at"], ans: 0, tag: "a far cry from", why: "a far cry from 是「與…相差甚遠」的固定片語，前面要加不定冠詞 a。" },
+    { q: "___ the wake of the data breach, the company overhauled its entire security system.", opts: ["In", "At", "By", "On"], ans: 0, tag: "in the wake of", why: "in the wake of 是「緊接在…之後、作為…的後果」，常用來描述事件後的連鎖反應。" },
+    { q: "The mayor has come under ___ for approving the contract without a public bid.", opts: ["fire", "attack", "blame", "charge"], ans: 0, tag: "come under fire", why: "come under fire 是「受到強烈批評」的固定片語，只與 fire 搭配。" },
+    { q: "Without a backup generator, the clinic was entirely ___ the mercy of the power grid.", opts: ["at", "in", "on", "under"], ans: 0, tag: "at the mercy of", why: "at the mercy of 是「任憑…擺布、毫無抵抗能力」，介系詞固定用 at。" },
+    { q: "Paper maps have largely given ___ to GPS navigation, though pilots still carry one as backup.", opts: ["way", "place", "room", "ground"], ans: 0, tag: "give way to", why: "give way to 是「讓位給、被…取代」的固定片語。" },
+    { q: "She rehearsed her lines twice more ___ fear of forgetting them on stage.", opts: ["for", "in", "by", "with"], ans: 0, tag: "for fear of", why: "for fear of 是「因為擔心…」，後面接名詞或動名詞，介系詞固定用 for。" },
+    { q: "___ light of the new evidence, the court agreed to reopen the case.", opts: ["In", "By", "On", "At"], ans: 0, tag: "in light of", why: "in light of 是「鑑於、考量到」，常用於正式文件說明決策依據。" },
+    { q: "The drought was severe ___ the extent that the reservoir dropped to ten percent of capacity.", opts: ["to", "in", "at", "by"], ans: 0, tag: "to the extent that", why: "to the extent that 是「嚴重到…的程度」，用來補充說明程度之深。" }
   ],
   grammar: [
     { q: "___ in 1908, the building has survived two major earthquakes.", opts: ["Completed", "Completing", "It completed", "To complete"], ans: 0, tag: "分詞構句被動", why: "建築是「被完成的」，所以用過去分詞 Completed 開頭的分詞構句，還原後是 Because it was completed in 1908。Completing 會變成建築去完成某事。" },
@@ -24,7 +32,11 @@ module.exports = {
     { q: "Not until the data were checked twice ___ the team announce the result.", opts: ["did", "the team did", "had", "was"], ans: 0, tag: "否定副詞倒裝", why: "Not until 放句首時，主句要倒裝成「助動詞 + 主詞 + 原形動詞」，所以是 did the team announce。倒裝只發生在主句，不在 until 子句裡。" },
     { q: "The island, ___ population has halved since 1990, now has only one school.", opts: ["whose", "which", "of which the", "that its"], ans: 0, tag: "關係代名詞所有格 whose", why: "population 是島的人口，表所屬關係，非限定子句用 whose。which 後面不能直接接名詞；that 不能用在逗號後的非限定子句。" },
     { q: "She speaks Taiwanese at home and ___ at work.", opts: ["Mandarin", "speaking Mandarin", "to speak Mandarin", "Mandarin is spoken"], ans: 0, tag: "對等結構省略", why: "and 連接兩個對等成分，後半共用前面的動詞 speaks，所以只要留下受詞 Mandarin。重複動詞或改成被動都會破壞平行結構。" },
-    { q: "By the time the exhibition closes next month, more than 50,000 people ___ it.", opts: ["will have visited", "will visit", "have visited", "visited"], ans: 0, tag: "未來完成式", why: "By the time + 現在式子句指未來的某個時間點，到那時累積完成的動作用未來完成式 will have visited。" }
+    { q: "By the time the exhibition closes next month, more than 50,000 people ___ it.", opts: ["will have visited", "will visit", "have visited", "visited"], ans: 0, tag: "未來完成式", why: "By the time + 現在式子句指未來的某個時間點，到那時累積完成的動作用未來完成式 will have visited。" },
+    { q: "___ that the ferry was fully booked, the family decided to drive instead.", opts: ["Learning", "Learned", "To learn", "Having learn"], ans: 0, tag: "分詞構句（現在分詞表原因）", why: "主詞（一家人）是「得知」這件事的人，用現在分詞 Learning，等於 Because they learned that the ferry was fully booked。" },
+    { q: "It was not until the final paragraph ___ the twist became clear.", opts: ["that", "when", "which", "what"], ans: 0, tag: "It is not until...that 強調句型", why: "It is/was not until…that… 是強調句型的固定結構，until 後的時間片語被強調，that 後面接完整子句。" },
+    { q: "___ having read the instructions carefully, she assembled the shelf upside down.", opts: ["Not", "No", "Without", "Never"], ans: 0, tag: "分詞構句的否定（Not + V-ing）", why: "分詞構句的否定把 Not 放在分詞前面，Not having read 等於 Because she had not read the instructions carefully。" },
+    { q: "He spoke of the merger ___ it were already finalized, though the contract was still being reviewed.", opts: ["as if", "so that", "even though", "in case"], ans: 0, tag: "as if 假設語氣", why: "as if + 過去式（were）表示「彷彿、好像」的假設語氣，與事實不符。so that、even though、in case 都無法接續這種語氣的用法。" }
   ],
   cloze: [
     {
@@ -50,6 +62,18 @@ module.exports = {
         { opts: ["at risk", "at ease", "in charge", "on guard"], ans: 0, tag: "依上下文選片語", why: "看不見的行人無法用眼神溝通，所以抗議這種設計讓他們處於危險，用 at risk。at ease 是自在，語意相反。" },
         { opts: ["while", "because", "so that", "as if"], ans: 0, tag: "while 表對比", why: "後期方案一方面保留邊緣的安全通道，一方面仍拿掉中央號誌，兩件事同時並存且對比，用 while。" }
       ]
+    },
+    {
+      title: "一句被誤譯了一百年的話",
+      passage: "For over a century, a particular line attributed to a nineteenth-century scientist was quoted in textbooks around the world as proof of her confidence. __1__ out, decades later, that the original letter said something closer to the opposite — a private admission of doubt that an early translator had softened into a boast.\n\nThe mistake began with a single word. The translator, __2__ for a chance to publish the first English version of the letters, rendered a hedging phrase as a flat assertion. __3__ unusual about the error was that nobody checked it against the original for nearly eighty years.\n\nOnly when scholars eventually compared the two texts side by side __4__ dozens of smaller shifts in tone, each tilting the letters toward more certainty than the writer had claimed. No single change was dramatic; together they rewrote a doubtful scientist into a fearless one.\n\nHistorians now describe the case as a reminder that translation is itself a kind of editing, __5__ or not the translator means it to be.",
+      gloss: "hedging phrase 保留語氣的措辭；boast 自誇之詞；assertion 斷言",
+      items: [
+        { opts: ["It turned", "It turns", "It was turned", "Turning it"], ans: 0, tag: "It turned out that 片語", why: "it turned out that 是「結果發現、原來是」的固定片語，此處描述過去已發生、後來才被發現的事，用過去式 turned。" },
+        { opts: ["hoping", "hoped", "to hope", "having hope"], ans: 0, tag: "分詞構句（現在分詞修飾人，表附帶狀況）", why: "翻譯者是「希望」能有機會出版的人，用現在分詞 hoping 修飾，說明附帶的心境狀態，等於 who was hoping for a chance…" },
+        { opts: ["What was", "That was", "It was", "Which was"], ans: 0, tag: "what 名詞子句作主詞", why: "空格起的子句 What was unusual about the error 整個當主詞，之後再接 was that…，要用含先行詞的 what。" },
+        { opts: ["did they find", "they found", "had they found", "they did find"], ans: 0, tag: "Only when 倒裝", why: "Only when 放句首時，主句要倒裝為「助動詞 + 主詞 + 原形動詞」，故為 did they find。" },
+        { opts: ["whether", "if", "that", "so"], ans: 0, tag: "whether or not", why: "whether or not 是固定搭配，表示「不管是否」。if 在這種插入句型中不與 or not 直接連用。" }
+      ]
     }
   ],
   structure: [
@@ -63,6 +87,18 @@ module.exports = {
         { q: "空格 3", opts: ["The pattern held even when the speakers were allowed to take their time.", "The batteries were later returned to the laboratory.", "Portuguese numbers were taught to them first.", "Few linguists have ever visited the Amazon."], ans: 0, tag: "篇章結構：補強實驗結果", why: "前段說大數目表現較差，後句談結論。中間要一句強化這個結果不是因為時間不夠，才能支撐「計數是文化工具」的推論。" },
         { q: "空格 4", opts: ["What is missing is the need, not the ability.", "The words were borrowed from a neighboring language.", "Their language is now taught in universities.", "Counting is forbidden during the rainy season."], ans: 0, tag: "篇章結構：段落收束", why: "本段說沒有需要就不會發明數字詞，這一格要收束成「缺的是需求不是能力」，才接得上下一段「若計數靠語言」。" },
         { q: "空格 5", opts: ["It raises a question about how children anywhere learn to count.", "It proves that all languages develop in the same order.", "It shows that the Amazon is hard to reach.", "It explains why batteries are useful in experiments."], ans: 0, tag: "篇章結構：轉向更大意涵", why: "段首說這個發現的意義超出亞馬遜，後句談教數字詞的作用，中間要把話題轉到「各地孩子如何學會計數」。" }
+      ]
+    },
+    {
+      title: "為什麼棉花糖實驗被重新檢驗",
+      passage: "In the late 1960s, a psychologist left young children alone in a room with one marshmallow, promising two if they could wait fifteen minutes without eating it. __1__\n\nFollow-up studies years later reported that the children who waited longer tended to have better outcomes as teenagers, from test scores to weight management. __2__\n\nA larger replication, conducted decades later with a far more diverse group of children, found a much weaker link between waiting time and later success. __3__\n\nThe key difference, researchers argued, was that the original study had included very few children from low-income families. __4__ Once family income was taken into account statistically, the power of the marshmallow test to predict a child's future nearly disappeared.\n\nNone of this means willpower is irrelevant. __5__ It means that a single fifteen-minute test, taken alone, measures far less about a child's future than the famous experiment once suggested.",
+      gloss: "replication 重複驗證（研究）；self-control 自制力；take into account 納入考量",
+      items: [
+        { q: "空格 1", opts: ["The test became one of the most famous experiments in modern psychology.", "The marshmallow was later replaced with a cookie in some versions.", "Few of the children in the room were older than five.", "The experiment was filmed and shown on television the same year."], ans: 0, tag: "篇章結構：引出主旨", why: "首句描述實驗設計，這一格要點出它後來變成心理學史上最知名的實驗之一，才能接到下一段的後續研究。" },
+        { q: "空格 2", opts: ["Waiting, the early reports suggested, was a sign of self-control that would serve a child well for years.", "Waiting, the early reports suggested, had no connection to anything measured later.", "The children who waited were given a third marshmallow as a bonus.", "Researchers lost contact with most of the children within a year."], ans: 0, tag: "篇章結構：補強早期結論", why: "前句說等待較久的孩子日後表現較好，這一格要具體說明早期報告如何解讀這個現象——等待代表自制力。" },
+        { q: "空格 3", opts: ["The children who waited and the children who did not ended up doing about equally well.", "No child in the new study was willing to wait at all.", "The new study used a smaller and less diverse group of children.", "Researchers were unable to locate any of the original participants."], ans: 0, tag: "篇章結構：呈現對比結果", why: "前句說大型複製研究發現等待時間與後續成就的關聯變弱，這一格要具體描述新結果，才能接到下一段對差異原因的解釋。" },
+        { q: "空格 4", opts: ["Children from families with less money have less reason to trust that a promised second marshmallow will actually appear.", "Children from low-income families dislike marshmallows more than other children.", "Children from low-income families were tested in a noisier room.", "Researchers simply ran out of money to study more children."], ans: 0, tag: "篇章結構：解釋關鍵差異", why: "前句指出原始研究納入的低收入家庭兒童很少，這一格要解釋家庭經濟狀況為什麼會影響孩子等待的意願。" },
+        { q: "空格 5", opts: ["It means that willpower is only part of a larger picture that includes trust, environment, and circumstance.", "It means that the original researcher made up the results entirely.", "It means that no child under ten can be tested reliably.", "It means that marshmallows should no longer be used in psychology studies."], ans: 0, tag: "篇章結構：收束回應", why: "段首說這不代表自制力不重要，末句說單一測驗無法預測孩子的未來，中間這一格要說明自制力只是更大圖像的一部分，前後才連貫。" }
       ]
     }
   ],
@@ -87,6 +123,17 @@ module.exports = {
         { q: "What does the writer mean by \"The boxes are failing, not the idea\"?", opts: ["The exchange works well, but the containers cannot survive the weather.", "Students have stopped returning the books they borrow.", "The club has run out of space for new books.", "Teachers should not be allowed to use the boxes."], ans: 0, tag: "理解句意", why: "下一句說紙箱遇雨就垮、書被泡壞，而書的數量從 40 本成長到約 260 本，證明構想可行、容器不行。" },
         { q: "How much is the club asking the school to pay?", opts: ["About NT$2,400.", "NT$4,800.", "Nothing at all.", "The cost of the damaged books."], ans: 0, tag: "數字推算", why: "報價 4,800 元，社團自籌一半，所以向學校要的是另外一半、約 2,400 元。選 4,800 的人漏看了 raise half of that amount。" },
         { q: "Which is NOT offered by the club in the letter?", opts: ["A record of who borrows each book.", "Weekly sorting by club members.", "Half of the cost of the shelf.", "A quotation from a carpenter."], ans: 0, tag: "找出未提供的項目", why: "信中明說 nobody keeps a record，借閱紀錄正是他們沒有提供的。每週整理、自籌一半經費與報價單都寫在信裡。" }
+      ]
+    },
+    {
+      title: "一封交換甄選結果通知",
+      passage: "Subject: Spring Exchange Program — Results and Next Steps\n\nDear Applicants,\n\nThank you for applying to this year's spring exchange program. Of the 38 students who applied, 12 have been offered a placement, 9 have been placed on a waiting list, and the remaining applicants were not selected this round.\n\nThe selection committee weighed three factors roughly equally: academic standing, the personal statement, and the interview. A strong score in one area could not, on its own, secure a placement; several applicants with the highest grades in their class were not offered a spot, usually because their statements did not address why they wanted that specific host school.\n\nApplicants on the waiting list will be contacted if a placement becomes available, which has happened in each of the past three years, typically in the six weeks before departure. Waiting-list applicants do not need to reapply or submit new materials.\n\nApplicants who were not selected this round, and who remain in senior high next year, are welcome to apply again for next year's program. Feedback on interviews is available on request, though not on written statements, which are not scored individually.\n\nCongratulations to those offered a placement, and thank you to everyone who applied.\n\n— Exchange Program Office",
+      gloss: "placement 名額、安排；waiting list 候補名單；personal statement 自傳",
+      items: [
+        { q: "Why were some top-ranked students not offered a placement?", opts: ["Their personal statements did not explain their choice of host school.", "Their grades were too high for the program.", "They failed the interview entirely.", "They applied after the deadline."], ans: 0, tag: "理解未獲選原因", why: "文中說入選取決於三項因素都要兼顧，部分高分學生落選通常是因為自傳沒有說明為什麼想去那所特定學校。" },
+        { q: "What does the letter say about the waiting list?", opts: ["Students on it have been placed in each of the past three years.", "Students on it must submit new materials.", "Students on it will not be contacted again.", "Students on it are ranked below those who were rejected."], ans: 0, tag: "找細節", why: "文中明說候補名單在過去三年都有人遞補成功，且不需要重新申請或補交資料。" },
+        { q: "What kind of feedback can an unselected applicant request?", opts: ["Feedback on the interview, but not on the written statement.", "Feedback on both the interview and the statement.", "Feedback only on academic standing.", "No feedback is available to unselected applicants."], ans: 0, tag: "找細節", why: "文中說面試回饋可應要求提供，但自傳沒有個別評分，所以沒有自傳回饋。" },
+        { q: "What can be inferred about how the committee made its decision?", opts: ["No single strong factor could guarantee a placement by itself.", "Interview performance mattered more than the other two factors.", "Academic standing was the only factor that counted.", "Personal statements were weighed more heavily than interviews."], ans: 0, tag: "由文本推論", why: "文中說三項因素大致同等重要，且舉例說明高分不保證入選，可推論沒有任何單一因素能單獨決定結果。" }
       ]
     }
   ]

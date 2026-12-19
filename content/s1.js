@@ -11,13 +11,24 @@ module.exports = {
     { q: "Please ___ attention to the notes on the last page.", opts: ["pay", "take", "give", "put"], ans: 0, tag: "pay attention to", why: "pay attention to 是固定搭配。注意 to 後面接名詞或動名詞。" },
     { q: "He is good ___ explaining difficult ideas in simple words.", opts: ["at", "in", "on", "with"], ans: 0, tag: "be good at", why: "be good at + 名詞或動名詞，表示擅長某事。be good for 是「對…有益」，意思不同。" },
     { q: "The concert was put ___ because of the typhoon.", opts: ["off", "on", "up", "down"], ans: 0, tag: "put off", why: "put off 是「延期」。put on 是穿上或上演，put up 是搭起或張貼。" },
-    { q: "Instead of giving up, she ___ advantage of the extra week to rewrite the essay.", opts: ["took", "made", "did", "got"], ans: 0, tag: "take advantage of", why: "take advantage of 是「善加利用」。這個片語只跟 take 連用。" }
+    { q: "Instead of giving up, she ___ advantage of the extra week to rewrite the essay.", opts: ["took", "made", "did", "got"], ans: 0, tag: "take advantage of", why: "take advantage of 是「善加利用」。這個片語只跟 take 連用。" },
+    { q: "It took her weeks to get ___ waking up at six every morning.", opts: ["used to", "use to", "used with", "using to"], ans: 0, tag: "get used to V-ing", why: "get used to 後面接名詞或動名詞，表示「逐漸習慣」。used to + 原形動詞是「過去習慣（現在已不做）」，意思不同。" },
+    { q: "In addition ___ swimming, she practices the piano every evening.", opts: ["to", "for", "with", "of"], ans: 0, tag: "in addition to", why: "in addition to 是「除了…之外（還有）」，後面接名詞或動名詞，等於 besides。不要和句首副詞 In addition, 混淆。" },
+    { q: "As the oldest student in the group, he was ___ for locking the clubroom every evening.", opts: ["responsible", "responsive", "response", "respectful"], ans: 0, tag: "be responsible for", why: "be responsible for 是「負責」。responsive 是「反應迅速的」，response 是名詞，意思都不符合。" },
+    { q: "They argued about the route so long that they ___ up missing the first bus.", opts: ["ended", "finished", "stopped", "completed"], ans: 0, tag: "end up V-ing", why: "end up + V-ing 是「最後落得…的下場」。finish/stop/complete up 都不是固定搭配。" },
+    { q: "We ___ out of paper towels halfway through the experiment.", opts: ["ran", "went", "got", "came"], ans: 0, tag: "run out of", why: "run out of 是「用完、耗盡」。go out 是外出，都不符合「東西用完」的意思。" },
+    { q: "The lifeguard was told to keep ___ eye on the children near the deep end.", opts: ["an", "the", "his", "one"], ans: 0, tag: "keep an eye on", why: "keep an eye on 是「留意、看著」的固定片語，eye 前面固定用不定冠詞 an。" },
+    { q: "He finally decided to give ___ his part-time job and focus on the exam.", opts: ["up", "out", "in", "off"], ans: 0, tag: "give up V-ing/N", why: "give up 是「放棄」，受詞可以是名詞或動名詞。put up 是張貼或搭起，不符合這裡的語意。" }
   ],
   grammar: [
     { q: "My grandmother ___ in this neighborhood since she got married.", opts: ["has lived", "lived", "lives", "is living"], ans: 0, tag: "現在完成式 since", why: "since + 過去時間點，表示從過去持續到現在，主句要用現在完成式 has lived。" },
     { q: "He stopped ___ his phone and looked up at the sign.", opts: ["checking", "to check", "check", "checked"], ans: 0, tag: "stop V-ing / to V", why: "stop + V-ing 是「停止做某事」。抬頭看告示表示他不再看手機，所以用 checking。stop to check 會變成「停下來去看手機」。" },
     { q: "The man ___ fixed our air conditioner left his card on the table.", opts: ["who", "whom", "which", "whose"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人，關係子句裡缺的是 fixed 的主詞，所以用主格 who。whom 是受格。" },
-    { q: "Neither the students nor the teacher ___ aware of the change.", opts: ["was", "were", "are", "have been"], ans: 0, tag: "neither…nor 動詞一致", why: "neither A nor B 的動詞跟最靠近的主詞一致。最近的是單數 the teacher，所以用 was。" }
+    { q: "Neither the students nor the teacher ___ aware of the change.", opts: ["was", "were", "are", "have been"], ans: 0, tag: "neither…nor 動詞一致", why: "neither A nor B 的動詞跟最靠近的主詞一致。最近的是單數 the teacher，所以用 was。" },
+    { q: "She ___ the violin for almost ten years, and she still practices every day.", opts: ["has played", "played", "is playing", "plays"], ans: 0, tag: "現在完成式 for+期間", why: "for + 一段時間，搭配現在完成式表示從過去持續到現在，所以用 has played。" },
+    { q: "Remember ___ the window before you leave; it might rain this afternoon.", opts: ["to close", "closing", "close", "closed"], ans: 0, tag: "remember to V", why: "remember to V 指「記得要做（尚未做的事）」。remember V-ing 則是「記得曾經做過某事」，語意不同。" },
+    { q: "Both the coach ___ the players stayed behind after practice to review the video.", opts: ["and", "or", "but", "nor"], ans: 0, tag: "both…and 對等結構", why: "both A and B 是固定的對等連接結構，表示「A 和 B 兩者都」。" },
+    { q: "The novel ___ I borrowed from the library is due back next Friday.", opts: ["that", "who", "whose", "what"], ans: 0, tag: "關係代名詞受格", why: "先行詞 the novel 是物，關係子句裡缺的是 borrowed 的受詞，用受格關係代名詞 that（也可用 which）。what 不能接在先行詞後面。" }
   ],
   cloze: [
     {
@@ -31,9 +42,34 @@ module.exports = {
         { opts: ["However", "Therefore", "In short", "That is"], ans: 0, tag: "篇章銜接：轉折", why: "前句說分散複習一開始感覺比較慢，後句說到第三次段考反而更省時，前後相反，用 However。" },
         { opts: ["comes", "brings", "takes", "makes"], ans: 0, tag: "come with", why: "come with 是「隨之而來」，the panic that comes with it 指熬夜帶來的慌亂。bring 要接受詞。" }
       ]
+    },
+    {
+      title: "超商打工：高一生的第一堂社會課",
+      passage: "Many senior high freshmen take their first part-time job at a convenience store near school. The schedule looks simple on paper: four hours after school, twice a week. __1__ the simple schedule, the job turns out to involve far more than ringing up drinks and instant noodles.\n\nNew hires are often surprised that a ten-minute late arrival can leave a shift short-staffed, and that a customer's complaint about cold coffee is, in the manager's eyes, __2__ serious as a cash register that does not balance. Students who treat the job casually usually quit within a month.\n\nThose who stay longer say the job teaches a lesson __3__ no textbook can replace: how to stay calm when three customers are waiting and the machine jams. One student, now in her second year at the same store, says she __4__ dread the evening rush; now she treats it as a short, timed puzzle.\n\nManagers at several chains report that students who keep a part-time job through senior high __5__ to describe themselves, in later job interviews, as people who do not panic under pressure.",
+      gloss: "ring up 結帳；short-staffed 人手不足；balance (收支)兜得攏",
+      items: [
+        { opts: ["Despite", "Although", "Because of", "Due to"], ans: 0, tag: "despite + 名詞", why: "despite 後面直接接名詞片語 the simple schedule，表示「儘管」。although 是連接詞，後面要接一個完整子句，不能直接接名詞。" },
+        { opts: ["as", "so", "too", "very"], ans: 0, tag: "as…as 同等比較", why: "此處要完成 as serious as（和…一樣嚴重）的同等比較句型。so…as 只用於否定句，不能用於肯定句。" },
+        { opts: ["that", "what", "whom", "whose"], ans: 0, tag: "關係代名詞受格（可省略）", why: "先行詞 a lesson 是物，關係子句裡省略的是 replace 的受詞，用受格 that（也可用 which，或整個省略）。what 不能接在先行詞後面。" },
+        { opts: ["used to", "is used to", "use to", "was used to"], ans: 0, tag: "used to V 過去習慣", why: "used to + 原形動詞表示「過去的習慣（現在已不同）」，與後句 now she treats it 形成今昔對比。is used to 是「已經習慣」，語意相反。" },
+        { opts: ["have come", "came", "come", "had come"], ans: 0, tag: "現在完成式 come to V", why: "come to V 是「逐漸開始（相信、覺得）」，此處指經理們長期觀察後持續累積的印象，用現在完成式 have come。" }
+      ]
     }
   ],
-  structure: [],
+  structure: [
+    {
+      title: "為什麼教室開始把座位排成ㄇ字形",
+      passage: "A growing number of senior high classrooms in Taiwan have swapped straight rows of desks for a U-shape, with students facing the center rather than the back of the person in front. __1__\n\nThe change followed a small classroom study at a teacher-training college. Students in U-shaped rooms asked twice as many questions during discussion periods as students taught the same subject in straight rows. __2__\n\nTeachers who adopted the layout point to a simple reason: in a U-shape, every student can see every other student's face, not just the back of their head. __3__\n\nNot every teacher is convinced. __4__ A U-shape also takes up more floor space, which is a real problem in older buildings with smaller rooms.\n\nSeveral schools have settled on a middle path. __5__ The straight rows return whenever a test is being given.",
+      gloss: "swap 替換；layout 排列方式；discussion period 討論時段",
+      items: [
+        { q: "空格 1", opts: ["The seats are not just rearranged; the goal is to make it easier for students to see one another.", "The desks were donated by a furniture company last year.", "Most schools have shortened each class period by ten minutes.", "Teachers now grade class participation instead of homework."], ans: 0, tag: "篇章結構：引出主旨", why: "首句描述座位改成ㄇ字形，這一格要點出改排座位背後真正的目的——讓學生彼此看得到，才能接到下一段的研究結果。" },
+        { q: "空格 2", opts: ["The pattern held across three different subjects, not just one.", "The college later closed its teacher-training program.", "Only transfer students took part in the study.", "The rows were measured with a tape before class began."], ans: 0, tag: "篇章結構：補強研究細節", why: "前句說提問次數多了一倍，這一格要補一個細節證明這不是單一科目的偶然，才能支撐後面教師採用這個排法的理由。" },
+        { q: "空格 3", opts: ["Hesitation to speak often comes from imagining the reaction of classmates sitting behind you, and a U-shape removes that worry.", "Students in the back row often fall asleep during long lectures.", "The desks in a U-shape are easier to clean after class.", "Teachers can walk to the board more quickly in a U-shape."], ans: 0, tag: "篇章結構：承接解釋", why: "前句說每個學生都能看到彼此的臉，這一格要接續解釋「看得到臉」為什麼能讓學生更敢發言。" },
+        { q: "空格 4", opts: ["Some argue that facing classmates directly can be distracting for students who are easily embarrassed.", "Some argue that the furniture is too expensive to replace.", "Some argue that the study was conducted too long ago to matter.", "Some argue that straight rows look neater to visitors."], ans: 0, tag: "篇章結構：引出反對意見", why: "本句開頭說不是所有老師都認同，這一格要先給出一個具體的反對理由，才能和後面「佔用更多空間」這個另一個缺點並列。" },
+        { q: "空格 5", opts: ["Classrooms switch to the U-shape for discussion lessons and back to straight rows for lectures and exams.", "Classrooms keep the U-shape every day except Monday.", "Classrooms let each student choose a layout individually.", "Classrooms removed desks altogether to save space."], ans: 0, tag: "篇章結構：收束回應", why: "段首說學校找到折衷辦法，末句說考試時會換回直排，中間要先說明這個折衷辦法的具體內容，前後才連得起來。" }
+      ]
+    }
+  ],
   reading: [
     {
       title: "社團博覽會的攤位規則",
@@ -44,6 +80,17 @@ module.exports = {
         { q: "What happens to a club that is still setting up at 8:50 a.m.?", opts: ["It may lose its table.", "It must pay a fine.", "It is moved to table 1.", "It has to close at 4:00 p.m."], ans: 0, tag: "找細節", why: "第 2 條寫 8:40 前沒準備好就把桌子讓給候補名單。" },
         { q: "Which club does NOT need to apply by Friday?", opts: ["A club that only hangs its own banner.", "A club that will use a rice cooker.", "A club that needs a microphone.", "A club that will play a video on a laptop."], ans: 0, tag: "推論適用條款", why: "只掛自己的布條不必用電，第 4 條的申請只針對需要電力的攤位。電鍋、麥克風與筆電都要插電。" },
         { q: "What is the purpose of the last line of the notice?", opts: ["To tell clubs where to send questions.", "To remind clubs of the deposit.", "To announce the table numbers.", "To ask clubs to reply by email."], ans: 0, tag: "理解文末功能", why: "最後一行只給了詢問用的信箱，不是要求回覆，也沒有公布桌號。" }
+      ]
+    },
+    {
+      title: "自習教室借用辦法",
+      passage: "Quiet Study Room — Reservation Rules (Library, 2nd Floor)\n\n1. The room holds up to six students and may be booked only by a group of three or more.\n2. Bookings open on the library website every Monday at 8:00 a.m. for the following week.\n3. A group may book at most two one-hour slots per week. A group that misses a booked slot without canceling it at least one hour in advance loses booking rights for two weeks.\n4. Food is not allowed, but a sealed water bottle is fine.\n5. The last booking each day ends at 8:30 p.m., when the library closes the floor for cleaning.\n6. Groups must leave the whiteboard as they found it; a photo is taken by staff before and after each booking.\n\nContact: library@example.edu.tw",
+      gloss: "reservation 預約；slot 時段；in advance 事先",
+      items: [
+        { q: "A group of two students wants to use the room together. What will happen?", opts: ["Their request will not be accepted.", "They must bring a third student within the hour.", "They will be charged a fee.", "They may use the room for only thirty minutes."], ans: 0, tag: "條件判讀", why: "第 1 條規定預約至少要三人以上的小組，兩個人不符合最低人數。" },
+        { q: "A group booked a slot for Tuesday at 4 p.m. but decided at 3:50 p.m. not to come. What is the result?", opts: ["They lose their booking rights for two weeks.", "They are asked to pay for the cleaning.", "Nothing happens because they are still in the library.", "They may use the room the next day instead."], ans: 0, tag: "找細節", why: "第 3 條規定取消要在一小時前，這裡只提前十分鐘，算是未取消而缺席，會被取消兩週的預約資格。" },
+        { q: "Why does the library take photos of the whiteboard?", opts: ["To check that each group leaves it the way they found it.", "To record who used the room each day.", "To advertise the room on the website.", "To count how many students attend."], ans: 0, tag: "推論用途", why: "第 6 條把拍照直接與「保持白板原狀」的規定連在一起，拍照是用來對照使用前後，不是出勤紀錄。" },
+        { q: "What time does the room become unavailable for the day?", opts: ["8:30 p.m.", "8:00 a.m.", "Whenever the last group leaves.", "After two one-hour slots."], ans: 0, tag: "找細節", why: "第 5 條寫最後一個預約時段到 8:30 p.m. 結束、圖書館隨即清場。8:00 a.m. 是開放線上預約的時間，不是關閉時間。" }
       ]
     }
   ]
