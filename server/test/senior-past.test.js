@@ -84,6 +84,7 @@ function openPaper(window, kind, year) {
   document.querySelector('#pastExam').value = kind;
   document.querySelector('#pastExam').dispatchEvent(new window.Event('change'));
   document.querySelector('#pastYear').value = String(year);
+  document.querySelector('#pastYear').dispatchEvent(new window.Event('change'));
   document.querySelector('#pastSetup').dispatchEvent(new window.Event('submit'));
 }
 
@@ -200,22 +201,38 @@ for (const entry of loadExams().filter(e => e.exam === 'gsat' && e.year !== 115)
   });
 }
 
-for (const entry of loadExams().filter(e => e.exam === 'ast' && e.year >= 100)) {
-  test(`指考 ${entry.year}：全部 51 題答題與解說吻合`, { skip: !JSDOM }, async t => {
+for (const entry of loadExams().filter(e => e.exam === 'ast')) {
+  test(`指考 ${entry.year}：全部 ${entry.items} 題答題與解說吻合`, { skip: !JSDOM }, async t => {
     const window = await boot();
     t.after(() => window.__close());
     openPaper(window, 'ast', entry.year);
     const {document} = window;
     assert.strictEqual(document.querySelectorAll('.past-explanation:not([hidden])').length, 0);
-    assert.match(document.querySelector('#pastMeta').textContent, /本站解說 51 \/ 51 題/);
+    assert.ok(document.querySelector('#pastMeta').textContent.includes(`本站解說 ${entry.items} / ${entry.items} 題`));
     answerAll(window, n => [entry.answers[n-1]]);
     document.querySelector('#pastAnswerForm').dispatchEvent(new window.Event('submit'));
-    assert.match(document.querySelector('#pastScore').textContent, /答對 51 \/ 51 題/);
+    assert.ok(document.querySelector('#pastScore').textContent.includes(`答對 ${entry.items} / ${entry.items} 題`));
     const notes = [...document.querySelectorAll('.past-explanation:not([hidden])')];
-    assert.strictEqual(notes.length, 51);
+    assert.strictEqual(notes.length, entry.items);
     for (const note of notes) {
       const num = Number(note.closest('.past-row').dataset.num);
       assert.ok(note.textContent.startsWith('本站解說　'+entry.answers[num-1]+'｜'));
     }
   });
 }
+
+test('全部 23 份正考卷的本站解說皆完整、對應官方答案', () => {
+  const notesByExam = eval(read('assets/past-senior-explanations.js') + '\npastSeniorExplanations');
+  let total = 0;
+  for (const entry of loadExams()) {
+    const notes = notesByExam[entry.exam][entry.year];
+    const keys = [...entry.answers, ...(entry.mixed ? [entry.mixed.answer] : [])];
+    assert.strictEqual(notes.filter(Boolean).length, keys.length);
+    for (let i = 0; i < keys.length; i++) {
+      const note = notes[i === entry.items && entry.mixed ? entry.mixed.q - 1 : i];
+      assert.ok(note.startsWith(keys[i] + '｜') && note.length >= 12, `${entry.exam} ${entry.year} 第 ${i+1} 項缺少有效解析`);
+      total++;
+    }
+  }
+  assert.strictEqual(total, 1178);
+});
