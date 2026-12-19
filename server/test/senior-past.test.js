@@ -200,7 +200,7 @@ for (const entry of loadExams().filter(e => e.exam === 'gsat' && e.year !== 115)
   });
 }
 
-for (const entry of loadExams().filter(e => e.exam === 'ast' && e.year >= 103)) {
+for (const entry of loadExams().filter(e => e.exam === 'ast' && e.year >= 100)) {
   test(`指考 ${entry.year}：全部 51 題答題與解說吻合`, { skip: !JSDOM }, async t => {
     const window = await boot();
     t.after(() => window.__close());
