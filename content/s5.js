@@ -76,6 +76,26 @@ module.exports = {
       ]
     }
   ],
+  wordbank: [
+    {
+      title: "一份被自己推翻的科展數據",
+      passage: "A third-year student in Hsinchu spent eight months on a science fair project about how fast rainwater drains from three kinds of playground surface. Her first set of results was clean, striking, and almost certainly wrong.\n\nThe measurements had been taken after whatever rain happened to fall, which meant each surface was tested under different conditions. Nothing about this was __1__; she simply had not thought it through. Her teacher pointed out that the __2__ between the three figures was too narrow to survive that much variation, and that any careful reader would be right to __3__ them with caution.\n\nSo she built a frame that released a fixed volume of water at a fixed rate, and began again. The second set of data took four months to __4__. It was far less dramatic than the first, and two of the three surfaces now behaved almost identically.\n\nHere was the moment that decided the project. It would have been __5__ to keep the earlier numbers, which told a much better story, and to __6__ the new ones as a failed attempt. Several classmates advised exactly that. Instead she reported both sets side by side and explained what the original method had caused her to __7__.\n\nThe judges placed the project second. In their written comments they noted that a willingness to name one's own __8__ is rarer at this level than a clean result, and that her two sets of data were in fact __9__ with each other once the difference in conditions had been taken into account.\n\nShe has since been invited to present the work to younger students. The part she insists on keeping is not the finished graph but the first set of numbers — the ones she could never __10__.",
+      gloss: "science fair 科展；drain 排水；striking 搶眼的；variation 變異；dramatic 戲劇性的；take into account 納入考量",
+      pool: ["accumulate", "consistent", "deliberate", "discard", "flaw", "interpret", "margin", "overlook", "tempting", "verify"],
+      items: [
+        { ans: 2, tag: "文意選填：上下文邏輯", why: "Nothing about this was deliberate 是「這一切並非刻意為之」，後半句 she simply had not thought it through 正是在說她不是造假，只是沒想清楚。tempting 與 consistent 雖同為形容詞，但放這裡語意都不通。" },
+        { ans: 6, tag: "文意選填：搭配詞", why: "the margin between the three figures 是「三組數字之間的差距」，後面 too narrow 只能形容差距。flaw 也是名詞，但「瑕疵」不會用 narrow 來形容。" },
+        { ans: 5, tag: "文意選填：上下文邏輯", why: "interpret them with caution 是「謹慎解讀這些數據」。would be right to 後面接原形動詞；verify 是查證、discard 是丟棄，都不是讀者面對數據時該做的第一件事。" },
+        { ans: 0, tag: "文意選填：搭配詞", why: "took four months to accumulate 是「花了四個月才累積出來」。這格在講第二批資料的蒐集過程，verify（查證）要等資料齊了才做。" },
+        { ans: 8, tag: "文意選填：詞性判斷（形容詞）", why: "It would have been tempting to keep... 是「當初要保留舊數據是很誘人的」，用與過去事實相反的假設語氣，呼應下一句同學真的這樣勸她。" },
+        { ans: 3, tag: "文意選填：上下文邏輯", why: "and to 後面接原形動詞，discard the new ones as a failed attempt 是「把新數據當成失敗之作丟掉」，與前半句 keep the earlier numbers 形成對照。" },
+        { ans: 7, tag: "文意選填：搭配詞", why: "caused her to 後面接原形動詞。overlook 是「忽略、看漏」，指原本的測法讓她漏掉了什麼。這是全篇的核心：她把第一批資料的盲點一起寫進報告。" },
+        { ans: 4, tag: "文意選填：詞性判斷（名詞）", why: "name one's own flaw 是「指出自己的缺失」。評審稱讚的正是她肯承認第一批資料有問題；margin 已在第 2 格用掉，語意也不合。" },
+        { ans: 1, tag: "文意選填：上下文邏輯", why: "be consistent with each other 是「彼此一致」。評審的意思是：把條件差異考慮進去之後，兩批資料其實並不矛盾。deliberate 已在第 1 格用掉。" },
+        { ans: 9, tag: "文意選填：上下文邏輯", why: "the ones she could never verify 是「那組她始終無法查證的數字」。她堅持把這批有問題的資料一起展示，收束全文。discard 已在第 6 格用掉。" }
+      ]
+    }
+  ],
   structure: [
     {
       title: "為什麼有些語言沒有數字",

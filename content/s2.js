@@ -111,6 +111,17 @@ module.exports = {
         { q: "What do both students agree on?", opts: ["Neither app prepared them for a timed reading passage.", "App B is better for every student.", "Pictures help more than written explanations.", "Multiple-choice quizzes are the best way to test vocabulary."], ans: 0, tag: "找出共同結論", why: "末句明確寫兩人都同意：沒有一個 app 讓他們準備好應付計時閱讀測驗。" },
         { q: "What can be inferred about App A's example sentences?", opts: ["They were not enough, by themselves, to teach correct usage.", "They were written by the students themselves.", "They appeared only after a quiz.", "They were longer than App B's sentences."], ans: 0, tag: "由文本推論", why: "App A 雖然附有例句，使用者卻仍無法在自己的句子中正確使用單字，可推論光看例句不足以教會正確用法。" }
       ]
+    },
+    {
+      title: "兩個社團的招生說明",
+      passage: "【Photography Club】\nMeets Tuesdays, 4:10–5:30 p.m., Room 203.\nNo camera needed — a phone is fine, and the club owns four cameras that members may borrow for up to three days.\nNew members spend the first month on one assignment a week. We do not grade them; you simply bring the photo and talk about what you were trying to do.\nTwo outdoor shoots a semester, on Saturdays. Transport is shared; the club covers half.\nFee: NT$300 a semester, mainly for printing.\n\n【Film Club】\nMeets Thursdays, 4:10–6:00 p.m., AV Room.\nThe first half of each meeting is a screening, the second a discussion. Members take turns choosing what we watch, and the person who chooses leads the discussion.\nOne short film per year, made by the whole club. Everyone takes at least one role off camera.\nNo equipment of our own — we borrow from the school, so shooting dates depend on the AV office.\nFee: none, but members pay for their own snacks.\n\nBoth clubs welcome students with no experience. Neither accepts new members after the third week of the semester.",
+      gloss: "assignment 作業；shoot 拍攝活動；screening 放映；off camera 鏡頭外的工作；AV room 視聽教室",
+      items: [
+        { q: "What do the two clubs have in common?", opts: ["Members take turns leading an activity.", "They both lend equipment to members.", "Neither charges a fee.", "Both are open to beginners."], ans: 3, tag: "找出共同結論", why: "最後一段直接寫兩社都歡迎沒有經驗的學生。輪流主持只有電影社有，攝影社有自己的相機而電影社沒有，社費也只有攝影社要收。" },
+        { q: "A student can only stay at school until 5:30 p.m. on weekdays. Which club suits her, and why?", opts: ["Film Club, because the screening comes first.", "Photography Club, because its meeting ends at 5:30.", "Either, because both allow members to leave early.", "Neither, because both meet until 6:00."], ans: 1, tag: "比對條件", why: "攝影社 4:10–5:30 正好在她的時間內，電影社到 6:00 超過。兩篇都沒有提早退的規定，不能自己補上這個條件。" },
+        { q: "What does the Film Club's lack of its own equipment lead to?", opts: ["Members have to pay a higher fee.", "The club can only make one short film a year.", "The club cannot decide its own shooting dates.", "Members must bring their own cameras."], ans: 2, tag: "理解因果推論", why: "原文說器材向學校借，所以 shooting dates depend on the AV office，受制的是檔期。電影社不收社費，一年一部片是社團自己的規劃，也沒有要求自備器材。" },
+        { q: "What is the purpose of the sentence about the first month in the Photography Club?", opts: ["To warn that new members are tested every week.", "To explain that the weekly work is not scored.", "To list the topics beginners must cover.", "To show that beginners need their own camera."], ans: 1, tag: "理解寫作意圖", why: "那一段寫 We do not grade them，接著說只要帶照片來談自己想拍什麼，重點在降低新手的壓力。前一句雖然提到每週一份作業，但整段的語氣是「不評分」。" }
+      ]
     }
   ]
 };

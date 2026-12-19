@@ -40,12 +40,15 @@ function pilotCsv(ids, rows) {
 
 test('試測工具：兩個學制都能由原稿重建答案鍵', () => {
   // practiceKind 讓國三題庫的 phrase/grammar 筆數與原稿不同，用索引回推會錯位或直接爆掉。
-  for (const [file, name, kinds, count] of [
-    ['data/bank.js', 'BANK', ['phrase', 'grammar', 'cloze', 'reading'], 983],
-    ['data/bank-senior.js', 'BANK_SENIOR', ['phrase', 'grammar', 'cloze', 'structure', 'reading'], 260]
+  for (const [file, name, kinds] of [
+    ['data/bank.js', 'BANK', ['phrase', 'grammar', 'cloze', 'reading']],
+    ['data/bank-senior.js', 'BANK_SENIOR', ['phrase', 'grammar', 'cloze', 'wordbank', 'structure', 'reading']]
   ]) {
     const ids = bankIds(file, name, kinds);
-    assert.strictEqual(ids.length, count, `${name} 題數應為 ${count}`);
+    // 不寫死題數：題庫會長大，但走訪到的題數必須等於建置時統計的 total。
+    const window = {};
+    Function('window', fs.readFileSync(path.join(ROOT, file), 'utf8'))(window);
+    assert.strictEqual(ids.length, window[name].total, `${name} 走訪到的題數應等於 total`);
     const result = run([pilotCsv(ids.slice(0, 12), 6)]);
     assert.strictEqual(result.items.length, 12);
     for (const item of result.items) assert.ok(item.p >= 0 && item.p <= 1, `${item.id} 答對率應在 0~1`);

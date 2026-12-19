@@ -56,6 +56,26 @@ module.exports = {
       ]
     }
   ],
+  wordbank: [
+    {
+      title: "一間拿掉暢銷榜的書店",
+      passage: "A small bookstore in Chiayi did something its owner now describes as either brave or foolish: it took down the bestseller table by the door and put a shelf of staff picks in its place.\n\nBestseller tables exist for an __1__ reason. They sell. Publishers pay for the position, customers with ten minutes to spare know exactly where to look, and the table turns over faster than any other surface in the shop. Removing it meant giving up a reliable __2__ of income.\n\nThe owner's argument was that the table had stopped doing the one thing a bookstore is for. Customers would walk in, __3__ the top three titles, pay and leave without once looking up. Staff recommendations, meanwhile, sat on a back shelf where almost nobody would __4__ them.\n\nSales fell for five months. Had the landlord not agreed to __5__ that year's rent increase, the shop would have closed. What saved it was not a sudden change of heart among readers but something slower: customers began to __6__ the staff for suggestions, because there was no longer a table answering the question for them.\n\nThose conversations turned out to be the shop's real __7__. A customer who has spent three minutes describing what she liked last time rarely leaves with only one book, and that shows up directly in the monthly __8__.\n\nThe owner is careful not to __9__ this into advice for everyone else. A bookstore inside a train station serves people with a train to catch, and for those customers the table by the door is a __10__ answer rather than a lazy one.",
+      gloss: "bestseller table 暢銷書平台；staff picks 店員選書；turn over 周轉；landlord 房東；show up in 反映在",
+      pool: ["advantage", "approach", "delay", "generalize", "notice", "obvious", "practical", "revenue", "scan", "source"],
+      items: [
+        { ans: 5, tag: "文意選填：詞性判斷（形容詞）", why: "an obvious reason 是「顯而易見的理由」，後面緊接 They sell. 兩個字就把理由講完，正呼應「顯而易見」。practical 也是形容詞，但留到最後一格講車站書店才貼切。" },
+        { ans: 9, tag: "文意選填：搭配詞", why: "a source of income 是「收入來源」的固定說法。revenue 雖然也是名詞，但 a revenue of income 語意重複、不成話。" },
+        { ans: 8, tag: "文意選填：上下文邏輯", why: "would 後面接原形動詞。scan the top three titles 是「掃一眼前三名」，與後面的 pay and leave without once looking up 連成一氣。notice 是「注意到」，與這種匆促的動作不合。" },
+        { ans: 4, tag: "文意選填：上下文邏輯", why: "almost nobody would notice them 指「幾乎沒人會注意到」，說明店員選書被放在後排的下場。scan 已在前一格用掉，且語意偏「快速瀏覽」而非「察覺」。" },
+        { ans: 2, tag: "文意選填：搭配詞", why: "agreed to 後面接原形動詞，delay the rent increase 是「延後調漲房租」。這是與過去事實相反的假設語氣（Had the landlord not agreed...），說明房東若沒鬆口，書店就倒了。" },
+        { ans: 1, tag: "文意選填：搭配詞", why: "approach the staff for suggestions 是「主動找店員詢問建議」。ask 雖然意思相近但不在選項池裡；notice 已用掉，也不能接 for suggestions。" },
+        { ans: 0, tag: "文意選填：詞性判斷（名詞）", why: "the shop's real advantage 是「書店真正的優勢」，指那些對話才是別人複製不來的東西。revenue 是具體營收數字，留到下一格。" },
+        { ans: 7, tag: "文意選填：上下文邏輯", why: "the monthly revenue 是「每月營收」。前半句說顧客聊過三分鐘就不會只買一本，that shows up directly in 指這件事直接反映在數字上。" },
+        { ans: 3, tag: "文意選填：搭配詞", why: "not to 後面接原形動詞。generalize this into advice 是「把這件事推論成通則建議」，下一句立刻舉車站書店當反例。" },
+        { ans: 6, tag: "文意選填：詞性判斷（形容詞）", why: "a practical answer rather than a lazy one 是「務實的作法，而不是偷懶」。這格與 lazy 對舉，要一個帶正面評價的形容詞；obvious 已在第 1 格用掉。" }
+      ]
+    }
+  ],
   structure: [
     {
       title: "城市為什麼開始拆掉停車場",
@@ -103,6 +123,17 @@ module.exports = {
         { q: "What evidence does Letter 2 use to support its argument?", opts: ["A comparison of electricity use between this year and three years ago.", "A survey of how many students feel too hot.", "A quote from the school principal.", "The price of a new air conditioner."], ans: 0, tag: "找出論據", why: "第二封信引用學校公布的電費資料，比較今年與三年前的用電量上升四成，以此作為論點依據。" },
         { q: "What does the writer of Letter 2 fear will happen if cooling hours are extended?", opts: ["Money may be cut from the field trip fund.", "Students will stop coming to class.", "The air conditioners will break down.", "The school will raise tuition."], ans: 0, tag: "理解因果推論", why: "作者認為延長冷氣時間會增加電費支出，進而可能排擠原本保留給校外教學的經費。" },
         { q: "How do the two letters relate to each other?", opts: ["Letter 2 raises a cost concern that Letter 1 does not address.", "Letter 2 agrees completely with Letter 1's request.", "Letter 1 responds directly to Letter 2's numbers.", "Both letters ask for the same compromise solution."], ans: 0, tag: "比較兩篇論點", why: "第一封信只談舒適與專注度，沒有提到經費；第二封信補上成本角度的擔憂，兩者是各自提出不同面向，並非互相回應。" }
+      ]
+    },
+    {
+      title: "一封婉拒社團合作的回信",
+      passage: "Dear Chia-hao,\n\nThank you for the proposal. I read it twice, and I want to be straight with you rather than let it drift.\n\nThe idea of running the recycling drive together makes sense on paper. Your club has the volunteers; ours has the storage space and the contact at the recycling plant. On that much we agree.\n\nWhat stops me is the timing. You propose the last two weeks of May. Our members are the same students who run the sports day on May 18, and the three days after it are spent returning equipment. I know you offered to cover those days with your own volunteers, but the problem is not hands — it is that nobody on our side would be free to answer questions when yours come up.\n\nI am not saying no to the partnership. I am saying no to May. If you can move the drive to late September, we would come in as a full partner, not a storage room.\n\nOne more thing, offered as a reader rather than a critic: the proposal spends four pages on why recycling matters and half a page on who does what. With the teachers you need to convince, I would reverse that.\n\nBest,\nYi-ting",
+      gloss: "proposal 企劃書；drift 拖著沒下文；recycling drive 資源回收活動；come up 冒出來；reverse 倒過來",
+      items: [
+        { q: "What is Yi-ting's main reason for turning down the proposal as written?", opts: ["Her club does not have enough volunteers.", "Her members are unavailable during the dates proposed.", "She does not think the recycling drive is worthwhile.", "The storage space has already been promised to another club."], ans: 1, tag: "理解訴求", why: "第三段整段都在講五月底撞到運動會與器材歸還。她明確說 I am saying no to May，不是否定合作本身，也沒有提到人手或場地被佔用。" },
+        { q: "Why does Yi-ting mention that Chia-hao offered extra volunteers?", opts: ["To accept that part of his plan.", "To show that he misunderstood what is lacking.", "To ask him to send even more people.", "To praise the effort he put into the proposal."], ans: 1, tag: "理解因果推論", why: "她先承認對方有提出人力支援，隨即說 the problem is not hands，點出對方弄錯了癥結：缺的是能當場回答問題的自己人。這是「先承認再轉折」的寫法。" },
+        { q: "What does Yi-ting mean by \"not a storage room\"?", opts: ["Her club would take part in the work, not just lend space.", "Her club would stop offering its space in September.", "The recycling plant will not accept stored materials.", "The space is too small for the drive."], ans: 0, tag: "理解比喻", why: "前半句是 we would come in as a full partner，後半句用 storage room 對照，意思是不想只當一個放東西的地方。這是在描述參與程度，不是在談空間本身。" },
+        { q: "What is the purpose of the last paragraph?", opts: ["To explain why the partnership was refused.", "To suggest a change in how the proposal is written.", "To remind Chia-hao of the new deadline.", "To criticize Chia-hao's understanding of recycling."], ans: 1, tag: "理解寫作意圖", why: "她特地說 offered as a reader rather than a critic，然後指出四頁談理念、半頁談分工，建議倒過來。這是寫作建議，與拒絕的理由是分開的兩件事。" }
       ]
     }
   ]

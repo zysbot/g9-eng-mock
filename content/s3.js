@@ -56,6 +56,26 @@ module.exports = {
       ]
     }
   ],
+  wordbank: [
+    {
+      title: "停電六天，最先亮燈的是一間自助洗衣店",
+      passage: "When a typhoon cut power to a mountain village in Nantou for six days, the first building to get its lights back was not the township office. It was a self-service laundry.\n\nThe owner had bought a second-hand generator three years earlier, mainly to keep her dryers running through the brief outages that are __1__ in the area every summer. She had never expected to use it for anything else. On the second night without electricity, a neighbor asked whether she could charge a phone. By the fourth night, the laundry had become the village's unofficial __2__ station, with power strips along one wall and a notebook recording whose turn came next.\n\nWhat made the arrangement work was that nobody treated it as a favor to __3__. The owner refused money. Villagers brought diesel without being asked, and two retired electricians offered to __4__ the wiring each morning so that the load stayed safe.\n\nTownship officials later called the laundry a model worth copying. The owner is __5__ about that. A generator, she points out, is useless unless someone is willing to stay up past midnight looking after it, and that kind of __6__ cannot be written into a procedure.\n\nThe village has since bought two generators of its own. They sit in a locked shed, and the question of who will __7__ them during the next outage remains unsettled. Several residents quietly __8__ that the shed will stay locked while everybody walks to the laundry again.\n\nThe episode left the township with an awkward __9__: the most dependable part of its emergency response had never been planned. What the owner would like is simpler than a policy. Find the people who already act when something goes wrong, she says, and give them what they need before the next typhoon, rather than __10__ that a written procedure will do it for you.",
+      gloss: "self-service laundry 自助洗衣店；generator 發電機；outage 停電；power strip 延長線；diesel 柴油；township 鄉鎮公所；shed 鐵皮屋、棚屋",
+      pool: ["assume", "charging", "commitment", "common", "consequence", "inspect", "operate", "repay", "skeptical", "suspect"],
+      items: [
+        { ans: 3, tag: "文意選填：詞性判斷（形容詞）", why: "are common in the area 指停電在當地「很常見」。這一格要形容詞當主詞補語，池中的形容詞只有 common 與 skeptical，而 skeptical 是用來形容人的態度，不能形容停電。" },
+        { ans: 1, tag: "文意選填：搭配詞", why: "charging station 是「充電站」。空格夾在 unofficial 與 station 之間，要一個能修飾名詞的字，後文的延長線與排隊本正是在說明這個功能。" },
+        { ans: 7, tag: "文意選填：上下文邏輯", why: "a favor to repay 是「要回報的人情」，下一句「老闆娘不收錢」正是在說沒有人把它當人情債。此處在 to 之後要原形動詞，inspect、operate 語意都不合。" },
+        { ans: 5, tag: "文意選填：搭配詞", why: "inspect the wiring 是「檢查線路」，後面 so that the load stayed safe 說明檢查的目的。operate the wiring 不成話。" },
+        { ans: 8, tag: "文意選填：詞性判斷（形容詞）", why: "be skeptical about 是「對⋯⋯持保留態度」。老闆娘接著說沒人熬夜顧就沒用，正是在潑冷水；common 放這裡語意不通。" },
+        { ans: 2, tag: "文意選填：詞性判斷（名詞）", why: "that kind of commitment 回指前一句「願意熬夜顧機器」，指的是那種投入與承諾。consequence 雖然也是名詞，但指的是後果，與這句的語意不合。" },
+        { ans: 6, tag: "文意選填：搭配詞", why: "operate a generator 是「操作發電機」。這格問的是下次停電由誰來顧這兩台機器，inspect 只是檢查，語意太輕。" },
+        { ans: 9, tag: "文意選填：上下文邏輯", why: "suspect that 是「猜想（某件不太妙的事）」，與居民預期「鐵皮屋還是會上鎖、大家又走回洗衣店」的半嘲諷語氣相符。assume 也接 that 子句，但它偏向「理所當然地認定」，留給最後一格批評公文心態時才貼切。" },
+        { ans: 4, tag: "文意選填：詞性判斷（名詞）", why: "an awkward consequence 是「一個尷尬的後果」，冒號後面就在解釋這個後果：最可靠的一環從來不在計畫裡。" },
+        { ans: 0, tag: "文意選填：上下文邏輯", why: "rather than 後面接原形動詞，assume that 是「想當然耳地認為」。全句在說：要去找那些真的會動手的人，而不是假設一紙規定就會自己運作。" }
+      ]
+    }
+  ],
   structure: [
     {
       title: "為什麼醫院開始播鳥鳴",
@@ -103,6 +123,17 @@ module.exports = {
         { q: "What pattern is noted about students who left because the club felt unwelcoming?", opts: ["Most of them left within the first six weeks.", "Most of them paid club fees before leaving.", "Most of them later rejoined a different club.", "Most of them left during final exams."], ans: 0, tag: "找細節", why: "文中指出因「不受歡迎」退社的學生多半在前六週就離開，與因排課衝突而留到學期中才離開的學生形成對比。" },
         { q: "Based on the memo, what does the recommendation focus on?", opts: ["Improving how new members are welcomed in the first month.", "Lowering club fees for all members.", "Changing the club schedule to avoid conflicts.", "Requiring every club to recruit more members."], ans: 0, tag: "理解建議重點", why: "建議明確指出新生說明會的重要性被低估，應優先檢討，而非先處理費用或排課。" },
         { q: "Which reason was cited by the largest percentage of students?", opts: ["Schedule conflict with another activity.", "Lost interest in the activity itself.", "Felt the club was unwelcoming to new members.", "Club fees or required purchases."], ans: 0, tag: "數字比對", why: "41% 選擇排課衝突，是所有選項中比例最高的，其餘依序是 33%、22%、14%。" }
+      ]
+    },
+    {
+      title: "圖表：四條通學路線的到校時間",
+      passage: "A senior high school in Taoyuan asked 480 students to record, for two weeks, how long their journey to school took and how often they arrived after the 7:40 bell. The table below summarizes the result by main mode of travel.\n\nMode            Students   Average journey   Longest journey   Late arrivals (per 10 school days)\nWalking             92          14 min            25 min                 0.3\nBicycle            146          21 min            40 min                 0.5\nSchool bus         118          35 min            52 min                 0.2\nCity bus / train   124          41 min            85 min                 1.6\n\nThe report notes two things. First, the school bus is slow but very reliable, because it waits at only four stops and leaves each one at a fixed time. Second, almost all the late arrivals in the last column come from a single group: students who must change from a train to a city bus. Students who take only one city bus are late about as often as cyclists.\n\nThe report does not recommend that students change how they travel. It recommends that the school stop recording a late arrival when a train is officially delayed, since the student has no control over it.",
+      gloss: "mode 方式；journey 路程；late arrival 遲到紀錄；reliable 穩定可靠；officially delayed 官方公告誤點",
+      items: [
+        { q: "Which mode has the largest gap between its average and its longest journey?", opts: ["Walking", "Bicycle", "School bus", "City bus / train"], ans: 3, tag: "數字比對", why: "大眾運輸是 41 分與 85 分，差 44 分鐘，遠大於腳踏車的 19 分、校車的 17 分、步行的 11 分。要算的是差距，不是最長時間本身。" },
+        { q: "According to the report, why is the school bus reliable?", opts: ["It travels the shortest distance.", "It has few stops and fixed departure times.", "It carries fewer students than other modes.", "It is not affected by train delays."], ans: 1, tag: "找原因", why: "報告寫 it waits at only four stops and leaves each one at a fixed time，這是它雖慢卻穩的原因。校車其實平均 35 分鐘並不短，人數也不是最少的。" },
+        { q: "What does the report say about students who take only one city bus?", opts: ["They are the main source of late arrivals.", "They arrive late about as often as cyclists.", "They have the longest average journey.", "They should switch to the school bus."], ans: 1, tag: "細節辨析", why: "原文明說這群人的遲到率與騎腳踏車的學生差不多，遲到主要來自轉乘火車再轉公車的那一群。表格最後一欄 1.6 是整個大眾運輸組的平均，不能套在他們身上。" },
+        { q: "What does the report actually recommend?", opts: ["That students choose a faster way to get to school.", "That the school move the bell to a later time.", "That the school add more school bus stops.", "That delays beyond a student's control stop counting as late."], ans: 3, tag: "理解建議重點", why: "最後一段先聲明不建議學生改變通學方式，接著只提出一項建議：火車官方誤點時不要記遲到。改鈴響時間與增加站點都沒有被提到。" }
       ]
     }
   ]

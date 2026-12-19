@@ -7,12 +7,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const KINDS_JUNIOR = ['phrase', 'grammar', 'cloze', 'reading'];
-const KINDS_SENIOR = ['phrase', 'grammar', 'cloze', 'structure', 'reading'];
+const KINDS_SENIOR = ['phrase', 'grammar', 'cloze', 'wordbank', 'structure', 'reading'];
 
 // 原創題型對應到官方試卷的大題，決定每題拿哪一段區間來比。
 // 學測／指考：1–10 詞彙、11–20 綜合測驗、21–30 文意選填、篇章結構、其後為閱讀測驗。
 const SENIOR_SECTION = {
-  phrase: '詞彙', grammar: '詞彙', cloze: '綜合測驗', structure: '篇章結構', reading: '閱讀測驗'
+  phrase: '詞彙', grammar: '詞彙', cloze: '綜合測驗', wordbank: '文意選填',
+  structure: '篇章結構', reading: '閱讀測驗'
 };
 const SENIOR_RANGES = {
   gsat: { 詞彙: [1, 10], 綜合測驗: [11, 20], 文意選填: [21, 30], 篇章結構: [31, 34], 閱讀測驗: [35, 46] },
@@ -75,6 +76,12 @@ function builtAnswerKeys(stage) {
         });
       });
     }
+    // 文意選填的正解不在每題自己的 opts 裡，而是整篇共用選項池的某一個字。
+    (src.wordbank || []).forEach((group, gi) => {
+      group.items.forEach((item, i) => {
+        authoredAnswer.set(`${prefix}${volume.vol}-w${gi}-${i}`, group.pool[item.ans]);
+      });
+    });
   }
 
   // 題庫：題號 -> 洗牌後的選項，與原稿的正解文字比對出正解字母

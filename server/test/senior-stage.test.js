@@ -161,3 +161,22 @@ test('文意選填：整篇共用一個選項池，每個字只用一次', () =>
   }
   assert.ok(passages >= 2, '至少要有兩篇文意選填，目前 ' + passages);
 });
+
+test('每一冊都湊得出完整的學測形狀模考', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const ROOT = path.join(__dirname, '..', '..');
+  const window = {};
+  Function('window', fs.readFileSync(path.join(ROOT, 'data/bank-senior.js'), 'utf8'))(window);
+  // 長回合每冊至少要有的量：詞彙 10 題、綜合測驗 2 篇、文意選填 1 篇、篇章結構 1 篇、閱讀 3 篇。
+  const need = { phrase: 10, cloze: 2, wordbank: 1, structure: 1, reading: 3 };
+  for (const volume of window.BANK_SENIOR.vols) {
+    for (const [kind, least] of Object.entries(need)) {
+      const have = kind === 'phrase'
+        ? (volume[kind] || []).length
+        : (volume[kind] || []).length;
+      assert.ok(have >= least,
+        `英文${volume.vol} 的 ${kind} 只有 ${have}，長回合需要 ${least}`);
+    }
+  }
+});

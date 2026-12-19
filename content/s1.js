@@ -112,6 +112,17 @@ module.exports = {
         { q: "Why does the library take photos of the whiteboard?", opts: ["To check that each group leaves it the way they found it.", "To record who used the room each day.", "To advertise the room on the website.", "To count how many students attend."], ans: 0, tag: "推論用途", why: "第 6 條把拍照直接與「保持白板原狀」的規定連在一起，拍照是用來對照使用前後，不是出勤紀錄。" },
         { q: "What time does the room become unavailable for the day?", opts: ["8:30 p.m.", "8:00 a.m.", "Whenever the last group leaves.", "After two one-hour slots."], ans: 0, tag: "找細節", why: "第 5 條寫最後一個預約時段到 8:30 p.m. 結束、圖書館隨即清場。8:00 a.m. 是開放線上預約的時間，不是關閉時間。" }
       ]
+    },
+    {
+      title: "置物櫃抽籤公告",
+      passage: "Locker Draw — Notice to All First-Year Students\n\nThere are 420 lockers in the first-year corridor and 462 students, so not everyone who applies will get one. Please read before you apply.\n\n1. Apply online between March 3 and March 10. One application per student. A second application from the same student cancels both.\n2. Students who travel to school by train or by intercity bus are placed in Group A and are drawn first. Everyone else is in Group B.\n3. Group A students must upload a photo of a monthly pass. An expired pass is not accepted. Applications without a valid photo move to Group B.\n4. The draw is held on March 12 in the student activity center. Any student may watch.\n5. Students who are not drawn join a waiting list in draw order. Lockers that open up during the year go to the waiting list, not to a new draw.\n6. A locker left unlocked twice is taken back and passed to the waiting list.\n\nQuestions: ask your homeroom teacher first. The student affairs office answers only questions your teacher cannot.",
+      gloss: "locker 置物櫃；draw 抽籤；intercity bus 國道客運；monthly pass 月票；expired 過期的；waiting list 候補名單",
+      items: [
+        { q: "A student who takes the train to school uploads a photo of a pass that ran out last month. What happens to her application?", opts: ["It is moved to Group B.", "It is cancelled completely.", "It is drawn first with the rest of Group A.", "She is asked to upload a new photo before March 12."], ans: 0, tag: "條件判讀", why: "第 3 條寫得很直接：過期月票不算，沒有有效照片的申請「移到 B 組」。申請沒有被取消，只是失去優先權；補件與延期在公告裡都沒有提到。" },
+        { q: "Why does the notice say the draw will be held in the student activity center?", opts: ["Because the lockers are stored there.", "Because students are allowed to watch it.", "Because the office is too small for 462 students.", "Because applications are collected there on the day."], ans: 1, tag: "理解文末功能", why: "第 4 條在講完地點後只補一句 Any student may watch，可見提到場地是為了說明開放旁觀。公告從頭到尾沒有提置物櫃存放地點，申請也是線上進行。" },
+        { q: "A locker becomes free in October because a student transfers to another school. According to the notice, who gets it?", opts: ["Nobody, until the next school year.", "The first student on the waiting list.", "Any student who applies again in October.", "A student in Group A who was not drawn."], ans: 1, tag: "推論適用條款", why: "第 5 條規定學期中空出來的櫃子給候補名單，而且特別寫明 not to a new draw。候補順序是依抽籤順序排的，與原本在哪一組無關。" },
+        { q: "What does the last line tell students to do?", opts: ["Email the student affairs office with any question.", "Check the notice again before asking anything.", "Go to their homeroom teacher before the office.", "Bring questions to the draw on March 12."], ans: 2, tag: "理解文末功能", why: "最後一行要學生先問導師，學務處只回答導師答不出來的問題，等於設了一道先後順序。公告沒有提供 email，也沒有說可以在抽籤當天發問。" }
+      ]
     }
   ]
 };
