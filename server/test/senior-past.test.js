@@ -73,7 +73,8 @@ async function boot() {
   });
   const { window } = dom;
   window.eval([
-    'assets/past-exams-senior.js', 'assets/past-senior-explanations.js', 'assets/past-senior.js'
+    'assets/past-exams-senior.js', 'assets/past-senior-explanations.js',
+    'assets/past-stats-senior.js', 'assets/past-senior.js'
   ].map(read).join('\n;\n'));
   window.__close = () => dom.window.close();
   return window;
@@ -161,4 +162,70 @@ test('指考 110：題數、選項數與批改文字正確', { skip: !JSDOM && '
   const first = document.querySelector('.past-row[data-num="1"]');
   assert.ok(first.classList.contains('past-wrong'));
   assert.match(first.querySelector('.past-correction').textContent, new RegExp(`正解 ${exam.answers[0]}`));
+});
+
+test('官方統計：資料與試題結構對齊，且只涵蓋有公布的年度', () => {
+  const src = read('assets/past-stats-senior.js').replace('const pastSeniorStats', 'globalThis.__stats');
+  eval(src);
+  const stats = globalThis.__stats;
+  const exams = loadExams();
+  assert.deepStrictEqual(Object.keys(stats.gsat).map(Number), [111, 112, 113, 114, 115]);
+  assert.deepStrictEqual(Object.keys(stats.ast).map(Number), [104, 105, 106, 107, 108, 109, 110]);
+  for (const kind of ['gsat', 'ast']) {
+    for (const [year, entry] of Object.entries(stats[kind])) {
+      const exam = exams.find(e => e.exam === kind && e.year === Number(year));
+      const where = `${kind}${year}`;
+      assert.ok(exam, `${where} 應有對應的歷屆試題`);
+      assert.strictEqual(entry.p.length, exam.items, `${where} 答對率筆數應等於題數`);
+      assert.strictEqual(entry.d.length, exam.items, `${where} 鑑別度筆數應等於題數`);
+      for (let n = 1; n <= exam.items; n++) {
+        assert.ok(entry.p[n - 1] > 0 && entry.p[n - 1] < 1, `${where} 第 ${n} 題答對率應為 0~1 小數`);
+        const range = exam.choiceRanges.find(([from, to]) => n >= from && n <= to);
+        for (const key of ['optAll', 'optHigh', 'optLow']) {
+          assert.strictEqual(entry[key][n - 1].length, range[2], `${where} 第 ${n} 題 ${key} 選項數應為 ${range[2]}`);
+        }
+        // 對齊不變式：正解選項的「全體選答率」必須等於該題答對率（原始文件四捨五入容許 1 個百分點）。
+        // 這同時驗證了兩張官方表格的解析結果彼此一致、且與試題答案對得起來。
+        const keyed = LETTERS.indexOf(exam.answers[n - 1]);
+        const gap = Math.abs(entry.optAll[n - 1][keyed] - entry.p[n - 1] * 100);
+        assert.ok(gap <= 1,
+          `${where} 第 ${n} 題正解 ${exam.answers[n - 1]} 的選答率 ${entry.optAll[n - 1][keyed]}% 與答對率 ${entry.p[n - 1] * 100}% 不一致`);
+      }
+      if (exam.mixed) {
+        assert.ok(entry.mixed, `${where} 應有混合題統計`);
+        assert.strictEqual(entry.mixed.q, exam.mixed.q);
+        assert.strictEqual(entry.mixed.optAll.length, exam.mixed.options);
+        assert.deepStrictEqual(entry.mixed.keys, [...exam.mixed.answer].map(l => LETTERS.indexOf(l)),
+          `${where} 混合題標星的選項應恰為官方正解 ${exam.mixed.answer}`);
+      }
+    }
+  }
+});
+
+test('學測 115：交卷後每題顯示官方答對率與鑑別度', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+  const window = await boot();
+  t.after(() => window.__close());
+  const exam = loadExams().find(e => e.exam === 'gsat' && e.year === 115);
+  openPaper(window, 'gsat', 115);
+  assert.strictEqual(window.document.querySelectorAll('.past-stat:not([hidden])').length, 0, '交卷前不可顯示統計');
+  answerAll(window, num => num === exam.mixed.q ? [...exam.mixed.answer] : [exam.answers[num - 1]]);
+  window.document.querySelector('#pastAnswerForm').dispatchEvent(new window.Event('submit'));
+  const shown = [...window.document.querySelectorAll('.past-stat:not([hidden])')];
+  assert.strictEqual(shown.length, 47, '47 題都應顯示統計列');
+  const first = window.document.querySelector('.past-row[data-num="1"] .past-stat');
+  assert.match(first.textContent, /全國答對率 57%（中等）/);
+  assert.match(first.textContent, /鑑別度 0\.54/);
+  const hard = window.document.querySelector('.past-row[data-num="10"] .past-stat');
+  assert.match(hard.textContent, /全國答對率 24%（全國最難一類）/);
+});
+
+test('指考 093：官方未公布統計時不顯示統計列，並在說明中告知', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+  const window = await boot();
+  t.after(() => window.__close());
+  const exam = loadExams().find(e => e.exam === 'ast' && e.year === 93);
+  openPaper(window, 'ast', 93);
+  assert.match(window.document.querySelector('#seniorResultNote').textContent, /未公布（或僅有掃描檔）逐題統計/);
+  answerAll(window, num => [exam.answers[num - 1]]);
+  window.document.querySelector('#pastAnswerForm').dispatchEvent(new window.Event('submit'));
+  assert.strictEqual(window.document.querySelectorAll('.past-stat:not([hidden])').length, 0, '無資料年度不應顯示統計列');
 });

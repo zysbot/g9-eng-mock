@@ -9,6 +9,7 @@
   let exam;
   let picks = {}; // 題號 -> 單選字母，或混合題的字母陣列
   let submitted = false;
+  let stats = {}; // 當年度官方逐題統計，無資料時為空物件
 
   const LETTERS = 'ABCDEFGHIJKL';
   const EXAM_NAME = { gsat: '學測', ast: '指考' };
@@ -17,6 +18,19 @@
   const examsOf = kind => pastSeniorExams.filter(entry => entry.exam === kind);
   const selectedExam = () => examsOf(examSelect.value).find(entry => entry.year === Number(yearSelect.value));
   const storageKey = () => `g9em.cap.senior.${exam.exam}.${exam.year}`;
+
+  // 難易度分帶：依學測 111–115、指考 104–110 共 592 題的答對率分布訂定
+  // （四分位：Q1=0.44、中位=0.54、Q3=0.64；最低十分位=0.33）。
+  // 與國三版門檻不同，因為學測／指考英文整體明顯較難。
+  function band(p) {
+    if (p === null || p === undefined) return { label: '', cls: '' };
+    if (p < 0.33) return { label: '全國最難一類', cls: 'lvl-hard' };
+    if (p < 0.44) return { label: '偏難', cls: 'lvl-hard' };
+    if (p < 0.64) return { label: '中等', cls: 'lvl-mid' };
+    return { label: '偏易', cls: 'lvl-easy' };
+  }
+
+  const pct = p => `${Math.round(p * 100)}%`;
 
   // 每題可選字母數由 choiceRanges 決定（詞彙／閱讀 4 選 1；文意選填、篇章結構另有較多選項）。
   function optionsFor(num) {
@@ -129,6 +143,7 @@
         <div class="past-options">${optionsHtml}</div>
         <p class="past-correction" hidden></p>
         <p class="past-explanation" hidden></p>
+        <p class="past-stat" hidden></p>
       </fieldset>`;
     }).join('');
     updateProgress();
@@ -146,18 +161,43 @@
 
   function openExam() {
     exam = selectedExam();
+    stats = (typeof pastSeniorStats !== 'undefined' && pastSeniorStats[exam.exam]?.[exam.year]) || {};
     picks = readDraft();
     resetResult();
     byId('pastWork').hidden = false;
     byId('pastTitle').textContent = `${exam.year} 年${EXAM_NAME[exam.exam]} · 英文`;
     byId('pastPaperLink').href = OFFICIAL;
     byId('paperPanel').open = true;
-    byId('seniorResultNote').textContent = exam.nonSelective
+    const baseNote = exam.nonSelective
       ? `第 ${exam.nonSelective.join('、')} 題為非選擇題，不列入本頁計分，請對照官方試題本自行作答練習。`
       : '本卷非選擇題（中譯英、英文作文）不列入本頁計分，請對照官方試題本自行練習。';
+    byId('seniorResultNote').textContent = stats.p
+      ? baseNote + ' 批改後每題會附上大考中心公布的全國答對率與鑑別度。'
+      : baseNote + ' 本年度大考中心未公布（或僅有掃描檔）逐題統計，批改後不會顯示答對率。';
     renderPaper();
     renderAnswers();
     byId('pastTitle').focus();
+  }
+
+  // 官方統計列：答對率（含難易度分帶）、鑑別度，答錯時再補一句低分組的同款誤答比例。
+  function statLine(item, ok) {
+    const source = item.mixed ? stats.mixed : stats;
+    if (!source) return '';
+    const index = item.mixed ? null : item.num - 1;
+    const p = item.mixed ? source.p : (source.p ? source.p[index] : null);
+    if (p === null || p === undefined) return '';
+    const d = item.mixed ? source.d : (source.d ? source.d[index] : null);
+    const info = band(p);
+    const bits = [`全國答對率 ${pct(p)}（${info.label}）`];
+    if (d !== null && d !== undefined) bits.push(`鑑別度 ${d.toFixed(2)}`);
+    if (!ok && !item.mixed) {
+      const low = source.optLow ? source.optLow[index] : null;
+      const chosen = optionsFor(item.num).indexOf(picks[item.num]);
+      if (low && chosen >= 0 && low[chosen] !== undefined) {
+        bits.push(`全國低分組有 ${Math.round(low[chosen])}% 也選 ${picks[item.num]}`);
+      }
+    }
+    return bits.join('　·　');
   }
 
   function findGap() {
@@ -210,6 +250,10 @@
       const explanation = row.querySelector('.past-explanation');
       explanation.textContent = note ? '本站解說　' + note : '';
       explanation.hidden = !note;
+      const stat = row.querySelector('.past-stat');
+      const text = statLine(item, ok);
+      stat.textContent = text;
+      stat.hidden = !text;
     });
     byId('pastScore').textContent = `答對 ${correct} / ${list.length} 題`;
     byId('pastCompare').textContent = exam.standards
