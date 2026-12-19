@@ -55,6 +55,26 @@ module.exports = {
       ]
     }
   ],
+  wordbank: [
+    {
+      title: "自備容器的折扣為什麼第一年失敗",
+      passage: "A night market in Tainan has spent two years trying to cut the number of plastic bags it hands out. The idea sounds simple: customers who bring their own __1__ get a small __2__ on whatever they order. Making it work has been harder than anyone expected.\n\nThe first year was discouraging. Vendors were __3__ to join, partly because handing over a bag takes three seconds while checking a customer's box takes twenty. During the busiest hours, a line that moves slowly costs a stall real money. Several vendors chose to __4__ outright.\n\nWhat changed things was a decision to __5__ the numbers properly. The market office gave twelve stalls a simple counter and asked them to record, for one month, how many customers arrived with a box of their own. The figure was higher than the vendors had guessed, and it rose in a __6__ way from week to week as regular customers formed the __7__.\n\nThe office then adjusted the design. Instead of taking money off the bill, stalls now give a slightly larger __8__ of food, which costs the vendor less and pleases the customer more. That single change did more to __9__ the remaining stalls than any poster on the wall had.\n\nPlastic bag use across the market has fallen by about a third. The office does not __10__ customers who forget; the reward is simply there for those who remember.",
+      gloss: "vendor \u651d\u8ca9\uff1bstall \u651d\u4f4d\uff1boutright \u4e7e\u8106\u5730\uff1bcounter \u8a08\u6578\u5668\uff1btake money off the bill \u5f9e\u5e33\u55ae\u6263\u9322",
+      pool: ["charge", "container", "discount", "encourage", "habit", "portion", "reluctant", "refuse", "steady", "track"],
+      items: [
+        { ans: 1, tag: "\u6587\u610f\u9078\u586b\uff1a\u8a5e\u6027\u5224\u65b7\uff08\u540d\u8a5e\uff09", why: "bring their own \u5f8c\u9762\u8981\u4e00\u500b\u5177\u9ad4\u7269\u54c1\uff0c\u4e14\u5f8c\u6587\u53cd\u8986\u7528 box \u6307\u7a31\u5b83\u3002container \u662f\u300c\u5bb9\u5668\u300d\u3002" },
+        { ans: 2, tag: "\u6587\u610f\u9078\u586b\uff1a\u4e0a\u4e0b\u6587\u908f\u8f2f", why: "get a small discount on \u662f\u300c\u62ff\u5230\u5c0f\u6298\u6263\u300d\u3002portion \u96d6\u7136\u4e5f\u662f\u540d\u8a5e\uff0c\u4f46\u8981\u5230\u7b2c\u56db\u6bb5\u6539\u6210\u7d66\u5206\u91cf\u6642\u624d\u767b\u5834\uff0c\u9019\u88e1\u9084\u662f\u6298\u9322\u3002" },
+        { ans: 6, tag: "\u6587\u610f\u9078\u586b\uff1a\u8a5e\u6027\u5224\u65b7\uff08\u5f62\u5bb9\u8a5e\uff09", why: "be reluctant to V \u662f\u300c\u4e0d\u592a\u9858\u610f\u300d\u3002steady \u4e5f\u662f\u5f62\u5bb9\u8a5e\uff0c\u4f46 be steady to join \u4e0d\u6210\u8a71\u3002" },
+        { ans: 7, tag: "\u6587\u610f\u9078\u586b\uff1a\u4e0a\u4e0b\u6587\u908f\u8f2f", why: "chose to \u5f8c\u9762\u63a5\u539f\u5f62\u52d5\u8a5e\uff0c\u914d\u4e0a outright\uff08\u4e7e\u8106\u5730\uff09\u53ea\u6709 refuse \u5408\u7406\uff0c\u8207\u524d\u4e00\u53e5 reluctant \u5f62\u6210\u7a0b\u5ea6\u905e\u589e\u3002" },
+        { ans: 9, tag: "\u6587\u610f\u9078\u586b\uff1a\u642d\u914d\u8a5e", why: "track the numbers \u662f\u300c\u628a\u6578\u5b57\u8ffd\u8e64\u8a18\u9304\u4e0b\u4f86\u300d\uff0c\u5f8c\u6587\u767c\u8a08\u6578\u5668\u3001\u8981\u6c42\u8a18\u9304\u4e00\u500b\u6708\u5c31\u662f\u5728\u89e3\u91cb\u5b83\u3002" },
+        { ans: 8, tag: "\u6587\u610f\u9078\u586b\uff1a\u8a5e\u6027\u5224\u65b7\uff08\u5f62\u5bb9\u8a5e\uff09", why: "in a steady way \u662f\u300c\u7a69\u5b9a\u5730\u300d\uff0c\u914d from week to week \u7684\u9010\u9031\u4e0a\u5347\u3002reluctant \u5df2\u5728\u7b2c 3 \u683c\u7528\u904e\u3002" },
+        { ans: 4, tag: "\u6587\u610f\u9078\u586b\uff1a\u642d\u914d\u8a5e", why: "form the habit \u662f\u300c\u990a\u6210\u7fd2\u6163\u300d\u3002\u9019\u4e00\u683c\u8981\u89e3\u91cb\u300c\u70ba\u4ec0\u9ebc\u4eba\u6578\u6703\u9010\u9031\u4e0a\u5347\u300d\u3002" },
+        { ans: 5, tag: "\u6587\u610f\u9078\u586b\uff1a\u4e0a\u4e0b\u6587\u908f\u8f2f", why: "\u6539\u6210\u300c\u591a\u7d66\u4e00\u9ede\u5206\u91cf\u300d\u800c\u4e0d\u662f\u6263\u9322\uff0c\u7528 portion\uff08\u4efd\u91cf\uff09\uff0c\u8207 Instead of taking money off the bill \u5c0d\u7167\u3002" },
+        { ans: 3, tag: "\u6587\u610f\u9078\u586b\uff1a\u4e0a\u4e0b\u6587\u908f\u8f2f", why: "\u9019\u500b\u6539\u8b8a\u6bd4\u6d77\u5831\u66f4\u80fd\u300c\u9f13\u52f5\u300d\u5176\u4ed6\u651d\u4f4d\u52a0\u5165\uff0c\u7528 encourage\u3002charge \u662f\u6536\u8cbb\uff0c\u8a9e\u610f\u76f8\u53cd\u3002" },
+        { ans: 0, tag: "\u6587\u610f\u9078\u586b\uff1a\u642d\u914d\u8a5e", why: "charge customers \u662f\u300c\u5411\u9867\u5ba2\u6536\u8cbb\u300d\u3002\u6700\u5f8c\u4e00\u53e5\u5f37\u8abf\u5fd8\u8a18\u5e36\u5bb9\u5668\u4e0d\u6703\u88ab\u7f70\uff0c\u53ea\u662f\u62ff\u4e0d\u5230\u734e\u52f5\u3002" }
+      ]
+    }
+  ],
   structure: [
     {
       title: "為什麼有些學校把導師時間挪到放學後",

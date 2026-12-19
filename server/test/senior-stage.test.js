@@ -53,11 +53,11 @@ test('國三：題型與範圍維持原本的六冊設定', { skip: !JSDOM && 'j
   assert.strictEqual(window.document.querySelector('#pastLink').hidden, false);
 });
 
-test('高三：題型多出篇章結構，範圍只到英文5', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+test('高三：題型多出文意選填與篇章結構，範圍只到英文5', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
   const window = await boot('senior');
   t.after(() => window.__close());
   const modes = [...window.document.querySelectorAll('#modeRow .chip')].map(b => b.dataset.mode);
-  assert.deepStrictEqual(modes, ['mock', 'phrase', 'grammar', 'cloze', 'structure', 'reading']);
+  assert.deepStrictEqual(modes, ['mock', 'phrase', 'grammar', 'cloze', 'wordbank', 'structure', 'reading']);
   assert.strictEqual(window.document.querySelectorAll('.range-card').length, 4);
   assert.strictEqual(window.document.querySelectorAll('#single option').length, 6);
   assert.match(window.document.querySelector('.brand-text').textContent, /高三/);
@@ -66,7 +66,7 @@ test('高三：題型多出篇章結構，範圍只到英文5', { skip: !JSDOM &
   assert.strictEqual(window.document.querySelector('#liveBlock').hidden, true);
 });
 
-test('高三：長回合出 46 題並能交卷', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+test('高三：長回合照學測配題並能交卷', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
   const window = await boot('senior');
   t.after(() => window.__close());
   const { document } = window;
@@ -76,11 +76,16 @@ test('高三：長回合出 46 題並能交卷', { skip: !JSDOM && 'jsdom 未安
   document.querySelector('#startBtn').click();
 
   const titles = [...document.querySelectorAll('#paper .sec-title, #paper h2')].map(h => h.textContent);
-  assert.ok(titles.some(t => t.includes('詞彙與搭配詞')), '應有詞彙大題：' + titles.join(' / '));
-  assert.ok(titles.some(t => t.includes('篇章結構')), '應有篇章結構大題：' + titles.join(' / '));
+  for (const section of ['詞彙與搭配詞', '綜合測驗', '文意選填', '篇章結構', '閱讀測驗']) {
+    assert.ok(titles.some(t => t.includes(section)), `應有${section}大題：` + titles.join(' / '));
+  }
+  // 真卷沒有獨立的語法大題，語法考在詞彙題與綜合測驗裡，所以模考不配語法題。
+  assert.ok(!titles.some(t => t.includes('語法與句構')), '模考不應出現語法大題：' + titles.join(' / '));
 
   const answered = answerEverything(window);
-  assert.strictEqual(answered, 46, '學測第壹部分為 46 題，實際為 ' + answered);
+  // 學測第壹部分是 46 題（詞彙 10＋綜合 10＋文意選填 10＋篇章結構 4＋閱讀 12）。
+  // 本站篇章結構題庫目前每篇 5 格（指考規格），所以多 1 題；改寫成 4 格後這裡要改回 46。
+  assert.strictEqual(answered, 47, '照學測配題應為 47 題（篇章結構暫為 5 格），實際為 ' + answered);
 
   document.querySelector('#submitBtn').click();
   assert.strictEqual(document.querySelector('#resultView').hidden, false, '交卷後應顯示成績頁');
@@ -122,3 +127,37 @@ for (const stage of ['junior', 'senior']) {
     assert.strictEqual($('#resultView').hidden, true);
   });
 }
+
+test('文意選填：整篇共用一個選項池，每個字只用一次', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const ROOT = path.join(__dirname, '..', '..');
+  const window = {};
+  Function('window', fs.readFileSync(path.join(ROOT, 'data/bank-senior.js'), 'utf8'))(window);
+  let passages = 0;
+  for (const volume of window.BANK_SENIOR.vols) {
+    const src = require(path.join(ROOT, 'content', `s${volume.vol}.js`));
+    for (const [pi, group] of (volume.wordbank || []).entries()) {
+      passages++;
+      const where = group.i;
+      const authored = src.wordbank[pi];
+      assert.strictEqual(group.b.length, authored.pool.length,
+        `${where} 空格數應等於選項池字數`);
+      // 同一篇的每一格都要看到同樣順序的選項，否則 A 在不同格會指到不同的字
+      const order = JSON.stringify(group.b[0].o);
+      for (const item of group.b) {
+        assert.strictEqual(JSON.stringify(item.o), order, `${where} 各格的選項順序必須一致`);
+      }
+      assert.deepStrictEqual([...group.b[0].o].sort(), [...authored.pool].sort(),
+        `${where} 選項池內容應與原稿一致`);
+      // 每個字只能當一次正解
+      const keys = authored.items.map(it => group.b[0].o.indexOf(authored.pool[it.ans]));
+      assert.ok(keys.every(k => k >= 0), `${where} 有正解不在選項池裡`);
+      assert.strictEqual(new Set(keys).size, keys.length, `${where} 有兩格指到同一個字`);
+      // 文章空格數也要對得上
+      const blanks = (group.p.match(/__\d+__/g) || []);
+      assert.strictEqual(blanks.length, group.b.length, `${where} 文章空格數與題數不符`);
+    }
+  }
+  assert.ok(passages >= 2, '至少要有兩篇文意選填，目前 ' + passages);
+});

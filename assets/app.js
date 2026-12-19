@@ -72,19 +72,25 @@
         phrase: { title: '詞彙與搭配詞', grouped: false, hint: '學測第一大題的單題' },
         grammar: { title: '語法與句構', grouped: false, hint: '假設語氣、倒裝、分詞構句' },
         cloze: { title: '綜合測驗', grouped: true, hint: '整篇克漏字，每篇 5 格' },
+        wordbank: { title: '文意選填', grouped: true, hint: '一篇 10 格共用 10 個字，每字只用一次' },
         structure: { title: '篇章結構', grouped: true, hint: '把句子放回段落' },
         reading: { title: '閱讀測驗', grouped: true, hint: '長文、圖表、書信' }
       },
-      // 長回合刻意等於學測第壹部分：詞彙 10 + 語法 5 + 綜合測驗 2 篇 + 篇章結構 1 篇 + 閱讀 4 篇 = 46 題。
+      // 長回合照學測第壹部分的配題：詞彙 10 + 綜合測驗 2 篇(10) + 文意選填 1 篇(10)
+      //   + 篇章結構 1 篇 + 閱讀 3 篇(12)。真卷篇章結構是 4 格，本站題庫目前是 5 格，
+      //   所以長回合是 47 題而非 46；等篇章結構改寫成 4 格就會一致。
+      // 真卷沒有獨立的語法大題（語法考在詞彙題與綜合測驗裡），因此模考不配語法題，
+      //   但語法仍保留為專項練習。
       roundSizes: {
-        mock: [[5, 3, 1, 0, 1], [8, 4, 1, 1, 2], [10, 5, 2, 1, 4]],
+        mock: [[5, 0, 1, 0, 0, 1], [8, 0, 1, 1, 1, 2], [10, 0, 2, 1, 1, 3]],
         phrase: [8, 14, 20],
         grammar: [6, 10, 14],
         cloze: [1, 2, 3],
+        wordbank: [1, 2, 3],
         structure: [1, 2, 3],
         reading: [1, 2, 4]
       },
-      focusLimits: { short: [4, 2, 1, 0, 1], full: [10, 5, 2, 1, 4] },
+      focusLimits: { short: [4, 0, 1, 0, 0, 1], full: [10, 0, 2, 1, 1, 3] },
       ranges: [
         { max: 2, title: '英文1–2', sub: '高一上下' },
         { max: 3, title: '英文1–3', sub: '高一到高二上' },
@@ -733,7 +739,8 @@
     return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   }
 
-  function optionLetter(i) { return ['A', 'B', 'C', 'D'][i]; }
+  // 文意選填一篇共用 10 個選項，字母要排到 J；指考的選項池更長，留到 L。
+  function optionLetter(i) { return 'ABCDEFGHIJKL'[i]; }
 
   function renderSingleItem(item, qid, numLabel, group) {
     const picked = state.answers[qid];

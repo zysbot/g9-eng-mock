@@ -84,7 +84,7 @@ const STAGES = [
     prefix: 's',
     vols: 5,
     single: ['phrase', 'grammar'],
-    grouped: ['cloze', 'structure', 'reading'],
+    grouped: ['cloze', 'wordbank', 'structure', 'reading'],
     scopeFile: 'tag-scope-senior.json',
     out: 'bank-senior.js',
     global: 'BANK_SENIOR'
@@ -135,6 +135,36 @@ function compile(stage) {
         out[practiceKind].push({ i: id, q: it.q, o: sh.opts, h: fnv1a(it.tag) % 100000, s: seal({ a: sh.ans, w: it.why, t: it.tag }, id) });
         total++;
       });
+    });
+
+    // 文意選填：整篇共用一個選項池，每個字只用一次。
+    // 選項順序整篇洗一次，不能逐題洗，否則同一個字母在不同空格會指到不同的字。
+    (stage.grouped.includes('wordbank') ? (src.wordbank || []) : []).forEach((p, pi) => {
+      const gid = `${stage.prefix}${v}-w${pi}`;
+      const blanks = (p.passage.match(/__\d+__/g) || []);
+      if (blanks.length !== p.items.length) {
+        problems.push(`${gid}（${p.title}）: 文章有 ${blanks.length} 個空格，但題目有 ${p.items.length} 題`);
+      }
+      blanks.forEach((b, bi) => {
+        if (b !== `__${bi + 1}__`) problems.push(`${gid}: 空格編號不連續（${b}）`);
+      });
+      if (!Array.isArray(p.pool) || p.pool.length !== p.items.length) {
+        problems.push(`${gid}: 選項池要與空格數一樣多（每格一字、每字用一次），目前 ${p.pool ? p.pool.length : 0} 字對 ${p.items.length} 格`);
+        return;
+      }
+      if (new Set(p.pool).size !== p.pool.length) problems.push(`${gid}: 選項池有重複的字`);
+      if (new Set(p.items.map(it => it.ans)).size !== p.items.length) problems.push(`${gid}: 有兩格指到同一個字`);
+      const order = shuffleOpts(p.pool, 0, gid).opts;
+      const items = p.items.map((it, i) => {
+        const id = `${gid}-${i}`;
+        if (typeof it.ans !== 'number' || it.ans < 0 || it.ans >= p.pool.length) problems.push(`${id}: ans 超出選項池範圍`);
+        if (!it.why || it.why.length < 10) problems.push(`${id}: 解說太短或缺漏`);
+        if (!it.tag) problems.push(`${id}: 缺少考點標籤`);
+        checkTagScope(v, id, it.tag);
+        total++;
+        return { o: order, s: seal({ a: order.indexOf(p.pool[it.ans]), w: it.why, t: it.tag }, id) };
+      });
+      out.wordbank.push({ i: gid, title: p.title, p: p.passage, ...(p.gloss ? { gloss: p.gloss } : {}), b: items });
     });
 
     // 克漏字與篇章結構：文章裡的 __n__ 空格數要與題數一致。
