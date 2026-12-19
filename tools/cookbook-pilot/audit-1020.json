@@ -1,0 +1,371 @@
+{
+  "total": 1020,
+  "counts": [
+    {
+      "book": 1,
+      "total": 204,
+      "counts": {
+        "phrase": 40,
+        "grammar": 10,
+        "cloze": 40,
+        "structure": 10,
+        "reading": 48,
+        "wordfill": 40,
+        "sentencebank": 16
+      },
+      "fresh46ItemCapacity": 4
+    },
+    {
+      "book": 2,
+      "total": 204,
+      "counts": {
+        "phrase": 40,
+        "grammar": 10,
+        "cloze": 40,
+        "structure": 10,
+        "reading": 48,
+        "wordfill": 40,
+        "sentencebank": 16
+      },
+      "fresh46ItemCapacity": 4
+    },
+    {
+      "book": 3,
+      "total": 204,
+      "counts": {
+        "phrase": 40,
+        "grammar": 10,
+        "cloze": 40,
+        "structure": 10,
+        "reading": 48,
+        "wordfill": 40,
+        "sentencebank": 16
+      },
+      "fresh46ItemCapacity": 4
+    },
+    {
+      "book": 4,
+      "total": 204,
+      "counts": {
+        "phrase": 40,
+        "grammar": 10,
+        "cloze": 40,
+        "structure": 10,
+        "reading": 48,
+        "wordfill": 40,
+        "sentencebank": 16
+      },
+      "fresh46ItemCapacity": 4
+    },
+    {
+      "book": 5,
+      "total": 204,
+      "counts": {
+        "phrase": 40,
+        "grammar": 10,
+        "cloze": 40,
+        "structure": 10,
+        "reading": 48,
+        "wordfill": 40,
+        "sentencebank": 16
+      },
+      "fresh46ItemCapacity": 4
+    }
+  ],
+  "structuralErrors": [],
+  "duplicates": {
+    "documentCount": 400,
+    "threshold": 0.6,
+    "exact": [],
+    "candidates": []
+  },
+  "reviewedFindings": [
+    {
+      "severity": "ambiguous",
+      "items": [
+        {
+          "id": "s2-phrase-9",
+          "answer": "As",
+          "alternative": "So",
+          "context": "___ far as the schedule is concerned, nothing will change before the holiday."
+        }
+      ],
+      "reason": "As far as / So far as 都可。原解說甚至誤稱不能換成 so。",
+      "suggestion": "將 So 改為 About，改正解說。",
+      "query": "as far as so far as concerned",
+      "status": "reviewed context and choice pair still present",
+      "matchedIds": [
+        "s2-phrase-9"
+      ],
+      "retrievedReferences": [
+        {
+          "source": "https://dictionary.cambridge.org/us/dictionary/english/as-so-far-as-i-m-concerned",
+          "score": 0.778499
+        }
+      ]
+    },
+    {
+      "severity": "ambiguous",
+      "items": [
+        {
+          "id": "s2-phrase-11",
+          "answer": "came",
+          "alternative": "ran",
+          "context": "While cleaning the attic, she ___ across a letter her grandfather had written in 1965."
+        }
+      ],
+      "reason": "came across 或 ran across 都有偶然發現的含義。",
+      "suggestion": "將 ran 改為 turned。",
+      "query": "run across come across",
+      "status": "reviewed context and choice pair still present",
+      "matchedIds": [
+        "s2-phrase-11"
+      ],
+      "retrievedReferences": [
+        {
+          "source": "https://dictionary.cambridge.org/dictionary/english-norwegian/run-across",
+          "score": 0.489898
+        },
+        {
+          "source": "https://dictionary.cambridge.org/dictionary/english/baronetcy",
+          "score": 0.085126
+        }
+      ]
+    },
+    {
+      "severity": "ambiguous",
+      "items": [
+        {
+          "id": "s4-phrase-5",
+          "answer": "counter",
+          "alternative": "contrary",
+          "context": "Her findings run ___ to everything the textbook says."
+        }
+      ],
+      "reason": "run counter to 與 run contrary to 都可成立。",
+      "suggestion": "將 contrary 換成 unrelated；改正原解說。",
+      "query": "run contrary to counter",
+      "status": "reviewed context and choice pair still present",
+      "matchedIds": [
+        "s4-phrase-5"
+      ],
+      "retrievedReferences": [
+        {
+          "source": "https://dictionary.cambridge.org/dictionary/english/baronetcy",
+          "score": 0.521286
+        },
+        {
+          "source": "https://dictionary.cambridge.org/dictionary/english/in-regard-to",
+          "score": 0.204124
+        },
+        {
+          "source": "https://dictionary.cambridge.org/dictionary/english-norwegian/run-across",
+          "score": 0.1
+        }
+      ]
+    },
+    {
+      "severity": "ambiguous",
+      "items": [
+        {
+          "id": "s4-phrase-14",
+          "answer": "With",
+          "alternative": "In",
+          "context": "___ regard to the proposed schedule change, the committee will vote next Monday."
+        }
+      ],
+      "reason": "With regard to 與 In regard to 都可。",
+      "suggestion": "將 In 換成 At。",
+      "query": "in regard to with regard to",
+      "status": "reviewed context and choice pair still present",
+      "matchedIds": [
+        "s4-phrase-14"
+      ],
+      "retrievedReferences": [
+        {
+          "source": "https://dictionary.cambridge.org/dictionary/english/in-regard-to",
+          "score": 0.645497
+        },
+        {
+          "source": "https://dictionary.cambridge.org/dictionary/english/baronetcy",
+          "score": 0.263752
+        }
+      ]
+    },
+    {
+      "severity": "ambiguous",
+      "items": [
+        {
+          "id": "s2-grammar-7",
+          "answer": "whether",
+          "alternative": "that",
+          "context": "Nobody was sure ___ the flight would be delayed again."
+        }
+      ],
+      "reason": "was not sure whether…表示不確定是否發生，was not sure that…表示對此事未有把握，兩者都合文法。",
+      "suggestion": "用明確的 or not 限定答案，例如 whether or not the flight would be delayed。",
+      "query": "",
+      "status": "reviewed context and choice pair still present",
+      "matchedIds": [
+        "s2-grammar-7"
+      ],
+      "retrievedReferences": []
+    },
+    {
+      "severity": "ambiguous",
+      "items": [
+        {
+          "id": "s3-grammar-6",
+          "answer": "whichever",
+          "alternative": "whatever",
+          "context": "Choose ___ dessert you like best; they are all included in the price."
+        }
+      ],
+      "reason": "whichever 與 whatever dessert you like best 均可；後句提到有限選項不足以排除 whatever。",
+      "suggestion": "將 whatever 換成 whoever else 等不適合修飾 dessert 的選項，再校對選項。",
+      "query": "whatever whichever choice",
+      "status": "reviewed context and choice pair still present",
+      "matchedIds": [
+        "s3-grammar-6"
+      ],
+      "retrievedReferences": [
+        {
+          "source": "https://dictionary.cambridge.org/us/grammar/british-grammar/however",
+          "score": 0.19518
+        }
+      ]
+    },
+    {
+      "severity": "ambiguous",
+      "items": [
+        {
+          "id": "s4-grammar-5",
+          "answer": "Were it not",
+          "alternative": "If not",
+          "context": "___ for her quick thinking, the small fire could have spread to the whole kitchen."
+        }
+      ],
+      "reason": "If not for her quick thinking 與 Were it not for her quick thinking 都可接此句。後者搭配過去結果較有爭議。",
+      "suggestion": "改成 Had it not been for，去除 If not 選項，保留明確過去反事實。",
+      "query": "",
+      "status": "reviewed context and choice pair still present",
+      "matchedIds": [
+        "s4-grammar-5"
+      ],
+      "retrievedReferences": []
+    },
+    {
+      "severity": "ambiguous",
+      "items": [
+        {
+          "id": "s2-wordfill-1-3",
+          "answer": "noted",
+          "alternative": "realized",
+          "context": "They also __4__ which trees"
+        },
+        {
+          "id": "s2-wordfill-1-7",
+          "answer": "realized",
+          "alternative": "noted",
+          "context": "they __8__ that some of the trees"
+        }
+      ],
+      "reason": "noted which trees / realized that 可互換成 realized which trees / noted that；兩個完整配置均可。",
+      "suggestion": "第4格改成填研究紀錄的可見動作，第8格改成明確突然領悟的語境，驗證互換不再成立。",
+      "query": "",
+      "status": "reviewed context and choice pair still present",
+      "matchedIds": [
+        "s2-wordfill-1-3",
+        "s2-wordfill-1-7"
+      ],
+      "retrievedReferences": []
+    },
+    {
+      "severity": "ambiguous",
+      "items": [
+        {
+          "id": "s3-wordfill-0-3",
+          "answer": "affect",
+          "alternative": "explain",
+          "context": "variables that might __4__ the results"
+        },
+        {
+          "id": "s3-wordfill-0-5",
+          "answer": "explain",
+          "alternative": "affect",
+          "context": "Small differences in how the folds were made might __6__ these results"
+        }
+      ],
+      "reason": "affect / explain 兩空可互換，兩個完整配置均成立。",
+      "suggestion": "第6格改成 explain why ...，保留第4格 affect。",
+      "query": "",
+      "status": "reviewed context and choice pair still present",
+      "matchedIds": [
+        "s3-wordfill-0-3",
+        "s3-wordfill-0-5"
+      ],
+      "retrievedReferences": []
+    },
+    {
+      "severity": "review",
+      "items": [
+        {
+          "id": "s1-grammar-1",
+          "answer": "checking",
+          "alternative": "to check",
+          "context": "He stopped ___ his phone and looked up at the sign."
+        }
+      ],
+      "reason": "stopped checking 與 stopped to check 都能構成自然事件敘述；前者較符合抬頭語境，但後者不能完全排除。",
+      "suggestion": "補入 was checking her/his phone 的先前動作，明確表示停止原動作。",
+      "query": "",
+      "status": "reviewed context and choice pair still present",
+      "matchedIds": [
+        "s1-grammar-1"
+      ],
+      "retrievedReferences": []
+    },
+    {
+      "severity": "review",
+      "items": [
+        {
+          "id": "s1-cloze-0-1",
+          "answer": "is no longer",
+          "alternative": "no longer is",
+          "context": "__2__ enough"
+        }
+      ],
+      "reason": "is no longer 常規語序；no longer is 在有標記的語境也可能成立，解說太絕對。",
+      "suggestion": "替換 no longer is 干擾項。",
+      "query": "no longer position be",
+      "status": "reviewed context and choice pair still present",
+      "matchedIds": [
+        "s1-cloze-0-1"
+      ],
+      "retrievedReferences": [
+        {
+          "source": "https://dictionary.cambridge.org/us/grammar/british-grammar/no-longer-not-any-longer",
+          "score": 0.25
+        },
+        {
+          "source": "https://dictionary.cambridge.org/dictionary/english/baronetcy",
+          "score": 0.104257
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "容量採單冊、各題型整組且全為新題之假設，非瀏覽器回合測試",
+    "相似度候選不等於重複題判定",
+    "已審閱紀錄只涵蓋具體問題；未審查題不能標為語意正確",
+    "無模型 API，非 OpenAI Evals 雲端服務或完整 RAG"
+  ],
+  "sourceSha256": {
+    "content/s5.js": "eade8f079aa620e09cd62bfa113c19790480e392a30fbfd6592171b041495029",
+    "content/s1.js": "976cdcbe3760ce40a94ea5fdab9fb340a951d23c0ca49413b53bce9f8e4cc9da",
+    "content/s4.js": "2a71fd9eae9e67468fa00f0f8b9d3c1cdddb77035aa532c141adc704cef24c73",
+    "content/s3.js": "78544d7e902ce09a11b0c9391ab89aea7d2412e771676e4f297ec24a67fbe6c3",
+    "content/s2.js": "80623988ae13d4f55239c1d8d7246ec33f02ba805cca5ecb61044bdec90eeaff",
+    "content/senior-shared.json": "914af32b47bcd8184d73d7b802b3f26e0fe2a8703ff15d9279fd8de0acb3d800"
+  }
+}
