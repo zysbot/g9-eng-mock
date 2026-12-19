@@ -5,12 +5,112 @@
 (function () {
   'use strict';
 
-  const BANK = window.BANK;
   const $ = (sel, el) => (el || document).querySelector(sel);
   const $$ = (sel, el) => Array.from((el || document).querySelectorAll(sel));
-  const LS_KEY = 'g9em.v1';
-  const LIVE_API = window.G9_LIVE_API;
-  const REVIEW_ROUTE = new URLSearchParams(location.search).get('review') === String(reviewPacket.version);
+
+  // ---------- 學制：國三與高三共用同一套引擎 ----------
+  // 只換題庫、範圍標籤、題型名稱與回合份量；作答、解答模式、錯題本、暫存都共用。
+  // 兩個學制的紀錄分開存（lsKey 不同），互不影響。
+  const STAGES = {
+    junior: {
+      key: 'junior',
+      brand: '國三英文模考',
+      docTitle: '國三英文模考 · 依冊次出卷',
+      hero: '國三英文練習',
+      heroSub: '依冊次複習，或按年度練習會考英語閱讀與聽力。',
+      exam: '會考',
+      lsKey: 'g9em.v1',
+      bank: () => window.BANK,
+      defaultVol: 5,
+      volName: n => '第 ' + n + ' 冊',
+      singleOptions: [
+        [1, '只練第 1 冊（七上）'], [2, '只練第 2 冊（七下）'], [3, '只練第 3 冊（八上）'],
+        [4, '只練第 4 冊（八下）'], [5, '只練第 5 冊（九上）'], [6, '只練第 6 冊（九下）']
+      ],
+      sections: {
+        phrase: { title: '片語與介系詞', grouped: false, hint: '一題一個片語或介系詞' },
+        grammar: { title: '文法句型', grouped: false, hint: '句型與時態' },
+        cloze: { title: '克漏字', grouped: true, hint: '整篇文章挖空' },
+        reading: { title: '閱讀測驗', grouped: true, hint: '長文、表格、書信' }
+      },
+      // 混合模考：依 sections 的順序配題。題組欄位是篇數。
+      // 長回合刻意等於會考真卷：19 單題 + 24 題組題 = 43 題。
+      roundSizes: {
+        mock: [[6, 4, 1, 2], [9, 6, 2, 3], [11, 8, 3, 4]],
+        phrase: [10, 16, 22],
+        grammar: [8, 12, 16],
+        cloze: [2, 4, 6],
+        reading: [2, 4, 6]
+      },
+      focusLimits: { short: [3, 2, 1, 1], full: [11, 8, 3, 4] },
+      ranges: [
+        { max: 2, title: '前兩冊', sub: '七上＋七下' },
+        { max: 3, title: '前三冊', sub: '七上到八上' },
+        { max: 4, title: '前四冊', sub: '七上到八下' },
+        { max: 5, title: '前五冊', sub: '七上到九上' },
+        { max: 6, title: '六冊全部', sub: '涵蓋九下，適合會考複習' }
+      ],
+      live: true,
+      pastHref: 'past.html'
+    },
+    senior: {
+      key: 'senior',
+      brand: '高三英文模考',
+      docTitle: '高三英文模考 · 依學測範圍出卷',
+      hero: '高三英文練習',
+      heroSub: '依英文1～5 的範圍複習，題型比照學測英文。',
+      exam: '學測',
+      lsKey: 'g9em.s1',
+      bank: () => window.BANK_SENIOR,
+      defaultVol: 5,
+      volName: n => '英文' + n,
+      singleOptions: [
+        [1, '只練英文1（高一上）'], [2, '只練英文2（高一下）'], [3, '只練英文3（高二上）'],
+        [4, '只練英文4（高二下）'], [5, '只練英文5（高三上）']
+      ],
+      sections: {
+        phrase: { title: '詞彙與搭配詞', grouped: false, hint: '學測第一大題的單題' },
+        grammar: { title: '語法與句構', grouped: false, hint: '假設語氣、倒裝、分詞構句' },
+        cloze: { title: '綜合測驗', grouped: true, hint: '整篇克漏字，每篇 5 格' },
+        structure: { title: '篇章結構', grouped: true, hint: '把句子放回段落' },
+        reading: { title: '閱讀測驗', grouped: true, hint: '長文、圖表、書信' }
+      },
+      // 長回合刻意等於學測第壹部分：詞彙 10 + 語法 5 + 綜合測驗 2 篇 + 篇章結構 1 篇 + 閱讀 4 篇 = 46 題。
+      roundSizes: {
+        mock: [[5, 3, 1, 0, 1], [8, 4, 1, 1, 2], [10, 5, 2, 1, 4]],
+        phrase: [8, 14, 20],
+        grammar: [6, 10, 14],
+        cloze: [1, 2, 3],
+        structure: [1, 2, 3],
+        reading: [1, 2, 4]
+      },
+      focusLimits: { short: [4, 2, 1, 0, 1], full: [10, 5, 2, 1, 4] },
+      ranges: [
+        { max: 2, title: '英文1–2', sub: '高一上下' },
+        { max: 3, title: '英文1–3', sub: '高一到高二上' },
+        { max: 4, title: '英文1–4', sub: '高一到高二，學測主體' },
+        { max: 5, title: '英文1–5', sub: '含高三上，學測全範圍' }
+      ],
+      live: false,
+      pastHref: ''
+    }
+  };
+
+  const REVIEW_PARAM = new URLSearchParams(location.search);
+  const STAGE_KEY = 'g9em.stage';
+  function pickStage() {
+    const asked = REVIEW_PARAM.get('stage');
+    if (Object.hasOwn(STAGES, asked)) return asked;
+    let saved = null;
+    try { saved = localStorage.getItem(STAGE_KEY); } catch { saved = null; }
+    return Object.hasOwn(STAGES, saved) ? saved : 'junior';
+  }
+  const STAGE = STAGES[pickStage()];
+
+  const BANK = STAGE.bank();
+  const LS_KEY = STAGE.lsKey;
+  const LIVE_API = STAGE.live ? window.G9_LIVE_API : '';
+  const REVIEW_ROUTE = STAGE.key === 'junior' && REVIEW_PARAM.get('review') === String(reviewPacket.version);
   const PROFILE_KEY = 'g9em.profiles.v1';
   const MAX_ATTEMPTS = 120;
   const profiles = loadProfiles();
@@ -86,7 +186,7 @@
 
   // ---------- 狀態 ----------
   const state = {
-    vol: 5,
+    vol: STAGE.defaultVol,
     mode: 'mock',
     size: 'mid',
     strict: true,
@@ -104,42 +204,21 @@
     revealing: new Set()
   };
 
-  // 混合模考：[片語, 文法, 克漏字篇數, 閱讀篇數]。克漏字每篇 4 題、閱讀每篇 3 題。
-  // 長回合刻意等於會考真卷：19 單題 + 24 題組題 = 43 題。
-  const ROUND_SIZES = {
-    mock:    [[6, 4, 1, 2], [9, 6, 2, 3], [11, 8, 3, 4]],
-    phrase:  [10, 16, 22],
-    grammar: [8, 12, 16],
-    cloze:   [2, 4, 6],
-    reading: [2, 4, 6]
-  };
+  // 回合份量、題型與範圍標籤都來自上面的學制設定。
   const ROUND_LABELS = ['短回合', '標準回合', '長回合'];
   const ROUND_KEYS = ['short', 'mid', 'full'];
-  const SECTIONS = {
-    phrase: { title: '片語與介系詞', grouped: false },
-    grammar: { title: '文法句型', grouped: false },
-    cloze: { title: '克漏字', grouped: true },
-    reading: { title: '閱讀測驗', grouped: true }
-  };
-
-  const RANGE_LABELS = [
-    { max: 2, title: '前兩冊', sub: '七上＋七下' },
-    { max: 3, title: '前三冊', sub: '七上到八上' },
-    { max: 4, title: '前四冊', sub: '七上到八下' },
-    { max: 5, title: '前五冊', sub: '七上到九上' },
-    { max: 6, title: '六冊全部', sub: '涵蓋九下，適合會考複習' }
-  ];
+  const ROUND_SIZES = STAGE.roundSizes;
+  const SECTIONS = STAGE.sections;
+  const RANGE_LABELS = STAGE.ranges;
+  const KINDS = Object.keys(SECTIONS);
 
   // ================= 範圍資料彙整 =================
   function volsUpTo(max) { return BANK.vols.filter(v => v.vol <= max); }
 
   function pool(max, kind) {
     const vs = state.single ? BANK.vols.filter(v => v.vol === state.single) : volsUpTo(max);
-    if (kind === 'phrase') return vs.flatMap(v => v.phrase.map(it => ({ ...it, vol: v.vol, kind: 'phrase' })));
-    if (kind === 'grammar') return vs.flatMap(v => v.grammar.map(it => ({ ...it, vol: v.vol, kind: 'grammar' })));
-    if (kind === 'cloze') return vs.flatMap(v => v.cloze.map(p => ({ ...p, vol: v.vol, kind: 'cloze' })));
-    if (kind === 'reading') return vs.flatMap(v => v.reading.map(p => ({ ...p, vol: v.vol, kind: 'reading' })));
-    return [];
+    if (!Object.hasOwn(SECTIONS, kind)) return [];
+    return vs.flatMap(v => (v[kind] || []).map(it => ({ ...it, vol: v.vol, kind })));
   }
 
   // 可重現的洗牌（不需要每次都真隨機，但同一次出卷內要隨機）
@@ -179,7 +258,7 @@
   function paperPlan(size = state.size) {
     const index = ROUND_KEYS.indexOf(size);
     const sizes = ROUND_SIZES[state.mode][index];
-    const kinds = state.mode === 'mock' ? Object.keys(SECTIONS) : [state.mode];
+    const kinds = state.mode === 'mock' ? KINDS : [state.mode];
     return kinds.map((kind, i) => ({
       kind,
       ...SECTIONS[kind],
@@ -191,21 +270,23 @@
   function buildPaper() {
     if (state.retryWrong) return buildWrongPaper();
     if (state.focusSize) {
-      const limits = state.focusSize === 12 ? [3, 2, 1, 1] : [11, 8, 3, 4];
-      const plans = Object.keys(SECTIONS).map((kind, i) => ({
+      const limits = state.focusSize === 12 ? STAGE.focusLimits.short : STAGE.focusLimits.full;
+      const plans = KINDS.map((kind, i) => ({
         kind, ...SECTIONS[kind], limit: limits[i], entries: shuffle(pool(state.vol, kind))
       }));
       return focusPractice.select(plans, state.focusSize, store, catalog, pastStats);
     }
-    const sections = paperPlan().map(({ kind, title, grouped, entries, limit }) => {
-      const picked = takeFresh(entries, limit);
-      return { key: kind, title, [grouped ? 'groups' : 'items']: picked };
-    });
+    const sections = paperPlan()
+      .filter(({ entries, limit }) => limit > 0 && entries.length)
+      .map(({ kind, title, grouped, entries, limit }) => {
+        const picked = takeFresh(entries, limit);
+        return { key: kind, title, [grouped ? 'groups' : 'items']: picked };
+      });
     return { sections };
   }
 
   function reviewPaper() {
-    const sections = Object.keys(SECTIONS).map(kind => {
+    const sections = KINDS.map(kind => {
       const { title, grouped } = SECTIONS[kind];
       const entries = reviewPacket.entries.flatMap(id => {
         const entry = bankEntries.get(id);
@@ -368,9 +449,19 @@
     }));
   }
 
+  // 題型按鈕依學制的 sections 產生：國三四種、高三五種（多了篇章結構）。
   function renderModeRow() {
-    $$('#modeRow .chip').forEach(btn => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.mode === state.mode));
+    const el = $('#modeRow');
+    const mockHint = KINDS.map(kind => SECTIONS[kind].title).join(' + ');
+    const chips = [{ mode: 'mock', title: '混合模考', hint: mockHint }].concat(
+      KINDS.filter(kind => pool(RANGE_LABELS[RANGE_LABELS.length - 1].max, kind).length)
+        .map(kind => ({ mode: kind, title: SECTIONS[kind].title + '單練', hint: SECTIONS[kind].hint || '' }))
+    );
+    if (!chips.some(chip => chip.mode === state.mode)) state.mode = 'mock';
+    el.innerHTML = chips.map(chip =>
+      `<button class="chip" data-mode="${chip.mode}" type="button" aria-pressed="${chip.mode === state.mode}"><strong>${chip.title}</strong><small>${chip.hint}</small></button>`
+    ).join('');
+    $$('.chip', el).forEach(btn => {
       btn.onclick = () => {
         state.mode = btn.dataset.mode;
         state.retryWrong = false;
@@ -378,6 +469,28 @@
         updateStartNote();
       };
     });
+  }
+
+  // 單冊下拉選單同樣依學制產生。
+  function renderSingleSelect() {
+    const el = $('#single');
+    el.innerHTML = '<option value="">累積複習</option>' +
+      STAGE.singleOptions.map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+    el.value = state.single ? String(state.single) : '';
+  }
+
+  // 學制切換：換頁重載，避免兩套題庫的狀態混在一起。
+  function renderStageSwitch() {
+    const el = $('#stageSwitch');
+    if (!el) return;
+    el.innerHTML = Object.values(STAGES).map(stage =>
+      `<button type="button" data-stage="${stage.key}" aria-pressed="${stage.key === STAGE.key}"><strong>${stage.brand.replace('英文模考', '英文')}</strong><small>${stage.key === 'junior' ? '六冊・會考題型' : '英文1–5・學測題型'}</small></button>`
+    ).join('');
+    $$('button', el).forEach(btn => btn.addEventListener('click', () => {
+      if (btn.dataset.stage === STAGE.key) return;
+      try { localStorage.setItem(STAGE_KEY, btn.dataset.stage); } catch { /* 無法保存時仍可用網址切換 */ }
+      location.search = '?stage=' + btn.dataset.stage;
+    }));
   }
 
   function roundSizeText(size) {
@@ -1033,7 +1146,7 @@
   function modeLabel() {
     if (state.paper.focus) return state.focusSize === 12 ? '今日 12 題' : '弱點加強';
     if (state.paper.live) return '即時命題';
-    return { mock: '混合模考', phrase: '片語單練', cloze: '克漏字單練', reading: '閱讀單練', grammar: '文法單練' }[state.mode];
+    return state.mode === 'mock' ? '混合模考' : (SECTIONS[state.mode]?.title || '') + '單練';
   }
 
   // ================= 視圖切換 =================
@@ -1130,7 +1243,7 @@
     $('#paper').classList.remove('compact');
     $('#nextGap').hidden = false;
     $('#reviewAgainBtn').hidden = true;
-    $('#examTitle').textContent = paper.audit ? '固定審查卷 R' + reviewPacket.version + ' · 第五冊' : state.retryWrong ? '錯題重練' : `${(state.single ? '第' + state.single + '冊' : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}・第 ${state.round} 回合`;
+    $('#examTitle').textContent = paper.audit ? '固定審查卷 R' + reviewPacket.version + ' · 第五冊' : state.retryWrong ? '錯題重練' : `${(state.single ? STAGE.volName(state.single) : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}・第 ${state.round} 回合`;
     $('#examSub').textContent = state.strict ? '全部作答完後交卷才能看解答' : state.auto ? '選完立即解析，無法改答' : '選好後按「看解答」，揭曉前可改答';
     $('#focusPaperNote').hidden = !paper.focus;
     $('#focusPaperNote').textContent = paper.focus ? focusText(paper) : '';
@@ -1354,19 +1467,43 @@
   }
 
   // ================= 初始化 =================
+  // 標題、說明文字與「歷屆」連結依學制調整。
+  function applyStageChrome() {
+    document.title = STAGE.docTitle;
+    const brand = $('.brand-text');
+    if (brand) brand.textContent = STAGE.brand;
+    const hero = $('.hero h1');
+    if (hero) hero.textContent = STAGE.hero;
+    const heroSub = $('.hero-sub');
+    if (heroSub) heroSub.textContent = STAGE.heroSub;
+    const past = $('#pastLink');
+    if (past) {
+      past.hidden = !STAGE.pastHref;
+      if (STAGE.pastHref) past.href = STAGE.pastHref;
+    }
+    const seniorNote = $('#seniorNote');
+    if (seniorNote) seniorNote.hidden = STAGE.key !== 'senior';
+    const juniorNote = $('#juniorNote');
+    if (juniorNote) juniorNote.hidden = STAGE.key !== 'junior';
+    $$('[data-stage-exam]').forEach(el => { el.textContent = STAGE.exam; });
+  }
+
   function init() {
     if (!BANK) { $('#paper').textContent = '題庫載入失敗。'; return; }
-    catalog = focusPractice.catalogFor(BANK.vols, answerKey);
+    catalog = focusPractice.catalogFor(BANK.vols, answerKey, KINDS);
     bankEntries = new Map();
-    BANK.vols.forEach(book => Object.keys(SECTIONS).forEach(kind => book[kind].forEach(entry => {
+    BANK.vols.forEach(book => KINDS.forEach(kind => (book[kind] || []).forEach(entry => {
       bankEntries.set(entry.i, { kind, vol: book.vol, item: { ...entry, vol: book.vol } });
     })));
     syncWrongBook();
     renderProfile();
+    applyStageChrome();
     $('#regularSetup').hidden = REVIEW_ROUTE;
     $('#reviewSetup').hidden = !REVIEW_ROUTE;
     $('#liveBlock').hidden = !LIVE_API;
     $('#liveMode').checked = false;
+    renderStageSwitch();
+    renderSingleSelect();
     renderRangeGrid();
     renderModeRow();
     updateStartNote();

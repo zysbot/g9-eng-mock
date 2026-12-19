@@ -1,0 +1,93 @@
+// 英文5（高三上）篇章銜接、時態綜合、分詞構句、假設語氣、倒裝與省略
+// 高中課綱不列逐課文法，本冊考點依大考中心《學測英文考試說明》的評量重點與四版第五冊共同主題歸納。
+module.exports = {
+  vol: 5,
+  label: "英文5（高三上）",
+  focus: "篇章銜接、時態綜合、分詞構句、假設語氣、倒裝與省略",
+  phrase: [
+    { q: "The committee finally ___ a compromise after six hours of debate.", opts: ["arrived at", "arrived in", "arrived to", "arrived for"], ans: 0, tag: "arrive at a decision", why: "arrive at + 抽象結論（a decision / a compromise / a conclusion）是固定搭配。arrive in 後面接城市或國家等大地點，不接結論。" },
+    { q: "Her research ___ light on why some coral reefs survive warming water.", opts: ["sheds", "throws out", "makes", "gives away"], ans: 0, tag: "shed light on", why: "shed light on 是「使某事更清楚、提供線索」的固定說法。make light of 反而是「輕視」，意思相反。" },
+    { q: "The new rule will ___ effect at the start of next semester.", opts: ["take", "make", "bring", "put"], ans: 0, tag: "take effect", why: "take effect 指法規開始生效。put something into effect 才是「使其生效」，主詞要是執行的人或機關。" },
+    { q: "Critics say the policy does little to ___ the root causes of poverty.", opts: ["address", "answer", "reply", "respond"], ans: 0, tag: "address a problem", why: "address 當動詞除了「稱呼」，在學測文章裡常指「處理、設法解決」問題。answer、reply、respond 都不能直接接 causes。" },
+    { q: "Few students were willing to speak up, so the teacher called on them ___ .", opts: ["at random", "in random", "by random", "on random"], ans: 0, tag: "at random", why: "at random 是「隨機地」的固定介系詞片語，介系詞只能用 at。" },
+    { q: "The museum's collection ___ from Bronze Age tools to digital art.", opts: ["ranges", "varies to", "differs", "extends into"], ans: 0, tag: "range from A to B", why: "range from A to B 用來描述涵蓋的範圍兩端。vary 後面不接 from…to… 的範圍結構，differ 要用 differ from。" },
+    { q: "She turned down the offer ___ a better one from a lab in Hsinchu.", opts: ["in favor of", "in favor to", "on favor of", "for favor of"], ans: 0, tag: "in favor of", why: "in favor of 是「選擇、支持（另一方）」。介系詞組合固定，不能換成 to 或 on。" },
+    { q: "Air pollution in the valley has been getting worse, and the drought has only ___ matters.", opts: ["made", "done", "taken", "brought"], ans: 0, tag: "make matters worse", why: "make matters worse 是「使情況更糟」的固定搭配。worse 當受詞補語只跟 make 連用。" },
+    { q: "The author ___ her success to the teachers who refused to give up on her.", opts: ["attributes", "contributes", "distributes", "devotes"], ans: 0, tag: "attribute A to B", why: "attribute A to B 是「把 A 歸因於 B」。contribute to 是「對…有貢獻」，devote to 是「致力於」，字形相近但意思不同。" },
+    { q: "Volunteers worked through the night, ___ the flood had destroyed most of the records.", opts: ["only to find", "only finding", "only found", "only to finding"], ans: 0, tag: "only to V 結果不定詞", why: "only to + 原形動詞表示「結果卻…」這種出乎意料的結局。這是學測閱讀與翻譯常見的結構。" },
+    { q: "Taking notes by hand, ___ typing them, helps most students remember more.", opts: ["as opposed to", "as opposed from", "as opposing to", "in opposed to"], ans: 0, tag: "as opposed to", why: "as opposed to 是「相對於、而非」，後面接名詞或動名詞。這個片語在對比兩種做法的文章裡很常出現。" },
+    { q: "The report is thorough, ___ it is far too long for a press release.", opts: ["albeit", "despite", "nevertheless", "whereas"], ans: 0, tag: "albeit 讓步", why: "albeit 是「雖然」，後面接形容詞或子句片段。despite 是介系詞要接名詞；nevertheless 是副詞不能連接兩個子句；whereas 用於對比兩件並列的事。" }
+  ],
+  grammar: [
+    { q: "___ in 1908, the building has survived two major earthquakes.", opts: ["Completed", "Completing", "It completed", "To complete"], ans: 0, tag: "分詞構句被動", why: "建築是「被完成的」，所以用過去分詞 Completed 開頭的分詞構句，還原後是 Because it was completed in 1908。Completing 會變成建築去完成某事。" },
+    { q: "If the typhoon ___ a day earlier, the harvest would have been saved.", opts: ["had passed", "passed", "has passed", "would pass"], ans: 0, tag: "假設語氣與過去事實相反", why: "主句是 would have been saved，表示與過去事實相反，從句要用過去完成式 had passed。這是學測翻譯與克漏字的高頻句型。" },
+    { q: "Not until the data were checked twice ___ the team announce the result.", opts: ["did", "the team did", "had", "was"], ans: 0, tag: "否定副詞倒裝", why: "Not until 放句首時，主句要倒裝成「助動詞 + 主詞 + 原形動詞」，所以是 did the team announce。倒裝只發生在主句，不在 until 子句裡。" },
+    { q: "The island, ___ population has halved since 1990, now has only one school.", opts: ["whose", "which", "of which the", "that its"], ans: 0, tag: "關係代名詞所有格 whose", why: "population 是島的人口，表所屬關係，非限定子句用 whose。which 後面不能直接接名詞；that 不能用在逗號後的非限定子句。" },
+    { q: "She speaks Taiwanese at home and ___ at work.", opts: ["Mandarin", "speaking Mandarin", "to speak Mandarin", "Mandarin is spoken"], ans: 0, tag: "對等結構省略", why: "and 連接兩個對等成分，後半共用前面的動詞 speaks，所以只要留下受詞 Mandarin。重複動詞或改成被動都會破壞平行結構。" },
+    { q: "By the time the exhibition closes next month, more than 50,000 people ___ it.", opts: ["will have visited", "will visit", "have visited", "visited"], ans: 0, tag: "未來完成式", why: "By the time + 現在式子句指未來的某個時間點，到那時累積完成的動作用未來完成式 will have visited。" }
+  ],
+  cloze: [
+    {
+      title: "為什麼休息也是在學習",
+      passage: "Most students treat a study break as time taken away from learning. Recent work in memory research suggests the __1__ : the brain keeps working on what it has just read. In one study, volunteers learned a short list of word pairs and then either rested quietly or played a simple game. Those who rested __2__ about twenty percent more of the list a week later.\n\nThe researchers believe that during quiet rest the brain replays the new material, __3__ it into longer-term storage. A break spent scrolling through a phone does not seem to help, __4__ the screen keeps the brain busy with new input. What matters is not the length of the break but how empty it is. __5__ , the next time you stare out of the window after reading a difficult page, you may be studying after all.",
+      gloss: "word pairs 配對字組；replay 重播；input 輸入的訊息",
+      items: [
+        { opts: ["opposite", "same", "question", "distance"], ans: 0, tag: "篇章銜接：對比", why: "前句說學生把休息看成「學習以外的時間」，冒號後面的研究卻說大腦仍在運作，正好相反，所以用 the opposite。" },
+        { opts: ["recalled", "forgot", "copied", "repeated"], ans: 0, tag: "依上下文選語意", why: "後面 about twenty percent more of the list 是記得的量較多，所以用 recalled（回想起）。forgot 會與「more」矛盾。" },
+        { opts: ["moving", "moved", "to move", "moves"], ans: 0, tag: "分詞構句表附帶狀況", why: "空格前已有完整主句，這裡要用現在分詞 moving 接續說明大腦重播的同時把材料移入長期記憶。" },
+        { opts: ["since", "unless", "whether", "although"], ans: 0, tag: "從屬連接詞表原因", why: "滑手機沒幫助，原因是螢幕讓大腦忙於處理新訊息，前後是因果關係，用 since。" },
+        { opts: ["In other words", "On the contrary", "For example", "In addition"], ans: 0, tag: "篇章銜接：換句話說", why: "最後一句把前面的結論換個說法講給讀者聽，不是舉例也不是轉折，用 In other words。" }
+      ]
+    },
+    {
+      title: "一座沒有紅綠燈的路口",
+      passage: "In 2003, a small Dutch town removed the traffic lights, road markings, and most of the signs from its busiest intersection. Engineers expected chaos. __1__ , accidents fell. Drivers who could no longer rely on a green light had to slow down, make eye contact, and work out who should go first.\n\nThe idea, known as shared space, rests on a simple claim: the safer a road is made to feel, the __2__ drivers behave. Remove the signals and the uncertainty itself becomes a kind of brake. Several European towns have since __3__ the design, though it has not worked everywhere. Shared space asks a great deal of people on foot, and those who cannot easily make eye contact — blind pedestrians in particular — have objected that the design leaves them __4__ . Later projects have tried to answer that objection by keeping a protected path at the edge of the square __5__ removing the signals in the middle.",
+      gloss: "intersection 路口；shared space 共享空間；pedestrian 行人",
+      items: [
+        { opts: ["Instead", "Therefore", "Besides", "Meanwhile"], ans: 0, tag: "篇章銜接：與預期相反", why: "工程師原本預期混亂，結果事故反而減少，用 Instead 標出與預期相反的結果。Therefore 會變成混亂導致事故減少。" },
+        { opts: ["more carelessly", "most careless", "carelessly more", "as careless"], ans: 0, tag: "the + 比較級, the + 比較級", why: "the safer…, the more carelessly… 是「越…就越…」的句型，後半要用比較級副詞修飾 behave。" },
+        { opts: ["adopted", "adapted", "adjusted", "admitted"], ans: 0, tag: "易混淆字 adopt / adapt", why: "此處指其他城鎮「採用」這套設計，用 adopt。adapt 是為配合情況而「調整」，兩字只差一個字母但意思不同。" },
+        { opts: ["at risk", "at ease", "in charge", "on guard"], ans: 0, tag: "依上下文選片語", why: "看不見的行人無法用眼神溝通，所以抗議這種設計讓他們處於危險，用 at risk。at ease 是自在，語意相反。" },
+        { opts: ["while", "because", "so that", "as if"], ans: 0, tag: "while 表對比", why: "後期方案一方面保留邊緣的安全通道，一方面仍拿掉中央號誌，兩件事同時並存且對比，用 while。" }
+      ]
+    }
+  ],
+  structure: [
+    {
+      title: "為什麼有些語言沒有數字",
+      passage: "The Pirahã people of the Amazon have no words for exact numbers. __1__ Instead, their language has terms that mean roughly \"a small amount\" and \"a larger amount.\"\n\nThis is not a sign of limited thinking. __2__ When researchers asked Pirahã speakers to match a line of six batteries with six of their own, the speakers did well with small sets and less well with larger ones.\n\n__3__ Their conclusion was that exact counting is a cultural tool, not an automatic feature of the human mind. A society that has no need to count beyond a few objects may simply never invent the words. __4__\n\nThe finding matters beyond the Amazon. __5__ If counting depends on language, then teaching number words may do more than label what children already understand.",
+      gloss: "Pirahã 皮拉罕（亞馬遜原住民族）；batteries 電池；cultural tool 文化工具",
+      items: [
+        { q: "空格 1", opts: ["There is no word for \"one,\" and none for \"two\" either.", "They refuse to learn numbers from outsiders.", "Their children attend school in the nearest city.", "Most of them can count to one hundred in Portuguese."], ans: 0, tag: "篇章結構：承接首句", why: "首句說沒有表示精確數目的字，空格後用 Instead 轉到替代說法，中間要補的是把「沒有數字」講得更具體的句子。" },
+        { q: "空格 2", opts: ["Researchers have tested how well the speakers handle quantity.", "The language has no written form at all.", "Numbers are considered impolite in their culture.", "Their counting system was lost about a century ago."], ans: 0, tag: "篇章結構：引出實驗", why: "空格後直接描述研究者請他們配對電池，所以這一格要先交代「研究者做了測驗」。" },
+        { q: "空格 3", opts: ["The pattern held even when the speakers were allowed to take their time.", "The batteries were later returned to the laboratory.", "Portuguese numbers were taught to them first.", "Few linguists have ever visited the Amazon."], ans: 0, tag: "篇章結構：補強實驗結果", why: "前段說大數目表現較差，後句談結論。中間要一句強化這個結果不是因為時間不夠，才能支撐「計數是文化工具」的推論。" },
+        { q: "空格 4", opts: ["What is missing is the need, not the ability.", "The words were borrowed from a neighboring language.", "Their language is now taught in universities.", "Counting is forbidden during the rainy season."], ans: 0, tag: "篇章結構：段落收束", why: "本段說沒有需要就不會發明數字詞，這一格要收束成「缺的是需求不是能力」，才接得上下一段「若計數靠語言」。" },
+        { q: "空格 5", opts: ["It raises a question about how children anywhere learn to count.", "It proves that all languages develop in the same order.", "It shows that the Amazon is hard to reach.", "It explains why batteries are useful in experiments."], ans: 0, tag: "篇章結構：轉向更大意涵", why: "段首說這個發現的意義超出亞馬遜，後句談教數字詞的作用，中間要把話題轉到「各地孩子如何學會計數」。" }
+      ]
+    }
+  ],
+  reading: [
+    {
+      title: "圖表：臺灣高中生每日螢幕時間",
+      passage: "Average Daily Screen Time Outside School, by Grade\n(Survey of 2,400 senior high students, 2025)\n\nGrade 10 — 3.1 hours\nGrade 11 — 3.6 hours\nGrade 12 — 2.4 hours\n\nWhat the time is spent on (all grades combined)\nShort videos — 38%\nMessaging friends — 24%\nGaming — 19%\nSchoolwork and reference — 12%\nOther — 7%\n\nTwo student comments:\n\"In my first two years I watched videos until one in the morning. Once the exam got close, I handed my phone to my mother every night. I sleep more now, but I still reach for it when I am stuck on a problem.\" — a Grade 12 student\n\n\"Everyone says Grade 12 students use their phones less. We just use them differently. Half of my screen time is a group chat where we send each other practice questions.\" — a Grade 12 student",
+      gloss: "screen time 螢幕使用時間；reference 查資料",
+      items: [
+        { q: "What does the table show about Grade 12 students?", opts: ["They spend the least screen time of the three grades.", "They spend more time on screens than Grade 11 students.", "Their screen time is about the same as Grade 10 students'.", "They spend most of their screen time on schoolwork."], ans: 0, tag: "讀圖表：比較數值", why: "高三 2.4 小時低於高一 3.1 與高二 3.6，是三個年級中最少的。學校作業只佔全體的 12%，不是高三的多數。" },
+        { q: "What do the two comments have in common?", opts: ["Both describe a change in how, not only how much, the phone is used.", "Both say their parents keep their phones at night.", "Both regret the time they spent on short videos.", "Both argue that screen time should not be measured."], ans: 0, tag: "歸納兩段共同點", why: "第一位說現在睡得多了但卡關時仍會拿手機，第二位說高三是「用法不同」。兩人都指向使用方式的改變。只有第一位提到手機交給母親。" },
+        { q: "Which statement is best supported by the second comment?", opts: ["Screen time figures alone can hide what students are doing.", "Group chats take up most of Grade 12 students' day.", "Grade 12 students send fewer messages than Grade 11 students.", "Practice questions are more useful than short videos."], ans: 0, tag: "由文本推論", why: "第二位學生主張數字相同但用途不同，重點是數據掩蓋了實際行為。他只說自己一半的螢幕時間是讀書群組，沒有推論到全體或整天。" },
+        { q: "What can be inferred about the survey?", opts: ["It measured time spent outside school hours.", "It asked students to report their bedtime.", "It was answered only by Grade 12 students.", "It counted schoolwork as the largest category."], ans: 0, tag: "從標題讀出調查範圍", why: "標題寫 Outside School，所以測的是校外時間。就寢時間只出現在學生留言，不是調查項目；受訪者涵蓋三個年級。" }
+      ]
+    },
+    {
+      title: "一封爭取經費的信",
+      passage: "To: The Student Affairs Office\nFrom: The Reading Garden Club\nSubject: Request for a shelf, not a room\n\nDear Ms. Lin,\n\nLast March our club asked for a dedicated reading room and was turned down because no space was free. We are writing with a smaller request.\n\nOver the past year we have run a book exchange from two cardboard boxes outside the library. Students leave a book and take a book; nobody keeps a record. We expected the boxes to empty within a month. In fact, the number of books has grown from 40 to roughly 260, and three teachers now use the boxes to pass on reference books.\n\nThe boxes are failing, not the idea. They collapse when it rains, and twice this term we have thrown away books damaged by water. We are asking for one wooden shelf with a roof, to be placed in the covered walkway. We have a quotation of NT$4,800 from a carpenter whose child studies here, and our club can raise half of that amount at the spring fair.\n\nWe are not asking for staff time. Club members will sort the shelf every Friday, as we already do with the boxes.\n\nSincerely,\nChen Yu-hsuan, on behalf of the Reading Garden Club",
+      gloss: "dedicated 專用的；quotation 報價；walkway 走廊；on behalf of 代表",
+      items: [
+        { q: "Why does the club mention last March?", opts: ["To show that this request is deliberately smaller than the earlier one.", "To complain that the office treated the club unfairly.", "To prove that the reading room is still empty.", "To explain why the boxes were placed outside the library."], ans: 0, tag: "理解寫作目的", why: "信件提到去年三月被拒，緊接著說 We are writing with a smaller request，用意是對比兩次請求的規模。信中沒有指責處理不公。" },
+        { q: "What does the writer mean by \"The boxes are failing, not the idea\"?", opts: ["The exchange works well, but the containers cannot survive the weather.", "Students have stopped returning the books they borrow.", "The club has run out of space for new books.", "Teachers should not be allowed to use the boxes."], ans: 0, tag: "理解句意", why: "下一句說紙箱遇雨就垮、書被泡壞，而書的數量從 40 本成長到約 260 本，證明構想可行、容器不行。" },
+        { q: "How much is the club asking the school to pay?", opts: ["About NT$2,400.", "NT$4,800.", "Nothing at all.", "The cost of the damaged books."], ans: 0, tag: "數字推算", why: "報價 4,800 元，社團自籌一半，所以向學校要的是另外一半、約 2,400 元。選 4,800 的人漏看了 raise half of that amount。" },
+        { q: "Which is NOT offered by the club in the letter?", opts: ["A record of who borrows each book.", "Weekly sorting by club members.", "Half of the cost of the shelf.", "A quotation from a carpenter."], ans: 0, tag: "找出未提供的項目", why: "信中明說 nobody keeps a record，借閱紀錄正是他們沒有提供的。每週整理、自籌一半經費與報價單都寫在信裡。" }
+      ]
+    }
+  ]
+};

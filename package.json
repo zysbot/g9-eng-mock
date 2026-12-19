@@ -2,7 +2,7 @@
   "name": "g9-eng-mock",
   "private": true,
   "version": "1.0.0",
-  "description": "國三英文模擬考題網站：依冊次範圍出卷，強調克漏字、片語與閱讀測驗",
+  "description": "國中高中英文模擬考題網站：國三依六冊出卷（會考題型），高三依英文1～5 出卷（學測題型）",
   "scripts": {
     "build": "node tools/build.js",
     "start": "node server/index.js",

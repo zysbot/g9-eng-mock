@@ -339,6 +339,12 @@ input{accent-color:var(--accent)}
 .word-note{border-top:1px solid var(--line);margin:.75rem 0 0;padding-top:.55rem;font:500 .9rem/1.6 var(--sans);color:var(--ink-soft);white-space:normal}
 
 /* 選擇題庫與官方試卷 */
+/* 學制切換（國三／高三）：和「練習來源」同一組視覺語言，但用按鈕，因為切換會重載頁面。 */
+.stage-switch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin:1rem 0 0; }
+.stage-switch button { display:block; width:100%; text-align:left; font:inherit; color:var(--ink); padding:.75rem; border:1px solid var(--line); border-radius:12px; background:var(--card); cursor:pointer; min-height:44px; }
+.stage-switch button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); cursor:default; }
+.stage-switch strong,.stage-switch small { display:block; }
+.stage-switch small { color:var(--ink-soft); font-size:.85rem; line-height:1.45; }
 .practice-switch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin:1rem 0 .75rem; }
 .practice-switch a { display:block; color:var(--ink); text-decoration:none; padding:.75rem; border:1px solid var(--line); border-radius:12px; background:var(--card); }
 .practice-switch a[aria-current="page"] { border-color:var(--accent); background:var(--accent-soft); }

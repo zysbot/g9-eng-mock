@@ -7,7 +7,7 @@
 <meta name="description" content="依課本冊次範圍出卷的國三英文模擬考，強調克漏字、片語與閱讀測驗，作答後才能揭曉解答並附中文說明。">
 <meta name="theme-color" content="#2f6f5e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
-<link rel="stylesheet" href="assets/styles.css?v=review-ready">
+<link rel="stylesheet" href="assets/styles.css?v=senior-1">
 </head>
 <body>
 <header class="topbar">
@@ -42,9 +42,10 @@
     <button class="primary-btn" id="resumeExam" type="button">繼續未完成的作答</button>
   </section>
   <div id="regularSetup">
+  <nav class="stage-switch" id="stageSwitch" aria-label="學制"></nav>
   <nav class="practice-switch" aria-label="練習來源">
     <a href="index.html" aria-current="page"><strong>原創模擬</strong><small>按冊次或題型練習</small></a>
-    <a href="past.html"><strong>歷屆會考</strong><small>按年度作答並對答案</small></a>
+    <a href="past.html" id="pastLink"><strong>歷屆會考</strong><small>按年度作答並對答案</small></a>
   </nav>
   <p class="muted">原創題庫 <b id="total"></b> 題，每題附中文解說。</p>
 
@@ -60,7 +61,7 @@
 
   <section class="block">
     <h2 class="block-title">一、範圍</h2>
-    <label class="setting">練習範圍 <select id="single"><option value="">累積複習</option><option value="1">只練第 1 冊（七上）</option><option value="2">只練第 2 冊（七下）</option><option value="3">只練第 3 冊（八上）</option><option value="4">只練第 4 冊（八下）</option><option value="5">只練第 5 冊（九上）</option><option value="6">只練第 6 冊（九下）</option></select></label>
+    <label class="setting">練習範圍 <select id="single"></select></label>
     <div class="range-grid" id="rangeGrid"></div>
   </section>
 
@@ -88,23 +89,7 @@
 
   <section class="block" id="modeBlock">
     <h2 class="block-title">二、題型</h2>
-    <div class="chip-row" id="modeRow">
-      <button class="chip" data-mode="mock" type="button">
-        <strong>混合模考</strong><small>片語 + 文法 + 克漏字 + 閱讀</small>
-      </button>
-      <button class="chip" data-mode="phrase" type="button">
-        <strong>片語單練</strong><small>一題一個片語或介系詞</small>
-      </button>
-      <button class="chip" data-mode="cloze" type="button">
-        <strong>克漏字單練</strong><small>整篇文章挖空</small>
-      </button>
-      <button class="chip" data-mode="reading" type="button">
-        <strong>閱讀單練</strong><small>長文、表格、書信</small>
-      </button>
-      <button class="chip" data-mode="grammar" type="button">
-        <strong>文法單練</strong><small>句型與時態</small>
-      </button>
-    </div>
+    <div class="chip-row" id="modeRow"></div>
   </section>
 
   <section class="block" id="sizeBlock">
@@ -166,8 +151,9 @@
   <section class="block">
     <h2 class="block-title">說明</h2>
     <div class="note-card">
-      <p><strong>冊次依教材進度</strong>。康軒、翰林、南一的單元順序可能不同，單冊也會複習前面已學的內容。<a href="https://github.com/zysbot/g9-eng-mock/blob/main/docs/question-sources.md" target="_blank" rel="noopener">出題依據 ↗</a></p>
-      <p>三版逐課詞彙以各校採用的教材為準。本站為公開練習，解答依所選模式在作答後顯示。</p>
+      <p id="juniorNote" hidden><strong>冊次依教材進度</strong>。康軒、翰林、南一的單元順序可能不同，單冊也會複習前面已學的內容。三版逐課詞彙以各校採用的教材為準。<a href="https://github.com/zysbot/g9-eng-mock/blob/main/docs/question-sources.md" target="_blank" rel="noopener">出題依據 ↗</a></p>
+      <p id="seniorNote" hidden><strong>高中英文只有三家四個版本</strong>（三民、三民乙版、翰林、龍騰），而且部定必修只到英文5（高三上 2 學分）。課綱在高中階段不列逐課文法，所以本站的冊次是依學測評量重點與四版共同主題歸納，不等於某一版的課次。<a href="https://github.com/zysbot/g9-eng-mock/blob/main/docs/senior-question-sources.md" target="_blank" rel="noopener">出題依據 ↗</a></p>
+      <p>本站為公開練習，解答依所選模式在作答後顯示。</p>
       <p><strong>做錯的題目會自動進錯題本</strong>，存在這台裝置的瀏覽器裡，換裝置時可以從練習檔設定匯出、匯入。</p>
     </div>
   </section>
@@ -251,9 +237,10 @@
 
 <script src="assets/live-config.js?v=live-practice"></script>
 <script src="data/bank.js?v=review-feedback"></script>
+<script src="data/bank-senior.js?v=senior-1"></script>
 <script src="assets/past-stats.js?v=cap115"></script>
 <script src="assets/focus-practice.js?v=1"></script>
 <script src="assets/review-packet.js?v=1"></script>
-<script src="assets/app.js?v=review-feedback"></script>
+<script src="assets/app.js?v=senior-1"></script>
 </body>
 </html>
