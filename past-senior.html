@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f6f5e">
+  <meta name="description" content="學測英文歷屆練習，111～115 學年度選擇題與混合題。作答後依官方答案批改，並對照當年度五標。">
+  <title>歷屆學測｜高三英文練習</title>
+  <link rel="stylesheet" href="assets/styles.css?v=senior-past-1">
+  <script defer src="assets/past-exams-senior.js?v=senior-past-1"></script>
+  <script defer src="assets/past-senior-explanations.js?v=senior-past-1"></script>
+  <script defer src="assets/past-senior.js?v=senior-past-1"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html?stage=senior"><span class="brand-mark">模</span><span class="brand-text">高三英文模考</span></a>
+  </header>
+  <main class="view" id="pastView">
+    <section class="hero">
+      <h1>高三英文練習</h1>
+      <p class="hero-sub">按年度練習學測英文選擇題與混合題。</p>
+    </section>
+    <nav class="practice-switch" aria-label="練習來源">
+      <a href="index.html?stage=senior"><strong>原創模擬</strong><small>按冊次或題型練習</small></a>
+      <a href="past-senior.html" aria-current="page"><strong>歷屆學測</strong><small>按年度作答並對答案</small></a>
+    </nav>
+    <section class="block" aria-labelledby="pastHeading">
+      <h2 id="pastHeading" class="block-title">歷屆學測英文試卷</h2>
+      <form id="pastSetup">
+        <label class="setting" for="pastYear">年度 <select id="pastYear"></select></label>
+        <p class="muted" id="pastMeta"></p>
+        <button class="primary-btn" type="submit">開啟試卷與答題卡</button>
+      </form>
+      <p class="muted past-help">目前收錄 111～115 學年度（108 課綱新型學測）共 5 份。第 1～46 題（詞彙、綜合測驗、文意選填、篇章結構、閱讀測驗、混合題選擇部分）可在本頁作答對答案；第 47、48、50 題為非選擇題（簡答／填空），不列入本頁計分，請對照官方試題自行練習。<a href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634" target="_blank" rel="noopener">官方歷屆試題與答案 ↗</a></p>
+    </section>
+    <section id="pastWork" hidden aria-labelledby="pastTitle">
+      <h2 id="pastTitle" tabindex="-1"></h2>
+      <div class="past-jumps"><a href="#pastAnswerHeading">到答題卡 ↓</a><a href="#paperPanel">到試題本</a></div>
+      <div class="past-grid">
+        <details class="past-pdf qcard" open id="paperPanel">
+          <summary>官方試題本</summary>
+          <p class="past-paper-link"><span id="pastPaperNote">題本共 <b id="pastPageCount">0</b> 頁，向下捲動即可看完。</span> <a id="pastPaperLink" target="_blank" rel="noopener">官方歷屆試題與答案 ↗</a></p>
+          <div id="pastPreview" class="paper-scroll"></div>
+        </details>
+        <section class="qcard past-answers" aria-labelledby="pastAnswerHeading">
+          <h3 id="pastAnswerHeading" tabindex="-1">答題卡</h3>
+          <div class="past-controls">
+            <p id="pastProgress" role="status" aria-atomic="true"></p>
+            <button type="button" class="ghost-btn" id="pastGap">找漏答</button>
+          </div>
+          <div class="past-result" id="pastResult" hidden>
+            <p id="pastScore" tabindex="-1"></p>
+            <p id="pastCompare" class="muted"></p>
+            <p class="past-filters">
+              <label><input type="checkbox" id="pastOnlyWrong"> 只看錯題</label>
+            </p>
+            <p id="pastEmpty" hidden class="muted">沒有符合這個條件的題目。</p>
+            <p class="muted" id="seniorResultNote">第 47、48、50 題為非選擇題，不列入本頁計分，請對照官方試題本自行作答練習。</p>
+          </div>
+          <form id="pastAnswerForm">
+            <div id="pastAnswers"></div>
+            <div class="submit-bar">
+              <button class="primary-btn" type="submit" id="pastSubmit">交卷看結果</button>
+              <button class="ghost-btn" id="pastRetry" type="button" hidden>重做這一份</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+    <noscript><p>答題卡需要 JavaScript。<a href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634">查看官方題本與答案</a></p></noscript>
+  </main>
+</body>
+</html>
