@@ -105,12 +105,39 @@ test('學測 115：照官方答案作答可得滿分', { skip: !JSDOM && 'jsdom 
   t.after(() => window.__close());
   const exam = loadExams().find(e => e.exam === 'gsat' && e.year === 115);
   openPaper(window, 'gsat', 115);
+  assert.strictEqual(window.document.querySelectorAll('.past-explanation:not([hidden])').length, 0, '交卷前不可顯示解說');
   const rows = answerAll(window, num => num === exam.mixed.q ? [...exam.mixed.answer] : [exam.answers[num - 1]]);
   assert.strictEqual(rows, exam.items + 1, '學測應有 46 題加 1 題混合題');
   window.document.querySelector('#pastAnswerForm').dispatchEvent(new window.Event('submit'));
   assert.match(window.document.querySelector('#pastScore').textContent, /答對 47 \/ 47 題/);
   assert.strictEqual(window.document.querySelectorAll('.past-wrong').length, 0);
   assert.match(window.document.querySelector('#pastCompare').textContent, /頂標 13/);
+  const notes = [...window.document.querySelectorAll('.past-explanation:not([hidden])')];
+  assert.strictEqual(notes.length, 46, '第 1～46 題都應顯示解說');
+  for (const note of notes) {
+    const num = Number(note.closest('.past-row').dataset.num);
+    assert.ok(note.textContent.startsWith('本站解說　' + exam.answers[num - 1] + '｜'));
+  }
+  assert.ok(window.document.querySelector('.past-row[data-num="49"] .past-explanation').hidden);
+});
+
+test('學測 115：只看錯題仍可閱讀該題解說，重做後隱藏', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+  const window = await boot();
+  t.after(() => window.__close());
+  const exam = loadExams().find(e => e.exam === 'gsat' && e.year === 115);
+  openPaper(window, 'gsat', 115);
+  const { document } = window;
+  answerAll(window, num => num === 32 ? ['D'] : num === exam.mixed.q ? [...exam.mixed.answer] : [exam.answers[num - 1]]);
+  document.querySelector('#pastAnswerForm').dispatchEvent(new window.Event('submit'));
+  const wrong = document.querySelector('#pastOnlyWrong');
+  wrong.checked = true;
+  wrong.dispatchEvent(new window.Event('change'));
+  const rows = [...document.querySelectorAll('.past-row:not([hidden])')];
+  assert.strictEqual(rows.length, 1);
+  assert.strictEqual(rows[0].dataset.num, '32');
+  assert.match(rows[0].querySelector('.past-explanation').textContent, /E｜/);
+  document.querySelector('#pastRetry').click();
+  assert.strictEqual(document.querySelectorAll('.past-explanation:not([hidden])').length, 0);
 });
 
 test('指考 110：題數、選項數與批改文字正確', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {

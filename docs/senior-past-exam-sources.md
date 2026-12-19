@@ -59,7 +59,7 @@
 - 五標（頂標/前標/均標/後標/底標）改用新聞稿資料逐年核對寫入 `standards`。
 
 產出檔案：`assets/past-exams-senior.js`（資料）、`assets/past-senior-explanations.js`
-（本站解說，目前是空的，之後要逐年逐題補）、`past-senior.html` + `assets/past-senior.js`
+（本站原創解說，已完成 115 學測第 1～46 題）、`past-senior.html` + `assets/past-senior.js`
 （頁面與邏輯，介面/操作設計照搬 `past.html`/`past.js`）、`papers-senior/111~115/`
 （截圖）。高三首頁的「歷屆學測」連結（`pastHref`）已經接上。
 
@@ -87,3 +87,10 @@
 待辦：把 111~115 學測、093~110 指考的工作報告 PDF 放進 `Downloads/ceec`，
 用 pdftotext 擷取後寫成 `assets/past-senior-stats.js`，再把統計那一行接回作答卡，
 達成與國三版完全一致的呈現。
+
+## 115 學測第 1～46 題解說
+
+依大考中心正式題本與選擇題答案獨立撰寫中文解說，逐題交代正解依據、上下文線索、詞彙語法或干擾項的問題。第 38 題另核對原題的四幅航線圖。解說在交卷後顯示，也適用於只看錯題。本批覆蓋第壹部分 46 題，第 49 題仍提供官方答案對照。
+
+- [115 學測英文正式題本](https://www.ceec.edu.tw/files/file_pool/1/0q054532302653501476/02-115%E5%AD%B8%E6%B8%AC%E8%8B%B1%E6%96%87%E8%A9%A6%E5%8D%B7.pdf)
+- [115 學測英文選擇題官方答案](https://www.ceec.edu.tw/files/file_pool/1/0q040594609847120321/02-115%E5%AD%B8%E6%B8%AC%E8%8B%B1%E6%96%87%E7%AD%94%E6%A1%88.pdf)
