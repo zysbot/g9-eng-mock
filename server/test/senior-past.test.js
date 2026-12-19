@@ -73,7 +73,8 @@ async function boot() {
   });
   const { window } = dom;
   window.eval([
-    'assets/past-exams-senior.js', 'assets/past-senior-explanations.js', 'assets/past-senior.js'
+    'assets/past-exams-senior.js', 'assets/past-senior-explanations.js',
+    'assets/past-stats-senior.js', 'assets/past-senior.js'
   ].map(read).join('\n;\n'));
   window.__close = () => dom.window.close();
   return window;
@@ -235,4 +236,58 @@ test('全部 23 份正考卷的本站解說皆完整、對應官方答案', () =
     }
   }
   assert.strictEqual(total, 1178);
+});
+
+// ---- 官方逐題統計（大考中心工作報告）----
+
+test('官方統計：涵蓋年度與各年題數和試題結構對齊', () => {
+  const stats = Function(read('assets/past-stats-senior.js') + ';return pastSeniorStats')();
+  assert.deepEqual(Object.keys(stats.gsat).map(Number), [111, 112, 113, 114, 115]);
+  // 指考 093–099 官方未出版工作報告，100–103 的工作報告是掃描影像沒有文字層。
+  assert.deepEqual(Object.keys(stats.ast).map(Number), [104, 105, 106, 107, 108, 109, 110]);
+  const exams = loadExams();
+  for (const [kind, years] of Object.entries(stats)) {
+    for (const [year, data] of Object.entries(years)) {
+      const exam = exams.find(e => e.exam === kind && e.year === Number(year));
+      assert.ok(exam, `${kind} ${year} 在試題資料裡找不到`);
+      assert.equal(data.p.length, exam.items, `${kind} ${year} 的答對率筆數要等於題數`);
+      assert.equal(data.d.length, exam.items, `${kind} ${year} 的鑑別度筆數要等於題數`);
+      data.p.forEach((p, i) => {
+        if (p === null) return;
+        assert.ok(p >= 0 && p <= 1, `${kind} ${year} 第 ${i + 1} 題答對率超出 0–1`);
+        // 選項分析的選項數要和該題可選字母數一致
+        const range = exam.choiceRanges.find(([from, to]) => i + 1 >= from && i + 1 <= to);
+        if (range && data.optAll && data.optAll[i]) {
+          assert.equal(data.optAll[i].length, range[2],
+            `${kind} ${year} 第 ${i + 1} 題的選項分析筆數與可選字母數不符`);
+        }
+      });
+    }
+  }
+});
+
+test('學測 115：交卷後每題顯示官方答對率與鑑別度', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+  const window = await boot();
+  t.after(() => window.__close());
+  openPaper(window, 'gsat', 115);
+  assert.equal(window.document.querySelectorAll('.past-stat:not([hidden])').length, 0, '交卷前不可顯示統計');
+  const exam = loadExams().find(e => e.exam === 'gsat' && e.year === 115);
+  answerAll(window, num => num === exam.mixed.q ? [...exam.mixed.answer] : [exam.answers[num - 1]]);
+  window.document.querySelector('#pastAnswerForm').dispatchEvent(new window.Event('submit'));
+  const shown = [...window.document.querySelectorAll('.past-stat:not([hidden])')];
+  // 46 道單選加第 49 題混合題
+  assert.equal(shown.length, exam.items + 1, '交卷後每一題都要有統計列');
+  assert.match(shown[0].textContent, /全國答對率 \d+%（.+）/);
+  assert.match(shown[0].textContent, /鑑別度 \d\.\d\d/);
+});
+
+test('指考 093：官方未公布統計時不顯示統計列，並在說明中告知', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+  const window = await boot();
+  t.after(() => window.__close());
+  openPaper(window, 'ast', 93);
+  assert.match(window.document.querySelector('#seniorResultNote').textContent, /未公布/);
+  const exam = loadExams().find(e => e.exam === 'ast' && e.year === 93);
+  answerAll(window, num => [exam.answers[num - 1]]);
+  window.document.querySelector('#pastAnswerForm').dispatchEvent(new window.Event('submit'));
+  assert.equal(window.document.querySelectorAll('.past-stat:not([hidden])').length, 0, '無資料年度不應顯示統計列');
 });

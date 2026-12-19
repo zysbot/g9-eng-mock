@@ -1,0 +1,35 @@
+{"id":"s1-r0-0","addressesOthers":true,"note":"以中文意譯點名申請電力與押金兩個干擾項"}
+{"id":"s1-r0-1","addressesOthers":false,"note":"只引第 2 條證成正解，三個干擾項完全沒處理"}
+{"id":"s1-r0-2","addressesOthers":true,"note":"電鍋、麥克風與筆電三個干擾項都點名"}
+{"id":"s1-s0-0","addressesOthers":false,"note":"只說明這一格要承接什麼，未處理其他三句"}
+{"id":"s1-s0-1","addressesOthers":false,"note":"同上"}
+{"id":"s1-s0-2","addressesOthers":false,"note":"同上"}
+{"id":"s1-w0-0","addressesOthers":true,"note":"「不是描述破損或交換數量」排除兩個方向"}
+{"id":"s1-w0-1","addressesOthers":false,"note":"只證成 problem"}
+{"id":"s1-w0-2","addressesOthers":false,"note":"只說詞性與搭配，未排除同詞性的其他字"}
+{"id":"s1-b0-0","addressesOthers":false,"note":"未提未用句"}
+{"id":"s1-b0-1","addressesOthers":false,"note":"未提未用句"}
+{"id":"s1-b0-2","addressesOthers":false,"note":"未提未用句"}
+{"id":"s1-b0-3","addressesOthers":true,"note":"明確處理未用選項與圖畫解說矛盾"}
+{"id":"s1-r3-1","addressesOthers":true,"note":"「其他各違反一項，故唯一」概括排除"}
+{"id":"s1-r3-2","addressesOthers":true,"note":"免費指南、示範、發芽三者都點名"}
+{"id":"s1-r5-2","addressesOthers":true,"note":"指出其他資訊可由圖面判讀"}
+{"id":"s1-r5-3","addressesOthers":true,"note":"「非否定先前成果或要溫度相同」"}
+{"id":"s1-p2","addressesOthers":true,"note":"turn off、go off 逐一說明"}
+{"id":"s1-p7","addressesOthers":true,"note":"「只跟 take 連用」是排他性宣稱"}
+{"id":"s1-p16","addressesOthers":true,"note":"照顧、參與、取代都不適用"}
+{"id":"s1-p17","addressesOthers":true,"note":"其他選項只指熟悉、滿意或有興趣"}
+{"id":"s1-w1-5","addressesOthers":false,"note":"只證成 advantages"}
+{"id":"s1-w1-7","addressesOthers":false,"note":"只證成 symbols"}
+{"id":"s2-w0-1","addressesOthers":false,"note":"只說明句法，未排除其他字"}
+{"id":"s2-w0-3","addressesOthers":false,"note":"只說明主詞補語，未排除其他字"}
+{"id":"s1-r8-0","addressesOthers":true,"note":"以抵達時間逐一否定三個干擾項，但全程沒有否定字眼"}
+{"id":"s1-r10-3","addressesOthers":true,"note":"「均已明述」把三個干擾項一起排除"}
+{"id":"s3-r9-0","addressesOthers":true,"note":"三類比例都算出來，以數字排除"}
+{"id":"s4-r9-0","addressesOthers":true,"note":"580 漏零件、480 漏附費、600 為 B，逐一對應"}
+{"id":"s4-r3-1","addressesOthers":true,"note":"指出檔名問題屬 B 信"}
+{"id":"s5-s1-2","addressesOthers":false,"note":"只說明承接關係"}
+{"id":"s5-s1-3","addressesOthers":false,"note":"只說明承接關係"}
+{"id":"s2-s0-1","addressesOthers":false,"note":"只說明這一格要點出調查發現"}
+{"id":"s4-c1-2","addressesOthers":false,"note":"只證成倒裝句型，未說其他三個助動詞為何不行"}
+{"id":"s4-c0-3","addressesOthers":false,"note":"只證成 When，未處理 Unless／Whether／Despite"}
