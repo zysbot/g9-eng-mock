@@ -19,7 +19,7 @@ module.exports = {
     { practiceKind: "grammar", q: "How ___ water do you drink every day?", opts: ["much", "many", "long", "often"], ans: 0, tag: "How much", why: "water 是不可數名詞，問數量用 How much。可數名詞才用 How many。" },
     { q: "They cleaned ___ the beach and took away ten bags of trash.", opts: ["up", "in", "on", "of"], ans: 0, tag: "clean up", why: "clean up 是「清理乾淨」。這題同時考過去式 cleaned 與片語動詞的介副詞。" },
     { q: "Get ___ at the next stop. Our school is just around the corner.", opts: ["off","on","in","up"], ans: 0, tag: "get off", why: "get off 是「下車」。get on 是「上車」，方向正好相反，不合句意。" },
-    { q: "Could I have a piece ___ cake, please?", opts: ["of", "in", "for", "with"], ans: 0, tag: "a piece of", why: "a piece of + 不可數名詞 是固定量詞用法，of 不能換成其他介系詞。" },
+    { q: "Could I have a piece ___ cake, please?", opts: ["of", "in", "for", "with"], ans: 0, tag: "a piece of", why: "a piece of cake 是「一塊蛋糕」。piece 是用來數一塊、兩塊的量詞，of 後面接東西的名稱。in、for 和 with 都不表示「一塊什麼」。" },
     { q: "Our town is famous ___ its tea shops. People come from far away for tea.", opts: ["for","of","with","to"], ans: 0, tag: "be famous for", why: "遠道而來是為了喝茶。be famous for 後面接出名的原因。" },
     { q: "The plane arrives ___ Taoyuan Airport at nine tonight.", opts: ["at", "to", "in", "on"], ans: 0, tag: "arrive at", why: "arrive at + 小地點（機場、車站）；arrive in + 大地點（城市、國家）。機場用 at。" },
     { q: "A: Can I read one more story? B: Yes, but don’t ___ too late tonight. You have school tomorrow.", opts: ["stay up","get up","wake up","go out"], ans: 0, tag: "stay up", why: "A 睡前還想讀一本故事，B 提醒明天要上學，所以別太晚睡。get up 和 wake up 都和起床有關。" }
@@ -996,7 +996,7 @@ module.exports.reading.push({
 
 module.exports.cloze.push({
   "title": "公車來了兩次",
-  "passage": "Last Sunday, Jo and her dad went to a park. They __1__ a bus at Main Street. Jo sat by the door and put her yellow hat on the seat next to her. At the park they got off. Jo looked in her bag and found __2__ hat in it. “I put it beside me on the bus,” she said.\n\nHer dad looked at the bus sign. The schedule shows that their bus goes from Main Street to the park and then goes back the same way. Dad finds the bus number on the schedule. “__3__,” Dad said. “Our driver can be here again at noon.”\n\nAt noon, Jo saw their bus. The driver opened the door. He had Jo's hat in his hand. “I saw it on the seat,” he said. Jo thanked him. “__4__,” she told her dad.",
+  "passage": "Last Sunday, Jo and her dad went to a park. They __1__ a bus at Main Street. Jo sat by the door and put her yellow hat on the seat next to her. At the park they got off. Jo looked in her bag and found __2__ hat in it. “I put it beside me on the bus,” she said.\n\nHer dad looked at the bus sign. Dad found their bus number on the schedule. It showed that the bus went from Main Street to the park and then came back the same way. “__3__,” Dad said. “Our driver can be here again at noon.”\n\nAt noon, Jo saw their bus. The driver opened the door. He had Jo's hat in his hand. “I saw it on the seat,” he said. Jo thanked him. “__4__,” she told her dad.",
   "gloss": "stop 公車站；driver 司機",
   "items": [
     {
@@ -1265,7 +1265,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "套用兩個條件",
-      "why": "九點須在首盤與最後販售之間；蘋果到 9:10，起司與蛋都早已售完。"
+      "why": "9:00 已過蘋果吐司的開賣時間 8:30，還沒到售完時間 9:10。起司和蛋吐司分別在 8:40 和 8:55 賣完。"
     },
     {
       "q": "In Jen’s words, what does “it all” mean?",

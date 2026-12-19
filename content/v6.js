@@ -40,7 +40,7 @@ module.exports = {
     { q: "The lights will go out as soon as the movie ___.", opts: ["starts","will start","starting","start"], ans: 0, tag: "時間子句", why: "電影還沒開始，但 as soon as 引導的時間子句用現在式表示未來。movie 是單數，所以用 starts。" },
     { q: "The homework ___ in before Friday, or you will lose points.", opts: ["must be handed", "must hand", "must handing", "must to hand"], ans: 0, tag: "助動詞 + 被動", why: "作業是被交的，助動詞 must 後面接 be + 過去分詞。" },
     { q: "The hall was so full ___ we had to stand outside.", opts: ["that","to","as","than"], ans: 0, tag: "so…that", why: "大廳擠到大家只好站在外面。後面是完整句子，用 so 加形容詞再接 that。" },
-    { q: "Not only the students ___ also the teachers enjoyed the trip.", opts: ["but", "and", "or", "so"], ans: 0, tag: "not only...but also", why: "固定句型 not only A but also B，中間只能是 but。" },
+    { q: "Not only the students ___ also the teachers enjoyed the trip.", opts: ["but", "and", "or", "so"], ans: 0, tag: "not only...but also", why: "not only the students but also the teachers 表示享受這趟旅行的，除了學生還有老師。看到 not only 和 also 分別帶出兩群人，就用 but also 接第二群。" },
     { q: "She is ___ young to drive a car.", opts: ["too", "so", "very", "such"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V，表示「太年輕以致於不能開車」。" },
     { q: "I like tea, and my sister does ___.", opts: ["too", "either", "neither", "so"], ans: 0, tag: "附和句（肯定句尾 too）", why: "肯定句的附和除了用 So + 助動詞 + 主詞的倒裝形式，也可以直接在句尾加 too，兩種都是「也是」的意思。" },
     { q: "The library lent six tablets to our class. The librarian asked us to return ___ together in one box.", opts: ["them", "it", "one", "ourselves"], ans: 0, tag: "代名詞指涉", why: "six tablets 是要一起歸還的六台平板，受格用 them。it 只能指單一事物，one 會變成僅還一台，ourselves 會把要歸還的物品變成我們自己。" },

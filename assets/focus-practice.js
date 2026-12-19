@@ -71,7 +71,7 @@ const focusPractice = (() => {
     for (const round of attempts) {
       for (const [id, result] of round.items) {
         const meta = catalog.get(id);
-        if (!meta || !inRange(meta) || flagged[id]) continue;
+        if (!meta || !inRange(meta) || (flagged[id] && flagged[id].reason !== 'interface')) continue;
         const attempt = { meta, result, at: round.at };
         if (!first.has(id)) first.set(id, attempt);
         latest.set(id, attempt);
@@ -115,7 +115,7 @@ const focusPractice = (() => {
     const sections = plans.map(plan => {
       const candidates = plan.entries.map(entry => {
         const ids = entry.b ? entry.b.map((_, i) => entry.i + '-' + i) : [entry.i];
-        if (ids.some(id => store.flagged[id])) return null;
+        if (ids.some(id => store.flagged[id] && store.flagged[id].reason !== 'interface')) return null;
         const counts = { wrong: 0, related: 0, general: 0 };
         const names = new Set();
         let verified = 0;

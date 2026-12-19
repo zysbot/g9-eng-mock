@@ -252,7 +252,7 @@ module.exports.reading.push(...[
 module.exports.phrase.push({"q": "My bike broke down, so I had to go to school ___ bus.", "opts": ["by", "on", "with", "at"], "ans": 0, "tag": "by bus", "why": "bus 前面沒有 a 或 the，說搭公車用 by bus。若說在那班車上，才是 on the bus。"});
 module.exports.phrase.push({"q": "Dad paid $200 ___ these two tickets.", "opts": ["for", "on", "at", "with"], "ans": 0, "tag": "pay for", "why": "錢是付出去的金額，for 後面接買到的東西。比較 spend $200 on tickets。"});
 module.exports.grammar.push({"q": "I finished ___ the dishes before the movie started.", "opts": ["washing", "wash", "to wash", "washed"], "ans": 0, "tag": "finish + V-ing", "why": "finish 後面接做完的事，用 washing。別受後面的過去式 started 影響。"});
-module.exports.grammar.push({"q": "While we ___ for the bus yesterday, it began to rain.", "opts": ["were waiting", "are waiting", "wait", "will wait"], "ans": 0, "tag": "過去進行式", "why": "昨天雨開始下的那一刻，我們正在等車。we 要配 were waiting。"});
+module.exports.grammar.push({"q": "While we ___ for the bus yesterday, it began to rain.", "opts": ["were waiting", "are waiting", "wait", "will wait"], "ans": 0, "tag": "過去進行式", "why": "yesterday 指過去，下雨是等車途中發生的事。While we were waiting 表示當時正在等車。are waiting 指現在，will wait 指將來，兩者都對不上昨天。"});
 module.exports.cloze.push({
  title:"最後一張照片",
  passage:"Last Saturday we went to the beach. Dad wanted __1__ a family picture. He put his phone on a rock and ran back to us. The camera was on. Just then a dog picked up the phone and ran away. We all ran __2__ the dog. A minute later, it stopped by a little boy. The boy gave the phone back to us. We didn't get a picture of our family, __3__ we got a great video. In it, all six of us were __4__ straight at the camera!",

@@ -294,6 +294,7 @@ body.fs-xl{--fs:20px}
 
 .toast{
   position:fixed; left:50%; bottom:4.2rem; transform:translateX(-50%);
+  width:max-content; max-width:calc(100% - 2rem);
   background:var(--ink); color:var(--paper); padding:.6rem 1rem; border-radius:10px;
   font:600 .9rem var(--sans); z-index:60; box-shadow:var(--shadow);
   animation:toastIn .18s ease;
@@ -320,7 +321,13 @@ a{color:var(--accent);text-underline-offset:3px}
 input{accent-color:var(--accent)}
 .sticky-progress{height:3.6rem;gap:clamp(6px,3vw,24px)}
 .sticky-progress button{position:relative;font-size:.85rem;cursor:pointer;min-height:40px;padding:.45rem .58rem}
-.qitem,.passage{scroll-margin-top:8rem}
+.qitem,.qtext,.passage,.group-title{scroll-margin-top:8.5rem}
+.qtext:focus,.group-title:focus{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
+.passage-nav{
+  display:inline-block;margin:0 0 .55rem;padding:.35rem .55rem;min-height:2.25rem;
+  border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--accent);
+  font:600 .82rem var(--sans);cursor:pointer;
+}
 .qitem{padding:1rem 0}
 .qbody,.opt .text,.passage,.explain{overflow-wrap:anywhere;min-width:0}
 .passage,.qtext,.opt .text{font-size:calc(var(--fs) + 1px);line-height:1.72}
@@ -414,7 +421,14 @@ input{accent-color:var(--accent)}
   border-radius:8px; padding:.3rem .7rem; font:600 .8rem var(--sans); cursor:pointer;
 }
 .flag-btn:active{transform:translateY(1px)}
-.flagged-note{font:600 .8rem var(--sans); color:var(--accent)}
+#questionReportDialog{
+  width:min(27rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;
+  border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
+}
+#questionReportDialog::backdrop{background:#10192180}
+#questionReportForm fieldset{display:grid;gap:.2rem;margin:0;padding:.4rem .65rem;border:1px solid var(--line)}
+#questionReportForm fieldset label{display:flex;align-items:center;gap:.55rem;min-height:2.5rem;cursor:pointer}
+#questionReportStatus:empty{display:none}
 #flaggedList code{
   font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;
   background:var(--paper); border:1px solid var(--line); border-radius:5px; padding:.1rem .35rem;

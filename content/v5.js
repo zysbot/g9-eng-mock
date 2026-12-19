@@ -452,16 +452,16 @@ module.exports.reading.push({
       "why": "週一已讀完第 1 章，可旁聽 A。週二晚讀完第 2 章後，週三也可旁聽 C。B 要週二出席並發言，兩項都不合。"
     },
     {
-      "q": "Jen chooses A and joins it. What can she do afterward?",
+      "q": "Jen chooses A and attends the Monday session. Which statement follows the club rules?",
       "opts": [
-        "She can keep A as her only session.",
+        "The Monday session is the only session she can attend that week.",
         "She can switch to C on Tuesday night.",
         "She must join B if she reads Chapter 2.",
         "She can join any two sessions in the same week."
       ],
       "ans": 0,
       "tag": "使用時限規則",
-      "why": "一人只能選一場，且最多在原先選的場次開始前更換。已經加入 A 就留在 A。"
+      "why": "規定每人選一場，而且只能在原場次開始前更換。Jen 已參加週一場，改成週三的期限已過，即使她週二讀完第二章也一樣。"
     },
     {
       "q": "What is the difference between B and C?",
@@ -593,7 +593,7 @@ module.exports.grammar.push(...[
 module.exports.cloze.push(...[
   {
     "title": "換了位置的回收桶",
-    "passage": "For two years the paper bin __1__ next to the back door. Last month it was moved to the hallway, and since then it has been full every Friday.\n\nSome students say the hallway bin is used more because it is easier to find. Our teacher is more careful. She asked us __2__ the move was really the reason.\n\nIn October the art class started a poster project, __3__ uses a lot of paper. That class ends this week.\n\nIf the bin is still full next Friday, the new place is probably the reason. __4__, the posters were the reason.",
+    "passage": "For two years the paper bin __1__ next to the back door. Last month it was moved to the hallway, and since then it has been full every Friday.\n\nSome students say the hallway bin is used more because it is easier to find. Our teacher is more careful. She asked us __2__ the move was really the reason.\n\nIn October the art class started a poster project, __3__ uses a lot of paper. That class ends this week.\n\nIf the bin is still full next Friday, we will mark it as full on our record. __4__, we will mark it as not full. One Friday alone cannot tell us why more paper went into the bin.",
     "gloss": "hallway 走廊；project 專題",
     "items": [
       {
@@ -618,7 +618,7 @@ module.exports.cloze.push(...[
         "opts": ["If not", "If so", "Even so", "So far"],
         "ans": 0,
         "tag": "條件判讀",
-        "why": "前一句說「如果下週五還是滿的，新位置大概就是原因」，這一格要接相反的情況：如果沒有滿，原因就是海報專題。If so 等於「如果是這樣」，會和後半句互相矛盾。"
+        "why": "If not 指「如果紙箱沒有滿」，這時就記下 not full。If so 指「如果紙箱滿了」，已由前一句交代。兩種紀錄都是觀察，還要有更多資料才能說明原因。"
       }
     ]
   }

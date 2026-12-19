@@ -380,7 +380,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "if 條件句",
-      "why": "這裡是下次的計畫。主句用 will keep，if 子句用現在式 want。"
+      "why": "這句用 if we want 設定下次要做的事，再用 we will keep 說明做法。表示未來的這類條件句，if 子句用現在式 want，結果放在帶 will 的主句。"
     },
     {
       "opts": [
@@ -518,7 +518,7 @@ module.exports.phrase.push({
 });
 
 module.exports.phrase.push({
-  "q": "Your wet coat is making the floor wet. Please ___ and hang your coat by the door before you sit on the sofa.",
+  "q": "Your wet coat is making the floor wet. Please ___ and hang it by the door before you sit on the sofa.",
   "opts": [
     "take it off",
     "put it on",
@@ -1451,3 +1451,76 @@ module.exports.grammar.push({
   "tag": "比較級與語意",
   "why": "窗邊桌 70 公分，門邊桌和它同高。兩張都比 60 公分的長桌高，因此是 higher than。"
 });
+
+module.exports.phrase.push(
+  {
+    q: "Yuki is going to pull weeds in the school garden. Some of the plants can hurt her hands. She should ___ the gloves before touching the plants.",
+    opts: ["put on", "take off", "put away", "hand back"], ans: 0, tag: "put on",
+    why: "戴上手套可以保護手，碰植物前要先 put on the gloves。put away 是收起，hand back 是交還，這兩個動作都無法讓她戴著手套做事。"
+  },
+  {
+    q: "Our class wrote a short play. Our parents will watch us act in the school hall on Friday. We'll ___ the play for them.",
+    opts: ["put on", "read about", "wait for", "put away"], ans: 0, tag: "put on",
+    why: "全班寫了一齣戲，週五要在禮堂演給家長看。put on a play 是演出戲劇。read about the play 則是閱讀跟這齣戲有關的資料。"
+  },
+  {
+    q: "A loud sound woke Ken on the bus. He looked out the window. The bus was already three stops past his. Ken ___ on the way and missed his stop.",
+    opts: ["fell asleep", "stayed awake", "looked outside", "got off"], ans: 0, tag: "fall asleep",
+    why: "woke Ken 表示他被聲響吵醒，原先在睡覺，所以用 fell asleep。stayed awake 是一直醒著，也無法解釋他為何被吵醒。"
+  },
+  {
+    q: "The bus stop moved last week. The new sign says that all buses now stop across the street. Buses ___ stop here.",
+    opts: ["no longer", "still", "often", "sometimes"], ans: 0, tag: "no longer",
+    why: "站牌搬到街道另一邊，這裡以前可以搭車，現在已經不停靠。no longer 表示「不再」。still 則表示現在依然停靠。"
+  },
+  {
+    q: "Nina drew a rabbit on a bag. Her sister copied the same rabbit onto another bag, using the same size but a different color. The second picture ___ the first one.",
+    opts: ["is similar to", "is larger than", "is smaller than", "is the same color as"], ans: 0, tag: "be similar to",
+    why: "兩幅圖畫的是同一隻兔子，大小也一樣，只有顏色不同，所以說 is similar to。尺寸一樣排除比較大小，顏色不同排除 the same color as。"
+  },
+  {
+    q: "The sign says that children under 12 can't join the evening tour. You must be ___ 12 years old to join.",
+    opts: ["at least", "less than", "more than", "just under"], ans: 0, tag: "at least",
+    why: "under 12 指未滿 12 歲。年滿 12 歲就符合門檻，所以用 at least 12。more than 12 會把剛滿 12 歲的人也排除。"
+  },
+  {
+    q: "The walk to the river takes 20 minutes when the path is clear. Today there is work on the path, and the walk can't be quicker than usual. We should leave ___ 20 minutes before we need to be there.",
+    opts: ["at least", "just under", "less than", "no more than"], ans: 0, tag: "at least",
+    why: "一般要走 20 分鐘，施工時不會更快，因此 20 分鐘是最少要留的時間。no more than 20 則把 20 分鐘當作上限。"
+  },
+  {
+    q: "Leo took a group photo with a large tree in front of the camera. He did it ___. He wanted the leaves to cover the bright lights behind the group.",
+    opts: ["on purpose", "by mistake", "in a hurry", "for the first time"], ans: 0, tag: "on purpose",
+    why: "Leo 想利用樹葉擋住強光，是事先想好的做法。on purpose 表示有意為之，by mistake 則表示做錯了或弄錯了。"
+  },
+  {
+    q: "Dad says the music is too loud, but he wants to finish hearing the song. Please ___ the volume a little.",
+    opts: ["turn down", "turn up", "turn off", "turn on"], ans: 0, tag: "turn down",
+    why: "爸爸想繼續聽，只需要小聲一點，所以用 turn down the volume。turn off 是關掉，這樣就聽不到歌曲了。"
+  },
+  {
+    q: "May asked Dan to join her team. He thanked her and said he was already on another team. Dan had to ___ her offer.",
+    opts: ["turn down", "take up", "talk about", "ask for"], ans: 0, tag: "turn down",
+    why: "Dan 已經在別隊，婉拒了 May 的邀請。turn down an offer 是拒絕提議，take up an offer 則是接受提議。"
+  },
+  {
+    q: "No clean cups were left at the drink stand. When we ___ cups, we asked people to bring their own.",
+    opts: ["ran out of", "put away", "cared for", "set out"], ans: 0, tag: "run out of",
+    why: "No clean cups were left 說明杯子已經用光。ran out of cups 就是沒有剩下的杯子。put away 是把杯子收好，收好之後仍有杯子可用。"
+  },
+  {
+    q: "We need five more minutes to finish the game, but we have to leave the gym at one. It is 12:59 now. We are about to ___ time.",
+    opts: ["run out of", "make up for", "find more", "save more"], ans: 0, tag: "run out of",
+    why: "離開時間只剩一分鐘，還要五分鐘才做得完，所以快沒時間了。run out of time 是時間用完，find more time 是找到更多時間。"
+  },
+  {
+    q: "We watched the plane pass the control tower. A moment later it was in the air. We saw it ___ from the runway.",
+    opts: ["take off", "come back", "land again", "slow down"], ans: 0, tag: "take off",
+    why: "飛機接著已經在空中，離開跑道的動作叫 take off。land 則是回到地面的降落動作。"
+  },
+  {
+    q: "A small sticker covered the price on the box. I wanted to see the price, so I ___ the sticker.",
+    opts: ["took off", "put on", "pressed down", "wrote on"], ans: 0, tag: "take off",
+    why: "貼紙擋住價格，要看清楚就把它取下。take off 可指脫衣，也可指取下附在表面的東西。press down the sticker 只會把貼紙壓得更緊。"
+  }
+);

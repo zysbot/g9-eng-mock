@@ -7,7 +7,7 @@
 <meta name="description" content="依課本冊次範圍出卷的國三英文模擬考，強調克漏字、片語與閱讀測驗，作答後才能揭曉解答並附中文說明。">
 <meta name="theme-color" content="#2f6f5e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
-<link rel="stylesheet" href="assets/styles.css?v=junior-review-2">
+<link rel="stylesheet" href="assets/styles.css?v=junior-preflight">
 </head>
 <body>
 <header class="topbar">
@@ -207,6 +207,7 @@
   <div class="sticky-progress-fill" id="progressFill"></div>
   <button id="nextGap">找漏答</button><span class="sticky-progress-text" id="progressText" aria-live="polite"></span><button id="toEnd">到卷末 ↓</button>
 </div>
+<div id="notice" role="status"></div>
 
 <dialog id="generationDialog" aria-labelledby="generationTitle">
   <h2 id="generationTitle">正在出題與校對</h2>
@@ -235,12 +236,31 @@
   <p class="muted" id="reviewCopyStatus" role="status"></p>
 </dialog>
 
+<dialog id="questionReportDialog" aria-labelledby="questionReportTitle">
+  <h2 id="questionReportTitle">這題哪裡有問題？</h2>
+  <p class="muted" id="questionReportId"></p>
+  <p class="muted">記錄存在這個瀏覽器。可以在首頁複製回報，交給老師或出題者。</p>
+  <form method="dialog" id="questionReportForm">
+    <fieldset>
+      <legend>問題類型</legend>
+      <label><input type="radio" name="problem" value="answer" required> 有兩個選項都說得通</label>
+      <label><input type="radio" name="problem" value="explanation"> 解說看不懂或有疑問</label>
+      <label><input type="radio" name="problem" value="interface"> 畫面或操作有問題</label>
+    </fieldset>
+    <p class="muted" id="questionReportStatus" role="status"></p>
+    <div class="btn-row">
+      <button class="primary-btn" type="submit">儲存回報</button>
+      <button class="ghost-btn" id="cancelQuestionReport" type="button">取消</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="assets/live-config.js?v=live-practice"></script>
-<script src="data/bank.js?v=junior-review-4"></script>
+<script src="data/bank.js?v=junior-preflight"></script>
 <script src="data/bank-senior.js?v=senior-1"></script>
 <script src="assets/past-stats.js?v=cap115"></script>
-<script src="assets/focus-practice.js?v=1"></script>
+<script src="assets/focus-practice.js?v=junior-preflight"></script>
 <script src="assets/review-packet.js?v=1"></script>
-<script src="assets/app.js?v=junior-review-2"></script>
+<script src="assets/app.js?v=junior-preflight"></script>
 </body>
 </html>
