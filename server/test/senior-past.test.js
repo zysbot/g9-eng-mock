@@ -199,3 +199,23 @@ for (const entry of loadExams().filter(e => e.exam === 'gsat' && e.year !== 115)
     }
   });
 }
+
+for (const entry of loadExams().filter(e => e.exam === 'ast' && e.year >= 106)) {
+  test(`指考 ${entry.year}：全部 51 題答題與解說吻合`, { skip: !JSDOM }, async t => {
+    const window = await boot();
+    t.after(() => window.__close());
+    openPaper(window, 'ast', entry.year);
+    const {document} = window;
+    assert.strictEqual(document.querySelectorAll('.past-explanation:not([hidden])').length, 0);
+    assert.match(document.querySelector('#pastMeta').textContent, /本站解說 51 \/ 51 題/);
+    answerAll(window, n => [entry.answers[n-1]]);
+    document.querySelector('#pastAnswerForm').dispatchEvent(new window.Event('submit'));
+    assert.match(document.querySelector('#pastScore').textContent, /答對 51 \/ 51 題/);
+    const notes = [...document.querySelectorAll('.past-explanation:not([hidden])')];
+    assert.strictEqual(notes.length, 51);
+    for (const note of notes) {
+      const num = Number(note.closest('.past-row').dataset.num);
+      assert.ok(note.textContent.startsWith('本站解說　'+entry.answers[num-1]+'｜'));
+    }
+  });
+}
