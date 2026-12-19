@@ -1,0 +1,46 @@
+{
+  "seed": "senior-pilot-2026-12-19",
+  "total": 600,
+  "sampleCount": 20,
+  "kindCounts": {
+    "phrase": 100,
+    "grammar": 50,
+    "cloze": 100,
+    "structure": 50,
+    "reading": 160,
+    "wordfill": 100,
+    "sentencebank": 40
+  },
+  "sampleIds": [
+    "s1-p1",
+    "s1-g7",
+    "s1-c0-1",
+    "s1-r1-0",
+    "s2-p11",
+    "s2-g2",
+    "s2-w1-0",
+    "s2-b1-1",
+    "s3-p19",
+    "s3-c1-1",
+    "s3-r6-1",
+    "s3-w0-3",
+    "s4-g8",
+    "s4-s0-3",
+    "s4-b1-1",
+    "s4-r4-0",
+    "s5-p3",
+    "s5-g6",
+    "s5-c2-1",
+    "s5-r5-3"
+  ],
+  "sourceSha256": {
+    "content/s1.js": "745b7040aa2680dcf849e9ce1db4e9c92aa3ecf7621c4e043db8e8888ad50cde",
+    "content/s2.js": "93637e217018dceef7f79bd519023ceb9e2ec945ada77e461a4847ae11f878b7",
+    "content/s3.js": "5fe94c9e2ef29bdff54f86dfcb3d1ab15e4b32547cfb8dbdd776f1e77c09ccb7",
+    "content/s4.js": "22d531f9cc62402ac05ea770a303bfce4518347d4717f44a7769a64aedadbbfb",
+    "content/s5.js": "7409b60a2f574106419f69ccaee588b5c27cf250f1123f42f7f5d3e92e204cb4",
+    "content/senior-shared.json": "9139aa10bd654cfe548e5b0bfe14c5b4e5ebfd7541307283eb193534385fe741",
+    "tools/tag-scope-senior.json": "1dcfb8d774c3931e500ab7f0b52090e791b651e046ac36290ac9b9e63ce4f127"
+  },
+  "structuralErrors": []
+}
