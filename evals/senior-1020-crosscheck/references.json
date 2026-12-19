@@ -1,0 +1,20 @@
+[
+{"id":"ceec115","source":"https://www.ceec.edu.tw/xmdoc/cont?sid=0O211573150658099894&xsmsid=0j018586101460336585","purpose":"exam format","text":"115學年度新制篇章結構五選四；公告參考試卷、參考答案、評分原則及試題解析。"},
+{"id":"ceec-scope","source":"https://www.ceec.edu.tw/files/file_pool/1/0O211559263171214197/01_115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E8%B5%B7%E9%81%A9%E7%94%A8%E5%AD%B8%E6%B8%AC%E8%8B%B1%E6%96%87%E8%80%83%E7%A7%91%E8%80%83%E8%A9%A6%E8%AA%AA%E6%98%8E.pdf","purpose":"exam scope","text":"高中常用4500詞為主（詞彙表1–5級），偶有更高級詞。篇章約180–400字，多種題材文體，閱讀理解與語法詞彙運用。"},
+{"id":"ceec-wordlist","source":"https://www.ceec.edu.tw/files/file_pool/1/0K213635079130230766/%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8F%83%E8%80%83%E8%A9%9E%E5%BD%99%E8%A1%A8%28111%E5%AD%B8%E5%B9%B4%E5%BA%A6%E8%B5%B7%E9%81%A9%E7%94%A8%29.pdf","purpose":"reference vocabulary resource","text":"大考中心高中英文參考詞彙表111學年度起適用。未建立完整逐詞索引；不宣稱詞級查核完成。"},
+{"id":"far","source":"https://dictionary.cambridge.org/dictionary/english/as-so-far-as-i-m-concerned","pattern":"as far as.*concerned|so far as.*concerned|far as.*concerned","text":"As far as / so far as concerned 兩種形式皆有實際用法。"},
+{"id":"regard","source":"https://dictionary.cambridge.org/dictionary/english/in-regard-to","pattern":"(in|with) regard to|regard to","text":"In regard to 和 with regard to 同義。"},
+{"id":"come-across","source":"https://dictionary.cambridge.org/dictionary/english/come-across","pattern":"(come|came|run|ran) across","text":"come across 可表示偶然發現。"},
+{"id":"run-across","source":"https://dictionary.cambridge.org/dictionary/english-norwegian/run-across","pattern":"(come|came|run|ran) across","text":"run across 也可表示偶然遇見或發現。"},
+{"id":"wh-ever","source":"https://dictionary.cambridge.org/grammar/british-grammar/however","pattern":"whichever|whatever|whoever|wherever|whenever|複合關係","text":"whatever 不限內容，whichever 不限選項，均可能在選擇語境中成立。"},
+{"id":"no-longer","source":"https://dictionary.cambridge.org/grammar/british-grammar/no-longer-not-any-longer","pattern":"no longer","text":"no longer 通常位於主要 be 動詞後，正式前置有倒裝；不應由此自動斷言全部其他語境違法。"},
+{"id":"stop","source":"https://dictionary.cambridge.org/uk/grammar/british-grammar/word-patterns-stop-doing-something-or-stop-to-do-something","pattern":"stop V-ing|stopped .*phone","text":"stop doing 指停止原活動；stop to do 指停下原活動以從事另一活動。"},
+{"id":"conditional","source":"https://dictionary.cambridge.org/grammar/british-grammar/conditionals-if","pattern":"假設語氣|on condition that|had it not been|were it not","text":"條件句依時間與事實性使用不同形式，包括可能情境、與現實相反及過去反事實。"},
+{"id":"past-perfect","source":"https://dictionary.cambridge.org/grammar/british-grammar/past-perfect-i-","pattern":"過去完成|had been|had not been","text":"過去完成式表達較早過去事件；過去反事實的 if 子句常採過去完成。"},
+{"id":"present-perfect","source":"https://dictionary.cambridge.org/us/grammar/british-grammar/present-perfect-simple","pattern":"現在完成式|have come|has been|have been","text":"現在完成式連結過去與當下，常帶尚未結束時間框架；需從語境判斷而非見到過去事件即套用。"},
+{"id":"worry","source":"https://dictionary.cambridge.org/dictionary/learner-english/worry","pattern":"worried|worrying|be worried about","text":"worry about 表擔心，主動進行式 worrying about 與形容詞 worried about 都可描述人的擔心。"},
+{"id":"modality","source":"https://dictionary.cambridge.org/grammar/british-grammar/modal-verbs","pattern":"情態動詞|could hardly have|can hardly have","text":"情態動詞表示可能性、確定程度、義務與能力；不可一律將形式當成時間判斷。"},
+{"id":"conjunction","source":"https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-contrasting","pattern":"篇章銜接：轉折|讓步連接詞|although|though|despite|whereas","text":"but、although、though 表對比或讓步；需看上下文是否也容許其他關係。"},
+{"id":"whether","source":"https://dictionary.cambridge.org/grammar/british-grammar/if-or-whether%29","pattern":"whether|or not","text":"直接接 or not 應採 whether，if 可以在間接問句句末搭配 or not。因此 s5-cloze-2-4 正解保留。"},
+{"id":"pronouns","source":"https://dictionary.cambridge.org/uk/grammar/british-grammar/personal-pronouns","pattern":"for its part|for his part","text":"人稱代詞 he/she 標示性別，it 常指非人；動物使用代名詞須看語境。"}
+]

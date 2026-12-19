@@ -1,0 +1,138 @@
+{
+  "total": 1020,
+  "blind": {
+    "other-audit-aggregate-only": 450,
+    "match": 570
+  },
+  "schemaFailures": [],
+  "specificReferenceCandidateItems": 149,
+  "passageEvidenceItems": 770,
+  "shortPassages": [
+    {
+      "id": "s1-cloze-0",
+      "words": 158,
+      "formal": true
+    },
+    {
+      "id": "s1-reading-0",
+      "words": 113,
+      "formal": true
+    },
+    {
+      "id": "s1-reading-1",
+      "words": 128,
+      "formal": true
+    },
+    {
+      "id": "s2-cloze-0",
+      "words": 167,
+      "formal": true
+    },
+    {
+      "id": "s2-reading-0",
+      "words": 129,
+      "formal": true
+    },
+    {
+      "id": "s2-reading-1",
+      "words": 177,
+      "formal": true
+    },
+    {
+      "id": "s3-cloze-0",
+      "words": 169,
+      "formal": true
+    },
+    {
+      "id": "s3-cloze-1",
+      "words": 145,
+      "formal": true
+    },
+    {
+      "id": "s3-reading-0",
+      "words": 137,
+      "formal": true
+    },
+    {
+      "id": "s3-reading-1",
+      "words": 154,
+      "formal": true
+    },
+    {
+      "id": "s4-cloze-1",
+      "words": 155,
+      "formal": true
+    },
+    {
+      "id": "s4-reading-0",
+      "words": 139,
+      "formal": true
+    },
+    {
+      "id": "s4-reading-1",
+      "words": 163,
+      "formal": true
+    },
+    {
+      "id": "s5-cloze-0",
+      "words": 142,
+      "formal": true
+    },
+    {
+      "id": "s5-cloze-1",
+      "words": 162,
+      "formal": true
+    },
+    {
+      "id": "s5-cloze-2",
+      "words": 173,
+      "formal": true
+    },
+    {
+      "id": "s5-structure-0",
+      "words": 178,
+      "formal": false
+    },
+    {
+      "id": "s5-reading-0",
+      "words": 119,
+      "formal": true
+    }
+  ],
+  "findingsBySeverity": {
+    "ambiguous": 20,
+    "review": 20,
+    "wording": 4,
+    "content": 4,
+    "diversity": 1,
+    "explanation": 1
+  },
+  "findingRecords": 50,
+  "flaggedDistinctIds": 48,
+  "shortExplanations": [
+    "s1-wordfill-1-5",
+    "s1-wordfill-1-8",
+    "s2-wordfill-2-5",
+    "s3-wordfill-3-5",
+    "s3-wordfill-3-7",
+    "s3-wordfill-3-8",
+    "s4-wordfill-0-9",
+    "s4-wordfill-1-5",
+    "s4-wordfill-1-6",
+    "s5-wordfill-1-2"
+  ],
+  "sourceSha256": {
+    "content/s1.js": "976cdcbe3760ce40a94ea5fdab9fb340a951d23c0ca49413b53bce9f8e4cc9da",
+    "content/s2.js": "80623988ae13d4f55239c1d8d7246ec33f02ba805cca5ecb61044bdec90eeaff",
+    "content/s3.js": "78544d7e902ce09a11b0c9391ab89aea7d2412e771676e4f297ec24a67fbe6c3",
+    "content/s4.js": "2a71fd9eae9e67468fa00f0f8b9d3c1cdddb77035aa532c141adc704cef24c73",
+    "content/s5.js": "eade8f079aa620e09cd62bfa113c19790480e392a30fbfd6592171b041495029",
+    "content/senior-shared.json": "914af32b47bcd8184d73d7b802b3f26e0fe2a8703ff15d9279fd8de0acb3d800"
+  },
+  "limitations": [
+    "Blind re-answer 570; other branch reviewed 450 in aggregate, not independent item-level proof",
+    "Source candidates do not prove option validity",
+    "No direct textbook coverage, empirical P/D, or full CEEC wordlist index",
+    "No production files changed"
+  ]
+}

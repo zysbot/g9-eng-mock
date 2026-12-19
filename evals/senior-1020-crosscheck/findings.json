@@ -1,0 +1,432 @@
+[
+  {
+    "id": "s2-phrase-9",
+    "severity": "ambiguous",
+    "evidence": "___ far as the schedule is concerned, nothing will change before the holiday.",
+    "reason": "As far as / So far as 都可。原解說甚至誤稱不能換成 so。",
+    "recommendation": "將 So 改為 About，改正解說。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": [
+      "https://dictionary.cambridge.org/us/dictionary/english/as-so-far-as-i-m-concerned"
+    ]
+  },
+  {
+    "id": "s2-phrase-11",
+    "severity": "ambiguous",
+    "evidence": "While cleaning the attic, she ___ across a letter her grandfather had written in 1965.",
+    "reason": "came across 或 ran across 都有偶然發現的含義。",
+    "recommendation": "將 ran 改為 turned。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": [
+      "https://dictionary.cambridge.org/dictionary/english-norwegian/run-across",
+      "https://dictionary.cambridge.org/dictionary/english/baronetcy"
+    ]
+  },
+  {
+    "id": "s4-phrase-5",
+    "severity": "ambiguous",
+    "evidence": "Her findings run ___ to everything the textbook says.",
+    "reason": "run counter to 與 run contrary to 都可成立。",
+    "recommendation": "將 contrary 換成 unrelated；改正原解說。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": [
+      "https://dictionary.cambridge.org/dictionary/english/baronetcy",
+      "https://dictionary.cambridge.org/dictionary/english/in-regard-to",
+      "https://dictionary.cambridge.org/dictionary/english-norwegian/run-across"
+    ]
+  },
+  {
+    "id": "s4-phrase-14",
+    "severity": "ambiguous",
+    "evidence": "___ regard to the proposed schedule change, the committee will vote next Monday.",
+    "reason": "With regard to 與 In regard to 都可。",
+    "recommendation": "將 In 換成 At。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": [
+      "https://dictionary.cambridge.org/dictionary/english/in-regard-to",
+      "https://dictionary.cambridge.org/dictionary/english/baronetcy"
+    ]
+  },
+  {
+    "id": "s2-grammar-7",
+    "severity": "ambiguous",
+    "evidence": "Nobody was sure ___ the flight would be delayed again.",
+    "reason": "was not sure whether…表示不確定是否發生，was not sure that…表示對此事未有把握，兩者都合文法。",
+    "recommendation": "用明確的 or not 限定答案，例如 whether or not the flight would be delayed。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": []
+  },
+  {
+    "id": "s3-grammar-6",
+    "severity": "ambiguous",
+    "evidence": "Choose ___ dessert you like best; they are all included in the price.",
+    "reason": "whichever 與 whatever dessert you like best 均可；後句提到有限選項不足以排除 whatever。",
+    "recommendation": "將 whatever 換成 whoever else 等不適合修飾 dessert 的選項，再校對選項。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": [
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/however"
+    ]
+  },
+  {
+    "id": "s4-grammar-5",
+    "severity": "ambiguous",
+    "evidence": "___ for her quick thinking, the small fire could have spread to the whole kitchen.",
+    "reason": "If not for her quick thinking 與 Were it not for her quick thinking 都可接此句。後者搭配過去結果較有爭議。",
+    "recommendation": "改成 Had it not been for，去除 If not 選項，保留明確過去反事實。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": []
+  },
+  {
+    "id": "s2-wordfill-1-3",
+    "severity": "ambiguous",
+    "evidence": "They also __4__ which trees",
+    "reason": "noted which trees / realized that 可互換成 realized which trees / noted that；兩個完整配置均可。",
+    "recommendation": "第4格改成填研究紀錄的可見動作，第8格改成明確突然領悟的語境，驗證互換不再成立。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": []
+  },
+  {
+    "id": "s2-wordfill-1-7",
+    "severity": "ambiguous",
+    "evidence": "they __8__ that some of the trees",
+    "reason": "noted which trees / realized that 可互換成 realized which trees / noted that；兩個完整配置均可。",
+    "recommendation": "第4格改成填研究紀錄的可見動作，第8格改成明確突然領悟的語境，驗證互換不再成立。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": []
+  },
+  {
+    "id": "s3-wordfill-0-3",
+    "severity": "ambiguous",
+    "evidence": "variables that might __4__ the results",
+    "reason": "affect / explain 兩空可互換，兩個完整配置均成立。",
+    "recommendation": "第6格改成 explain why ...，保留第4格 affect。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": []
+  },
+  {
+    "id": "s3-wordfill-0-5",
+    "severity": "ambiguous",
+    "evidence": "Small differences in how the folds were made might __6__ these results",
+    "reason": "affect / explain 兩空可互換，兩個完整配置均成立。",
+    "recommendation": "第6格改成 explain why ...，保留第4格 affect。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": []
+  },
+  {
+    "id": "s1-grammar-1",
+    "severity": "review",
+    "evidence": "He stopped ___ his phone and looked up at the sign.",
+    "reason": "stopped checking 與 stopped to check 都能構成自然事件敘述；前者較符合抬頭語境，但後者不能完全排除。",
+    "recommendation": "補入 was checking her/his phone 的先前動作，明確表示停止原動作。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": []
+  },
+  {
+    "id": "s1-cloze-0-1",
+    "severity": "review",
+    "evidence": "__2__ enough",
+    "reason": "is no longer 常規語序；no longer is 在有標記的語境也可能成立，解說太絕對。",
+    "recommendation": "替換 no longer is 干擾項。",
+    "origin": "other audit branch, reproduced on matching sources",
+    "references": [
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/no-longer-not-any-longer",
+      "https://dictionary.cambridge.org/dictionary/english/baronetcy"
+    ]
+  },
+  {
+    "id": "s1-cloze-0-1",
+    "severity": "review",
+    "evidence": "memorizing __2__ enough",
+    "reason": "no longer is 在強調語序仍可能成立，常規 is no longer 不是唯一文法可能；已知問題重現。",
+    "recommendation": "移除 no longer is，改為無爭議的錯誤語序。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s1-cloze-0-4",
+    "severity": "wording",
+    "evidence": "it takes less time than one long night, and far less of the panic that __5__ with it",
+    "reason": "comes with it 正解成立，但 takes less ... panic 搭配不自然。",
+    "recommendation": "改成 it takes less time ... and causes far less of the panic.",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s1-cloze-1-4",
+    "severity": "ambiguous",
+    "evidence": "Managers ... report that students who keep a part-time job through senior high __5__ to describe themselves",
+    "reason": "have come（已逐漸形成）及 come（一般傾向）均可；無時間副詞排除一般現在式。",
+    "recommendation": "改為明確持續時間（例如 Over the past few years...）且更換 come 干擾項，避免仍可一般現在式。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s1-cloze-5-1",
+    "severity": "review",
+    "evidence": "Moving the display would take too long, __2__ the members brought only a few drawings",
+    "reason": "so 是直接因果；but 亦可對照搬整個展示與只帶部分。應避免依命題者解讀因果而排除弱但自然的轉折。",
+    "recommendation": "換掉 but，或寫成 because of that 的明確因果結構。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s1-structure-0-3",
+    "severity": "ambiguous",
+    "evidence": "Not every teacher is convinced. __4__ A U-shape also takes up more floor space",
+    "reason": "原正解面對同學容易分心；但質疑研究太久、家具成本與直排外觀也都可作教師反對理由，後句 also 未提供排除線索。",
+    "recommendation": "在後句補上與面對同學相關的具體線索或使其他干擾項矛盾。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s1-reading-0-0",
+    "severity": "review",
+    "evidence": "Food ... must list the ingredients ... keep the deposit",
+    "reason": "題問 what must it do 未限定食物規定，所有攤位的押金義務也可由規則五推知。",
+    "recommendation": "改問 What must it do specifically because it gives away food?",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s1-reading-0-1",
+    "severity": "wording",
+    "evidence": "Any booth not ready by 8:40 ... loses its table",
+    "reason": "原正解 may lose 比規則的確定語氣弱。",
+    "recommendation": "正解改為 It loses its table to a club on the waiting list.",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s1-reading-0-2",
+    "severity": "ambiguous",
+    "evidence": "Clubs needing power must apply by Friday",
+    "reason": "筆電播放影片和使用麥克風可能以電池操作、不需插電；只依設備名稱不足以必然推知申請需求。",
+    "recommendation": "將其他三選項明寫需要 outlet／plug in，保留掛橫幅者。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s2-cloze-0-3",
+    "severity": "ambiguous",
+    "evidence": "what that reader was __4__ about",
+    "reason": "worried 和 worrying 都可表擔心。",
+    "recommendation": "更換 worrying 干擾項。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s2-cloze-0-4",
+    "severity": "review",
+    "evidence": "now framed ... is __5__ the most boring object",
+    "reason": "by far 最自然，但 by now 也可描述現況，語境不必然排除。",
+    "recommendation": "更換 by now。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s2-cloze-2-2",
+    "severity": "review",
+    "evidence": "make the collection __3__ to use",
+    "reason": "easier 最明確，easiest 在與其他設計比較的解讀下可能成立。",
+    "recommendation": "加入 than before 或更換 easiest。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s2-structure-0-4",
+    "severity": "review",
+    "evidence": "middle solution ... Teachers now save only ... end-of-day slot",
+    "reason": "折衷為兩類訊息分開處理，但另個方案的每天兩次也可部分連接。",
+    "recommendation": "用明確時段與訊息類型線索強化唯一性。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s2-structure-1-1",
+    "severity": "wording",
+    "evidence": "Several of the most interested readers at the adventure cover",
+    "reason": "表達不自然。",
+    "recommendation": "Several readers who picked up the adventure cover。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s2-reading-0-0",
+    "severity": "review",
+    "evidence": "62% ... side lanes nearer the station",
+    "reason": "抽樣位置偏差可證不具代表性，但未必足以證明比例偏高。",
+    "recommendation": "改問 why it may not represent all visitors。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s2-reading-0-1",
+    "severity": "review",
+    "evidence": "weekend crowds buy snacks but rarely more expensive dishes",
+    "reason": "購買品類不必然推出每人花費較少。",
+    "recommendation": "直接問文中所述購買行為，或增加平均消費資料。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s3-cloze-1-4",
+    "severity": "ambiguous",
+    "evidence": "a use its builders __5__ have imagined",
+    "reason": "can hardly have imagined 和 could hardly have imagined 皆可用於推測過去。",
+    "recommendation": "更換 can hardly have。另修橋梁故事前後工程決定不一致。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s3-cloze-4-3",
+    "severity": "ambiguous",
+    "evidence": "__4__ the exact method ... remained unknown, the entry avoided claiming ...",
+    "reason": "Since 表示避免超出證據的因果，Although 也可理解為讓步。",
+    "recommendation": "以明確因果詞構成題幹，換掉另一合理選項。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s3-cloze-5-1",
+    "severity": "review",
+    "evidence": "the apparently separate sources __2__ independently prepared",
+    "reason": "had not been 比 were not being 較自然，但過去進行式可描述當時準備過程。",
+    "recommendation": "以完成時間線索強化或更換干擾項。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s3-structure-1-3",
+    "severity": "review",
+    "evidence": "Not everyone welcomes the switch ... Several residents have asked whether ... worth the inconvenience",
+    "reason": "距離判斷最符合 compromise，但其他居民對燈色不滿也能接續。",
+    "recommendation": "補上具體視距或交通安全線索。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s3-structure-0-2",
+    "severity": "review",
+    "evidence": "birds singing meant that no predator was close",
+    "reason": "以絕對、擬歷史事實呈現推測，且實驗敘述未附來源。",
+    "recommendation": "明標假設或以可信資料支持。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s4-cloze-0-4",
+    "severity": "ambiguous",
+    "evidence": "the monkey, __5__, is still ...",
+    "reason": "for his part、for its part 都符合動物代詞用法（前文未限定性別）。",
+    "recommendation": "更換 for his part。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s4-cloze-1-1",
+    "severity": "ambiguous",
+    "evidence": "would never have attended college __2__ the scholarship in the first place",
+    "reason": "had it not been for 最直接，但 were it not for 可為延續條件的混合假設；if it was not for 也見於口語。",
+    "recommendation": "換掉具有同義功能的條件句選項。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s4-cloze-3-0",
+    "severity": "content",
+    "evidence": "room ... busy ten minutes before ... arrived at the entrance ... clock at the entrance ... ten minutes behind",
+    "reason": "若入口時鐘慢，入口事件顯示時間反而較早，與故事觀察方向相反。",
+    "recommendation": "behind 改 ahead，或反轉觀察方向。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s4-cloze-6-2",
+    "severity": "review",
+    "evidence": "__3__ a visitor still needed to learn a few new labels, it was now easier ...",
+    "reason": "Although 適合，Once 也能作時間條件解讀（語意較弱）。",
+    "recommendation": "換掉 Once，或補清楚讓步對比。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s4-reading-0-2",
+    "severity": "content",
+    "evidence": "Job A 12 hours ... Job B 10 to 20 hours ... Job A offers fewer weekly hours",
+    "reason": "Job B 可能只有10或11小時，不能聲稱 A 固定低於 B。沒有完全正確選項。",
+    "recommendation": "正解改為 Job A pays more per hour but Job B offers variable weekly hours。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s4-reading-0-3",
+    "severity": "review",
+    "evidence": "law requires a written contract ... labour insurance applies from the first day ... whatever number of hours",
+    "reason": "文章對真實台灣勞動規範作概括敘述，須另查適用條件；閱讀理解不應暗示法規無例外。",
+    "recommendation": "標為虛構公告，或改成明確屬於公告自身的雇用規則，不泛稱法律。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s4-reading-1-1",
+    "severity": "wording",
+    "evidence": "last summer than three years ago vs this year and three years ago",
+    "reason": "正解把 last summer 說成 this year，時間不必然一致。",
+    "recommendation": "正解使用 last summer。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s4-structure-0-1",
+    "severity": "review",
+    "evidence": "Tokyo, Buffalo, and Edmonton were among the first",
+    "reason": "現實城市政策歷史須具可靠來源；全段概括研究成果也應有來源或明示假設。",
+    "recommendation": "提供原始資料或替換成虛構城市。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s5-cloze-0-1",
+    "severity": "review",
+    "evidence": "In one study ... recalled about twenty percent more ... a week later",
+    "reason": "具體實證數據未附可核實來源。",
+    "recommendation": "引用研究或改為假設情境，不暗示官方數據。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s5-cloze-2-0",
+    "severity": "ambiguous",
+    "evidence": "__1__ out, decades later, that the original letter said ...",
+    "reason": "It turned out 最順，It turns out 也可作敘事現在式，隨後照樣用過去式。",
+    "recommendation": "更換 It turns。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s5-structure-0-3",
+    "severity": "review",
+    "evidence": "What is missing is the need, not the ability",
+    "reason": "以研究假設推出整個族群缺少計數需求的絕對結論，且未附原始文獻。",
+    "recommendation": "更謹慎呈現單一研究結果與限制，附來源。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s5-structure-1-3",
+    "severity": "review",
+    "evidence": "Children from families with less money have less reason to trust ...",
+    "reason": "將社經條件直接推成兒童不信任承諾，文中並無測量信任的證據；研究結論過度概括。",
+    "recommendation": "以 researchers suggested that ... may ... 表明假設，附原始研究。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s5-reading-1-2",
+    "severity": "review",
+    "evidence": "our club can raise half of that amount ... How much is ... asking the school to pay?",
+    "reason": "未明說另一半必由學校支付，只是合理推論。",
+    "recommendation": "在信中明寫向學校申請餘款。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s5-reading-5-0",
+    "severity": "diversity",
+    "evidence": "Library seat reservations vs actual occupancy",
+    "reason": "與 s5-reading-11 同冊篇章主題、核心誤解、解決方案與閱讀考點高度相似，即使詞頻相似度未達門檻。",
+    "recommendation": "保留一篇，另一篇改為不同情境及不同推論機制。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s5-sentencebank-0-0",
+    "severity": "content",
+    "evidence": "number of people using ... then visits per branch",
+    "reason": "獨立使用人數與到訪次數是不同統計單位，不可直接以 visits 解釋 people 增幅。",
+    "recommendation": "前文改為 number of visits，全篇統一指標，或補充唯一訪客資料。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s5-cloze-0-1",
+    "severity": "explanation",
+    "evidence": "forgot 會與 more 矛盾",
+    "reason": "forgot more 本身文法語意成立，真正應排除的原因是與休息能提高記憶的前文論點牴觸。",
+    "recommendation": "修正解說，不把 more 當成語法限制。",
+    "origin": "blind answer / counterexample review, 2026-12-20"
+  },
+  {
+    "id": "s3-cloze-1-0",
+    "severity": "content",
+    "evidence": "full replacement ... cost less ... partial renovation instead",
+    "reason": "研究報告認為完整更換較省錢，下一段卻稱由該估算說服後採部分修繕，缺少轉折依據。",
+    "recommendation": "統一工程選擇或補充經費／用途改變，說明為何部分修繕。",
+    "origin": "reproduced passage consistency review"
+  }
+]
