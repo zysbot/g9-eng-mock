@@ -7,7 +7,7 @@
 const pastSeniorExams = [
   { exam: 'gsat', year: 111, items: 46, pages: 12,
     answers: 'BACAACBDDBADCBDDADCACIFHDGJEABDACBBACCDABBDCAD',
-    mixed: { q: 49, options: 6, answer: 'CD' }, nonSelective: [47, 48, 50],
+    mixed: { q: 49, options: 6, answer: 'CD' }, nonSelective: [47, 48],
     choiceRanges: [[1,20,4],[21,30,10],[31,34,4],[35,46,4]],
     groups: [[11,15],[16,20],[21,30],[31,34],[35,38],[39,42],[43,46]],
     qpage: [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,5,5,5,5,6,6,6,6,8,8,8,8,9,9,9,9],

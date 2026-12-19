@@ -113,12 +113,12 @@ test('學測 115：照官方答案作答可得滿分', { skip: !JSDOM && 'jsdom 
   assert.strictEqual(window.document.querySelectorAll('.past-wrong').length, 0);
   assert.match(window.document.querySelector('#pastCompare').textContent, /頂標 13/);
   const notes = [...window.document.querySelectorAll('.past-explanation:not([hidden])')];
-  assert.strictEqual(notes.length, 46, '第 1～46 題都應顯示解說');
+  assert.strictEqual(notes.length, 47, '第 1～46 題及第 49 題都應顯示解說');
   for (const note of notes) {
     const num = Number(note.closest('.past-row').dataset.num);
-    assert.ok(note.textContent.startsWith('本站解說　' + exam.answers[num - 1] + '｜'));
+    assert.ok(note.textContent.startsWith('本站解說　' + (num === exam.mixed.q ? exam.mixed.answer : exam.answers[num - 1]) + '｜'));
   }
-  assert.ok(window.document.querySelector('.past-row[data-num="49"] .past-explanation').hidden);
+  assert.ok(!window.document.querySelector('.past-row[data-num="49"] .past-explanation').hidden);
 });
 
 test('學測 115：只看錯題仍可閱讀該題解說，重做後隱藏', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
@@ -178,3 +178,24 @@ test("早期指考：依官方英文考科完整答案表校驗", () => {
   const e93 = loadExams().find(x => x.exam === "ast" && x.year === 93);
   assert.strictEqual(e93.groups[0][0], 16);
 });
+
+for (const entry of loadExams().filter(e => e.exam === 'gsat' && e.year !== 115)) {
+  test(`學測 ${entry.year}：全部 47 題答案與解說吻合`, { skip: !JSDOM }, async t => {
+    const window = await boot();
+    t.after(() => window.__close());
+    openPaper(window, 'gsat', entry.year);
+    const {document} = window;
+    assert.strictEqual(document.querySelectorAll('.past-explanation:not([hidden])').length, 0);
+    assert.match(document.querySelector('#pastMeta').textContent, /本站解說 47 \/ 47 題/);
+    answerAll(window, n => n === entry.mixed.q ? [...entry.mixed.answer] : [entry.answers[n-1]]);
+    document.querySelector('#pastAnswerForm').dispatchEvent(new window.Event('submit'));
+    assert.match(document.querySelector('#pastScore').textContent, /答對 47 \/ 47 題/);
+    const notes = [...document.querySelectorAll('.past-explanation:not([hidden])')];
+    assert.strictEqual(notes.length, 47);
+    for (const note of notes) {
+      const num = Number(note.closest('.past-row').dataset.num);
+      const key = num === entry.mixed.q ? entry.mixed.answer : entry.answers[num-1];
+      assert.ok(note.textContent.startsWith('本站解說　'+key+'｜'));
+    }
+  });
+}

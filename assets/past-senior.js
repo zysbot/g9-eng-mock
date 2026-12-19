@@ -61,6 +61,9 @@
       const s = entry.standards;
       parts.push(`當年度英文五標 頂${s.top}／前${s.upper}／均${s.mean}／後${s.lower}／底${s.bottom}`);
     }
+    const total = entry.items + (entry.mixed ? 1 : 0);
+    const coverage = (pastSeniorExplanations[entry.exam]?.[entry.year] || []).filter(Boolean).length;
+    parts.push(`本站解說 ${coverage} / ${total} 題`);
     byId('pastMeta').textContent = parts.join(' · ');
   }
 
@@ -103,7 +106,7 @@
   function renderAnswers() {
     answers.innerHTML = itemList().map(item => {
       const num = item.num;
-      const page = item.mixed ? undefined : exam.qpage[num - 1];
+      const page = item.mixed ? 10 : exam.qpage[num - 1];
       const tag = item.mixed ? '多選・混合題' : groupTag(num);
       const opts = item.mixed ? LETTERS.slice(0, item.options).split('') : optionsFor(num);
       const picked = picks[num];
@@ -150,7 +153,7 @@
     resetResult();
     byId('pastWork').hidden = false;
     byId('pastTitle').textContent = `${exam.year} 年${EXAM_NAME[exam.exam]} · 英文`;
-    byId('pastPaperLink').href = OFFICIAL;
+    byId('pastPaperLink').href = exam.exam === 'ast' ? 'https://www.ceec.edu.tw/xmfile?xsmsid=0J052427633128416650' : OFFICIAL;
     byId('paperPanel').open = true;
     byId('seniorResultNote').textContent = exam.nonSelective
       ? `第 ${exam.nonSelective.join('、')} 題為非選擇題，不列入本頁計分，請對照官方試題本自行作答練習。`
