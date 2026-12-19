@@ -40,7 +40,7 @@ module.exports = {
     { q: "My brother and I ___ good friends. We play basketball together every day.", opts: ["are", "is", "am", "be"], ans: 0, tag: "be 動詞人稱變化", why: "My brother and I 等於 we，是複數主詞，be 動詞要用 are。" },
     { q: "My cousins are from Japan. ___ can speak Chinese very well.", opts: ["They", "He", "It", "She"], ans: 0, tag: "代名詞指涉", why: "前一句的 My cousins 是複數的人，第二句要用複數主格 They。He 和 She 是單數，It 用在事物。" },
     { q: "I have a new bike. ___ is blue and very light.", opts: ["It", "They", "He", "She"], ans: 0, tag: "代名詞指涉", why: "指的是前一句的 a new bike，單數的事物用 It。They 是複數，He 和 She 用在人。" },
-    { q: "Look! The cat ___ the fish on the table.", opts: ["is watching", "watches", "watch", "watched"], ans: 0, tag: "時態判斷", why: "句首的 Look! 表示此刻正在發生，用現在進行式 is watching。watches 講的是平常的習慣，watched 是過去。" },
+    { q: "Look at the cat! It ___ the fish on the table right now.", opts: ["is watching", "watches", "watch", "watched"], ans: 0, tag: "時態判斷", why: "句首的 Look! 表示此刻正在發生，用現在進行式 is watching。watches 講的是平常的習慣，watched 是過去。" },
   ],
   cloze: [
     {
@@ -518,13 +518,13 @@ module.exports.phrase.push({
   "q": "Lia is at the school gate. Her father is at work. She holds her phone to her ear and says, “Hi, Dad.” How are they talking? They are talking ___.",
   "opts": [
     "on the phone",
-    "on a video call",
+    "by email",
     "in the same room",
     "in class"
   ],
   "ans": 0,
   "tag": "on the phone",
-  "why": "題目問兩人怎麼交談。Lia 把手機靠耳朵，人在校門口，爸爸人在工作，on the phone 表通電話。沒說兩人透過畫面見面，也沒有在同一間房或在上課。"
+  "why": "題目問兩人怎麼交談。Lia 把手機靠耳朵，人在校門口，爸爸人在工作，on the phone 表通電話。她直接對著手機說話，所以不是在寫電子郵件。兩人在不同地方，也沒有在上課。"
 });
 
 module.exports.phrase.push({
@@ -717,7 +717,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "用後文排除",
-      "why": "最後爸爸改看女孩的黃包，對照 Ava 自己的包確實相像。男孩未同時出現；女孩有包；Ava 只有拿包來比。"
+      "why": "Ava 把自己的黃色包包放到女孩照片旁邊。爸爸說「現在我知道你說哪個包了」，所以他比的是兩個包包。黃色帽子是爸爸先前看錯照片時提到的。"
     }
   ]
 });

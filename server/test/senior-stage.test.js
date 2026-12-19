@@ -23,6 +23,8 @@ async function boot(stage) {
   });
   const { window } = dom;
   window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+  window.scrollTo = () => {};
+  window.Element.prototype.scrollIntoView = () => {};
   // 一次 eval 全部腳本：間接 eval 的 const 不會留在全域，分開跑會讓 app.js 看不到 focusPractice。
   window.eval([
     'assets/live-config.js', 'data/bank.js', 'data/bank-senior.js',
@@ -98,3 +100,25 @@ test('兩個學制的作答紀錄分開保存', { skip: !JSDOM && 'jsdom 未安�
   assert.ok(keys.some(k => k.startsWith('g9em.s1')), '高三紀錄應寫在 g9em.s1：' + keys.join(','));
   assert.ok(!keys.includes('g9em.v1'), '高三不應寫入國三的 g9em.v1：' + keys.join(','));
 });
+
+for (const stage of ['junior', 'senior']) {
+  test(`${stage}：找漏答與續答可回到原題，保留選項及題號`, { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+    const window = await boot(stage);
+    t.after(() => window.__close());
+    const $ = selector => window.document.querySelector(selector);
+    $('#modeRow [data-mode="reading"]').click();
+    $('#startBtn').click();
+    const second = () => window.document.querySelectorAll('#paper .qitem')[1];
+    assert.strictEqual(second().querySelector('.qnum').textContent, '2');
+    second().querySelector('.opt[data-i="2"]').click();
+    const id = second().dataset.qid;
+    $('#quitBtn').click();
+    $('#resumeExam').click();
+    assert.strictEqual(second().dataset.qid, id);
+    assert.strictEqual(second().querySelector('.opt[aria-pressed=true]').dataset.i, '2');
+    assert.strictEqual(window.document.activeElement, second().querySelector('.qtext'));
+    $('#submitBtn').click();
+    assert.match($('#notice').textContent, /已跳到第 1 題/);
+    assert.strictEqual($('#resultView').hidden, true);
+  });
+}

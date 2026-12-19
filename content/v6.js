@@ -5,13 +5,13 @@ module.exports = {
   focus: "連接詞總整理、too...to、so...that、either / neither、附和句、片語動詞",
   phrase: [
     { q: "I will call you ___ I get to the station.", opts: ["as soon as","as much","as well as","as far as"], ans: 0, tag: "as soon as", why: "到站這個動作一發生就打電話，用 as soon as。這裡談時間點；as far as 可用於距離或所知範圍。" },
-    { q: "You can borrow my notes on one condition. You can keep them tonight ___ you give them back tomorrow.", opts: ["as long as","so that","as soon as","unless"], ans: 0, tag: "as long as", why: "on one condition 指借筆記有一個條件，也就是明天還。unless 會把條件反過來。" },
-    { q: "The soup was ___ hot to drink, so I waited a while.", opts: ["too", "so", "very", "enough"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V 是「太…以致於不能…」。so 要搭 that 子句，very 不能接 to V。" },
-    { q: "He was ___ tired that he fell asleep on the sofa.", opts: ["so", "too", "very", "such"], ans: 0, tag: "so...that", why: "so + 形容詞 + that + 子句。too 後面不接 that，such 後面要接名詞（such a tired boy）。" },
-    { q: "Neither my brother ___ I like durian.", opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "固定句型 neither A nor B（兩者都不）。either 才搭 or。" },
-    { q: "You can pay ___ in cash or by credit card.", opts: ["either", "neither", "both", "not only"], ans: 0, tag: "either...or", why: "有 or 就要配 either。both 要搭 and，not only 要搭 but also。" },
-    { q: "A: I don’t like scary movies. B: Same here. ___.", opts: ["Neither do I", "So do I", "Neither I do", "So am I"], ans: 0, tag: "附和句", why: "對方是否定句，附和要用 Neither + 助動詞 + 主詞，而且要倒裝 → Neither do I。" },
-    { q: "She has already handed in her report. — ___ .", opts: ["So have I", "So do I", "Neither have I", "So I have"], ans: 0, tag: "附和句", why: "對方用現在完成式的肯定句，附和用 So + have + 主詞，助動詞要跟著前句。" },
+    { q: "You can borrow my notes on one condition. You can keep them tonight ___ you give them back tomorrow.", opts: ["as long as","so that","as soon as","unless"], ans: 0, tag: "as long as", why: "on one condition 指借筆記有一個條件，也就是明天還。as long as 是「只要」。as soon as 說的是時間，so that 引出目的，unless 會把歸還這個條件反過來。" },
+    { practiceKind: "grammar", q: "The soup was ___ hot to drink, so I waited a while.", opts: ["too", "so", "very", "enough"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V 是「太…以致於不能…」。so 要搭 that 子句，very 不能接 to V。" },
+    { practiceKind: "grammar", q: "He was ___ tired that he fell asleep on the sofa.", opts: ["so", "too", "very", "such"], ans: 0, tag: "so...that", why: "後半句交代累到什麼程度：他在沙發上睡著了。用 so tired that 表示「累到……」。too tired to 接原形動詞，such 要搭名詞詞組，例如 such a tiring day。" },
+    { practiceKind: "grammar", q: "Neither my brother ___ I like durian.", opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "neither A nor B 表示「A 和 B 都不」。若要表示兩者擇一，可以用 either A or B。" },
+    { practiceKind: "grammar", q: "You can pay ___ in cash or by credit card.", opts: ["either", "neither", "both", "not only"], ans: 0, tag: "either...or", why: "現金、信用卡任選一種都可以，可用 either A or B 表示。單用 or 也能連接兩種方式。both 要搭 and，neither 和 not only 在這類成對句型中分別搭 nor 和 but also。" },
+    { practiceKind: "grammar", q: "A: I don’t like scary movies. B: Same here. ___.", opts: ["Neither do I", "So do I", "Neither I do", "So am I"], ans: 0, tag: "附和句", why: "對方是否定句，附和要用 Neither + 助動詞 + 主詞，而且要倒裝 → Neither do I。" },
+    { practiceKind: "grammar", q: "She has already handed in her report. — ___ .", opts: ["So have I", "So do I", "Neither have I", "So I have"], ans: 0, tag: "附和句", why: "對方用現在完成式的肯定句，附和用 So + have + 主詞，助動詞要跟著前句。" },
     { q: "I’ll be away for three days. Could you ___ my dog and give her food every morning?", opts: ["look after","look for","look at","look up"], ans: 0, tag: "look after", why: "離家三天，需要有人每天餵狗，說的是照顧牠。look for 是到處找牠，沒有餵食照料的意思。" },
     { q: "We ran out ___ paper right before the test.", opts: ["of", "for", "with", "in"], ans: 0, tag: "run out of", why: "run out of 是「用完、耗盡」，of 不能省略。" },
     { q: "He turned ___ the job because the pay was too low.", opts: ["down", "off", "into", "up"], ans: 0, tag: "turn down", why: "turn down 是「拒絕」（也可以是調小聲）。turn off 是關掉，turn into 是變成。" },
@@ -19,7 +19,7 @@ module.exports = {
     { q: "I came ___ an old photo while I was cleaning my desk.", opts: ["across", "over", "into", "along"], ans: 0, tag: "come across", why: "come across 是「偶然發現、碰見」。come over 是過來，come along 是一起來。" },
     { q: "She grew ___ in Tainan and moved to Taipei after college.", opts: ["up", "on", "out", "into"], ans: 0, tag: "grow up", why: "grow up 是「長大」。注意跟 grow 單獨用（種植、成長）意思不同。" },
     { q: "Please ___ off your shoes before you come in.", opts: ["take", "call", "put", "turn"], ans: 0, tag: "take off", why: "take off 是「脫掉」。call off 是取消，put off 是延期，turn off 是關掉，都不能用在鞋子。" },
-    { q: "___ I was waiting for the bus, I read two chapters of my book.", opts: ["While","As soon as","During","Until"], ans: 0, tag: "while", why: "while 引導一段持續的時間，搭配進行式 was waiting。as soon as 是瞬間，意思不合。" },
+    { practiceKind: "grammar", q: "___ I was waiting for the bus, I read two chapters of my book.", opts: ["While","As soon as","During","Until"], ans: 0, tag: "while", why: "while 引導一段持續的時間，搭配進行式 was waiting。as soon as 是瞬間，意思不合。" },
     { q: "He wanted to be a doctor, but he ___ up becoming a teacher.", opts: ["ended", "finished", "stopped", "turned"], ans: 0, tag: "end up V-ing", why: "end up + V-ing 是「最後演變成…」的固定說法。" },
     { q: "I finally figured ___ how to fix the bike.", opts: ["out", "up", "off", "into"], ans: 0, tag: "figure out", why: "figure out 是「想通、弄清楚」。" },
     { q: "The teacher pointed ___ three mistakes in my writing.", opts: ["out","up","away","off"], ans: 0, tag: "point out", why: "point out 是「指出」。" },
@@ -40,7 +40,7 @@ module.exports = {
     { q: "The lights will go out as soon as the movie ___.", opts: ["starts","will start","starting","start"], ans: 0, tag: "時間子句", why: "電影還沒開始，但 as soon as 引導的時間子句用現在式表示未來。movie 是單數，所以用 starts。" },
     { q: "The homework ___ in before Friday, or you will lose points.", opts: ["must be handed", "must hand", "must handing", "must to hand"], ans: 0, tag: "助動詞 + 被動", why: "作業是被交的，助動詞 must 後面接 be + 過去分詞。" },
     { q: "The hall was so full ___ we had to stand outside.", opts: ["that","to","as","than"], ans: 0, tag: "so…that", why: "大廳擠到大家只好站在外面。後面是完整句子，用 so 加形容詞再接 that。" },
-    { q: "Not only the students ___ also the teachers enjoyed the trip.", opts: ["but", "and", "or", "so"], ans: 0, tag: "not only...but also", why: "固定句型 not only A but also B，中間只能是 but。" },
+    { q: "Not only the students ___ also the teachers enjoyed the trip.", opts: ["but", "and", "or", "so"], ans: 0, tag: "not only...but also", why: "not only the students but also the teachers 表示享受這趟旅行的，除了學生還有老師。看到 not only 和 also 分別帶出兩群人，就用 but also 接第二群。" },
     { q: "She is ___ young to drive a car.", opts: ["too", "so", "very", "such"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V，表示「太年輕以致於不能開車」。" },
     { q: "I like tea, and my sister does ___.", opts: ["too", "either", "neither", "so"], ans: 0, tag: "附和句（肯定句尾 too）", why: "肯定句的附和除了用 So + 助動詞 + 主詞的倒裝形式，也可以直接在句尾加 too，兩種都是「也是」的意思。" },
     { q: "The library lent six tablets to our class. The librarian asked us to return ___ together in one box.", opts: ["them", "it", "one", "ourselves"], ans: 0, tag: "代名詞指涉", why: "six tablets 是要一起歸還的六台平板，受格用 them。it 只能指單一事物，one 會變成僅還一台，ourselves 會把要歸還的物品變成我們自己。" },
@@ -126,7 +126,7 @@ module.exports = {
       gloss: "cram 臨時用功；mock test 模擬考",
       items: [
         { q: "What does the teacher say about sleep?", opts: ["It is as important as reviewing.", "It matters less than reviewing.", "Students should sleep less before the exam.", "Sleep has nothing to do with scores."], ans: 0, tag: "找細節", why: "老師說 Sleep is as important as reviewing。" },
-        { q: "Which student follows the teacher’s advice most closely?", opts: ["A student who reviews after dinner and goes to bed on time.","A student who reviews all night before the exam.","A student who skips breakfast to read an old test.","A student who studies only when feeling too tired to think."], ans: 0, tag: "把建議應用到新情境", why: "老師建議晚餐後趁有精神復習，並提醒睡眠跟復習一樣重要。只有第一種做法同時符合。" },
+        { q: "Which student follows the teacher’s advice most closely?", opts: ["A student who reviews after dinner and goes to bed on time.","A student who reviews all night before the exam.","A student who skips breakfast to read an old test.","A student who studies only when feeling too tired to think."], ans: 0, tag: "把建議應用到新情境", why: "老師建議晚餐後趁有精神複習，並提醒睡眠也很重要。晚餐後複習並準時睡覺，兩項建議都有做到。" },
         { q: "How did the boy who cried during the mock test probably feel after the teacher's talk?", opts: ["Calmer than before.", "More nervous.", "Angry at the teacher.", "Confused about the exam date."], ans: 0, tag: "情緒推論", why: "文章說 Many students felt calmer after hearing this, including a boy who had cried，表示那位男孩聽完後也比較平靜了。" }
       ]
     }
@@ -479,7 +479,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "理解新增資料的目的",
-      "why": "六月比五月更多雨天，降雨可能是少用自來水的原因。之後同時記雨量與用水，才有更多線索。"
+      "why": "文中說五月幾乎沒下雨，六月有六個照顧花園的日子下雨。降雨可能減少自來水用量。下個月把下雨情形和用水量一起記下來，就能多一項線索。"
     },
     {
       "q": "Which title fits the final story best?",
@@ -491,7 +491,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "找出符合證據的摘要",
-      "why": "最終稿保留六月用水較少，並說下月要記錄降雨。只有第一個標題同時保留觀察與原因仍待釐清的狀態。"
+      "why": "最終稿確認六月少用了 40 公升自來水，並打算記錄降雨以查明原因。合適的標題要同時交代用量變少、原因待查。其他標題宣稱花園總能省水、停止記用水量，或整個月沒下雨，都超出了最後一稿。"
     }
   ]
 });
@@ -696,7 +696,7 @@ module.exports.reading.push(...[
         "opts": ["Asking about hours is less useful than asking about difficulties.", "Seventh graders should not come to the question hour.", "Six hours a week is not enough to stay in the club.", "Students who practice at home usually leave the club."],
         "ans": 0,
         "tag": "推敲話中用意",
-        "why": "他把「問時數的人後來都沒再回來」和「留下來的人問哪一段難」擺在一起，等於暗示該問的是內容而不是時數。他沒有說七年級不該發問，也沒有談時數夠不夠。"
+        "why": "Jun 對照兩群人問的問題，暗示先弄清楚練習哪裡難，比只問每週幾小時更有幫助。他只分享觀察，沒說問時數會使人退出，也沒談在家練習或六小時夠不夠。"
       },
       {
         "q": "How is Kai's answer different from the other two?",

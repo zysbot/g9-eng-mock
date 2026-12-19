@@ -4,24 +4,24 @@ module.exports = {
   label: "第五冊（九上）",
   focus: "現在完成式、分詞當形容詞、被動語態、間接問句、關係代名詞",
   phrase: [
-    { q: "Have you ever ___ to a live concert?", opts: ["been","went","go","being"], ans: 0, tag: "have been to", why: "問到目前為止的造訪經驗，可以說 Have you ever been to…?。been 是 be 的過去分詞。" },
-    { q: "I ___ my homework yet. Give me ten more minutes.", opts: ["haven't finished","haven't finishing","don't finish","haven't finish"], ans: 0, tag: "現在完成式 yet", why: "yet 用在現在完成式的否定與疑問句，表示「還沒」。完成式是 have + 過去分詞 finished。" },
+    { practiceKind: "grammar", q: "Have you ever ___ to a live concert?", opts: ["been","went","go","being"], ans: 0, tag: "have been to", why: "問到目前為止的造訪經驗，可以說 Have you ever been to…?。been 是 be 的過去分詞。" },
+    { practiceKind: "grammar", q: "I ___ my homework yet. Give me ten more minutes.", opts: ["haven't finished","haven't finishing","don't finish","haven't finish"], ans: 0, tag: "現在完成式 yet", why: "yet 用在現在完成式的否定與疑問句，表示「還沒」。完成式是 have + 過去分詞 finished。" },
     { q: "Are you interested ___ joining the volunteer club?", opts: ["in", "on", "at", "to"], ans: 0, tag: "be interested in", why: "be interested in + 名詞或動名詞。注意 in 是介系詞，後面動詞要變 V-ing。" },
-    { q: "At the end, we learned that the two characters were really the same person. That last scene was ___. Everyone in the room looked shocked.", opts: ["surprising","surprised","surprise","to surprise"], ans: 0, tag: "分詞形容詞", why: "Everyone in the room looked shocked 表示觀眾很震驚。scene 是使人驚訝的原因，用 surprising。說觀眾感到驚訝才用 surprised。" },
-    { q: "Many people were ___ in the accident, but no one died.", opts: ["injured", "injuring", "injure", "injury"], ans: 0, tag: "被動語態", why: "人「被弄傷」用被動 were injured。injury 是名詞，injuring 是主動的進行。" },
+    { practiceKind: "grammar", q: "At the end, we learned that the two characters were really the same person. That last scene was ___. Everyone in the room looked shocked.", opts: ["surprising","surprised","surprise","to surprise"], ans: 0, tag: "分詞形容詞", why: "Everyone in the room looked shocked 表示觀眾很震驚。scene 是使人驚訝的原因，用 surprising。說觀眾感到驚訝才用 surprised。" },
+    { practiceKind: "grammar", q: "Many people were ___ in the accident, but no one died.", opts: ["injured", "injuring", "injure", "injury"], ans: 0, tag: "被動語態", why: "人「被弄傷」用被動 were injured。injury 是名詞，injuring 是主動的進行。" },
     { q: "This song is well known ___ young people in Taiwan.", opts: ["to","in","for","with"], ans: 0, tag: "be known to", why: "be well known to + 人，表示某事物受到這群人熟知。be known for 後面會接出名的原因。" },
     { q: "He has worked here ___ 2020.", opts: ["since","for","from","at"], ans: 0, tag: "since / for", why: "since + 時間點（2020），for + 一段時間（three years）。兩者都搭現在完成式。" },
-    { q: "The woman ___ is talking to my mother is our new neighbor.", opts: ["who", "which", "whom", "whose"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（the woman），在關係子句裡當主詞（is talking），所以用主格 who。" },
-    { q: "Do you know ___ the meeting will start?", opts: ["when", "when will", "will when", "that when will"], ans: 0, tag: "間接問句", why: "間接問句的語序是「疑問詞 + 主詞 + 動詞」，不能再倒裝，所以是 when the meeting will start。" },
-    { q: "I can’t remember ___ we ate last weekend. Was it near the station?", opts: ["where","where did","which did","that where"], ans: 0, tag: "間接問句", why: "Was it near the station? 問的是地點，所以選 where。整個問句放在 remember 後面，用 where we ate 的陳述語序。" },
+    { practiceKind: "grammar", q: "The woman ___ is talking to my mother is our new neighbor.", opts: ["who", "which", "whom", "whose"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（the woman），在關係子句裡當主詞（is talking），所以用主格 who。" },
+    { practiceKind: "grammar", q: "Do you know ___ the meeting will start?", opts: ["when", "when will", "will when", "that when will"], ans: 0, tag: "間接問句", why: "間接問句的語序是「疑問詞 + 主詞 + 動詞」，不能再倒裝，所以是 when the meeting will start。" },
+    { practiceKind: "grammar", q: "I can’t remember ___ we ate last weekend. Was it near the station?", opts: ["where","where did","which did","that where"], ans: 0, tag: "間接問句", why: "Was it near the station? 問的是地點，所以選 where。整個問句放在 remember 後面，用 where we ate 的陳述語序。" },
     { q: "I have never heard ___ this band. Is it new?", opts: ["of","to","at","for"], ans: 0, tag: "hear of", why: "hear of 指聽說過。listen to 才是主動去聽音樂。" },
-    { q: "The old bridge ___ down last year.", opts: ["was taken", "took", "has taken", "takes"], ans: 0, tag: "被動語態", why: "橋是被拆的，而且 last year 是過去，所以用過去式被動 was taken down。" },
-    { q: "I have known Peter ___ we were in kindergarten.", opts: ["since", "for", "when", "until"], ans: 0, tag: "since 子句", why: "since 也可以接一個過去式子句，表示「自從…以來」，主句用現在完成式。" },
+    { practiceKind: "grammar", q: "The old bridge ___ down last year.", opts: ["was taken", "took", "has taken", "takes"], ans: 0, tag: "被動語態", why: "橋是被拆的，而且 last year 是過去，所以用過去式被動 was taken down。" },
+    { practiceKind: "grammar", q: "I have known Peter ___ we were in kindergarten.", opts: ["since", "for", "when", "until"], ans: 0, tag: "since 子句", why: "since 也可以接一個過去式子句，表示「自從…以來」，主句用現在完成式。" },
     { q: "She is used ___ early because she walks her dog before school.", opts: ["to getting up", "to get up", "getting up", "get up"], ans: 0, tag: "be used to V-ing", why: "be used to + V-ing 是「習慣於」。used to + 原形 才是「過去曾經」，兩者別混。" },
-    { q: "The book ___ cover is red belongs to Jenny.", opts: ["whose", "which", "who", "that"], ans: 0, tag: "關係代名詞所有格", why: "cover 是書的封面，表示所屬關係，用 whose。whose 也能用在「物」的先行詞。" },
-    { q: "The rice for our school lunches ___ by farmers in eastern Taiwan.", opts: ["is grown", "grows", "is growing", "has grown"], ans: 0, tag: "被動語態", why: "farmers 是種稻的人，rice 是被種的。by farmers 標出動作者，所以用 is grown。" },
-    { q: "I ___ just finished my dinner. I'm not hungry.", opts: ["have", "has", "am", "was"], ans: 0, tag: "現在完成式 just", why: "just 常搭配現在完成式，表示「剛剛」；主詞 I 用 have。" },
-    { q: "The mountain top is ___ with snow in winter.", opts: ["covered", "covering", "cover", "covers"], ans: 0, tag: "be covered with 被動", why: "山頂「被雪覆蓋」用被動語態 be covered with。" },
+    { practiceKind: "grammar", q: "The book ___ cover is red belongs to Jenny.", opts: ["whose", "which", "who", "that"], ans: 0, tag: "關係代名詞所有格", why: "cover 是書的封面，表示所屬關係，用 whose。whose 也能用在「物」的先行詞。" },
+    { practiceKind: "grammar", q: "The rice for our school lunches ___ by farmers in eastern Taiwan.", opts: ["is grown", "grows", "is growing", "has grown"], ans: 0, tag: "被動語態", why: "farmers 是種稻的人，rice 是被種的。by farmers 標出動作者，所以用 is grown。" },
+    { practiceKind: "grammar", q: "I ___ just finished my dinner. I'm not hungry.", opts: ["have", "has", "am", "was"], ans: 0, tag: "現在完成式 just", why: "剛吃完晚餐，所以現在不餓。這句用 have + 過去分詞 finished 連結剛發生的事和現在的狀態。主詞 I 搭 have，has 用於 he、she、it。" },
+    { practiceKind: "grammar", q: "The mountain top is ___ with snow in winter.", opts: ["covered", "covering", "cover", "covers"], ans: 0, tag: "be covered with 被動", why: "山頂「被雪覆蓋」用被動語態 be covered with。" },
     { q: "I was surprised ___ the news that our team won.", opts: ["at", "in", "to", "with"], ans: 0, tag: "be surprised at", why: "be surprised at 是「對…感到驚訝」，at 後面接讓人驚訝的事。" },
     { q: "___ the weather report, it will rain this weekend.", opts: ["According to","Based on what","Based at","Relying to"], ans: 0, tag: "according to", why: "according to 是「根據」，常用來說明資訊的來源。" },
     { q: "He didn't study at all; ___ , he failed every subject.", opts: ["as a result", "as a reason", "by result", "in reason"], ans: 0, tag: "as a result", why: "as a result 是「因此、結果」，用來連接前面的原因和後面的結果。" },
@@ -452,16 +452,16 @@ module.exports.reading.push({
       "why": "週一已讀完第 1 章，可旁聽 A。週二晚讀完第 2 章後，週三也可旁聽 C。B 要週二出席並發言，兩項都不合。"
     },
     {
-      "q": "Jen chooses A and joins it. What can she do afterward?",
+      "q": "Jen chooses A and attends the Monday session. Which statement follows the club rules?",
       "opts": [
-        "She can keep A as her only session.",
+        "The Monday session is the only session she can attend that week.",
         "She can switch to C on Tuesday night.",
         "She must join B if she reads Chapter 2.",
         "She can join any two sessions in the same week."
       ],
       "ans": 0,
       "tag": "使用時限規則",
-      "why": "一人只能選一場，且最多在原先選的場次開始前更換。已經加入 A 就留在 A。"
+      "why": "規定每人選一場，而且只能在原場次開始前更換。Jen 已參加週一場，改成週三的期限已過，即使她週二讀完第二章也一樣。"
     },
     {
       "q": "What is the difference between B and C?",
@@ -593,7 +593,7 @@ module.exports.grammar.push(...[
 module.exports.cloze.push(...[
   {
     "title": "換了位置的回收桶",
-    "passage": "For two years the paper bin __1__ next to the back door. Last month it was moved to the hallway, and since then it has been full every Friday.\n\nSome students say the hallway bin is used more because it is easier to find. Our teacher is more careful. She asked us __2__ the move was really the reason.\n\nIn October the art class started a poster project, __3__ uses a lot of paper. That class ends this week.\n\nIf the bin is still full next Friday, the new place is probably the reason. __4__, the posters were the reason.",
+    "passage": "For two years the paper bin __1__ next to the back door. Last month it was moved to the hallway, and since then it has been full every Friday.\n\nSome students say the hallway bin is used more because it is easier to find. Our teacher is more careful. She asked us __2__ the move was really the reason.\n\nIn October the art class started a poster project, __3__ uses a lot of paper. That class ends this week.\n\nIf the bin is still full next Friday, we will mark it as full on our record. __4__, we will mark it as not full. One Friday alone cannot tell us why more paper went into the bin.",
     "gloss": "hallway 走廊；project 專題",
     "items": [
       {
@@ -618,7 +618,7 @@ module.exports.cloze.push(...[
         "opts": ["If not", "If so", "Even so", "So far"],
         "ans": 0,
         "tag": "條件判讀",
-        "why": "前一句說「如果下週五還是滿的，新位置大概就是原因」，這一格要接相反的情況：如果沒有滿，原因就是海報專題。If so 等於「如果是這樣」，會和後半句互相矛盾。"
+        "why": "If not 指「如果紙箱沒有滿」，這時就記下 not full。If so 指「如果紙箱滿了」，已由前一句交代。兩種紀錄都是觀察，還要有更多資料才能說明原因。"
       }
     ]
   }

@@ -23,8 +23,9 @@ try {
     if (!match) throw new Error(`題號格式錯誤：${id}`);
     const [, vol, type, number] = match;
     const kind = { c: 'cloze', r: 'reading', p: 'phrase', g: 'grammar' }[type];
-    const entry = vols[Number(vol) - 1][kind][Number(number)];
-    if (!entry || id !== entry.i) throw new Error(`沒有這一題：${id}`);
+    const entry = Object.values(vols[Number(vol) - 1])
+      .filter(Array.isArray).flat().find(item => item.i === id);
+    if (!entry) throw new Error(`沒有這一題：${id}`);
     const items = entry.b || [entry];
     const first = offset + 1;
     offset += items.length;

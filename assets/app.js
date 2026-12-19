@@ -113,6 +113,11 @@
   const REVIEW_ROUTE = STAGE.key === 'junior' && REVIEW_PARAM.get('review') === String(reviewPacket.version);
   const PROFILE_KEY = 'g9em.profiles.v1';
   const MAX_ATTEMPTS = 120;
+  const REPORT_REASONS = {
+    answer: '有兩個選項都說得通',
+    explanation: '解說看不懂或有疑問',
+    interface: '畫面或操作有問題'
+  };
   const profiles = loadProfiles();
   let profile = profiles.current;
   let catalog;
@@ -178,8 +183,8 @@
   }
 
   function saveStore(s) {
-    try { localStorage.setItem(profileKey(profile), JSON.stringify(s)); }
-    catch { $('#storageWarning').hidden = false; }
+    try { localStorage.setItem(profileKey(profile), JSON.stringify(s)); return true; }
+    catch { $('#storageWarning').hidden = false; return false; }
   }
 
   let store = loadStore();
@@ -192,6 +197,8 @@
     strict: true,
     round: 0,
     paper: null,     // 本次出的題目物件
+    lastQuestion: null,
+    reportQuestion: null,
     answers: {},      // qid -> 選擇的索引（打亂後的索引）
     revealed: {},     // qid -> bool
     timerId: null,
@@ -323,7 +330,8 @@
       round: state.round,
       seconds: !$('#timer').hidden ? Math.floor((Date.now() - state.timerStart) / 1000) : state.seconds,
       sections: state.paper.sections.map(sec => [sec.key, sec.items ?? sec.groups]),
-      answers: state.answers, revealed: state.revealed, unsure: [...state.unsure]
+      answers: state.answers, revealed: state.revealed, unsure: [...state.unsure],
+      lastQuestion: state.lastQuestion
     };
     try { localStorage.setItem(draftKey(), JSON.stringify(draft)); }
     catch { $('#draftWarning').hidden = false; }
@@ -345,7 +353,9 @@
   function isDraftEntry(entry, grouped) {
     const hasOptions = item => Array.isArray(item?.o) && item.o.length === 4 &&
       item.o.every(option => typeof option === 'string') && typeof item.s === 'string';
-    if (!/^v[1-6]-[pgcr][0-9]+$/.test(entry?.i) || !Number.isInteger(entry.vol)) return false;
+    const prefix = STAGE.key === 'junior' ? 'v' : 's';
+    if (!STAGE.singleOptions.some(([vol]) => vol === entry?.vol) ||
+        !new RegExp(`^${prefix}${entry.vol}-[pgcsr][0-9]+$`).test(entry.i ?? '')) return false;
     if (grouped) {
       return typeof entry.title === 'string' && typeof entry.p === 'string' &&
         Array.isArray(entry.b) && entry.b.length > 0 && entry.b.every(hasOptions);
@@ -371,8 +381,8 @@
       return;
     }
     const range = draft.range;
-    state.single = [1,2,3,4,5,6].includes(range?.single) ? range.single : 0;
-    state.vol = [2,3,4,5,6].includes(range?.vol) ? range.vol : 5;
+    state.single = STAGE.singleOptions.some(([vol]) => vol === range?.single) ? range.single : 0;
+    state.vol = RANGE_LABELS.some(({ max }) => max === range?.vol) ? range.vol : STAGE.defaultVol;
     state.mode = Object.hasOwn(ROUND_SIZES, range?.mode) ? range.mode : 'mock';
     state.size = ROUND_KEYS.includes(range?.size) ? range.size : 'mid';
     state.focusSize = [12,43].includes(range?.focusSize) ? range.focusSize : 0;
@@ -562,7 +572,8 @@
     const block = $('#wrongBookBlock');
     if (!totalQ) { block.hidden = true; return; }
     block.hidden = false;
-    $('#wrongBookInfo').textContent = `目前累積 ${totalQ} 題錯題（含 ${groups.length} 篇克漏字／閱讀），涵蓋 ${vols.size} 個冊次。`;
+    $('#wrongBookInfo').textContent = `可重練 ${totalQ} 題，涵蓋 ${vols.size} 個冊次。單題錯題 ${single.length} 題。` +
+      (groups.length ? `另有 ${groups.length} 篇曾答錯的題組，重練時會作答整篇（共 ${groupQCount} 小題）。` : '');
   }
 
   function renderFlagged() {
@@ -571,18 +582,18 @@
     const ids = Object.keys(store.flagged);
     if (!ids.length) { block.hidden = true; return; }
     block.hidden = false;
-    $('#flaggedInfo').textContent = `有 ${ids.length} 題被標記為可能有問題。把下面的清單複製給出題的人，就能逐題重新檢查。`;
+    $('#flaggedInfo').textContent = `有 ${ids.length} 則回報存在這個瀏覽器。可複製清單交給老師或出題者。`;
     $('#flaggedList').innerHTML = ids.map(id => {
       const f = store.flagged[id];
-      return `<li><code>${escapeHtml(id)}</code>　<span class="h-meta">${escapeHtml(f.tag || '')}</span><br><span class="h-meta">${escapeHtml(f.q || '')}</span></li>`;
+      return `<li><code>${escapeHtml(id)}</code>　<span class="h-meta">${escapeHtml(REPORT_REASONS[f.reason] || f.tag || '')}</span><br><span class="h-meta">${escapeHtml(f.q || '')}</span></li>`;
     }).join('');
   }
 
   function flaggedAsText() {
     return Object.entries(store.flagged)
       .map(([id, f]) => [
-        id + '\t' + (f.tag || '') + '\t' + (f.q || ''),
-        f.liveDetails
+        [id, REPORT_REASONS[f.reason], f.tag, f.q].filter(Boolean).join(' · '),
+        f.details || f.liveDetails
       ].filter(Boolean).join('\n'))
       .join('\n');
   }
@@ -724,7 +735,7 @@
 
   function optionLetter(i) { return ['A', 'B', 'C', 'D'][i]; }
 
-  function renderSingleItem(item, qid, numLabel) {
+  function renderSingleItem(item, qid, numLabel, group) {
     const picked = state.answers[qid];
     const revealed = !!state.revealed[qid];
     const locked = state.strict; // 模考模式：交卷前不給看
@@ -748,11 +759,13 @@
     }).join('');
 
     const unsure = !state.paper.audit && !revealed && catalog.has(qid) ? `<label class="unsure"><input type="checkbox" data-unsure ${state.unsure.has(qid) ? 'checked' : ''}> 這題我不確定</label>` : '';
-    const qtext = item.q ? `<p class="qtext"><span class="qnum">${numLabel}</span><span class="qbody en">${escapeHtml(item.q)}</span></p>` : `<p class="qtext"><span class="qnum">${numLabel}</span><span class="qbody">${escapeHtml(item.qzh || '')}</span></p>`;
+    const prompt = item.q || item.qzh || '';
+    const qtext = `<p class="qtext" tabindex="-1"><span class="qnum">${numLabel}</span><span class="qbody ${item.q ? 'en' : ''}">${escapeHtml(prompt)}</span></p>`;
 
     return `
       <div class="qitem" data-qid="${qid}">
         ${qtext}
+        ${group ? '<button class="passage-nav" type="button" data-open-passage>看題組原文</button>' : ''}
         ${state.paper.audit ? `<p class="review-id">題號 ${escapeHtml(qid)}</p>` : ''}
         <div class="opts">${opts}</div>
         ${unsure}
@@ -782,13 +795,12 @@
 
     const items = group.b.map((it, i) => {
       const qid = `${group.i}-${i}`;
-      return renderSingleItem(it, qid, firstNumber ? firstNumber + i : `(${i + 1})`);
+      return renderSingleItem(it, qid, firstNumber + i, group);
     }).join('');
 
     return `
       <div class="qcard group" data-group="${group.i}">
-        <p class="group-title">${escapeHtml(group.title)} <span class="tagline">第${group.vol}冊</span></p>
-        <div class="passage"><div class="en">${passage}</div>${renderGloss(group)}</div>
+        ${renderPassage(group, passage)}
         ${items}
       </div>
     `;
@@ -798,12 +810,19 @@
     return group.gloss ? `<p class="word-note">字詞提示　${escapeHtml(group.gloss)}</p>` : "";
   }
 
+  function renderPassage(group, passage) {
+    return `<p class="group-title" tabindex="-1"><span class="group-name">${escapeHtml(group.title)}</span> <span class="tagline">第${group.vol}冊</span></p>
+      <div class="passage">
+        <button class="passage-nav" type="button" data-back-to-question hidden></button>
+        <div class="en">${passage}</div>${renderGloss(group)}
+      </div>`;
+  }
+
   function renderReadingGroup(group, firstNumber) {
-    const items = group.b.map((it, i) => renderSingleItem(it, `${group.i}-${i}`, firstNumber ? firstNumber + i : `(${i + 1})`)).join('');
+    const items = group.b.map((it, i) => renderSingleItem(it, `${group.i}-${i}`, firstNumber + i, group)).join('');
     return `
       <div class="qcard group" data-group="${group.i}" style="--question-count:${group.b.length}">
-        <p class="group-title">${escapeHtml(group.title)} <span class="tagline">第${group.vol}冊</span></p>
-        <div class="passage"><div class="en">${escapeHtml(group.p)}</div>${renderGloss(group)}</div>
+        ${renderPassage(group, escapeHtml(group.p))}
         ${items}
       </div>
     `;
@@ -813,19 +832,19 @@
     const paper = state.paper;
     const el = $('#paper');
     let html = '';
-    let firstNumber = paper.live || paper.audit ? 1 : 0;
+    let firstNumber = 1;
     paper.sections.forEach(sec => {
       const hasContent = (sec.items && sec.items.length) || (sec.groups && sec.groups.length);
       if (!hasContent) return;
       html += `<div class="section-head"><h2>${sec.title}</h2><span>${sec.items ? sec.items.length + ' 題' : sec.groups.reduce((a, g) => a + g.b.length, 0) + ' 題'}</span></div>`;
       if (sec.items) {
-        html += `<div class="qcard">` + sec.items.map((it, i) => renderSingleItem(it, it.i, (firstNumber || 1) + i)).join('') + `</div>`;
-        if (firstNumber) firstNumber += sec.items.length;
+        html += `<div class="qcard">` + sec.items.map((it, i) => renderSingleItem(it, it.i, firstNumber + i)).join('') + `</div>`;
+        firstNumber += sec.items.length;
       }
       if (sec.groups) {
         sec.groups.forEach(g => {
           html += sec.key === 'cloze' ? renderClozeGroup(g, firstNumber) : renderReadingGroup(g, firstNumber);
-          if (firstNumber) firstNumber += g.b.length;
+          firstNumber += g.b.length;
         });
       }
     });
@@ -854,6 +873,7 @@
         btn.addEventListener('click', () => {
           if (state.revealed[qid] || state.revealing.has(qid) || state.grading) return;
           state.answers[qid] = Number(btn.dataset.i);
+          state.lastQuestion = qid;
           rerenderQitem(qid);
           updateProgress();
           if (state.auto) revealAnswer(qid);
@@ -862,6 +882,7 @@
       });
       const confidence = $('[data-unsure]', card);
       if (confidence) confidence.onchange = () => {
+        state.lastQuestion = qid;
         if (confidence.checked) state.unsure.add(qid);
         else state.unsure.delete(qid);
         saveDraft();
@@ -928,7 +949,7 @@
     const numLabel = $('.qnum', card).textContent;
     const focused = card.contains(document.activeElement);
     const option = focused ? document.activeElement.dataset.i : undefined;
-    card.outerHTML = renderSingleItem(found.item, qid, numLabel);
+    card.outerHTML = renderSingleItem(found.item, qid, numLabel, found.group);
     const newCard = document.querySelector(`.qitem[data-qid="${qid}"]`);
     bindPaperEvents([newCard]);
     if (state.revealed[qid]) showExplain(qid, newCard);
@@ -953,33 +974,47 @@
           <span class="ex-tag">${escapeHtml(payload.t)}</span>
         </div>
         <p>正解是 <span class="ex-ans">${optionLetter(payload.a)}. ${escapeHtml(found.item.o[payload.a])}</span></p>
-        <p>${escapeHtml(payload.w)}</p>
+        <p class="ex-reason">${escapeHtml(payload.w)}</p>
         ${state.paper.focus ? capReference(qid) : ''}
-        ${state.paper.audit ? '' : `<p class="ex-flag">${store.flagged[qid]
-          ? '<span class="flagged-note">已回報，謝謝。這題會重新檢查。</span>'
-          : `<button type="button" class="flag-btn" data-flag="${qid}">這題怪怪的</button>`}</p>`}
+        ${state.paper.audit ? '' : `<p class="ex-flag"><button type="button" class="flag-btn" data-flag>${store.flagged[qid] ? '已儲存回報 · 編輯' : '這題怪怪的'}</button></p>`}
       </div>
     `;
-    const flagBtn = $('[data-flag]', slot);
-    if (flagBtn) flagBtn.addEventListener('click', () => {
-      store.flagged[qid] = {
-        tag: payload.t,
-        q: (found.item.q || (found.group && found.group.title) || '').slice(0, 60),
-        at: new Date().toISOString().slice(0, 10)
-      };
-      if (qid.startsWith('live-')) {
-        store.flagged[qid].liveDetails = [
-          found.group?.p,
-          found.item.q || '克漏字空格 ' + (Number(qid.split('-').at(-1)) + 1),
-          found.item.o.map((option, i) => optionLetter(i) + '. ' + option).join('\n'),
-          '正解 ' + optionLetter(payload.a),
-          payload.w
-        ].filter(Boolean).join('\n');
-      }
-      saveStore(store);
-      showExplain(qid, card);
-      toast('已記下這題，回首頁可以看到清單');
-    });
+  }
+
+  function saveQuestionReport(event) {
+    event.preventDefault();
+    const card = questionCard(state.reportQuestion);
+    const qid = card?.dataset.qid;
+    const found = qid && findItemByQid(qid);
+    const reason = new FormData(event.currentTarget).get('problem');
+    if (!found || !Object.hasOwn(REPORT_REASONS, reason)) return;
+    const { group, item, index } = found;
+    const key = answerKey(item, qid);
+    const question = item.q || item.qzh || `克漏字第 ${index + 1} 格`;
+    const previous = store.flagged[qid];
+    store.flagged[qid] = {
+      tag: key.t,
+      q: (item.q || group?.title || '').slice(0, 80),
+      at: new Date().toISOString().slice(0, 10),
+      reason,
+      details: [
+        group?.title,
+        group?.p,
+        question,
+        ...item.o.map((option, i) => `${optionLetter(i)}. ${option}`),
+        `顯示正解 ${optionLetter(key.a)}. ${item.o[key.a]}`,
+        key.w
+      ].filter(Boolean).join('\n')
+    };
+    if (!saveStore(store)) {
+      if (previous) store.flagged[qid] = previous;
+      else delete store.flagged[qid];
+      $('#questionReportStatus').textContent = '目前無法在瀏覽器儲存回報。請稍後重試。';
+      return;
+    }
+    $('#questionReportDialog').close();
+    $('[data-flag]', card).textContent = '已儲存回報 · 編輯';
+    toast('回報已存在本機，可到首頁複製');
   }
 
   function capReference(qid) {
@@ -1224,6 +1259,7 @@
     state.revealed = {};
     state.unsure = new Set();
     const ids = allQids();
+    state.lastQuestion = ids.includes(draft?.lastQuestion) ? draft.lastQuestion : null;
     if (!ids.length) {
       toast('這個範圍目前沒有符合的題目，換個題型試試');
       return;
@@ -1255,23 +1291,88 @@
     renderPaper();
     startTimer(draft && Number.isFinite(draft.seconds) ? Math.max(draft.seconds, 0) : 0);
     saveDraft();
-    if (draft && ids.some(id => state.answers[id] == null)) jumpGap();
+    if (state.lastQuestion) focusQuestion(questionCard(state.lastQuestion));
+    else if (draft && ids.some(id => state.answers[id] == null)) jumpGap();
   }
 
   function toast(msg) {
-    const el = document.createElement('div');
-    el.className = 'toast';
+    const el = $('#notice');
     el.textContent = msg;
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 2200);
+    el.classList.add('toast');
+    clearTimeout(state.noticeTimer);
+    state.noticeTimer = setTimeout(() => {
+      el.textContent = '';
+      el.classList.remove('toast');
+    }, 3000);
   }
 
   // ================= 事件綁定（設定頁/成績頁） =================
+  function questionCard(qid) {
+    return $$('#paper .qitem').find(card => card.dataset.qid === qid);
+  }
+
+  function scrollToTarget(el) {
+    el.scrollIntoView({ block: 'start' });
+    el.focus({ preventScroll: true });
+  }
+
+  function focusQuestion(card) {
+    if (!card || card.hidden) return;
+    scrollToTarget($('.qtext', card));
+    if (!state.reviewing) {
+      state.lastQuestion = card.dataset.qid;
+      saveDraft();
+    }
+  }
+
   function jumpGap() {
-    const card = $$('.qitem').find(c => state.answers[c.dataset.qid] == null);
-    if (!card) { $('#submitBtn').scrollIntoView({block:'center'}); return; }
-    card.scrollIntoView({block:'start'});
-    $('.opt',card).focus({preventScroll:true});
+    const missing = $$('#paper .qitem').filter(card => state.answers[card.dataset.qid] == null);
+    if (!missing.length) {
+      scrollToTarget($('#submitBtn'));
+      toast('已全部作答，可以交卷');
+      return;
+    }
+    const card = missing[0];
+    focusQuestion(card);
+    const title = $('.group-name', card.closest('.qcard'))?.textContent;
+    toast(`還有 ${missing.length} 題未答，已跳到第 ${$('.qnum', card).textContent} 題${title ? ' · ' + title : ''}`);
+  }
+
+  function handlePaperNavigation(event) {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const card = button.closest('.qitem');
+    if (button.hasAttribute('data-open-passage')) {
+      const group = card.closest('.group');
+      const back = $('[data-back-to-question]', group);
+      back.dataset.qid = card.dataset.qid;
+      back.textContent = `回到第 ${$('.qnum', card).textContent} 題`;
+      back.hidden = false;
+      if (!state.reviewing) { state.lastQuestion = card.dataset.qid; saveDraft(); }
+      scrollToTarget($('.group-title', group));
+    } else if (button.hasAttribute('data-back-to-question')) {
+      button.hidden = true;
+      focusQuestion(questionCard(button.dataset.qid));
+    } else if (button.hasAttribute('data-flag')) {
+      const { qid } = card.dataset;
+      const form = $('#questionReportForm');
+      form.reset();
+      const savedReason = store.flagged[qid]?.reason;
+      if (Object.hasOwn(REPORT_REASONS, savedReason)) form.elements.problem.value = savedReason;
+      state.reportQuestion = qid;
+      $('#questionReportId').textContent = `第 ${$('.qnum', card).textContent} 題 · ${qid}`;
+      $('#questionReportStatus').textContent = '';
+      $('#questionReportDialog').showModal();
+    }
+  }
+
+  function openCopyDialog(title, text) {
+    $('#reviewDialogTitle').textContent = title;
+    const box = $('#reviewRecord');
+    box.setAttribute('aria-label', title);
+    box.value = text;
+    $('#reviewCopyStatus').textContent = '';
+    $('#reviewDialog').showModal();
   }
 
   function applyFilters() {
@@ -1293,21 +1394,23 @@
 
   function bindStaticEvents() {
     window.addEventListener('pagehide', saveDraft);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveDraft();
+    });
+    $('#paper').addEventListener('click', handlePaperNavigation);
+    $('#questionReportForm').addEventListener('submit', saveQuestionReport);
+    $('#cancelQuestionReport').addEventListener('click', () => $('#questionReportDialog').close());
     $('#resumeExam').onclick = resumeDraft;
     $('#startReview').onclick = startExam;
-    $('#copyReview').onclick = () => {
-      $('#reviewRecord').value = reviewRecord();
-      $('#reviewCopyStatus').textContent = '';
-      $('#reviewDialog').showModal();
-    };
+    $('#copyReview').onclick = () => openCopyDialog('本卷審查紀錄', reviewRecord());
     $('#copyReviewText').onclick = async () => {
       const box = $('#reviewRecord');
       try {
         await navigator.clipboard.writeText(box.value);
-        $('#reviewCopyStatus').textContent = '已複製審查紀錄。';
+        $('#reviewCopyStatus').textContent = '已複製紀錄。';
       } catch {
         box.select();
-        $('#reviewCopyStatus').textContent = '已選取審查紀錄，可手動複製。';
+        $('#reviewCopyStatus').textContent = '已選取文字，可手動複製。';
       }
     };
     window.addEventListener('storage', event => {
@@ -1367,7 +1470,7 @@
       if (state.grading || state.revealing.size) return;
       const ids = allQids();
       const unanswered = ids.filter(id => state.answers[id] == null).length;
-      if (unanswered) { toast('還有 ' + unanswered + ' 題，請完成再交卷'); jumpGap(); return; }
+      if (unanswered) { jumpGap(); return; }
       const id = state.paper.live;
       if (id) {
         state.grading = true;
@@ -1439,15 +1542,10 @@
       try {
         await navigator.clipboard.writeText(text);
         toast('已複製到剪貼簿');
-      } catch (e) {
-        // 某些瀏覽器不給剪貼簿權限，就改成選取讓使用者自己複製
-        const box = document.createElement('textarea');
-        box.value = text;
-        box.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;height:8rem;z-index:99';
-        document.body.appendChild(box);
-        box.select();
-        toast('請手動複製，點一下畫面關閉');
-        document.addEventListener('click', () => box.remove(), { once: true });
+      } catch {
+        openCopyDialog('題目回報清單', text);
+        $('#reviewRecord').select();
+        $('#reviewCopyStatus').textContent = '無法直接複製。可長按文字手動複製。';
       }
     });
     $('#clearFlaggedBtn').addEventListener('click', () => {
