@@ -90,8 +90,8 @@ module.exports = {
       gloss: "waterproof 防水的；hike 健行",
       items: [
         { q: "Which coat is the lightest?", opts: ["Snow Light.", "City Walker.", "Mountain Pro.", "They are the same."], ans: 0, tag: "比較資訊", why: "Snow Light 400 g，比 650 g 和 900 g 都輕。lightest 就是最輕。" },
-        { q: "Mia wants a coat for rainy days, but she doesn't want to pay more than $2,000. Which should she buy?", opts: ["City Walker.", "Snow Light.", "Mountain Pro.", "None of them."], ans: 0, tag: "條件篩選", why: "要防水又要兩千以內：A 不防水，C 要三千五，只有 B（$1,800，waterproof）符合兩個條件。" },
-        { q: "Why does Ruby think Mountain Pro is worth the price?", opts: ["Because she hikes every month.", "Because it is the lightest.", "Because it is on sale.", "Because it has two pockets."], ans: 0, tag: "理解原因", why: "她說 I hike every month, so it is worth the price。口袋是 B 的特點。" }
+        { q: "Mia wants a coat for rainy days, but she doesn't want to pay more than $2,000. Which should she buy?", opts: ["City Walker.", "Snow Light.", "Mountain Pro.", "None of them."], ans: 0, tag: "條件篩選", why: "City Walker 防水，售價 1,800 元，符合下雨天和 2,000 元預算這兩個條件。Snow Light 不防水，Mountain Pro 要 3,500 元。" },
+        { q: "Why does Ruby think Mountain Pro is worth the price?", opts: ["Because she hikes every month.", "Because it is the lightest.", "Because it is on sale.", "Because it has two pockets."], ans: 0, tag: "理解原因", why: "Ruby 說自己每個月都健行，所以覺得適合登山的 Mountain Pro 值這個價。兩個大口袋是 City Walker 的特色。" }
       ]
     },
     {
