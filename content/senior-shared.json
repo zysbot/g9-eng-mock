@@ -420,7 +420,7 @@
       {
         "title": "從樹木認識城市",
         "gloss": "urban 都市的；species 物種；trunk 樹幹",
-        "passage": "A science teacher asked her students to study the trees that grew along the streets around their school. Many of the students had walked past these trees for years without paying much __1__ to them. The teacher gave each group a simple guide and asked them to __2__ at least three kinds of trees.\n\nThe students soon learned that a tree's leaves could provide valuable __3__. Some leaves had smooth edges, while others had shapes that looked like teeth. The groups drew pictures and measured the trunks without removing any leaves or damaging the trees. They also __4__ which trees stood near buildings and which grew in open areas.\n\nAfter looking at everyone's work, the class noticed that the streets with large trees often felt __5__ than those with little shade. The teacher explained that the study was too small to prove the exact __6__ of trees on temperature. However, the information could be useful when planning a more detailed investigation.\n\nThe class used a digital map to __7__ the location of each tree. As they worked, they __8__ that some of the trees were older than the school itself. The project changed their __9__ of familiar streets. They began to see the trees as living things with a long history, instead of simply a __10__ to their daily journey.",
+        "passage": "A science teacher asked her students to study the trees that grew along the streets around their school. Many of the students had walked past these trees for years without paying much __1__ to them. The teacher gave each group a simple guide and asked them to __2__ at least three kinds of trees.\n\nThe students soon learned that a tree's leaves could provide valuable __3__. Some leaves had smooth edges, while others had shapes that looked like teeth. The groups drew pictures and measured the trunks without removing any leaves or damaging the trees. They also __4__ the locations of the trees in their notebooks, separating those near buildings from those in open areas.\n\nAfter looking at everyone's work, the class noticed that the streets with large trees often felt __5__ than those with little shade. The teacher explained that the study was too small to prove the exact __6__ of trees on temperature. However, the information could be useful when planning a more detailed investigation.\n\nThe class used a digital map to __7__ the location of each tree. As they worked, they were surprised when they suddenly __8__ how much older some of the trees were than the school itself. The project changed their __9__ of familiar streets. They began to see the trees as living things with a long history, instead of simply a __10__ to their daily journey.",
         "items": [
           {
             "answer": "attention",
@@ -439,7 +439,7 @@
           },
           {
             "answer": "noted",
-            "why": "和 drew、measured 並列過去式，記下樹木生長位置的資訊。",
+            "why": "noted 表記錄，後面 in their notebooks 明確指寫入筆記本的動作；realized 是察覺，不表示記錄。",
             "tag": "文意選填：語境與詞性"
           },
           {
@@ -459,7 +459,7 @@
           },
           {
             "answer": "realized",
-            "why": "後面 that 子句是學生新發現的事實，realized 表察覺。",
+            "why": "were surprised 與 suddenly how much older 描述突然察覺的事實，用 realized；noted 在前文指做書面紀錄。",
             "tag": "文意選填：語境與詞性"
           },
           {
@@ -720,7 +720,7 @@
       {
         "title": "為什麼比較之前要設定基準",
         "gloss": "benchmark 比較基準；interval 間隔；variable 變因",
-        "passage": "The students in a science club wanted to find out which of two paper designs could carry more weight. In their first test, each group built a bridge using a different design. The first bridge held twelve blocks, while the second held fifteen. The club was ready to __1__ a winner when a student noticed that the two groups had used different amounts of paper.\n\nThe club decided to establish a common __2__ before trying again. Each group would receive exactly the same amount of material, and every bridge would span the same distance. They also agreed to add the blocks at regular intervals to make the __3__ consistent. This new plan reduced the number of variables that might __4__ the results.\n\nThe students tested each design three times. They found that one design generally held more weight, but there was some __5__ even among bridges with the same design. Small differences in how the folds were made might __6__ these results.\n\nInstead of recording only the best result, the club decided to __7__ all the measurements in its report. The students calculated an average for each design and described the limits of their __8__. Their report did not claim that one design would __9__ be better. It explained what the results supported under the conditions of their test. The club's most important discovery was about making a fair __10__, rather than simply building a strong bridge.",
+        "passage": "The students in a science club wanted to find out which of two paper designs could carry more weight. In their first test, each group built a bridge using a different design. The first bridge held twelve blocks, while the second held fifteen. The club was ready to __1__ a winner when a student noticed that the two groups had used different amounts of paper.\n\nThe club decided to establish a common __2__ before trying again. Each group would receive exactly the same amount of material, and every bridge would span the same distance. They also agreed to add the blocks at regular intervals to make the __3__ consistent. This new plan reduced the number of variables that might directly __4__ the amount of weight a bridge could hold.\n\nThe students tested each design three times. They found that one design generally held more weight, but there was some __5__ even among bridges with the same design. Small differences in how the folds were made might __6__ why bridges of the same design performed differently.\n\nInstead of recording only the best result, the club decided to __7__ all the measurements in its report. The students calculated an average for each design and described the limits of their __8__. Their report did not claim that one design would __9__ be better. It explained what the results supported under the conditions of their test. The club's most important discovery was about making a fair __10__, rather than simply building a strong bridge.",
         "items": [
           {
             "answer": "announce",
@@ -739,7 +739,7 @@
           },
           {
             "answer": "affect",
-            "why": "減少可能影響結果的變因，affect 為及物動詞。",
+            "why": "affect 是影響某事，變因直接影響橋能承受的重量；explain 是解釋，不能表此直接作用。",
             "tag": "文意選填：語境與詞性"
           },
           {
@@ -749,7 +749,7 @@
           },
           {
             "answer": "explain",
-            "why": "前面的微小摺法差異為結果差異提供可能解釋。",
+            "why": "explain why 引導原因說明：摺法差異可能解釋同設計紙橋表現為何不同。affect 不適合在這裡引導原因問句。",
             "tag": "文意選填：語境與詞性"
           },
           {
@@ -1670,7 +1670,7 @@
       {
         "title": "同一個數字可能有兩種解讀",
         "gloss": "attendance 出席；denominator 分母；indicator 指標",
-        "passage": "A city reported that the number of people using its public libraries had risen by twenty percent in a year. A newspaper described the figure as evidence that the city's reading programs had been remarkably effective. The library director welcomed the news, but she warned that the number required some context. __1__ The increase might therefore reflect a change in the number of places available rather than a change in individual reading habits.\n\nThe director asked the research team to examine the visits per branch, as well as the overall total. __2__ This finding did not mean that the reading programs had been unsuccessful. It did mean that the original percentage could not demonstrate their impact on its own.\n\nThe researchers then looked at other measures: repeat visits, participation in reading events, and the number of books borrowed per visitor. These indicators addressed different questions about how the libraries were being used. __3__ A children's activity, for example, might increase interest in books even if it did not immediately increase the total number of visits.\n\nIn its annual report, the city kept the twenty-percent figure and provided the additional measures beside it. __4__ The report encouraged readers to distinguish the expansion of public services from changes in users' behavior.",
+        "passage": "A city reported that the total number of visits to its public libraries had risen by twenty percent in a year. A newspaper described the figure as evidence that the city's reading programs had been remarkably effective. The library director welcomed the news, but she warned that the number required some context. __1__ The increase might therefore reflect a change in the number of places available rather than a change in individual reading habits.\n\nThe director asked the research team to examine the visits per branch, as well as the overall total. __2__ This finding did not mean that the reading programs had been unsuccessful. It did mean that the original percentage could not demonstrate their impact on its own.\n\nThe researchers then looked at other measures: repeat visits, participation in reading events, and the number of books borrowed per visitor. These indicators addressed different questions about how the libraries were being used. __3__ A children's activity, for example, might increase interest in books even if it did not immediately increase the total number of visits.\n\nIn its annual report, the city kept the twenty-percent figure and provided the additional measures beside it. __4__ The report encouraged readers to distinguish the expansion of public services from changes in users' behavior.",
         "items": [
           {
             "answer": "During the same year, the library network had opened two new branches.",
