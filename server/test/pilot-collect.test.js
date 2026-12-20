@@ -138,13 +138,14 @@ test('試測作答碼：有題目沒作答就不能產生', () => {
 let JSDOM;
 try { ({ JSDOM } = require('jsdom')); } catch { /* 沒裝 jsdom 就略過 */ }
 
-test('網頁：試測卷全部作答交卷後，作答碼能被收集工具接受', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+function bootPilot(t, form, saved = {}) {
   const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
   const dom = new JSDOM(read('index.html'), {
-    url: 'https://zysbot.github.io/g9-eng-mock/?pilot=F03', runScripts: 'outside-only', pretendToBeVisual: true
+    url: 'https://zysbot.github.io/g9-eng-mock/?pilot=' + form, runScripts: 'outside-only', pretendToBeVisual: true
   });
   const { window } = dom;
   t.after(() => window.close());
+  for (const [key, value] of Object.entries(saved)) window.localStorage.setItem(key, value);
   window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
   window.scrollTo = () => {};
   window.Element.prototype.scrollIntoView = () => {};
@@ -155,7 +156,13 @@ test('網頁：試測卷全部作答交卷後，作答碼能被收集工具接�
     'assets/review-packet.js', 'assets/pilot-code.js', 'assets/pilot-forms.js', 'assets/app.js'
   ].map(read).join('\n;\n'));
   window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
-  const { document } = window;
+  return window;
+}
+
+const pick = (document, qid) => document.querySelector(`[data-qid="${qid}"] .opts button:not([disabled])`).click();
+
+test('網頁：試測卷全部作答交卷後，作答碼能被收集工具接受', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+  const { document } = bootPilot(t, 'F03');
   const form = pilotForms.forms[2];
   assert.equal(document.querySelector('#regularSetup').hidden, true);
   assert.match(document.querySelector('#reviewSetup h2').textContent, /試測卷 F03/);
@@ -163,7 +170,7 @@ test('網頁：試測卷全部作答交卷後，作答碼能被收集工具接�
   const cards = [...document.querySelectorAll('#paper .qitem')];
   assert.deepEqual(cards.map(c => c.dataset.qid), form.ids, '畫面順序要和作答碼順序一致');
   assert.equal(document.querySelectorAll('#paper .review-id').length, 0, '試測卷不顯示題號');
-  for (const card of cards) document.querySelector(`[data-qid="${card.dataset.qid}"] .opts button:not([disabled])`).click();
+  for (const card of cards) pick(document, card.dataset.qid);
   document.querySelector('#submitBtn').click();
   assert.equal(document.querySelector('#againBtn').hidden, true, '試測卷不提供重做');
   const copy = document.querySelector('#copyReview');
@@ -172,4 +179,28 @@ test('網頁：試測卷全部作答交卷後，作答碼能被收集工具接�
   const res = collect(document.querySelector('#reviewRecord').value);
   assert.equal(res.rejected.length, 0, JSON.stringify(res.rejected));
   assert.equal(res.forms.get('F03').rows.length, 1);
+});
+
+test('網頁：試測卷中途重新整理後接續作答，作答碼仍然有效', { skip: !JSDOM && 'jsdom 未安裝' }, async t => {
+  const form = pilotForms.forms[9];
+  const first = bootPilot(t, form.key);
+  first.document.querySelector('#startReview').click();
+  const half = form.ids.slice(0, 20);
+  half.forEach(qid => pick(first.document, qid));
+  first.dispatchEvent(new first.Event('pagehide'));
+  const saved = Object.fromEntries(Object.keys(first.localStorage).map(key => [key, first.localStorage.getItem(key)]));
+  assert.ok(Object.keys(saved).some(key => key.includes('.pilot.')), '試測暫存要另存一格');
+
+  const { document } = bootPilot(t, form.key, saved);
+  assert.equal(document.querySelector('#resumeBlock').hidden, false);
+  assert.match(document.querySelector('#draftDetail').textContent, /試測卷.*20 題/);
+  document.querySelector('#resumeExam').click();
+  const answered = [...document.querySelectorAll('#paper .qitem')].filter(card => card.querySelector('[aria-pressed="true"]'));
+  assert.equal(answered.length, 20);
+  form.ids.slice(20).forEach(qid => pick(document, qid));
+  document.querySelector('#submitBtn').click();
+  document.querySelector('#copyReview').click();
+  const res = collect(document.querySelector('#reviewRecord').value);
+  assert.equal(res.rejected.length, 0, JSON.stringify(res.rejected));
+  assert.equal(res.forms.get(form.key).rows.length, 1);
 });
