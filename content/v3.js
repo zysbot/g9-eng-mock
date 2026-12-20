@@ -6,8 +6,8 @@ module.exports = {
   phrase: [
     { practiceKind: "grammar", q: "It took me two hours ___ the report last night.", opts: ["to finish", "finishing", "finish", "finished"], ans: 0, tag: "It takes + to V", why: "花費時間句型是 It takes + 人 + 時間 + to + 原形動詞。這個句型只配不定詞，不能接動名詞。" },
     { q: "I spent three hundred dollars ___ this T-shirt.", opts: ["on", "for", "in", "to"], ans: 0, tag: "spend on", why: "spend + 錢 + on + 名詞，或 spend + 錢 + (in) V-ing。主詞必須是人。" },
-    { q: "This bike ___ me five thousand dollars.", opts: ["cost", "spent", "paid", "took"], ans: 0, tag: "cost", why: "cost 的主詞是「物」，表示某物花某人多少錢。spend 和 pay 主詞要是人，take 用在時間。" },
-    { q: "First I went to the station. Then I took a train ___ Hualien.", opts: ["to","at","on","by"], ans: 0, tag: "交通目的地", why: "句子說明火車的目的地。to Hualien 是「前往花蓮」。" },
+    { q: "This bike ___ me five thousand dollars.", opts: ["cost", "spent", "paid", "took"], ans: 0, tag: "cost", why: "cost 的主詞是「物」，表示某物花某人多少錢。spend 和 pay 主詞要是人，take 用在時間。因此 spent、paid 不能以 This bike 當主詞，took 也不能接金額。" },
+    { q: "First I went to the station. Then I took a train ___ Hualien.", opts: ["to","at","on","by"], ans: 0, tag: "交通目的地", why: "句子說明火車的目的地。to Hualien 是「前往花蓮」。at Hualien 只說在哪裡搭車，表達不出要去哪裡；on 不用在城市名前；by 表示「在旁邊」或交通方式。" },
     { practiceKind: "grammar", q: "We took the bus, but Dad decided ___ home on foot.", opts: ["to go","going","goes","went"], ans: 0, tag: "decide to", why: "decide 表示做了選擇。後面要用 to 加原形，選 to go。" },
     { q: "The post office is ___ the bank and the bookstore.", opts: ["between", "among", "next", "across"], ans: 0, tag: "位置介系詞", why: "between A and B 表示位於這兩個店家之間。next 要加 to，across 要加 from。" },
     { practiceKind: "grammar", q: "My uncle decided ___ a small coffee shop next year.", opts: ["to open", "opening", "open", "opens"], ans: 0, tag: "decide to V", why: "decide 後面固定接不定詞 to + 原形動詞。enjoy、finish、practice 才接動名詞。" },
@@ -20,23 +20,23 @@ module.exports = {
     { practiceKind: "grammar", q: "They are going to ___ a picnic this Sunday.", opts: ["have", "has", "having", "had"], ans: 0, tag: "be going to", why: "be going to 後面一定接原形動詞 have。have a picnic 是「去野餐」的固定說法。" },
     { practiceKind: "grammar", q: "We plan ___ a trip to Hualien this winter vacation.", opts: ["to take", "taking", "take", "took"], ans: 0, tag: "plan to V", why: "plan 後面固定接不定詞 to take，跟 decide、want、hope 是同一類動詞。" },
     { practiceKind: "grammar", q: "She practices ___ the piano for an hour every day.", opts: ["playing", "to play", "play", "plays"], ans: 0, tag: "practice + V-ing", why: "practice 後面固定接動名詞 V-ing，跟 enjoy、finish 是同一類。" },
-    { q: "I’m going to wait for you ___ the library door.", opts: ["at","of","into","by of"], ans: 0, tag: "地點介系詞", why: "at 可以指出等候的確切地點。這裡說的是圖書館門口。" },
+    { q: "I’m going to wait for you ___ the library door.", opts: ["at","of","into","by of"], ans: 0, tag: "地點介系詞", why: "at 可以指出等候的確切地點。這裡說的是圖書館門口。of 不能單獨表示地點，into 表示進入的動作，by of 不是正確的英文。" },
     { q: "I got ___ on my way to the museum, so I was late.", opts: ["lost", "losing", "lose", "loses"], ans: 0, tag: "get lost", why: "get lost 是「迷路」，lost 在這裡是過去分詞當形容詞，跟 get 一起用。" },
-    { q: "My mother is worried ___ my grades this semester.", opts: ["about", "for", "with", "at"], ans: 0, tag: "be worried about", why: "be worried about 是「擔心…」，about 後面接擔心的對象。" },
+    { q: "My mother is worried ___ my grades this semester.", opts: ["about", "for", "with", "at"], ans: 0, tag: "be worried about", why: "be worried about 是「擔心…」，about 後面接擔心的對象。with、at 不和 worried 搭配；worried for 多用在替某人擔心，接成績不自然。" },
     { q: "It's hard to make a ___ when you have too many choices.", opts: ["decision", "decide", "deciding", "decisive"], ans: 0, tag: "make a decision", why: "make a decision 是「做決定」的固定說法，decision 是名詞形式，跟動詞 decide 要分清楚。" }
   ],
   grammar: [
     { q: "My grandmother ___ me a red envelope every Chinese New Year.", opts: ["gives", "gives to", "give", "giving"], ans: 0, tag: "授與動詞", why: "give 可以接雙受詞：give + 人 + 物。若要先寫物，才需要 to：gives a red envelope to me。" },
-    { q: "Dad was cooking ___ I came home yesterday.", opts: ["when","by","during","so"], ans: 0, tag: "過去進行式 + when", why: "主句是過去進行式（長動作），插入的短動作用 when 引導。" },
+    { q: "Dad was cooking ___ I came home yesterday.", opts: ["when","by","during","so"], ans: 0, tag: "過去進行式 + when", why: "主句是過去進行式（長動作），插入的短動作用 when 引導。by、during 是介系詞，後面不能接 I came home 這種子句；so 表結果，句意說不通。" },
     { q: "I will call you ___ I arrive at the airport.", opts: ["after", "while", "so", "because"], ans: 0, tag: "從屬連接詞", why: "先到機場、再打電話，所以用 after。注意 after 子句用現在式代替未來式。" },
     { q: "___ is good exercise, and it doesn't cost much.", opts: ["Walking", "Walk", "To walking", "Walked"], ans: 0, tag: "動名詞當主詞", why: "動詞當主詞要改成動名詞 Walking（或不定詞 To walk）。動名詞當主詞視為單數，所以動詞是 is。" },
     { q: "What ___ you do this weekend? — I'll stay home and rest.", opts: ["will", "do", "did", "are"], ans: 0, tag: "未來式", why: "this weekend 指未來，答句有 I'll，所以問句用 will。" },
     { q: "Nora went to bed early ___ she had to catch a six o’clock train the next morning.", opts: ["because","but","or","so"], ans: 0, tag: "because 表原因", why: "空格後是她早睡的理由：隔天清晨要搭六點的車。because 引出原因；so 接的是前面那件事造成的結果。" },
     { q: "I finished ___ the book you lent me. It was great.", opts: ["reading", "to read", "read", "reads"], ans: 0, tag: "finish + V-ing", why: "finish 後面只接動名詞。常考的同類動詞還有 enjoy、practice、mind、keep。" },
     { q: "They ___ basketball when it started to rain.", opts: ["were playing","playing","are playing","play"], ans: 0, tag: "過去進行式", why: "開始下雨是時間點，打球是當時已在進行的活動。主詞 They 用 were，接 playing。are playing 則把時間搬到現在。" },
-    { q: "I was taking a shower ___ the earthquake happened.", opts: ["when","during","so","because"], ans: 0, tag: "when", why: "長動作（過去進行式 was taking）被突然發生的短動作打斷，短動作那邊用 when。" },
-    { q: "I always finish my homework first. ___ I finish it, I watch TV.", opts: ["After","Before","While","Although"], ans: 0, tag: "時間順序", why: "first 告訴你先寫功課。after 子句把寫完功課放在看電視之前。" },
-    { q: "My father gave a new bike ___ me for my birthday.", opts: ["to", "for", "at", "of"], ans: 0, tag: "授與動詞 + to", why: "先寫物、後寫人時，give 要加 to：give + 物 + to + 人。跟 give + 人 + 物 是同一個動詞的兩種寫法。" },
+    { q: "I was taking a shower ___ the earthquake happened.", opts: ["when","during","so","because"], ans: 0, tag: "when", why: "長動作（過去進行式 was taking）被突然發生的短動作打斷，短動作那邊用 when。during 是介系詞，不能接子句；so 表結果、because 表原因，都不合「洗澡時地震發生」的時間關係。" },
+    { q: "I always finish my homework first. ___ I finish it, I watch TV.", opts: ["After","Before","While","Although"], ans: 0, tag: "時間順序", why: "first 告訴你先寫功課。after 子句把寫完功課放在看電視之前。Before 會變成先看電視，和 first 矛盾；While 表同時進行，Although 表讓步，都不合這個先後順序。" },
+    { q: "My father gave a new bike ___ me for my birthday.", opts: ["to", "for", "at", "of"], ans: 0, tag: "授與動詞 + to", why: "先寫物、後寫人時，give 要加 to：give + 物 + to + 人。跟 give + 人 + 物 是同一個動詞的兩種寫法。for 用在 buy、make 這類動詞；at、of 都不能帶出接受禮物的人。" },
     { q: "Before you ___ the exam, read the instructions carefully.", opts: ["start", "started", "starts", "starting"], ans: 0, tag: "從屬連接詞 before", why: "before 子句用現在式代替未來式，主詞 you 的現在式動詞不加 s，用原形 start。" },
     { q: "A: Did you finish your homework? B: Not yet. I ___ it after dinner.", opts: ["will do", "did", "do", "was doing"], ans: 0, tag: "時態判斷", why: "Not yet 表示還沒做，而且是晚餐後才要做，指向未來，用 will do。did 和 was doing 都是過去。" },
     { q: "When Mom came home, I ___ the dishes, so I did not hear her.", opts: ["was washing", "washed", "wash", "have washed"], ans: 0, tag: "時態判斷", why: "媽媽回家是一瞬間的短動作，洗碗是當時正在持續的長動作，用過去進行式 was washing，才解釋得了為什麼沒聽到。" },
@@ -71,8 +71,8 @@ module.exports = {
       items: [
         { opts: ["leaves all four cups there","puts two cups away","goes out with the dogs","fills every cup with water"], ans: 0, tag: "用後文排除", why: "爸爸回來時桌上 still four cups，表示 Kaya 沒把杯子收掉。下一句只說兩杯裝了水，排除 fills every cup；爸爸回來時 Kaya 就在旁邊回答問題，也排除她帶狗出門。" },
         { opts: ["will need","were needing","needs","needed yesterday"], ans: 0, tag: "未來式", why: "野餐還沒出發，散步後才會口渴。用 will need 表示預期的需要。" },
-        { opts: ["into","off","beside","under"], ans: 0, tag: "方向介系詞", why: "Dad 把水倒進瓶子裡，into 帶出由外到內的方向。" },
-        { opts: ["I’ll carry the bottle for the dogs","I’ll leave all the water on the table","We chose two cups because the dogs are staying home","The bottle is empty, so let’s buy a drink for ourselves"], ans: 0, tag: "對話意圖", why: "爸爸已把水倒進專給狗的瓶子，又說 Good idea，支持他願意帶水。最後沒有提到把狗留在家或去買飲料。" }
+        { opts: ["into","off","beside","under"], ans: 0, tag: "方向介系詞", why: "Dad 把水倒進瓶子裡，into 帶出由外到內的方向。off 表示離開表面，beside 是「在旁邊」，under 是「在下面」，都不能表示把水倒進瓶裡。" },
+        { opts: ["I’ll carry the bottle for the dogs","I’ll leave all the water on the table","We chose two cups because the dogs are staying home","The bottle is empty, so let’s buy a drink for ourselves"], ans: 0, tag: "對話意圖", why: "爸爸已把水倒進專給狗的瓶子，又說 Good idea，支持他願意帶水。最後沒有提到把狗留在家或去買飲料。I’ll leave all the water on the table 也和他把水裝瓶給狗的做法相反。" }
       ]
     },
     {
@@ -83,7 +83,7 @@ module.exports = {
         { opts: ["was writing","writing","writes","is writing"], ans: 0, tag: "過去進行式", why: "while 引導長動作，用過去進行式 was writing，表示她那段時間一直在寫。" },
         { opts: ["to buy", "buying", "buy", "bought"], ans: 0, tag: "want to V", why: "want 後面固定接不定詞 to buy。" },
         { opts: ["took", "spent", "cost", "paid"], ans: 0, tag: "花費時間", why: "It took him... 是「花某人多少時間」的句型，主詞是 it，不是人，所以不能選 spent（spend 主詞要是人）。" },
-        { opts: ["before", "after", "when", "because"], ans: 0, tag: "從屬連接詞 before", why: "要在星期四「之前」決定好價格，用 before。" }
+        { opts: ["before", "after", "when", "because"], ans: 0, tag: "從屬連接詞 before", why: "要在星期四「之前」決定好價格，用 before。after 會來不及印價目表；when、because 是連接詞，後面不能只接 Thursday。" }
       ]
     }
   ],
@@ -104,8 +104,8 @@ module.exports = {
       gloss: "convenience store 便利商店；rice ball 飯糰",
       items: [
         { q: "In which hour does Kevin need to move fast to help students?", opts: ["From six to seven in the morning.","From five to six in the morning.","From nine to ten in the morning.","From one to two in the afternoon."], ans: 0, tag: "整合時間與人物", why: "他六點開始工作，說第一個小時忙著幫趕上課的學生。" },
-        { q: "What does Kevin do when the store is quiet?", opts: ["He cleans and puts drinks in the fridge.","He makes coffee for workers.","He sells breakfast to students before their class.","He draws pictures."], ans: 0, tag: "找細節", why: "第二段寫他清地板、補飲料。賣早餐是開店第一小時的事，畫畫是那個小女孩做的。" },
-        { q: "Why did the girl give Kevin a drawing?", opts: ["To thank him for the rice ball.","To ask him for money.","Because she wanted to work at his store.","Because he asked her to."], ans: 0, tag: "推論", why: "她弄丟錢在哭，Kevin 給她飯糰，隔天她送畫，合理推論是道謝。文章沒直接寫原因，要從前後事件推。" }
+        { q: "What does Kevin do when the store is quiet?", opts: ["He cleans and puts drinks in the fridge.","He makes coffee for workers.","He sells breakfast to students before their class.","He draws pictures."], ans: 0, tag: "找細節", why: "第二段寫他清地板、補飲料。賣早餐是開店第一小時的事，畫畫是那個小女孩做的。上班族下午才來買咖啡，文中也沒說他煮咖啡，所以 He makes coffee for workers 也不對。" },
+        { q: "Why did the girl give Kevin a drawing?", opts: ["To thank him for the rice ball.","To ask him for money.","Because she wanted to work at his store.","Because he asked her to."], ans: 0, tag: "推論", why: "她弄丟錢在哭，Kevin 給她飯糰，隔天她送畫，合理推論是道謝。文章沒直接寫原因，要從前後事件推。文中沒有她要錢、想來店裡工作或 Kevin 叫她畫畫的內容。" }
       ]
     },
     {
@@ -139,7 +139,7 @@ module.exports.phrase.push(...[
     ],
     "ans": 2,
     "tag": "get off",
-    "why": "接著走路回家，可見在市政府站下車。公車下車用 get off。",
+    "why": "接著走路回家，可見在市政府站下車。公車下車用 get off。get into 是上車，get up 是起床或站起來，get along 是相處融洽，都不合「下車後走回家」。",
     "q": "We got ___ the bus at City Hall and walked home from there."
   },
   {
@@ -258,7 +258,7 @@ module.exports.cloze.push({
  passage:"Last Saturday we went to the beach. Dad wanted __1__ a family picture. He put his phone on a rock and ran back to us. The camera was on. Just then a dog picked up the phone and ran away. We all ran __2__ the dog. A minute later, it stopped by a little boy. The boy gave the phone back to us. We didn't get a picture of our family, __3__ we got a great video. In it, all six of us were __4__ straight at the camera!",
  items:[
  {opts:["to take","taking","took","take"],ans:0,tag:"want to",why:"想做某件事用 want to 加原形。拍照是 take a picture。"},
- {opts:["after","through","between","inside"],ans:0,tag:"run after",why:"狗把手機叼走，大家追在後面。run after 就是追著跑。"},
+ {opts:["after","through","between","inside"],ans:0,tag:"run after",why:"狗把手機叼走，大家追在後面。run after 就是追著跑。run through 是「穿過」，between 要有兩個對象，inside 是「在…裡面」，都不能表示追狗。"},
  {opts:["but","because","if","before"],ans:0,tag:"轉折",why:"沒拍到全家福，卻意外錄到精彩畫面。兩個結果形成反差。"},
  {opts:["running","ran","runs","run"],ans:0,tag:"過去進行式",why:"影片裡的六個人當時正在跑。were 後面用 running，組成過去進行式。"}
  ]});
@@ -276,7 +276,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "decide to",
-      "why": "decided 後用 to 加原形，表示決定錄製訊息。後句交代第一份錄音是售書消息。"
+      "why": "decided 後用 to 加原形，表示決定錄製訊息。後句交代第一份錄音是售書消息。decide 不接動名詞 recording，也不能直接接 recorded、records。"
     },
     {
       "opts": [
@@ -353,7 +353,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "理解對話中的提議",
-      "why": "Chen 說 Before that, I can join you at the workshop。that 指 11:00 在門口會合，他提議先一起上工坊。"
+      "why": "Chen 說 Before that, I can join you at the workshop。that 指 11:00 在門口會合，他提議先一起上工坊。Chen 說 I brought nothing, either，也沒提回家拿盒子或替 Yi 付錢，其餘三項都沒根據。"
     }
   ]
 });
@@ -371,7 +371,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "不定詞",
-      "why": "want 後用 to 加原形動詞。這裡是學校想做一則給新生的訊息。"
+      "why": "want 後用 to 加原形動詞。這裡是學校想做一則給新生的訊息。這裡 want 後面不接 making，也不接 made、makes。"
     },
     {
       "opts": [
@@ -487,7 +487,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "連結兩段行程",
-      "why": "從店走十五分鐘到站，抵達 4:50。離約好的 5:00 還有十分鐘。"
+      "why": "從店走十五分鐘到站，抵達 4:50。離約好的 5:00 還有十分鐘。Five minutes before 少算了五分鐘；At the meeting time、Five minutes after 都把路程算得太長。"
     }
   ]
 });
@@ -502,7 +502,7 @@ module.exports.phrase.push({
   ],
   "ans": 0,
   "tag": "pay for",
-  "why": "notebook 是付錢買到的東西，放在 for 後面。NT$80 是付出的金額。"
+  "why": "notebook 是付錢買到的東西，放在 for 後面。NT$80 是付出的金額。to 接收錢的人或店家，by 接付款方式（如 by card），at 不和 pay 這樣搭配，都帶不出買到的東西。"
 });
 
 module.exports.grammar.push({
@@ -768,7 +768,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "對話意圖",
-      "why": "第二張交代 10 至 11 點植物搬出去曬太陽。沒有標出教室植物、種植方法，也沒說大廳那段時間關閉。"
+      "why": "第二張交代 10 至 11 點植物搬出去曬太陽。沒有標出教室植物、種植方法，也沒說大廳那段時間關閉。所以 inside the art room、grow a new plant、hall was closed 這三項都不合。"
     },
     {
       "q": "What did the guest suggest changing?",
@@ -994,7 +994,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "套用後續通知",
-      "why": "今天提前到三點關門，人在校內的 Rita 能先領。沒有四點重開、週一重搭車或 3:20 仍能領。"
+      "why": "今天提前到三點關門，人在校內的 Rita 能先領。沒有四點重開、週一重搭車或 3:20 仍能領。所以 opens at four、again on Monday、wait until three twenty 這三句都不成立。"
     },
     {
       "opts": [
@@ -1057,7 +1057,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "由前後句確認問題",
-      "why": "新圖橘線走樹後，Jin 卻往河走；提醒應照新版。沒有河邊集合或繼續走舊線的安排。"
+      "why": "新圖橘線走樹後，Jin 卻往河走；提醒應照新版。沒有河邊集合或繼續走舊線的安排。The old map is the one we have to follow today 正好說反了，兩句提到 river 的也和新路線不合。"
     },
     {
       "opts": [
@@ -1200,7 +1200,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "是非判讀",
-      "why": "告示指定週二、藍線橋到公園這段。沒有停車站、關黃線或規定先走到橋。"
+      "why": "告示指定週二、藍線橋到公園這段。沒有停車站、關黃線或規定先走到橋。所以 train station will close、yellow road is closed、walk to the bridge 三項都不對。"
     }
   ]
 });
@@ -1220,7 +1220,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "找細節",
-      "why": "Ben 把盤子放杯旁，Kira 放上方。文中各持一分鐘，暖杯相同，也沒有把盤子伸入杯底。"
+      "why": "Ben 把盤子放杯旁，Kira 放上方。文中各持一分鐘，暖杯相同，也沒有把盤子伸入杯底。所以 without any warm water、before the minute ended、at the bottom of the cup 都和文中不符。"
     },
     {
       "q": "Why did Kira ask for more information on the board?",
@@ -1264,7 +1264,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "代名詞指涉",
-      "why": "前句主題是對校送來的八張畫，put them up 是把畫掛起來。學生是參觀者，窗是位置，沒有把人固定在牆上。"
+      "why": "前句主題是對校送來的八張畫，put them up 是把畫掛起來。學生是參觀者，窗是位置，沒有把人固定在牆上。所以 The students、The windows、The members of the visiting school club 都不是 them 所指。"
     },
     {
       "q": "Why does Pia mention the wall near the door?",
@@ -1288,7 +1288,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "是非判讀",
-      "why": "她把窗與避光理由提前，時間仍保留到下一段。沒有刪避光、請來客移畫或把時間移到第一段。"
+      "why": "她把窗與避光理由提前，時間仍保留到下一段。沒有刪避光、請來客移畫或把時間移到第一段。took out the explanation、moved the dates to the front 都和她的做法相反；described the visitors…move the pictures 文中也沒有。"
     }
   ]
 });
@@ -1308,7 +1308,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "理解原因",
-      "why": "804 的定義是週五前完成，兩份雖早但沒完成。沒有逾時、跨班或退出。"
+      "why": "804 的定義是週五前完成，兩份雖早但沒完成。沒有逾時、跨班或退出。Both stories were sent after Friday 和文中 sent…early 矛盾；兩人屬於 803 班或不再替校刊寫稿，文中都沒提到。"
     },
     {
       "q": "Why did Lian ask for two numbers from each class?",

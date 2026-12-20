@@ -4,21 +4,21 @@ module.exports = {
   label: "第一冊（七上）",
   focus: "be 動詞、指示代名詞、祈使句、can、現在進行式、There is / are",
   phrase: [
-    { q: "My brother is good ___ math.", opts: ["at", "into", "on", "from"], ans: 0, tag: "be good at", why: "「擅長某事」固定用 be good at，at 後面接名詞或動名詞。這裡的 math 是他擅長的科目。" },
+    { q: "My brother is good ___ math.", opts: ["at", "into", "on", "from"], ans: 0, tag: "be good at", why: "「擅長某事」固定用 be good at，at 後面接名詞或動名詞。這裡的 math 是他擅長的科目。into、on、from 都不和 good 搭配表示擅長。" },
     { q: "Look ___ the picture on the wall. The baby in it is me!", opts: ["at", "for", "after", "like"], ans: 0, tag: "look at", why: "look at 是「看向、注視」。look for 是「尋找」，look after 是「照顧」，look like 是「看起來像」，三個都不合「看牆上那張照片」。" },
     { q: "There are a lot ___ old photos in this box.", opts: ["of", "in", "for", "with"], ans: 0, tag: "a lot of", why: "a lot of 是一個固定片語，意思是「很多」，中間一定是 of，後面可接可數複數或不可數名詞。" },
     { q: "Where are you ___? — I'm from Tainan.", opts: ["from", "in", "at", "of"], ans: 0, tag: "be from", why: "問來自哪裡用 Where are you from?，be from = come from。答句 I'm from Tainan 也是同一個片語。" },
     { q: "Everyone, please stop standing. Sit ___ and open your book to page ten.", opts: ["down", "up", "on", "out"], ans: 0, tag: "sit down", why: "sit down 是「坐下」。stand up 才是「站起來」，sit up 是「坐直」。老師請大家不要再站著，重點是坐下。" },
     { q: "The tall boy ___ the blue cap is my cousin Ben.", opts: ["in", "of", "to", "at"], ans: 0, tag: "in + 衣物", why: "描述某人「穿戴著什麼」用 in：in a blue cap、in a red coat。這裡 in the blue cap 當形容詞片語修飾 boy。" },
-    { q: "Can you ___ a look at my new bike? It's really cool.", opts: ["take", "see", "make", "do"], ans: 0, tag: "take a look", why: "Can you take a look at... ? 是請對方看一下。也可以直接說 Can you look at... ?" },
+    { q: "Can you ___ a look at my new bike? It's really cool.", opts: ["take", "see", "make", "do"], ans: 0, tag: "take a look", why: "Can you take a look at... ? 是請對方看一下。也可以直接說 Can you look at... ?see、make、do 都不和 a look 搭配成「看一下」。" },
     { q: "A: Is your mom at home? B: No. She’s ___ work now. You can call her after six.", opts: ["at","by","on","to"], ans: 0, tag: "at work", why: "A 問媽媽是否在家。B 說她正在上班，六點以後才方便打。at work 表示「在工作」。go to work 才表示去上班。" },
     { q: "My sister is ___ the phone with her classmate right now.", opts: ["on", "in", "at", "with"], ans: 0, tag: "on the phone", why: "on the phone with her classmate 表示正在和同學通電話。這裡的 is 後面接片語，沒有 V-ing。" },
-    { q: "Hurry ___! The school bus is coming.", opts: ["up", "on", "in", "down"], ans: 0, tag: "hurry up", why: "Hurry up 是「快一點」。也可以單說 Hurry!。這裡用 up 組成常見的催促語。" },
+    { q: "Hurry ___! The school bus is coming.", opts: ["up", "on", "in", "down"], ans: 0, tag: "hurry up", why: "Hurry up 是「快一點」。也可以單說 Hurry!。這裡用 up 組成常見的催促語。in、down 會加上「進來、下去」的方向，on 是「趕著繼續」，都不是單純催人快一點。" },
     { q: "Our music class is ___ Monday and Wednesday.", opts: ["on", "in", "at", "of"], ans: 0, tag: "on + 星期", why: "星期前面用 on（on Monday）；月份、年份用 in；鐘點用 at。這是一年級最常被扣分的介系詞三分法。" },
     { q: "Welcome ___ my home! Come in, please.", opts: ["to", "in", "at", "for"], ans: 0, tag: "welcome to", why: "welcome to + 地方 是固定說法。注意 welcome 後面不是 in，雖然中文講「歡迎來我家」。" },
     { q: "A: Are these flowers for me? B: No, they’re ___ Ms. Lin. It’s her birthday.", opts: ["for","from","with","of"], ans: 0, tag: "for 表示對象", why: "今天是林老師的生日，所以花是要送給她。for 表示收花的人。from 會把她變成送花的人。" },
-    { q: "Let's ___ a picture in front of the big tree.", opts: ["take", "do", "make", "give"], ans: 0, tag: "take a picture", why: "「拍照」是 take a picture / take a photo，動詞固定用 take。另外 Let's 後面一定接原形動詞。" },
-    { q: "Don't be afraid ___ the dog. It's very friendly.", opts: ["of", "at", "in", "for"], ans: 0, tag: "be afraid of", why: "be afraid of the dog 是「怕這隻狗」。of 後面接害怕的人或事物。" },
+    { q: "Let's ___ a picture in front of the big tree.", opts: ["take", "do", "make", "give"], ans: 0, tag: "take a picture", why: "「拍照」是 take a picture / take a photo，動詞固定用 take。另外 Let's 後面一定接原形動詞。do、make、give 都不是「拍照」的搭配動詞。" },
+    { q: "Don't be afraid ___ the dog. It's very friendly.", opts: ["of", "at", "in", "for"], ans: 0, tag: "be afraid of", why: "be afraid of the dog 是「怕這隻狗」。of 後面接害怕的人或事物。at、in 不和 afraid 搭配；afraid for 是「替某人擔心」，不是怕牠。" },
     { q: "The bookstore is ___ the coffee shop. You can't miss it.", opts: ["next to", "next at", "close in", "near of"], ans: 0, tag: "next to", why: "「在…旁邊」是 next to，介系詞固定是 to。其他三個都不是正確的英文片語。" },
     { q: "Stand ___ the teacher, please. She can see you there.", opts: ["in front of","at front of","on front of","in the front"], ans: 0, tag: "位置", why: "in front of 後面可以直接接 the teacher，表示站到老師前面。" },
     { q: "A banana is a kind ___ fruit.", opts: ["of", "for", "with", "in"], ans: 0, tag: "a kind of", why: "a kind of 是「一種…」，of 不能換成其他介系詞。" },
@@ -26,14 +26,14 @@ module.exports = {
     { q: "I can ___ music in my room.", opts: ["listen to","hear to","listen","listens to"], ans: 0, tag: "listen to", why: "listen 強調主動聽，後面若有 music，兩者用 to 連起來。hear music 則是「聽到音樂」。" }
   ],
   grammar: [
-    { q: "___ these your keys? — No, they aren't.", opts: ["Are", "Is", "Am", "Do"], ans: 0, tag: "be 動詞問句", why: "主詞 these 是複數，be 動詞要用 are。答句 they aren't 也提示主詞是複數。" },
+    { q: "___ these your keys? — No, they aren't.", opts: ["Are", "Is", "Am", "Do"], ans: 0, tag: "be 動詞問句", why: "主詞 these 是複數，be 動詞要用 are。答句 they aren't 也提示主詞是複數。Is 配單數、Am 只配 I；Do 是助動詞，句中沒有一般動詞，答句也用 be 動詞 aren't。" },
     { q: "Those ___ my new classmates. They are from Hualien.", opts: ["are", "is", "am", "be"], ans: 0, tag: "指示代名詞", why: "those 是 that 的複數，後面動詞用 are。this / that 用 is，these / those 用 are。" },
     { q: "___ the door, please. It's very cold outside.", opts: ["Close", "Closes", "Closing", "To close"], ans: 0, tag: "祈使句", why: "祈使句省略主詞 you，動詞直接用原形 Close。加 please 更客氣，但動詞形式不變。" },
     { q: "There ___ some juice in the bottle, but there are no cups.", opts: ["is", "are", "have", "has"], ans: 0, tag: "There is / are", why: "juice 是不可數名詞，所以用 There is。There 句型的 be 動詞要看後面緊接的名詞，不是看 there。" },
     { q: "Look at my sisters! They ___ TV in the living room.", opts: ["are watching","watches","is watching","are watch"], ans: 0, tag: "現在進行式", why: "Look at my sisters! 請你看她們此刻在做什麼。They 是複數，現在進行式用 are watching，不能選 is watching。" },
     { q: "Nick can ___ three languages: Chinese, English, and Japanese.", opts: ["speak", "speaks", "speaking", "to speak"], ans: 0, tag: "助動詞 can", why: "can 是助動詞，後面一定接原形動詞，不管主詞是誰都不加 s。" },
     { q: "Look at ___. They are my new running shoes.", opts: ["these", "this", "that", "it"], ans: 0, tag: "指示代名詞", why: "後面說 They are，表示指的是複數的鞋子，所以要用複數的 these。this / that / it 都是單數。" },
-    { q: "What time ___ it now? — It's half past seven.", opts: ["is", "are", "does", "do"], ans: 0, tag: "時間問答", why: "問時間用 What time is it?，主詞 it 配 is。回答也用 It's + 時間。" },
+    { q: "What time ___ it now? — It's half past seven.", opts: ["is", "are", "does", "do"], ans: 0, tag: "時間問答", why: "問時間用 What time is it?，主詞 it 配 is。回答也用 It's + 時間。are 不配單數的 it；does、do 是助動詞，句中沒有可搭配的原形動詞。" },
     { q: "Whose bag is this on the floor? — It's ___.", opts: ["mine", "my", "I", "me"], ans: 0, tag: "所有格代名詞", why: "回答「這是誰的」要用所有格代名詞 mine（= my bag），單獨使用時不能說 my，因為 my 一定要接名詞。" },
     { q: "How many ___ are there in your classroom?", opts: ["windows", "window", "a window", "the window"], ans: 0, tag: "How many + 複數名詞", why: "How many 後面要接可數名詞的複數形 windows。問數量的句型常跟 There is / are 一起考。" },
     { q: "Don't ___ noise in the library, please.", opts: ["make", "making", "makes", "to make"], ans: 0, tag: "否定祈使句", why: "否定祈使句是 Don't + 原形動詞，make noise 是「發出噪音」的固定說法。" },
@@ -58,7 +58,7 @@ module.exports = {
       passage: "This is my room. It is small, but I like it. __1__ are two windows. My favorite place is at the desk. It is right __2__ the window. Look at the cat on my bed. She __3__ now. Please be quiet. A cat can __4__ for many hours a day.",
       items: [
         { opts: ["There", "They", "These", "It"], ans: 0, tag: "There is / are", why: "前兩句只出現 my room 和 It，整段沒有任何複數名詞可以讓 They 或 These 指涉，所以這兩個都接不上。這裡要用 There are two windows 說「有兩扇窗」。" },
-        { opts: ["by", "during", "of", "to"], ans: 0, tag: "位置介系詞", why: "by the window 是「在窗邊」。by 在這裡表示靠近窗戶。" },
+        { opts: ["by", "during", "of", "to"], ans: 0, tag: "位置介系詞", why: "by the window 是「在窗邊」。by 在這裡表示靠近窗戶。during 表示一段時間，不能說位置；of、to 放在這裡也不能表示「在窗邊」。" },
         { opts: ["is sleeping","is sleeps","sleep","is sleep"], ans: 0, tag: "現在進行式", why: "後面有 now，而且叫人別講話，表示貓此刻正在睡，用 is sleeping。is sleep 是錯的，be 動詞後面要用 V-ing。" },
         { opts: ["sleep", "sleeps", "sleeping", "to sleep"], ans: 0, tag: "助動詞 can", why: "can 後面接原形動詞 sleep。這句講的是貓的能力與習慣，不是現在正在做。" }
       ]
@@ -68,7 +68,7 @@ module.exports = {
       passage: "Welcome to the Guitar Club! __1__ to Room 203 on Thursdays after school. There __2__ ten guitars here. You can use one. __3__ afraid! Our teacher is nice. He can __4__ you. See you in Room 203!",
       items: [
         { opts: ["Come","Comes","Coming","To come"], ans: 0, tag: "祈使句", why: "公告直接邀請讀者星期四來社團，祈使句用原形 Come。" },
-        { opts: ["are", "is", "have", "has"], ans: 0, tag: "There is / are", why: "後面是複數 ten guitars，所以用 There are。" },
+        { opts: ["are", "is", "have", "has"], ans: 0, tag: "There is / are", why: "後面是複數 ten guitars，所以用 There are。is 配單數；have、has 不能接在 There 後面表示「有」。" },
         { opts: ["Don't be", "Not be", "Don't", "No be"], ans: 0, tag: "否定祈使句", why: "否定祈使句是 Don't + 原形動詞；因為後面是形容詞 afraid，需要 be 動詞，所以是 Don't be afraid。" },
         { opts: ["teach", "teaches", "teaching", "to teach"], ans: 0, tag: "助動詞 can", why: "can 後面一定是原形動詞 teach。" }
       ]
@@ -78,8 +78,8 @@ module.exports = {
       passage: "Today is Saturday, and it __1__ my sister's birthday. There __2__ ten balloons on the wall, and the cake is on the table. My sister is wearing a pink dress. She __3__ to her friends now, and they are all laughing. \"__4__ a candle for me,\" she says to our mother. \"I want to make a wish.\"",
       gloss: "candle 蠟燭；balloon 氣球",
       items: [
-        { opts: ["is", "are", "be", "am"], ans: 0, tag: "be 動詞", why: "這裡的 it 指「今天」，是單數，用 is，跟 It's Monday 的用法一樣。" },
-        { opts: ["are", "is", "have", "has"], ans: 0, tag: "There is / are", why: "後面是複數 ten balloons，所以用 There are。" },
+        { opts: ["is", "are", "be", "am"], ans: 0, tag: "be 動詞", why: "這裡的 it 指「今天」，是單數，用 is，跟 It's Monday 的用法一樣。are 配複數、am 只配 I，be 是原形，不能直接接在主詞 it 後面。" },
+        { opts: ["are", "is", "have", "has"], ans: 0, tag: "There is / are", why: "後面是複數 ten balloons，所以用 There are。is 配單數；have、has 不能接在 There 後面表示「有」。" },
         { opts: ["is talking","is talks","talk","is talk"], ans: 0, tag: "現在進行式", why: "句尾有 now，而且朋友們正在笑，表示她此刻正在說話，用現在進行式 is talking。is talk 不是正確的進行式。" },
         { opts: ["Light", "Lights", "Lighting", "Lighted"], ans: 0, tag: "祈使句", why: "這是對媽媽說的請求句，祈使句省略主詞，動詞用原形 Light（點亮）。" }
       ]
@@ -91,7 +91,7 @@ module.exports = {
       passage: "Amy’s Class Schedule\n\n8:10–9:00  Chinese (every day)\n9:10–10:00  Math (Mon, Tue, Thu, Fri) / Art (Wed)\n10:10–11:00  English (Mon, Wed, Fri) / P.E. (Tue, Thu)\n11:10–12:00  Science (Mon, Thu) / Music (Tue) / Computer (Wed, Fri)\n\nAmy: My favorite day is Wednesday. Art and English are my favorite classes.\nBen: Thursday is my favorite day. My favorite classes are P.E. and science.",
       gloss: "schedule 課表；P.E. 體育",
       items: [
-        { q: "English is on three days. What are they?", opts: ["Mon, Wed, and Fri.","Mon, Tue, and Fri.","Tue, Wed, and Thu.","Wed, Thu, and Fri."], ans: 0, tag: "讀課表", why: "在 10:10 那列找 English。同一時段的星期二與星期四是 P.E.。" },
+        { q: "English is on three days. What are they?", opts: ["Mon, Wed, and Fri.","Mon, Tue, and Fri.","Tue, Wed, and Thu.","Wed, Thu, and Fri."], ans: 0, tag: "讀課表", why: "在 10:10 那列找 English。同一時段的星期二與星期四是 P.E.。其他三個答案都含有星期二或星期四，那兩天這個時段上的是 P.E.。" },
         { q: "It is 9:20 on Wednesday. Where is Amy?", opts: ["In art class.","In math class.","In English class.","In Chinese class."], ans: 0, tag: "比對時間與星期", why: "9:20 在第二列，星期三是 Art。同一時段其他日是 Math。星期三也有 English，但它從 10:10 才開始。" },
         { q: "On which day are BOTH of Ben’s favorite classes?", opts: ["Thursday.","Tuesday.","Wednesday.","Friday."], ans: 0, tag: "整合兩項線索", why: "到 P.E. 那列找星期二、四，再到 science 那列找星期一、四。兩組共同的日期只有星期四。" }
       ]
@@ -143,7 +143,7 @@ module.exports.phrase.push(...[
     ],
     "ans": 0,
     "tag": "take care of",
-    "why": "把 take care of 當一整組記，後面接需要照顧的人。",
+    "why": "把 take care of 當一整組記，後面接需要照顧的人。to、at、for 都不能接在 take care 後面表示照顧某人。",
     "q": "Mom is busy. Can you take care ___ the baby?"
   }
 ]);
@@ -162,7 +162,7 @@ module.exports.cloze.push(...[
         ],
         "ans": 1,
         "tag": "There are",
-        "why": "先找數量。窗邊有兩隻鳥，two birds 要配 are。"
+        "why": "先找數量。窗邊有兩隻鳥，two birds 要配 are。am 只配 I，is 配單數，be 是原形，都不能接 two birds。"
       },
       {
         "opts": ["looking","looked","look","looks"],
@@ -213,7 +213,7 @@ module.exports.reading.push(...[
         ],
         "ans": 1,
         "tag": "分類定位",
-        "why": "先找 shirt，再看箱子顏色。黑色是衣服的顏色，裝衣服的箱子是藍色。",
+        "why": "先找 shirt，再看箱子顏色。黑色是衣服的顏色，裝衣服的箱子是藍色。red box 裝的是帽子，green box 只放了三個 red bags，文中沒有衣服放在袋子或這兩個箱子裡。",
         "q": "Where is Kim's shirt?"
       },
       {
@@ -233,7 +233,7 @@ module.exports.reading.push(...[
 ]);
 
 module.exports.phrase.push({"q": "Please turn ___ the light. It's dark in here.", "opts": ["on", "off", "from", "to"], "ans": 0, "tag": "turn on", "why": "房間太暗，需要把燈打開。turn off 是關掉。"});
-module.exports.phrase.push({"q": "The cat is ___ the middle of the bed.", "opts": ["in", "at", "for", "to"], "ans": 0, "tag": "in the middle of", "why": "把 in the middle of 當成一組，表示在某個範圍的正中央。"});
+module.exports.phrase.push({"q": "The cat is ___ the middle of the bed.", "opts": ["in", "at", "for", "to"], "ans": 0, "tag": "in the middle of", "why": "把 in the middle of 當成一組，表示在某個範圍的正中央。at、for、to 都不能和 the middle of 組成「在…正中央」的固定說法。"});
 module.exports.grammar.push({"q": "A: ___ is your math teacher? B: The tall man in red.", "opts": ["Who","When","How many","What time"], "ans": 0, "tag": "問人", "why": "回答指出是哪一個人，所以用 Who。問時間才用 When。"});
 module.exports.grammar.push({"q": "A: My hands are full. Can you open the door for ___? B: Sure.", "opts": ["me","I","my","mine"], "ans": 0, "tag": "代名詞受格", "why": "請求幫忙的人是說話的 A。for 後面用受格 me。my 表示「我的」，後面要接名詞。"});
 
@@ -359,7 +359,7 @@ module.exports.cloze.push({
       "opts": ["Put the line below the turtle","Keep the line over the turtle","Draw another turtle by the box","Move the box to the door"],
       "ans": 0,
       "tag": "依前文找不一致",
-      "why": "老師原先說黑線要在龜腳下方。Ian 卻畫在上方，後來又移到龜腳碰得到的地方，因此選把線移到烏龜下方。"
+      "why": "老師原先說黑線要在龜腳下方。Ian 卻畫在上方，後來又移到龜腳碰得到的地方，因此選把線移到烏龜下方。Keep the line over the turtle 和老師的要求相反；文中也沒有再畫一隻烏龜或搬動方框的事。"
     },
     {
       "opts": [
@@ -389,7 +389,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "代名詞指涉",
-      "why": "Lia 先指出那是鉛筆盒，再說板擦在它下面。it 回指前一句的鉛筆盒。"
+      "why": "Lia 先指出那是鉛筆盒，再說板擦在它下面。it 回指前一句的鉛筆盒。The eraser 是壓在下面的東西，不是 it；紅盒裡只有筆，黑板旁也沒有板擦，都不是 it 所指。"
     },
     {
       "q": "What is in the red box?",
@@ -401,7 +401,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "核對物件的位置",
-      "why": "Lia 回答盒裡的是兩支筆；鉛筆盒和板擦是在書附近找到的。"
+      "why": "Lia 回答盒裡的是兩支筆；鉛筆盒和板擦是在書附近找到的。A book and a pen 物品和數量都不合；A pencil case 和 The eraser 都不在紅盒裡。"
     },
     {
       "q": "What does Tom want Lia to do next?",
@@ -457,7 +457,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "交換位置的另一端",
-      "why": "Ana 走到 Ivy 原先的位置，也就是後排中間。前排中間是她原先站的地方。"
+      "why": "Ana 走到 Ivy 原先的位置，也就是後排中間。前排中間是她原先站的地方。前排左邊是 Bo、後排右邊是 Ray，兩人都沒有換位置。"
     }
   ]
 });
@@ -930,7 +930,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "根據對話推論",
-      "why": "朋友讀了第一面、拿門口的包，Mia 提醒那是別班的留言。她的包在椅下；沒有提到找椅，也沒有說朋友自己沒有包。"
+      "why": "朋友讀了第一面、拿門口的包，Mia 提醒那是別班的留言。她的包在椅下；沒有提到找椅，也沒有說朋友自己沒有包。所以 taking Mia’s bag、needs a chair、has no bag 這三個說法都不成立。"
     },
     {
       "q": "What is the purpose of the second message?",
@@ -1087,7 +1087,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "用後文排除",
-      "why": "Leo 用耳機聽，Amy 可以安靜完成作品。沒有鼓聲吵她、手機有圖或用鼓畫畫的線索。"
+      "why": "Leo 用耳機聽，Amy 可以安靜完成作品。沒有鼓聲吵她、手機有圖或用鼓畫畫的線索。所以 The drums are still very loud in here 和戴耳機的情節相反，另兩句也沒有根據。"
     },
     {
       "opts": [
@@ -1262,7 +1262,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "比對清單",
-      "why": "Green 組、週四交會處是膠水。紙分別對應 Green 週二與 Blue 週四，鉛筆是 Blue 週二，剪刀由社團提供。"
+      "why": "Green 組、週四交會處是膠水。紙分別對應 Green 週二與 Blue 週四，鉛筆是 Blue 週二，剪刀由社團提供。所以 Paper、A pencil 是別天或別組要帶的，Scissors from home 不必帶。"
     },
     {
       "q": "What is the same for the two groups?",

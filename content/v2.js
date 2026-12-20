@@ -17,24 +17,24 @@ module.exports = {
     { q: "My birthday is ___ June 15th.", opts: ["on", "in", "at", "of"], ans: 0, tag: "日期介系詞", why: "具體日期用 on（on June 15th）；只講月份用 in（in June）；鐘點用 at。" },
     { practiceKind: "grammar", q: "Ken was tired, so he went to bed ___ early last night.", opts: ["very", "much", "too much", "a lot"], ans: 0, tag: "副詞修飾", why: "修飾形容詞或副詞 early 用 very。much 不能直接修飾原級副詞，a lot 要放句尾修飾動詞。" },
     { practiceKind: "grammar", q: "How ___ water do you drink every day?", opts: ["much", "many", "long", "often"], ans: 0, tag: "How much", why: "water 是不可數名詞，問數量用 How much。可數名詞才用 How many。" },
-    { q: "They cleaned ___ the beach and took away ten bags of trash.", opts: ["up", "in", "on", "of"], ans: 0, tag: "clean up", why: "clean up 是「清理乾淨」。這題同時考過去式 cleaned 與片語動詞的介副詞。" },
+    { q: "They cleaned ___ the beach and took away ten bags of trash.", opts: ["up", "in", "on", "of"], ans: 0, tag: "clean up", why: "clean up 是「清理乾淨」。這題同時考過去式 cleaned 與片語動詞的介副詞。clean in、clean on、clean of 都不是「清理乾淨」的說法。" },
     { q: "Get ___ at the next stop. Our school is just around the corner.", opts: ["off","on","in","up"], ans: 0, tag: "get off", why: "get off 是「下車」。get on 是「上車」，方向正好相反，不合句意。" },
     { q: "Could I have a piece ___ cake, please?", opts: ["of", "in", "for", "with"], ans: 0, tag: "a piece of", why: "a piece of cake 是「一塊蛋糕」。piece 是用來數一塊、兩塊的量詞，of 後面接東西的名稱。in、for 和 with 都不表示「一塊什麼」。" },
-    { q: "Our town is famous ___ its tea shops. People come from far away for tea.", opts: ["for","of","with","to"], ans: 0, tag: "be famous for", why: "遠道而來是為了喝茶。be famous for 後面接出名的原因。" },
+    { q: "Our town is famous ___ its tea shops. People come from far away for tea.", opts: ["for","of","with","to"], ans: 0, tag: "be famous for", why: "遠道而來是為了喝茶。be famous for 後面接出名的原因。of、with、to 都不能帶出出名的原因。" },
     { q: "The plane arrives ___ Taoyuan Airport at nine tonight.", opts: ["at", "to", "in", "on"], ans: 0, tag: "arrive at", why: "arrive at + 小地點（機場、車站）；arrive in + 大地點（城市、國家）。機場用 at。" },
     { q: "A: Can I read one more story? B: Yes, but don’t ___ too late tonight. You have school tomorrow.", opts: ["stay up","get up","wake up","go out"], ans: 0, tag: "stay up", why: "A 睡前還想讀一本故事，B 提醒明天要上學，所以別太晚睡。get up 和 wake up 都和起床有關。" }
   ],
   grammar: [
-    { q: "My brother ___ watch TV on school nights.", opts: ["doesn't","don't","isn't","aren't"], ans: 0, tag: "三單否定", why: "主詞 My brother 是第三人稱單數，現在式否定用 doesn't + 原形動詞。" },
+    { q: "My brother ___ watch TV on school nights.", opts: ["doesn't","don't","isn't","aren't"], ans: 0, tag: "三單否定", why: "主詞 My brother 是第三人稱單數，現在式否定用 doesn't + 原形動詞。don't 配 I、you 或複數主詞；isn't、aren't 是 be 動詞，不能直接接原形動詞 watch。" },
     { q: "Ted missed the bus yesterday. He ___ ten minutes late for school.", opts: ["was","were","is","are"], ans: 0, tag: "be 動詞過去式", why: "yesterday 和 missed 交代昨天的情況。He 指 Ted，是單數，be 動詞的過去式用 was。" },
     { q: "Last month Nina went to bed before eleven only once. She ___ went to bed that early.", opts: ["seldom","often","usually","always"], ans: 0, tag: "頻率副詞", why: "一個月只有一次，表示很少發生。seldom 放在一般動詞 went 前面。" },
     { q: "We ___ to Kenting by train last summer.", opts: ["went", "go", "goes", "are going"], ans: 0, tag: "過去簡單式", why: "last summer 是過去時間，go 的過去式是不規則變化 went。" },
     { q: "___ your sister like hot food? — Yes, she loves it.", opts: ["Does","Do","Is","Are"], ans: 0, tag: "三單問句", why: "主詞 your sister 是第三人稱單數，現在式問句用 Does，後面動詞回原形 like。" },
     { q: "There aren't ___ eggs in the fridge. Let's go shopping.", opts: ["any", "some", "much", "a"], ans: 0, tag: "some / any", why: "這個否定句是在說一顆蛋也沒有。any 可接可數複數 eggs，much 接不可數名詞。" },
-    { q: "What ___ the date today? — It's December 13th.", opts: ["is", "are", "does", "do"], ans: 0, tag: "日期問答", why: "問日期用 What's the date today?，主詞 the date 是單數，用 is。What day 問的才是星期。" },
+    { q: "What ___ the date today? — It's December 13th.", opts: ["is", "are", "does", "do"], ans: 0, tag: "日期問答", why: "問日期用 What's the date today?，主詞 the date 是單數，用 is。What day 問的才是星期。are 不配單數的 the date；does、do 是助動詞，句中沒有可搭配的原形動詞。" },
     { q: "Last night I ___ my homework and then played the guitar for an hour.", opts: ["did","do","does","doing"], ans: 0, tag: "過去式規則", why: "Last night 是過去，do 的過去式是 did。後面 played 也是過去式，兩個動作時態要一致。" },
     { q: "How many ___ does your sister have?", opts: ["cats", "cat", "a cat", "cats's"], ans: 0, tag: "可數名詞複數", why: "How many 後面要接可數名詞的複數形 cats。" },
-    { q: "They ___ hiking last weekend because it rained all day.", opts: ["didn't go", "doesn't go", "don't go", "not went"], ans: 0, tag: "過去式否定", why: "last weekend 是過去時間，否定句用 didn't + 原形動詞 go。" },
+    { q: "They ___ hiking last weekend because it rained all day.", opts: ["didn't go", "doesn't go", "don't go", "not went"], ans: 0, tag: "過去式否定", why: "last weekend 是過去時間，否定句用 didn't + 原形動詞 go。doesn't go、don't go 是現在式，不合 last weekend；not went 少了助動詞，否定句不能這樣寫。" },
     { q: "Does your brother ___ breakfast every morning?", opts: ["eat", "eats", "ate", "eating"], ans: 0, tag: "三單問句還原動詞", why: "助動詞 Does 已經表示第三人稱單數，後面動詞要還原成原形 eat，不能再加 s。" },
     { q: "My parents ___ married in 1998.", opts: ["got", "get", "gets", "were get"], ans: 0, tag: "get married 過去式", why: "get married 是「結婚」，in 1998 是過去時間，用過去式 got married。" },
     { q: "My sister bought two dresses, but she returned ___ because they were too small.", opts: ["them", "it", "one", "her"], ans: 0, tag: "代名詞指涉", why: "後面寫 they were too small，表示退掉的是兩件，受格複數用 them。it 是單數，one 只指其中一件。" },
@@ -49,7 +49,7 @@ module.exports = {
         { opts: ["goes", "go", "is going", "went"], ans: 0, tag: "三單動詞", why: "主詞 She 第三人稱單數，twice a week 表示習慣，用現在簡單式 goes。go swimming 是固定說法。" },
         { opts: ["seldom","usually","often","always"], ans: 0, tag: "用例子判斷頻率", why: "every month 只有一次，表示垃圾食物吃得很少。seldom 是「很少」。" },
         { opts: ["did", "does", "do", "was"], ans: 0, tag: "過去式否定", why: "Last month 是過去，否定用 did not + 原形 win。was not win 是錯的組合。" },
-        { opts: ["How", "What", "When", "Why"], ans: 0, tag: "疑問詞", why: "空格後是 often do you practice，而且答句是 Every day（頻率），所以用 How often。" }
+        { opts: ["How", "What", "When", "Why"], ans: 0, tag: "疑問詞", why: "空格後是 often do you practice，而且答句是 Every day（頻率），所以用 How often。What、When、Why 都不能和 often 連用，也問不出 Every day 這種頻率。" }
       ]
     },
     {
@@ -68,7 +68,7 @@ module.exports = {
       items: [
         { opts: ["comes","come","came","coming"], ans: 0, tag: "三單", why: "這裡仍在交代平常的班車時間。主詞 the bus 是單數，現在式用 comes。" },
         { opts: ["by", "on", "with", "in"], ans: 0, tag: "交通方式", why: "by bus 是固定搭配，中間不加 the。若說 on the bus 也可，但空格後沒有 the。" },
-        { opts: ["was", "is", "were", "did"], ans: 0, tag: "過去式 be 動詞", why: "Yesterday 是過去，The bus 是單數，所以用 was late。" },
+        { opts: ["was", "is", "were", "did"], ans: 0, tag: "過去式 be 動詞", why: "Yesterday 是過去，The bus 是單數，所以用 was late。is 是現在式，were 配複數主詞，did 後面要接原形動詞，不能直接接 late。" },
         { opts: ["got", "get", "gets", "was get"], ans: 0, tag: "過去式不規則", why: "整段在講昨天的事，get 的過去式是 got。後面 rang 也是過去式。" }
       ]
     },
@@ -101,8 +101,8 @@ module.exports = {
       gloss: "fed 是 feed（餵）的過去式",
       items: [
         { q: "What did Wendy do on Monday?", opts: ["She went to a farm.", "She stayed home.", "She went to the zoo.", "She visited Ann."], ans: 0, tag: "找細節", why: "信裡說 On Monday, my class visited a farm in Yilan。待在家是星期四的事。" },
-        { q: "Why did Wendy stay home on Thursday?", opts: ["Because she was sick.", "Because it rained.", "Because it was her birthday.", "Because her mother asked her to."], ans: 0, tag: "理解原因", why: "星期四先說 I was sick，接著說待在家裡睡了一整天。兩句連起來就知道是因為生病。" },
-        { q: "What does Wendy want Ann to do?", opts: ["Come to Taipei in January.", "Send her a present.", "Visit the farm with her.", "Make her chicken soup."], ans: 0, tag: "找目的", why: "她問 Can you come to Taipei on January 8th?，重點是請表姐來台北。雞湯是媽媽做的，農場是已經去過的。" }
+        { q: "Why did Wendy stay home on Thursday?", opts: ["Because she was sick.", "Because it rained.", "Because it was her birthday.", "Because her mother asked her to."], ans: 0, tag: "理解原因", why: "星期四先說 I was sick，接著說待在家裡睡了一整天。兩句連起來就知道是因為生病。文中沒提到下雨；生日在下個月；媽媽只是煮了雞湯，沒有叫她待在家。" },
+        { q: "What does Wendy want Ann to do?", opts: ["Come to Taipei in January.", "Send her a present.", "Visit the farm with her.", "Make her chicken soup."], ans: 0, tag: "找目的", why: "她問 Can you come to Taipei on January 8th?，重點是請表姐來台北。雞湯是媽媽做的，農場是已經去過的。信中也沒有請表姐送禮物，所以 Send her a present 不對。" }
       ]
     },
     {
@@ -110,8 +110,8 @@ module.exports = {
       passage: "Last Friday, Jack and his family went to a night market near their house. It was crowded, and the smell of food was everywhere. Jack's father bought two bowls of beef noodles. Jack wanted bubble tea, but the line was very long, so he chose a glass of juice instead. His little sister played a ring game five times and won nothing. She cried a little. Then their mother bought her a small toy bear, and she was happy again. They walked home at ten o'clock. Everyone was tired but full.",
       gloss: "bubble tea 珍珠奶茶",
       items: [
-        { q: "Why didn't Jack buy bubble tea?", opts: ["The line was too long.", "It was too expensive.", "The store was closed.", "He didn't like it."], ans: 0, tag: "理解原因", why: "文章說 the line was very long, so he chose a glass of juice instead。so 前面是原因。" },
-        { q: "How did Jack's sister feel after her mother bought the toy?", opts: ["Happy.", "Sad.", "Angry.", "Tired."], ans: 0, tag: "情緒判讀", why: "she was happy again 直接寫出來了。前面哭是因為遊戲沒贏。" },
+        { q: "Why didn't Jack buy bubble tea?", opts: ["The line was too long.", "It was too expensive.", "The store was closed.", "He didn't like it."], ans: 0, tag: "理解原因", why: "文章說 the line was very long, so he chose a glass of juice instead。so 前面是原因。文中沒提到價錢或店沒開；他本來就想喝，所以也不是不喜歡。" },
+        { q: "How did Jack's sister feel after her mother bought the toy?", opts: ["Happy.", "Sad.", "Angry.", "Tired."], ans: 0, tag: "情緒判讀", why: "she was happy again 直接寫出來了。前面哭是因為遊戲沒贏。Sad 是拿到小熊之前的心情；Angry 文中沒提到；Tired 是回家時全家的感受。" },
         { q: "Which is NOT true about that night?", opts: ["Jack chose bubble tea.","The night market was full of people.","Jack’s sister played a game.","They went home at ten."], ans: 0, tag: "核對敘述", why: "長隊讓 Jack 改果汁，沒有選珍奶。其他三項都在文中有線索。" }
       ]
     },
@@ -120,9 +120,9 @@ module.exports = {
       passage: "My cousin Tony lives in Taichung. Last month, he came to Taipei by train for the first time. He usually takes a bus. The train ride was only forty minutes, and the bus ride is usually three hours.\n\nOn Saturday we tried stinky tofu at the night market. Tony did not like the smell at first, but he ate it all. On Sunday we rode bikes by the river. Tony often falls off his bike, but this time he did not fall. “Can I come back by train next month?” he asked.",
       gloss: "stinky tofu 臭豆腐",
       items: [
-        { q: "How did Tony come to Taipei last month?", opts: ["By train.","By bus, for three hours.","By car.","By MRT."], ans: 0, tag: "比較平時與這次", why: "搭火車是上個月這次的事。巴士要坐三小時，是 Tony 平常搭的交通工具。" },
+        { q: "How did Tony come to Taipei last month?", opts: ["By train.","By bus, for three hours.","By car.","By MRT."], ans: 0, tag: "比較平時與這次", why: "搭火車是上個月這次的事。巴士要坐三小時，是 Tony 平常搭的交通工具。文中沒有提到開車或搭捷運，所以 By car、By MRT 也不對。" },
         { q: "What did Tony think about stinky tofu at first?", opts: ["He didn't like the smell.","He loved it right away.","He thought it smelled good.","He was afraid to try it."], ans: 0, tag: "理解原因", why: "文章寫 Tony did not like the smell at first, but he ate it all——一開始不喜歡味道，但後來整份吃完。at first 指的就是最初的反應。" },
-        { q: "Why does Tony probably want to come back by train?", opts: ["The train ride is much shorter.","The bus is often late.","The train ticket is free.","There is no bus from Taichung."], ans: 0, tag: "用兩項資訊推論", why: "四十分鐘與三小時是文章提供的線索。票價和誤點都沒有提到。" }
+        { q: "Why does Tony probably want to come back by train?", opts: ["The train ride is much shorter.","The bus is often late.","The train ticket is free.","There is no bus from Taichung."], ans: 0, tag: "用兩項資訊推論", why: "四十分鐘與三小時是文章提供的線索。票價和誤點都沒有提到。他平常就搭巴士來，可見台中有巴士，There is no bus from Taichung 也不成立。" }
       ]
     }
   ]
@@ -150,7 +150,7 @@ module.exports.phrase.push(...[
     ],
     "ans": 0,
     "tag": "put back",
-    "why": "牌玩完了，要放回原來的盒子。back 帶出「回到原處」的意思。",
+    "why": "牌玩完了，要放回原來的盒子。back 帶出「回到原處」的意思。put off 是延後，put up 是張貼或舉起，put through 是接通電話，都沒有「放回去」的意思。",
     "q": "The game is over. Please put the cards ___ in their box."
   }
 ]);
@@ -218,7 +218,7 @@ module.exports.reading.push(...[
         ],
         "ans": 0,
         "tag": "更新資訊",
-        "why": "10:05 的訊息把餐點整個換掉，改成一個飯盒加一份三明治。兩份三明治是 10:00 那則舊訊息，已經作廢；把兩則加起來就會變成一個飯盒配兩份三明治。",
+        "why": "10:05 的訊息把餐點整個換掉，改成一個飯盒加一份三明治。兩份三明治是 10:00 那則舊訊息，已經作廢；把兩則加起來就會變成一個飯盒配兩份三明治。Two rice boxes and no sandwich 則多算了一個飯盒、少了三明治。",
         "q": "What food did Ben order in his last message?"
       },
       {
@@ -244,10 +244,10 @@ module.exports.reading.push(...[
   }
 ]);
 
-module.exports.phrase.push({"q": "We have a music class twice ___ week, on Tuesdays and Fridays.", "opts": ["a", "an", "at", "by"], "ans": 0, "tag": "twice a week", "why": "一週兩次說 twice a week，a 在這裡有「每一」的意思。"});
+module.exports.phrase.push({"q": "We have a music class twice ___ week, on Tuesdays and Fridays.", "opts": ["a", "an", "at", "by"], "ans": 0, "tag": "twice a week", "why": "一週兩次說 twice a week，a 在這裡有「每一」的意思。week 以子音開頭，不用 an；at、by 不能放在 twice 和 week 之間表示頻率。"});
 module.exports.phrase.push({"q": "My little brother is afraid ___ the dark. He sleeps with a light on.", "opts": ["of", "by", "to", "for"], "ans": 0, "tag": "be afraid of", "why": "怕的是黑暗，the dark 是名詞，前面用 of。若後面接動作才可用 to 加原形。"});
 module.exports.grammar.push({"q": "How ___ bread is there in the bag?", "opts": ["much", "many", "often", "long"], "ans": 0, "tag": "不可數名詞", "why": "bread 在這裡指麵包的量，本身不可數，所以用 How much。改問幾片才說 How many slices of bread。"});
-module.exports.grammar.push({"q": "My cousin and I ___ at the park yesterday morning.", "opts": ["were", "was", "are", "is"], "ans": 0, "tag": "過去式", "why": "昨天早上用過去式，表哥和我合起來是兩人，所以選 were。"});
+module.exports.grammar.push({"q": "My cousin and I ___ at the park yesterday morning.", "opts": ["were", "was", "are", "is"], "ans": 0, "tag": "過去式", "why": "昨天早上用過去式，表哥和我合起來是兩人，所以選 were。was 只配單數主詞；are、is 是現在式，不合 yesterday morning。"});
 
 module.exports.cloze.push({
   "title": "週五那袋麵包",
@@ -389,7 +389,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "人物與物件",
-      "why": "爸爸問的是兩顆梨加葡萄。男子回答 Yes，表示這袋正是他的。三顆蘋果是上一位顧客的。"
+      "why": "爸爸問的是兩顆梨加葡萄。男子回答 Yes，表示這袋正是他的。三顆蘋果是上一位顧客的。週日在店裡幫忙的是「我」，文中也沒說店沒開，所以 I work at this shop on Sundays、The shop is not open now 都不合。"
     }
   ]
 });
@@ -421,7 +421,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "讀取更新原因",
-      "why": "Bo 11:15 確實要魚飯，但店家 11:20 說魚賣完了。他才改選雞肉。"
+      "why": "Bo 11:15 確實要魚飯，但店家 11:20 說魚賣完了。他才改選雞肉。他 11:15 已改單，沒有維持原本的麵；他要的就是飯；店家有回覆，表示看到了訊息。"
     },
     {
       "q": "Who gets free tea?",
@@ -505,7 +505,7 @@ module.exports.grammar.push({
   ],
   "ans": 0,
   "tag": "be 動詞過去式",
-  "why": "第一句談現在，第二句 an hour ago 改談一小時前。主詞 I 要用 was。"
+  "why": "第一句談現在，第二句 an hour ago 改談一小時前。主詞 I 要用 was。am、are 是現在式，不合 an hour ago；were 不配主詞 I。"
 });
 
 module.exports.phrase.push({
@@ -1253,7 +1253,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "找細節",
-      "why": "首盤時間依序 8:00、8:20、8:30，起司最早，蛋和蘋果吐司都比較晚。"
+      "why": "首盤時間依序 8:00、8:20、8:30，起司最早，蛋和蘋果吐司都比較晚。所以 Egg toast、Apple toast 和兩者合起來的答案都不對。"
     },
     {
       "q": "Which toast was still on sale at nine?",
@@ -1265,7 +1265,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "套用兩個條件",
-      "why": "9:00 已過蘋果吐司的開賣時間 8:30，還沒到售完時間 9:10。起司和蛋吐司分別在 8:40 和 8:55 賣完。"
+      "why": "9:00 已過蘋果吐司的開賣時間 8:30，還沒到售完時間 9:10。起司和蛋吐司分別在 8:40 和 8:55 賣完。所以 Egg toast、Cheese toast、Cheese and egg toast 九點時都已賣完。"
     },
     {
       "q": "In Jen’s words, what does “it all” mean?",
