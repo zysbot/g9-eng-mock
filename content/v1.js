@@ -111,7 +111,7 @@ module.exports = {
       items: [
         { q: "What can you do in the reading room?", opts: ["Drink water.", "Eat a sandwich.", "Talk on the phone.", "Drink milk tea."], ans: 0, tag: "找細節", why: "第 1 條說不能吃東西喝飲料，但 Water is OK，所以只有喝水可以。" },
         { q: "How long can you keep a library book?", opts: ["For two weeks.","For two days.","For five days.","For one month."], ans: 0, tag: "定位規則", why: "第 4 條用 two weeks 表示借閱期限。第 3 條的 five 是同時可借的本數。" },
-        { q: "It is 10 a.m. on Monday. Can Dan use the library?", opts: ["No. Monday is a closed day.","No. It opens at 8 p.m.","Yes. It is open every day.","Yes. It stays open until noon."], ans: 0, tag: "一般時間與例外", why: "上午十點在一般開館時間內，但第 5 條也說週一閉館。8 p.m. 是平常的關門時間，不能當成開門時間。" }
+        { q: "It is 10 a.m. on Monday. Can Dan use the library?", opts: ["No. Monday is a closed day.","No. It opens at 8 p.m.","Yes. It is open on Mondays.","Yes. It stays open until noon."], ans: 0, tag: "一般時間與例外", why: "上午十點在一般開館時間內，但第 5 條也說週一閉館。8 p.m. 是平常的關門時間，不能當成開門時間。" }
       ]
     },
     {
@@ -882,7 +882,7 @@ module.exports.reading.push({
         "She needs her school card.",
         "The gym is for teachers at 12:30.",
         "The gym closes before 12:30.",
-        "She must first return a ball at 11:50."
+        "She needs to return a ball at 11:50."
       ],
       "ans": 0,
       "tag": "整合兩項線索",
@@ -938,11 +938,11 @@ module.exports.reading.push({
         "To keep bags out of the doorway.",
         "To ask students to leave class early.",
         "To put two classes in the same room at once.",
-        "To tell everyone to put book bags by the door."
+        "To tell the next class to put bags by the door."
       ],
       "ans": 0,
       "tag": "對話目的",
-      "why": "下一班把包放椅下，公告要讓門邊有空間。沒請人早退、兩班同時進，或把包放門邊。"
+      "why": "下一班把包放椅下，公告要讓門邊有空間。沒請人早退、兩班同時進，也不是要下一班把包放門邊。"
     }
   ]
 });
@@ -1137,7 +1137,7 @@ module.exports.reading.push({
       "opts": [
         "Find the door to use before they walk away.",
         "See that Friday is the first day of school.",
-        "Find out when the side door closes every day.",
+        "Find out when the side door closes on Monday.",
         "Read about things they can do inside the library."
       ],
       "ans": 0,
@@ -1270,11 +1270,11 @@ module.exports.reading.push({
         "The place where they meet.",
         "The thing they bring on Thursday.",
         "The thing they bring on Tuesday.",
-        "The number of pencils they must bring."
+        "The number of pencils they bring."
       ],
       "ans": 0,
       "tag": "整合線索",
-      "why": "表後說 everyone 用同一教室。兩日的自備物各組不同，公告也沒有在訂鉛筆數量。"
+      "why": "表後說 everyone 用同一教室。兩日的自備物各組不同，只有藍組週二要帶鉛筆。"
     }
   ]
 });
@@ -1300,7 +1300,7 @@ module.exports.reading.push({
       "q": "What mistake does May make at first?",
       "opts": [
         "She thinks her class will put the pictures up.",
-        "She thinks students can only bring pictures at lunch.",
+        "She thinks the note asks for the pictures at lunch.",
         "She thinks she has to leave her bag by the gate.",
         "She thinks Leo already took the pictures to the hall."
       ],
@@ -1357,12 +1357,12 @@ module.exports.reading.push({
       "opts": [
         "A Cap Brings Back the Words.",
         "Ken’s First Lines on the Stage.",
-        "A Chair for Everyone at the Show.",
+        "Ken Sits on a Chair at the Show.",
         "A Girl Leaves Before the Show Ends."
       ],
       "ans": 0,
       "tag": "整合線索",
-      "why": "開頭交代上台忘詞，中段紅帽提醒，結尾 her next show 也要帶。Ken 沒念自己的台詞；椅子非主旨；女孩在演完後才走。"
+      "why": "開頭交代上台忘詞，中段紅帽提醒，結尾 her next show 也要帶。Ken 沒念自己的台詞；他沒坐椅子，椅子非主旨；女孩在演完後才走。"
     }
   ]
 });

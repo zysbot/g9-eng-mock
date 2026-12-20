@@ -92,7 +92,7 @@ module.exports = {
       items: [
         { q: "How long is the Wednesday practice?", opts: ["Two hours.", "One hour.", "One and a half hours.", "Three hours."], ans: 0, tag: "時間計算", why: "4:00 到 6:00 是兩小時。這種題要把時間相減，不要只看數字 4 和 6。" },
         { q: "What happens when it rains on Saturday?", opts: ["There is no practice.", "They practice indoors.", "They practice on Sunday.", "They run for two hours."], ans: 0, tag: "找細節", why: "教練的注意事項寫 No practice on rainy Saturdays。其他三個文章都沒提到。" },
-        { q: "Ray was late on Monday, Wednesday, and Friday. Can he play in the Saturday game?", opts: ["No. He was late three times.","Yes. Friday is a free day.","Yes. He was late only once.","No. The game is on Monday."], ans: 0, tag: "套用公告規則", why: "Ray 週一、週三、週五各遲到一次，一共三次。公告的 Three late days = no game for you on Saturday 正好適用。" }
+        { q: "Ray was late on Monday, Wednesday, and Friday. Can he play in the Saturday game?", opts: ["No. He was late three times.","Yes. Friday is a free day.","Yes. He was late two times.","No. The game is on Monday."], ans: 0, tag: "套用公告規則", why: "Ray 週一、週三、週五各遲到一次，一共三次。公告的 Three late days = no game for you on Saturday 正好適用。" }
       ]
     },
     {
@@ -121,7 +121,7 @@ module.exports = {
       gloss: "stinky tofu 臭豆腐",
       items: [
         { q: "How did Tony come to Taipei last month?", opts: ["By train.","By bus, for three hours.","By car.","By MRT."], ans: 0, tag: "比較平時與這次", why: "搭火車是上個月這次的事。巴士要坐三小時，是 Tony 平常搭的交通工具。" },
-        { q: "What did Tony think about stinky tofu at first?", opts: ["He didn't like the smell.", "He loved it right away.", "He had never heard of it.", "He was afraid to try it."], ans: 0, tag: "理解原因", why: "文章寫 Tony did not like the smell at first, but he ate it all——一開始不喜歡味道，但後來整份吃完。at first 指的就是最初的反應。" },
+        { q: "What did Tony think about stinky tofu at first?", opts: ["He didn't like the smell.","He loved it right away.","He thought it smelled good.","He was afraid to try it."], ans: 0, tag: "理解原因", why: "文章寫 Tony did not like the smell at first, but he ate it all——一開始不喜歡味道，但後來整份吃完。at first 指的就是最初的反應。" },
         { q: "Why does Tony probably want to come back by train?", opts: ["The train ride is much shorter.","The bus is often late.","The train ticket is free.","There is no bus from Taichung."], ans: 0, tag: "用兩項資訊推論", why: "四十分鐘與三小時是文章提供的線索。票價和誤點都沒有提到。" }
       ]
     }
@@ -225,7 +225,7 @@ module.exports.reading.push(...[
         "opts": [
           "Three.",
           "One.",
-          "None.",
+          "Four.",
           "Two."
         ],
         "ans": 1,
@@ -896,13 +896,13 @@ module.exports.reading.push({
       "q": "What did Kai want people to do about the cup that day?",
       "opts": [
         "Use it without putting in more water.",
-        "Leave all the water in the cup.",
+        "Put another 500 ml in the cup.",
         "Fill it to 500 ml at three o’clock.",
         "Take the cup away from the plant."
       ],
       "ans": 0,
       "tag": "套用公告規則",
-      "why": "不再加水仍可取出，兩人就是這樣做。沒有不許使用、要求補滿或移走杯。"
+      "why": "不再加水仍可取出，兩人就是這樣做。Kai 沒有要人再加 500 ml、在三點補滿或移走杯子。"
     }
   ]
 });
@@ -930,11 +930,11 @@ module.exports.reading.push({
         "Lee chose a day when games cannot go out.",
         "Card Race had no cards when it came back.",
         "Lee had to return Five Towers first.",
-        "The class only lends one game each week."
+        "The class lends one game each week."
       ],
       "ans": 0,
       "tag": "套用公告規則",
-      "why": "最後一條說週五不外借，即使 Card Race 已還也不能借。沒有卡片缺件、Lee 借過 Five Towers 或全班只借一款的資訊。"
+      "why": "最後一條說週五不外借，即使 Card Race 已還也不能借。沒有卡片缺件或 Lee 借過 Five Towers 的資訊；Bo 一週借了兩款。"
     },
     {
       "q": "What can be learned about Bo on Wednesday?",
@@ -1229,11 +1229,11 @@ module.exports.reading.push({
         "He enjoyed it even though he did not take a photo then.",
         "He could remember it because he took many pictures there.",
         "It was the morning boat ride with the ducks.",
-        "He liked it only after he saw the book on Monday."
+        "He liked it because he took the photo himself."
       ],
       "ans": 0,
       "tag": "用兩項資訊推論",
-      "why": "他指向車站說最喜歡，而當時他沒拍照。最喜歡的不是早上的船，也沒說週一看到書才喜歡。"
+      "why": "他指向車站說最喜歡，而當時他沒拍照。最喜歡的不是早上的船；車站照片是 Ana 拍的，不是他自己拍。"
     }
   ]
 });
@@ -1249,11 +1249,11 @@ module.exports.reading.push({
         "Cheese toast.",
         "Egg toast.",
         "Apple toast.",
-        "All three at the same time."
+        "Egg toast and apple toast."
       ],
       "ans": 0,
       "tag": "找細節",
-      "why": "首盤時間依序 8:00、8:20、8:30，只有起司最早，三種並非同時開賣。"
+      "why": "首盤時間依序 8:00、8:20、8:30，起司最早，蛋和蘋果吐司都比較晚。"
     },
     {
       "q": "Which toast was still on sale at nine?",
@@ -1261,7 +1261,7 @@ module.exports.reading.push({
         "Apple toast.",
         "Egg toast.",
         "Cheese toast.",
-        "None of the three kinds."
+        "Cheese and egg toast."
       ],
       "ans": 0,
       "tag": "套用兩個條件",
@@ -1335,7 +1335,7 @@ module.exports.reading.push({
       "q": "What did the class change after seeing Jin’s envelope?",
       "opts": [
         "They added a place to each photo.",
-        "They put every photo in a new envelope.",
+        "They put the photos in new envelopes.",
         "They used just the names of two people.",
         "They took the old dates out of the book."
       ],
@@ -1347,20 +1347,20 @@ module.exports.reading.push({
       "q": "How does Jin’s envelope help the class?",
       "opts": [
         "It shows what a name of a place can tell a reader.",
-        "It proves all pictures were taken near the school.",
-        "It shows that readers need to know every person first.",
+        "It proves the pictures were taken near the school.",
+        "It shows that readers need to know the two people first.",
         "It tells the class how many pages to put in the book."
       ],
       "ans": 0,
       "tag": "找目的",
-      "why": "即使不認識照片人物，地名也能交代他們在哪裡，正好補班書缺少的資訊。信封不能證明照片都在附近、必須認識所有人或書需多少頁。"
+      "why": "即使不認識照片人物，地名也能交代他們在哪裡，正好補班書缺少的資訊。信封不能證明照片在學校附近、讀者須先認識那兩人，或書需多少頁。"
     },
     {
       "q": "What would the class most likely put under a new photo?",
       "opts": [
         "The day they took it and the place in it.",
         "The month when readers first looked at the book.",
-        "The name of everyone who read the book.",
+        "The names of the students who read the book.",
         "The picture number without any other information."
       ],
       "ans": 0,

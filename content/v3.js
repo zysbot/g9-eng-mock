@@ -112,7 +112,7 @@ module.exports = {
       title: "暑假計畫比較",
       passage: "Three students talked about their summer plans.\n\nMei: I'm going to visit my aunt in Tokyo for ten days. The air ticket cost me fifteen thousand dollars, so I will not spend much money on shopping there.\n\nSam: I'm not going anywhere. I will take a cooking class every Tuesday and Thursday morning. It takes me only twenty minutes to get there by bike. The class is free because my mother's friend is the teacher.\n\nJill: My family is going to drive to Taitung. We will stay there for a week. My father says driving takes eight hours, but it is cheaper than flying for five people.",
       items: [
-        { q: "Who says the cost of getting there will change what they do during the trip?", opts: ["Mei.","Sam.","Jill.","All three."], ans: 0, tag: "辨識理由與結果", why: "Mei 花了一萬五買機票，因此到東京後少購物。Jill 比的是開車和搭飛機的費用；文中沒有說她會因此更改到台東後的活動。" },
+        { q: "Who says the cost of getting there will change what they do during the trip?", opts: ["Mei.","Sam.","Jill.","Sam and Jill."], ans: 0, tag: "辨識理由與結果", why: "Mei 花了一萬五買機票，因此到東京後少購物。Jill 比的是開車和搭飛機的費用；文中沒有說她會因此更改到台東後的活動。" },
         { q: "How does Sam go to the cooking class?", opts: ["By bike.", "By bus.", "By car.", "On foot."], ans: 0, tag: "找細節", why: "It takes me only twenty minutes to get there by bike。注意是 by bike，不是走路。" },
         { q: "Why will Jill's family drive instead of fly?", opts: ["Driving is cheaper for five people.","Driving is faster than flying to Taitung.","There is no airport in Taitung.","Her father likes driving."], ans: 0, tag: "理解原因", why: "文章寫 it is cheaper than flying for five people。八小時說明開車比較慢，所以不是因為快。" }
       ]
@@ -239,7 +239,7 @@ module.exports.reading.push(...[
         "q": "What time should Jay be at the stop for the 8:30 bus?"
       },
       {
-        "opts": ["It is 25 minutes for both routes.","Bus 6 is ten minutes faster in all.","Bus 9 is ten minutes faster in all.","The walk from Bus 9 takes 25 minutes."],
+        "opts": ["It is 25 minutes for both routes.","Bus 6 is ten minutes faster to the door.","Bus 9 is ten minutes faster to the door.","The walk from Bus 9 takes 25 minutes."],
         "ans": 0,
         "tag": "比較行程",
         "why": "六號直接到門口要 25 分鐘。九號搭車 15 分鐘再走 10 分鐘，也是 25 分鐘。只比較搭車時間才會覺得九號快 10 分鐘。",
@@ -325,7 +325,7 @@ module.exports.reading.push({
         "Paper flowers.",
         "Pottery.",
         "Print a bag with Chen.",
-        "All three."
+        "Flowers and pottery."
       ],
       "ans": 0,
       "tag": "整合時間、費用與材料",
@@ -776,7 +776,7 @@ module.exports.reading.push({
         "Show the same schedule in one more place.",
         "Keep the plants outside for another hour.",
         "Move the names from the plants to the door.",
-        "Take away all the old labels in the hall."
+        "Take away the old labels in the hall."
       ],
       "ans": 0,
       "tag": "理解對話中的提議",
@@ -851,7 +851,7 @@ module.exports.reading.push({
       "opts": [
         "To show that people passed closer to one place.",
         "To tell Roi how to get to the tree.",
-        "To prove birds always follow paths.",
+        "To show birds like to walk on paths.",
         "To ask students to walk past the pond again."
       ],
       "ans": 0,
@@ -862,7 +862,7 @@ module.exports.reading.push({
       "q": "What does Jin suggest for the next count?",
       "opts": [
         "Count when students are still inside.",
-        "Count only the birds by the tree.",
+        "Count the birds by the tree, not the pond.",
         "Count the pond birds for four more minutes.",
         "Move the pond closer to the other path."
       ],
@@ -1195,12 +1195,12 @@ module.exports.reading.push({
       "opts": [
         "It names a part of the blue road that people cannot use that day.",
         "It says the train station will close for the rest of the week.",
-        "It says both roads are closed near the bakery all day.",
+        "It says the yellow road is closed near the bakery.",
         "It asks people to walk to the bridge before they choose a road."
       ],
       "ans": 0,
       "tag": "是非判讀",
-      "why": "告示指定週二、藍線橋到公園這段。沒有停車站、關兩條路或規定先走到橋。"
+      "why": "告示指定週二、藍線橋到公園這段。沒有停車站、關黃線或規定先走到橋。"
     }
   ]
 });
@@ -1238,13 +1238,13 @@ module.exports.reading.push({
       "q": "Which report would follow Kira’s suggestion?",
       "opts": [
         "The plate above the cup got wet. The plate beside it stayed dry.",
-        "All the plates were dry until the teacher took them away.",
-        "Warm cups always wet every plate, wherever it is held.",
+        "Both plates were dry until the teacher took them away.",
+        "Warm cups wet the plate even when it is held beside them.",
         "One plate got wet in less than a minute because it was larger."
       ],
       "ans": 0,
       "tag": "是非判讀",
-      "why": "只需如實記位置與結果，不推成所有盤都會濕。Ben 的是乾的，沒有老師拿走前都乾、提早濕或尺寸不同的紀錄。"
+      "why": "只需如實記下位置與結果。Kira 的盤濕了，Ben 放旁邊的盤是乾的；沒有兩盤都乾、旁邊也會濕，或因盤子大而提早濕的紀錄。"
     }
   ]
 });
