@@ -43,13 +43,19 @@ test('eval：解說偵測器對照人工標註的正確率不得低於 0.80', ()
   assert.ok(r.accuracy >= 0.80, `偵測器正確率 ${r.accuracy} 低於門檻 0.80`);
   assert.ok(r.precision >= 0.75 && r.recall >= 0.75,
     `precision ${r.precision}／recall ${r.recall} 其中一項低於 0.75`);
+  // 國中、高三分開也要各自過門檻：合計過關可能只是其中一邊撐住。
+  for (const stage of ['junior', 'senior']) {
+    const x = scoreExplain(stage);
+    assert.ok(x.n >= 30, `${stage} 標註至少 30 題，現在 ${x.n}`);
+    assert.ok(x.accuracy >= 0.80, `${stage} 偵測器正確率 ${x.accuracy} 低於 0.80`);
+  }
 });
 
 test('eval：解說兩項皆缺（既未證成正解也未排除他選）的題數不得增加', () => {
   const graded = extract().map(grade);
   const fail = graded.filter(g => g.level === 'fail');
-  // 2026-12-20 量得 28 題。這個數字只能往下，不能往上。
-  assert.ok(fail.length <= 28, `兩項皆缺 ${fail.length} 題，超過現況 28 題：${fail.slice(0, 8).map(f => f.id).join(' ')}`);
+  // 2026-12-20 量得 28 題；同日收緊單字選項的排除判準後重量為 35 題。只能往下。
+  assert.ok(fail.length <= 35, `兩項皆缺 ${fail.length} 題，超過現況 35 題：${fail.slice(0, 8).map(f => f.id).join(' ')}`);
 });
 
 test('eval：已審題目的判決必須通過格式與原文逐字佐證檢查', () => {
@@ -175,14 +181,14 @@ test('校準：閱讀選文長度不得更偏離真卷區間',
   });
 
 
-test('eval：只證成正解、沒說明其他選項為何錯的解說不得增加（文意選填除外）', () => {
-  // 2026-12-20 補寫前：國中 141 題、高三 86 題。補寫後：國中 3、高三 1。
-  // 文意選填十選十共用選項，逐一排除不切實際，不列入。
-  const count = stage => extract(stage).filter(r => {
-    if (r.kind === 'wordfill') return false;
-    const g = grade(r);
-    return g.level === 'half' && g.justifies && !g.excludes;
-  }).length;
-  assert.ok(count('junior') <= 3, `國中 ${count('junior')} 題解說沒有排除其他選項`);
-  assert.ok(count('senior') <= 1, `高三 ${count('senior')} 題解說沒有排除其他選項`);
+test('eval：沒說明其他選項為何錯的解說不得增加（文意選填除外）', () => {
+  // 2026-12-20 第一次量：國中 141 題、高三 86 題，補寫後降到 3／1。
+  // 同日加了國中標註後發現偵測器太寬：單字選項的解說只要寫出「一定接原形」
+  // 「of 不能省略」這種否定詞就被當成有排除。收緊規則（單字、短片語選項要
+  // 點名兩個以上干擾項，或用「其他三個」這類總括說法）後重量：
+  // 國中 179、高三 80，絕大多數是片語、文法、克漏字只講正解或只排除一個。
+  // 這個數字只能往下。
+  const count = stage => extract(stage).filter(r => r.kind !== 'wordfill' && !grade(r).excludes).length;
+  assert.ok(count('junior') <= 179, `國中 ${count('junior')} 題解說沒有排除其他選項，超過現況 179`);
+  assert.ok(count('senior') <= 80, `高三 ${count('senior')} 題解說沒有排除其他選項，超過現況 80`);
 });

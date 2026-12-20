@@ -126,7 +126,7 @@ module.exports = {
       gloss: "cram 臨時用功；mock test 模擬考",
       items: [
         { q: "What does the teacher say about sleep?", opts: ["It is as important as reviewing.", "It matters less than reviewing.", "Students should sleep less before the exam.", "Sleep has nothing to do with scores."], ans: 0, tag: "找細節", why: "老師說 Sleep is as important as reviewing。" },
-        { q: "Which student follows the teacher’s advice most closely?", opts: ["A student who reviews after dinner and goes to bed on time.","A student who crams the night before the exam.","A student who skips breakfast to read an old test.","A student who reviews late at night when too tired to think."], ans: 0, tag: "把建議應用到新情境", why: "老師建議晚餐後趁有精神複習，並提醒睡眠也很重要。晚餐後複習並準時睡覺，兩項建議都有做到。" },
+        { q: "Which student follows the teacher’s advice most closely?", opts: ["A student who reviews after dinner and goes to bed on time.","A student who crams the night before the exam.","A student who skips breakfast to read an old test.","A student who reviews late at night when too tired to think."], ans: 0, tag: "把建議應用到新情境", why: "老師建議晚餐後趁有精神複習，並提醒睡眠也很重要。晚餐後複習並準時睡覺，兩項建議都有做到。考前一晚猛讀、不吃早餐趕著讀舊考卷、太累還熬夜讀，都是老師說沒有幫助或要避免的做法。" },
         { q: "How did the boy who cried during the mock test probably feel after the teacher's talk?", opts: ["Calmer than before.", "More nervous.", "Angry at the teacher.", "Confused about the exam date."], ans: 0, tag: "情緒推論", why: "文章說 Many students felt calmer after hearing this, including a boy who cried，表示那位男孩聽完後也比較平靜了。More nervous 與 calmer 相反；Angry at the teacher、Confused about the exam date 文中都沒寫。" }
       ]
     }
@@ -259,7 +259,7 @@ module.exports.reading.push({
  passage:"On Friday, our class finished a picture book for the children next door. On the last page, a girl stood by a river with a paper boat in her hand. Under the picture I wrote, “She was sad to say goodbye.”\n\nWhen I read the book to my little brother, he covered the words with his hand. “She's not saying goodbye,” he said. “She's sending a letter to a friend.”\n\nI took the words off the page on Sunday and tried the book with six children on Monday. I came home with six endings. On Tuesday I asked our teacher for six more pages.\n\n“Which ending did you choose?” she asked.\n\nI handed her six colored pencils.",
  items:[
  {q:"What did the writer change before Monday?",opts:["The words below the last picture were removed.","The paper boat in the girl's hand was changed into a letter.","A friend was added to the picture.","The last picture was taken out."],ans:0,tag:"區分畫面和解讀",why:"作者拿掉圖下的文字。紙船變成信、朋友入畫都只是弟弟的想像，作者沒有改圖。"},
- {q:"Why did the writer most likely ask for six more pages?",opts:["To give each child room for an ending.","To make six copies of the same picture.","To put the original sentence on every page.","To teach the children six color words."],ans:0,tag:"前後線索",why:"六個孩子想出六種結局，接著出現六頁紙和六枝筆。每個孩子都能畫出自己的版本。"},
+ {q:"Why did the writer most likely ask for six more pages?",opts:["To give each child room for an ending.","To make six copies of the same picture.","To put the original sentence on every page.","To teach the children six color words."],ans:0,tag:"前後線索",why:"六個孩子想出六種結局，接著出現六頁紙和六枝筆。每個孩子都能畫出自己的版本。六頁不是為了印同一張圖、在每頁放原本那句話，或教六個顏色單字。"},
  {q:"Which idea best explains the writer's last action?",opts:["A single picture can tell different stories.","Children need help choosing the right color.","A story should have one clear ending.","Writing a story is easier than drawing."],ans:0,tag:"理解結尾",why:"作者把圖下的句子拿掉後，六位孩子各想出不同結局。老師問選哪一個，他卻拿出六枝筆，暗示六種解讀都可以畫下來。"}
  ]});
 
@@ -287,7 +287,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "條件與可檢驗結果",
-      "why": "她說假如唯一障礙是時間，那多給十分鐘就應該能幫忙。後面正是試一次看成果。"
+      "why": "她說假如唯一障礙是時間，那多給十分鐘就應該能幫忙。後面正是試一次看成果。她沒有要編輯停收意見或改在課堂上寫，多十分鐘也不會讓箱子更難找。"
     },
     {
       "opts": [
@@ -436,7 +436,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "統一比較指標",
-      "why": "免費場 20 人到並都留到最後；付費場有 24 人報名、20 人留到最後。兩場的最終人數一樣。"
+      "why": "免費場 20 人到並都留到最後；付費場有 24 人報名、20 人留到最後。兩場的最終人數一樣。付費場報名 24 人、免費場更少，不是都 40 人；完成付費場的是 20 人而非 24 人；免費場留下的人也沒有比較多。"
     },
     {
       "q": "Why does the manager question the guide’s idea?",

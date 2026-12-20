@@ -19,7 +19,7 @@ module.exports = {
     { q: "Please pay ___ to the teacher's instructions.", opts: ["attention", "mind", "eyes", "care"], ans: 0, tag: "pay attention to", why: "「注意」是 pay attention to。take care of 是照顧，never mind 是不要緊，都不是這個意思。" },
     { practiceKind: "grammar", q: "They are going to ___ a picnic this Sunday.", opts: ["have", "has", "having", "had"], ans: 0, tag: "be going to", why: "be going to 後面一定接原形動詞 have。have a picnic 是「去野餐」的固定說法。" },
     { practiceKind: "grammar", q: "We plan ___ a trip to Hualien this winter vacation.", opts: ["to take", "taking", "take", "took"], ans: 0, tag: "plan to V", why: "plan 後面固定接不定詞 to take，跟 decide、want、hope 是同一類動詞。" },
-    { practiceKind: "grammar", q: "She practices ___ the piano for an hour every day.", opts: ["playing", "to play", "play", "plays"], ans: 0, tag: "practice + V-ing", why: "practice 後面固定接動名詞 V-ing，跟 enjoy、finish 是同一類。" },
+    { practiceKind: "grammar", q: "She practices ___ the piano for an hour every day.", opts: ["playing", "to play", "play", "plays"], ans: 0, tag: "practice + V-ing", why: "practice 後面固定接動名詞 V-ing，跟 enjoy、finish 是同一類。to play、play、plays 都不能接在 practice 後面當受詞。" },
     { q: "I’m going to wait for you ___ the library door.", opts: ["at","of","into","by of"], ans: 0, tag: "地點介系詞", why: "at 可以指出等候的確切地點。這裡說的是圖書館門口。of 不能單獨表示地點，into 表示進入的動作，by of 不是正確的英文。" },
     { q: "I got ___ on my way to the museum, so I was late.", opts: ["lost", "losing", "lose", "loses"], ans: 0, tag: "get lost", why: "get lost 是「迷路」，lost 在這裡是過去分詞當形容詞，跟 get 一起用。" },
     { q: "My mother is worried ___ my grades this semester.", opts: ["about", "for", "with", "at"], ans: 0, tag: "be worried about", why: "be worried about 是「擔心…」，about 後面接擔心的對象。with、at 不和 worried 搭配；worried for 多用在替某人擔心，接成績不自然。" },
@@ -103,7 +103,7 @@ module.exports = {
       passage: "Kevin works at a convenience store near a high school. He starts at six in the morning. \"I am very busy in the first hour,\" he says. \"Students come in and buy breakfast before class. Many of them are in a hurry, so I must move fast.\"\n\nAt about ten, the store becomes quiet. Kevin cleans the floor and puts new drinks in the fridge. In the afternoon, office workers come for coffee. \"Some of them come three times a day,\" Kevin laughs.\n\nKevin says he gets tired at work, but he likes it. \"I meet many kinds of people. Last week, a little girl lost her money and started crying. I gave her a rice ball. She gave me a drawing the next day. I put it on the wall behind me.\"",
       gloss: "convenience store 便利商店；rice ball 飯糰",
       items: [
-        { q: "In which hour does Kevin need to move fast to help students?", opts: ["From six to seven in the morning.","From five to six in the morning.","From nine to ten in the morning.","From one to two in the afternoon."], ans: 0, tag: "整合時間與人物", why: "他六點開始工作，說第一個小時忙著幫趕上課的學生。" },
+        { q: "In which hour does Kevin need to move fast to help students?", opts: ["From six to seven in the morning.","From five to six in the morning.","From nine to ten in the morning.","From one to two in the afternoon."], ans: 0, tag: "整合時間與人物", why: "他六點開始工作，說第一個小時忙著幫趕上課的學生。五點他還沒上班；文中沒提九點到十點要趕，下午來的是買咖啡的上班族，也不是趕上課的學生。" },
         { q: "What does Kevin do when the store is quiet?", opts: ["He cleans and puts drinks in the fridge.","He makes coffee for workers.","He sells breakfast to students before their class.","He draws pictures."], ans: 0, tag: "找細節", why: "第二段寫他清地板、補飲料。賣早餐是開店第一小時的事，畫畫是那個小女孩做的。上班族下午才來買咖啡，文中也沒說他煮咖啡，所以 He makes coffee for workers 也不對。" },
         { q: "Why did the girl give Kevin a drawing?", opts: ["To thank him for the rice ball.","To ask him for money.","Because she wanted to work at his store.","Because he asked her to."], ans: 0, tag: "推論", why: "她弄丟錢在哭，Kevin 給她飯糰，隔天她送畫，合理推論是道謝。文章沒直接寫原因，要從前後事件推。文中沒有她要錢、想來店裡工作或 Kevin 叫她畫畫的內容。" }
       ]
@@ -399,7 +399,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "結果與段落連貫",
-      "why": "初段本來就清楚，最後一句重錄後也確定聽得出校名，所以整段訊息現在可聽懂。"
+      "why": "初段本來就清楚，最後一句重錄後也確定聽得出校名，所以整段訊息現在可聽懂。重錄後窗戶聲已不在最後一句，前段也沒有消失，校名沒變，不必另寫一則訊息。"
     }
   ]
 });
