@@ -476,6 +476,15 @@ node tools/audit/blind-review.js --stage junior --reviewer openai --checkpoint j
 
 中途斷線重跑同一行即可，進度檔會跳過已完成的題。
 
+**不用電腦，在 GitHub 上跑**（`.github/workflows/audit-review.yml`）：
+
+1. repo 的 Settings → Secrets and variables → Actions → New repository secret，名稱填 `OPENAI_API_KEY`，值貼金鑰。
+   金鑰只存在 GitHub 的 secret 裡，執行紀錄不會顯示，fork 來的 PR 也拿不到。
+2. Actions → 「題庫審題（會用 OpenAI 額度）」→ Run workflow，選「校準 100 題」或「國中全庫 983 題」。
+   只有按下去才會跑，每次都會用到這把金鑰的額度。
+3. 跑完在那次執行的頁面直接看摘要；完整的判決與報告在 Artifacts 的 `audit-review`，保留 30 天。
+   中途失敗的話再跑一次，在「接續」欄填那次執行網址最後的數字，已完成的題不會重送。
+
 用量粗估（字元數換算，未實測）：校準 100 題約 20 次呼叫，輸入約 36K token、輸出約 35–60K、推理約 30–70K；
 國中全庫 983 題約 197 次呼叫，輸入約 230K、輸出約 340–590K、推理約 300–690K。上一輪高三全量審題
 輸入約 700K、輸出約 1M，國中全庫大約是那次的一半，校準大約是國中全庫的十分之一。
