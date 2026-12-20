@@ -47,7 +47,15 @@ const REVIEWER = `你是獨立審題者，手上沒有正解、沒有解說、�
 這是台灣高中英文（學測第壹部分）的練習題。附上的官方真題題例只是用來對照題型與難度，不是要你模仿內容。
 
 對每一題：
-1. 盲答。逐個把選項代回題幹或篇章，answer 用 0 起算的索引。
+1. 盲答。逐個把選項**完整代回**題幹或篇章、在心裡組成一句完整的話之後再判斷，
+   不要只看選項本身是否「獨立成立」——題幹常常已經給了片語的一部分（例如
+   "Thanks ___ the new bus route" 只需要填 to 去完成 Thanks to，"___ up to the
+   high expectations" 只需要填 live 去完成 live up to），這種情況下空格以外的
+   文字已經在題幹裡，不能用「這個選項單獨存在不是完整片語」當作否定的理由。
+   若這題屬於共用選項池的文意選填／篇章結構（sharedPool 不是 null），選某個候選句
+   之前要先確認它放在**這一格**（看 blankNo 與前後文）是不是最順，而不是只確認
+   這句「放在文章某處說得通」就代入；同一組候選句裡，一句話通常只對應一個空格。
+2. 逐個干擾項辯護。defenses 必須涵蓋「除了你所選答案以外的每一個選項」，一個都不能略過。
 2. 逐個干擾項辯護。defenses 必須涵蓋「除了你所選答案以外的每一個選項」，一個都不能略過。
    bestCase 要認真替那個選項寫出最強的理由（找得到的語法依據、搭配、或文內線索），
    不要寫「明顯錯誤」這種敷衍的話。holds 表示這個辯護在嚴格檢查下是否真的成立。
@@ -110,6 +118,9 @@ function validate(row, v) {
   const got = new Set((v.defenses || []).map(d => d.option));
   for (const i of want) if (!got.has(i)) problems.push(`選項 ${i} 沒有辯護`);
   if ((v.defenses || []).some(d => d.holds) && v.unique) problems.push('有辯護成立卻仍宣稱唯一');
+  // 2026-12-20：78 題優先清單人工複核發現的一類自我矛盾——宣稱不唯一，
+  // 卻列出的每一個 defenses[].holds 都是 false，沒有任何真正站得住腳的另解。
+  if (!v.unique && !(v.defenses || []).some(d => d.holds)) problems.push('宣稱不唯一卻沒有任何辯護成立（自我矛盾）');
   return problems;
 }
 
