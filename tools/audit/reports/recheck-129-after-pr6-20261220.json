@@ -1,0 +1,232 @@
+{
+ "scope": "PR #6 改寫後受影響的 129 題，合併後重跑盲答審題",
+ "reviewed": 129,
+ "flagged": [
+  {
+   "id": "s1-c0-4",
+   "kind": "cloze",
+   "flags": [
+    "盲答與原答案不同"
+   ]
+  },
+  {
+   "id": "s2-c0-3",
+   "kind": "cloze",
+   "flags": [
+    "盲答與原答案不同",
+    "干擾項可辯護：worried"
+   ]
+  },
+  {
+   "id": "s2-r0-1",
+   "kind": "reading",
+   "flags": [
+    "審題者認為不唯一",
+    "干擾項可辯護：They come mainly from other cities."
+   ]
+  },
+  {
+   "id": "s4-c3-0",
+   "kind": "cloze",
+   "flags": [
+    "干擾項可辯護：Had"
+   ]
+  },
+  {
+   "id": "s4-c3-1",
+   "kind": "cloze",
+   "flags": [
+    "干擾項可辯護：Faced"
+   ]
+  },
+  {
+   "id": "s4-c3-2",
+   "kind": "cloze",
+   "flags": [
+    "干擾項可辯護：but"
+   ]
+  },
+  {
+   "id": "s4-c3-3",
+   "kind": "cloze",
+   "flags": [
+    "干擾項可辯護：Although"
+   ]
+  },
+  {
+   "id": "s4-c3-4",
+   "kind": "cloze",
+   "flags": [
+    "干擾項可辯護：before"
+   ]
+  },
+  {
+   "id": "s5-s0-3",
+   "kind": "structure",
+   "flags": [
+    "審題者認為不唯一",
+    "干擾項可辯護：A lack of exact number words need not imply a lack of the ability to learn them."
+   ]
+  },
+  {
+   "id": "s5-s0-4",
+   "kind": "structure",
+   "flags": [
+    "審題者認為不唯一",
+    "干擾項可辯護：It raises a question about how children anywhere learn to count."
+   ]
+  },
+  {
+   "id": "s5-s1-0",
+   "kind": "structure",
+   "flags": [
+    "審題者認為不唯一",
+    "干擾項可辯護：The test became one of the most famous experiments in modern psychology."
+   ]
+  },
+  {
+   "id": "s5-s1-1",
+   "kind": "structure",
+   "flags": [
+    "審題者認為不唯一",
+    "干擾項可辯護：Waiting, the early reports suggested, was a sign of self-control that would serve a child well for years."
+   ]
+  },
+  {
+   "id": "s5-s1-2",
+   "kind": "structure",
+   "flags": [
+    "審題者認為不唯一",
+    "干擾項可辯護：The initial association with later achievement became much less impressive in the larger sample."
+   ]
+  }
+ ],
+ "invalid": [
+  {
+   "id": "s2-p9",
+   "problems": [
+    "evidence 不是原文的逐字子字串"
+   ]
+  },
+  {
+   "id": "s2-c0-3",
+   "problems": [
+    "有辯護成立卻仍宣稱唯一"
+   ]
+  },
+  {
+   "id": "s4-p14",
+   "problems": [
+    "evidence 不是原文的逐字子字串"
+   ]
+  },
+  {
+   "id": "s4-c3-0",
+   "problems": [
+    "evidence 不是原文的逐字子字串",
+    "有辯護成立卻仍宣稱唯一"
+   ]
+  },
+  {
+   "id": "s4-c3-1",
+   "problems": [
+    "evidence 不是原文的逐字子字串",
+    "有辯護成立卻仍宣稱唯一"
+   ]
+  },
+  {
+   "id": "s4-c3-2",
+   "problems": [
+    "有辯護成立卻仍宣稱唯一"
+   ]
+  },
+  {
+   "id": "s4-c3-3",
+   "problems": [
+    "evidence 不是原文的逐字子字串",
+    "有辯護成立卻仍宣稱唯一"
+   ]
+  },
+  {
+   "id": "s4-c3-4",
+   "problems": [
+    "有辯護成立卻仍宣稱唯一"
+   ]
+  },
+  {
+   "id": "s4-c6-2",
+   "problems": [
+    "evidence 不是原文的逐字子字串"
+   ]
+  },
+  {
+   "id": "s4-s0-3",
+   "problems": [
+    "evidence 不是原文的逐字子字串"
+   ]
+  },
+  {
+   "id": "s4-r0-2",
+   "problems": [
+    "evidence 不是原文的逐字子字串"
+   ]
+  },
+  {
+   "id": "s5-r1-2",
+   "problems": [
+    "evidence 不是原文的逐字子字串"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "id": "s4-s0-4",
+   "kind": "structure",
+   "concerns": [
+    "正解屬於對前文政策效果的概括性回應，資訊量不大，主要靠語氣與上下文銜接判斷。"
+   ]
+  },
+  {
+   "id": "s4-r0-3",
+   "kind": "reading",
+   "concerns": [
+    "正解幾乎是原文直接改寫，屬低推論量題目。"
+   ]
+  },
+  {
+   "id": "s5-s0-3",
+   "kind": "structure",
+   "concerns": [
+    "正解屬於對後文研究意義的概括，訊息偏總結式，猜題空間不小。"
+   ]
+  },
+  {
+   "id": "s5-s0-4",
+   "kind": "structure",
+   "concerns": [
+    "正解是對後文議題的直接概括，且與最後一句形成強提示，辨識度高。"
+   ]
+  },
+  {
+   "id": "s5-s1-0",
+   "kind": "structure",
+   "concerns": [
+    "正解是典型的總起句，與後文「Follow-up studies years later」形成常見敘事結構。"
+   ]
+  },
+  {
+   "id": "s5-s1-1",
+   "kind": "structure",
+   "concerns": [
+    "正解高度貼合前一句的結論，屬於典型的段落內承接，辨識度高。"
+   ]
+  },
+  {
+   "id": "s5-s1-2",
+   "kind": "structure",
+   "concerns": [
+    "正解只是前句的改寫，資訊增量不大，幾乎可直接由關鍵詞比對出來。"
+   ]
+  }
+ ]
+}
