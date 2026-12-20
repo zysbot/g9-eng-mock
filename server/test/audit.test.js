@@ -173,3 +173,15 @@ test('校準：閱讀選文長度不得更偏離真卷區間',
     assert.ok(reading.original.median >= 217,
       `原創閱讀選文中位數 ${reading.original.median} 字，比現況 217 字更短（真卷 ${reading.official.min}–${reading.official.max}）`);
   });
+
+test('稽核：高三閱讀題正解是最長選項的比率不得回升', () => {
+  // 2026-12-20 改寫 116 題干擾項前是 176／240（73.3%），學生只挑最長的就能猜對大半；
+  // 改寫後 60／240（25.0%），與真卷 27.9% 相近。只能往下，不能回到過去。
+  const reading = extract().filter(r => r.kind === 'reading');
+  const longest = reading.filter(r => {
+    const lens = r.options.map(o => o.length);
+    return lens[r.ansIndex] === Math.max(...lens);
+  });
+  assert.equal(reading.length, 240);
+  assert.ok(longest.length <= 60, `正解最長 ${longest.length} 題，超過現況 60 題`);
+});
