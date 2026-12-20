@@ -170,9 +170,17 @@ async function run(prompts, ask, { checkpoint, resume = [] } = {}) {
   return out;
 }
 
+// unique 與 defenses[].holds 彼此矛盾時，兩個欄位至少有一個是錯的，卻看不出是哪一個。
+// 7.2 的 177 筆「有辯護成立卻仍宣稱唯一」幾乎就是 191 題「干擾項可辯護」清單的全部，
+// 而 7.4 人工複核 78 題的結果是 0 題成立。所以這類判決的唯一性旗標不能再當成題目異常：
+// 只留下與 unique／holds 無關的旗標（盲答不同、超出範圍），整筆另列 selfContradicted，
+// 要覆核的是模型輸出本身。
+const SELF_CONTRADICTION = ['有辯護成立卻仍宣稱唯一', '宣稱不唯一卻沒有任何辯護成立（自我矛盾）'];
+const UNIQUENESS_FLAG = /^(審題者認為不唯一|干擾項可辯護：)/;
+
 function report(rows, judgments) {
   const byId = new Map(rows.map(r => [r.id, r]));
-  const bad = [], invalid = [], notes = [];
+  const bad = [], invalid = [], notes = [], selfContradicted = [];
   let reviewed = 0;
   for (const { id, verdict: v, error } of judgments) {
     const row = byId.get(id);
@@ -181,12 +189,18 @@ function report(rows, judgments) {
     if (!v) { invalid.push({ id, problems: [error || '模型未回傳判決'] }); continue; }
     const problems = validate(row, v);
     if (problems.length) invalid.push({ id, problems });
-    const flags = classify(row, v);
+    const contradicted = problems.some(p => SELF_CONTRADICTION.includes(p));
+    let flags = classify(row, v);
+    if (contradicted) {
+      const dropped = flags.filter(f => UNIQUENESS_FLAG.test(f));
+      flags = flags.filter(f => !UNIQUENESS_FLAG.test(f));
+      selfContradicted.push({ id, kind: row.kind, vol: row.vol, problems, dropped });
+    }
     if (flags.length) bad.push({ id, kind: row.kind, vol: row.vol, flags, verdict: v });
     const c = concernsOf(v);
     if (c.length) notes.push({ id, kind: row.kind, vol: row.vol, concerns: c });
   }
-  return { reviewed, flagged: bad, invalid, notes };
+  return { reviewed, flagged: bad, invalid, notes, selfContradicted };
 }
 
 if (require.main === module) {
@@ -249,6 +263,9 @@ if (require.main === module) {
 
     const res = report(allRows, judgments);
     console.log(`審了 ${res.reviewed} 題，判決格式有問題 ${res.invalid.length} 筆，標記 ${res.flagged.length} 題`);
+    if (res.selfContradicted.length) {
+      console.log(`  其中 ${res.selfContradicted.length} 筆 unique 與 holds 自相矛盾：唯一性旗標不計入標記，要覆核的是模型輸出`);
+    }
     for (const x of res.invalid.slice(0, 10)) console.log('  [格式]', x.id, x.problems.join('；'));
     for (const f of res.flagged) console.log('  [標記]', f.id, f.kind, '→', f.flags.join('；'));
     if (res.notes.length) {

@@ -126,6 +126,8 @@ node tools/pilot-stats.js --reference --stage senior   # 只看各大題的官�
 node tools/pilot-stats.js 匿名作答.csv --stage senior   # 算實測通過率與鑑別度
 ```
 
+真人作答資料用 20 份固定試測卷收集（`?stage=senior&pilot=F01`～`F20`，1020 題每題出現一次）。學生交卷後複製一段只有選項字母的作答碼交給老師，`node tools/pilot-collect.js 作答碼.txt` 轉成上面這種 CSV。不需要伺服器或帳號。[施測流程](docs/pilot-collection.md)
+
 ## 原創題的稽核與命題校準
 
 [稽核與校準紀錄](docs/audit-and-calibration.md)把 1020 道高三原創題放在四個面向上檢查：唯一正解、解說品質、考點追溯、與歷屆學測／指考的命題分布比較。工具在 `tools/audit/`，品質門檻接在 `server/test/audit.test.js`，跟著 `npm test` 跑；校準類測試需要官方真卷語料，沒有時自動跳過。

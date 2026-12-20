@@ -106,6 +106,7 @@
   function pickStage() {
     const asked = REVIEW_PARAM.get('stage');
     if (Object.hasOwn(STAGES, asked)) return asked;
+    if (REVIEW_PARAM.has('pilot')) return 'senior'; // 試測卷只有高三，網址少了 stage 也要開對
     let saved = null;
     try { saved = localStorage.getItem(STAGE_KEY); } catch { saved = null; }
     return Object.hasOwn(STAGES, saved) ? saved : 'junior';
@@ -116,6 +117,11 @@
   const LS_KEY = STAGE.lsKey;
   const LIVE_API = STAGE.live ? window.G9_LIVE_API : '';
   const REVIEW_ROUTE = STAGE.key === 'junior' && REVIEW_PARAM.get('review') === String(reviewPacket.version);
+  // 高三固定試測卷（?stage=senior&pilot=F01…F20）：同一份卷的作答才能算鑑別度，見 tools/pilot-forms.js。
+  const PILOT_FORM = STAGE.key === 'senior' && typeof pilotForms === 'object'
+    ? pilotForms.forms.find(form => form.key === REVIEW_PARAM.get('pilot')) ?? null : null;
+  // 固定卷（審查卷或試測卷）：題目、順序都固定，強制交卷後才揭曉，紀錄與一般練習分開。
+  const FIXED_ROUTE = REVIEW_ROUTE || !!PILOT_FORM;
   const PROFILE_KEY = 'g9em.profiles.v1';
   const MAX_ATTEMPTS = 120;
   const REPORT_REASONS = {
@@ -338,17 +344,45 @@
     return { sections, audit: true };
   }
 
+  function pilotPaper() {
+    const sections = PILOT_FORM.sections.map(([kind, ids]) => {
+      const { title, grouped } = SECTIONS[kind];
+      return { key: kind, title, [grouped ? 'groups' : 'items']: ids.map(id => bankEntries.get(id)?.item) };
+    });
+    if (sections.some(sec => (sec.items ?? sec.groups).some(entry => !entry))) return null;
+    return { sections, audit: true, pilot: PILOT_FORM.key };
+  }
+
+  // 試測作答碼：依試測卷 ids 的順序編碼，選項指紋取自這份卷實際顯示的選項。
+  function pilotRecord() {
+    const items = PILOT_FORM.ids.map(id => [id, findItemByQid(id).item.o]);
+    return pilotCode.encode({
+      version: pilotForms.version, form: PILOT_FORM.key, fp: pilotCode.fingerprint(items),
+      nonce: pilotCode.nonce(), choices: PILOT_FORM.ids.map(id => state.answers[id])
+    });
+  }
+
+  function pilotCopyText() {
+    return `${state.pilotCode}\n\n試測卷 ${PILOT_FORM.key} · 共 ${PILOT_FORM.ids.length} 題。把這一整段交給老師即可（貼到表單或訊息都行）。作答碼只有選項字母，不含姓名或帳號。`;
+  }
+
+  function fixedTitle(paper) {
+    return paper.pilot ? `試測卷 ${paper.pilot} · 英文1–5` : '固定審查卷 R' + reviewPacket.version + ' · 第五冊';
+  }
+
   function isDraftPaper(paper = state.paper) {
     return !!paper && !paper.live && !state.retryWrong;
   }
 
   function draftKey() {
-    return REVIEW_ROUTE ? LS_KEY + '.review.' + reviewPacket.version : profileKey(profile) + '.draft';
+    if (REVIEW_ROUTE) return LS_KEY + '.review.' + reviewPacket.version;
+    if (PILOT_FORM) return LS_KEY + '.pilot.' + pilotForms.version + '.' + PILOT_FORM.key;
+    return profileKey(profile) + '.draft';
   }
 
   function getDraft() {
     const draft = readLocal(draftKey());
-    return draft && !!draft.audit === REVIEW_ROUTE && Array.isArray(draft.sections) &&
+    return draft && !!draft.audit === FIXED_ROUTE && Array.isArray(draft.sections) &&
       draft.sections.every(section => Array.isArray(section) && section.length === 2) ? draft : null;
   }
 
@@ -357,10 +391,11 @@
     const draft = {
       format: 2,
       audit: !!state.paper.audit,
+      pilot: state.paper.pilot,
       focus: state.paper.focus,
       range: { single: state.single, vol: state.vol, mode: state.mode, size: state.size, focusSize: state.focusSize },
       reveal: state.strict ? '1' : state.auto ? 'auto' : '0',
-      timed: !REVIEW_ROUTE && $('#timed').checked,
+      timed: !FIXED_ROUTE && $('#timed').checked,
       round: state.round,
       seconds: !$('#timer').hidden ? Math.floor((Date.now() - state.timerStart) / 1000) : state.seconds,
       sections: state.paper.sections.map(sec => [sec.key, sec.items ?? sec.groups]),
@@ -380,7 +415,7 @@
     const draft = getDraft();
     $('#resumeBlock').hidden = !draft;
     if (draft) {
-      $('#draftDetail').textContent = `有一份未完成的${draft.audit ? '審查卷' : '練習'}（已答 ${Object.keys(draft.answers ?? {}).length} 題）。`;
+      $('#draftDetail').textContent = `有一份未完成的${draft.pilot ? '試測卷' : draft.audit ? '審查卷' : '練習'}（已答 ${Object.keys(draft.answers ?? {}).length} 題）。`;
     }
   }
 
@@ -433,7 +468,7 @@
     $('input[name="strict"][value="' + reveal + '"]').checked = true;
     $('#timed').checked = !!draft.timed;
     $('#liveMode').checked = false;
-    openPaper({ sections, audit: !!draft.audit, focus: draft.focus }, draft.audit ? '1' : reveal, draft);
+    openPaper({ sections, audit: !!draft.audit, pilot: PILOT_FORM && draft.pilot === PILOT_FORM.key ? PILOT_FORM.key : undefined, focus: draft.focus }, draft.audit ? '1' : reveal, draft);
   }
 
   function reviewRecord() {
@@ -816,7 +851,7 @@
       <div class="qitem" data-qid="${qid}">
         ${qtext}
         ${group ? '<button class="passage-nav" type="button" data-open-passage>看題組原文</button>' : ''}
-        ${state.paper.audit ? `<p class="review-id">題號 ${escapeHtml(qid)}</p>` : ''}
+        ${state.paper.audit && !state.paper.pilot ? `<p class="review-id">題號 ${escapeHtml(qid)}</p>` : ''}
         <div class="opts${group?.shared ? ' shared-picks' + (revealed ? ' shared-reviewed' : '') : ''}">${opts}</div>
         ${group?.shared && picked != null ? `<p class="shared-choice">已選：${optionLetter(picked)}. ${escapeHtml(item.o[picked])} ${revealed ? '' : '<button type="button" class="passage-nav" data-clear-choice>清除</button>'}</p>` : ''}
         ${unsure}
@@ -1179,7 +1214,7 @@
     state.seconds = seconds;
     state.timerStart = Date.now() - seconds * 1000;
     const timer = $('#timer');
-    timer.hidden = REVIEW_ROUTE || !$('#timed').checked;
+    timer.hidden = FIXED_ROUTE || !$('#timed').checked;
     if (timer.hidden) return;
     function tick() {
       state.seconds = Math.floor((Date.now() - state.timerStart) / 1000);
@@ -1237,8 +1272,15 @@
     written.hidden = STAGE.key !== 'senior' || state.mode !== 'gsat' || !!state.paper.focus || state.retryWrong || isAudit;
     if (!written.hidden) written.href = 'senior-written.html?vol=' + (state.single || state.vol);
     $('#copyReview').hidden = !isAudit;
+    state.pilotCode = null;
+    if (state.paper.pilot) {
+      try { state.pilotCode = pilotRecord(); }
+      catch { $('#copyReview').hidden = true; toast('這份作答無法產生試測作答碼，請通知老師。'); }
+    }
+    $('#copyReview').textContent = state.paper.pilot ? '複製試測作答碼' : '查看審查紀錄';
     $('#againBtn').textContent = isAudit ? '重做審查卷' : state.paper.focus ? '繼續弱點加強' : '下一回合 · 同範圍與題型';
-    $('#againBtn').hidden = state.retryWrong;
+    // 試測卷只收第一次作答：重做的成績已經看過解答，會把通過率灌高。
+    $('#againBtn').hidden = state.retryWrong || !!state.paper.pilot;
     $('#reviewAgainBtn').hidden = state.retryWrong || isAudit;
     $('#roundMix').textContent = state.retryWrong || isAudit ? '' : `第 ${state.round} 回合 · 新題 ${fresh} 題 · 複習 ${g.total - fresh} 題`;
     const score = g.total ? Math.round((g.correct / g.total) * 100) : 0;
@@ -1321,10 +1363,12 @@
 
   async function startExam() {
     if (state.generating || state.grading) return;
-    if (REVIEW_ROUTE) {
-      if (getDraft() && !confirm('開始新卷會取代未交卷的審查作答。確定繼續？')) return;
+    if (FIXED_ROUTE) {
+      if (getDraft() && !confirm(`開始新卷會取代未交卷的${PILOT_FORM ? '試測' : '審查'}作答。確定繼續？`)) return;
       state.retryWrong = false;
-      return openPaper(reviewPaper(), '1');
+      const paper = PILOT_FORM ? pilotPaper() : reviewPaper();
+      if (!paper) { toast('這份試測卷與目前題庫對不上，請通知老師。'); return; }
+      return openPaper(paper, '1');
     }
     const reveal = $('input[name="strict"]:checked').value;
     if (state.focusSize || state.retryWrong || !$('#liveMode').checked) {
@@ -1384,7 +1428,7 @@
     $('#paper').classList.remove('compact');
     $('#nextGap').hidden = false;
     $('#reviewAgainBtn').hidden = true;
-    $('#examTitle').textContent = paper.audit ? '固定審查卷 R' + reviewPacket.version + ' · 第五冊' : state.retryWrong ? '錯題重練' : `${(state.single ? STAGE.volName(state.single) : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}・第 ${state.round} 回合`;
+    $('#examTitle').textContent = paper.audit ? fixedTitle(paper) : state.retryWrong ? '錯題重練' : `${(state.single ? STAGE.volName(state.single) : RANGE_LABELS.find(r => r.max === state.vol).title)}・${modeLabel()}・第 ${state.round} 回合`;
     $('#examSub').textContent = state.strict ? '全部作答完後交卷才能看解答' : state.auto ? '選完立即解析，無法改答' : '選好後按「看解答」，揭曉前可改答';
     $('#focusPaperNote').hidden = !paper.focus;
     $('#focusPaperNote').textContent = paper.focus ? focusText(paper) : '';
@@ -1507,7 +1551,9 @@
     $('#cancelQuestionReport').addEventListener('click', () => $('#questionReportDialog').close());
     $('#resumeExam').onclick = resumeDraft;
     $('#startReview').onclick = startExam;
-    $('#copyReview').onclick = () => openCopyDialog('本卷審查紀錄', reviewRecord());
+    $('#copyReview').onclick = () => state.paper?.pilot
+      ? openCopyDialog('試測作答碼', pilotCopyText())
+      : openCopyDialog('本卷審查紀錄', reviewRecord());
     $('#copyReviewText').onclick = async () => {
       const box = $('#reviewRecord');
       try {
@@ -1708,8 +1754,15 @@
     syncWrongBook();
     renderProfile();
     applyStageChrome();
-    $('#regularSetup').hidden = REVIEW_ROUTE;
-    $('#reviewSetup').hidden = !REVIEW_ROUTE;
+    $('#regularSetup').hidden = FIXED_ROUTE;
+    $('#reviewSetup').hidden = !FIXED_ROUTE;
+    if (PILOT_FORM) {
+      $('#reviewSetup h2').textContent = `試測卷 ${PILOT_FORM.key} · ${PILOT_FORM.ids.length} 題`;
+      $('#reviewSetup p').textContent = '英文1～5 的原創題，題型比照學測。全部作答完才能交卷，交卷後才看解答。不需要姓名或帳號；交卷後按「複製試測作答碼」，把那一段交給老師。';
+      $('#startReview').textContent = '開始試測卷';
+      $('#reviewSetup a[href="review-paper.txt"]').hidden = true;
+      $('#reviewSetup a[href="index.html"]').href = 'index.html?stage=senior';
+    }
     $('#liveBlock').hidden = !LIVE_API;
     $('#liveMode').checked = false;
     renderStageSwitch();
