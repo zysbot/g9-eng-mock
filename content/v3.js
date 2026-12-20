@@ -104,8 +104,8 @@ module.exports = {
       gloss: "convenience store 便利商店；rice ball 飯糰",
       items: [
         { q: "In which hour does Kevin need to move fast to help students?", opts: ["From six to seven in the morning.","From five to six in the morning.","From nine to ten in the morning.","From one to two in the afternoon."], ans: 0, tag: "整合時間與人物", why: "他六點開始工作，說第一個小時忙著幫趕上課的學生。" },
-        { q: "What does Kevin do when the store is quiet?", opts: ["He cleans and puts drinks in the fridge.", "He makes coffee for workers.", "He goes home to rest.", "He draws pictures."], ans: 0, tag: "找細節", why: "第二段寫他清地板、補飲料。畫畫是那個小女孩做的。" },
-        { q: "Why did the girl give Kevin a drawing?", opts: ["To thank him for the rice ball.", "To ask him for money.", "Because she wanted a job.", "Because he asked her to."], ans: 0, tag: "推論", why: "她弄丟錢在哭，Kevin 給她飯糰，隔天她送畫，合理推論是道謝。文章沒直接寫原因，要從前後事件推。" }
+        { q: "What does Kevin do when the store is quiet?", opts: ["He cleans and puts drinks in the fridge.","He makes coffee for workers.","He sells breakfast to students before their class.","He draws pictures."], ans: 0, tag: "找細節", why: "第二段寫他清地板、補飲料。賣早餐是開店第一小時的事，畫畫是那個小女孩做的。" },
+        { q: "Why did the girl give Kevin a drawing?", opts: ["To thank him for the rice ball.","To ask him for money.","Because she wanted to work at his store.","Because he asked her to."], ans: 0, tag: "推論", why: "她弄丟錢在哭，Kevin 給她飯糰，隔天她送畫，合理推論是道謝。文章沒直接寫原因，要從前後事件推。" }
       ]
     },
     {
@@ -114,7 +114,7 @@ module.exports = {
       items: [
         { q: "Who says the cost of getting there will change what they do during the trip?", opts: ["Mei.","Sam.","Jill.","All three."], ans: 0, tag: "辨識理由與結果", why: "Mei 花了一萬五買機票，因此到東京後少購物。Jill 比的是開車和搭飛機的費用；文中沒有說她會因此更改到台東後的活動。" },
         { q: "How does Sam go to the cooking class?", opts: ["By bike.", "By bus.", "By car.", "On foot."], ans: 0, tag: "找細節", why: "It takes me only twenty minutes to get there by bike。注意是 by bike，不是走路。" },
-        { q: "Why will Jill's family drive instead of fly?", opts: ["Driving is cheaper for five people.", "Driving is faster.", "There is no airport in Taitung.", "Her father likes driving."], ans: 0, tag: "理解原因", why: "文章寫 it is cheaper than flying for five people。八小時說明開車比較慢，所以不是因為快。" }
+        { q: "Why will Jill's family drive instead of fly?", opts: ["Driving is cheaper for five people.","Driving is faster than flying to Taitung.","There is no airport in Taitung.","Her father likes driving."], ans: 0, tag: "理解原因", why: "文章寫 it is cheaper than flying for five people。八小時說明開車比較慢，所以不是因為快。" }
       ]
     },
     {
@@ -122,7 +122,7 @@ module.exports = {
       passage: "Last Saturday was my best friend Lulu's birthday, but I didn't have her present ready. I spent two hours looking for her favorite comic. A man on the street told me, \"Go straight and turn left at the bank. The bookstore is across from a flower shop.\" I found it after twenty minutes. While I was choosing a comic, the clerk said, \"This book comes with a small poster.\" I bought it and ran straight to Lulu's house. When I arrived, she and her family were just finishing dinner. She was happy to see me. \"The best part is that you came,\" she said. I gave her the comic, and we talked about it for an hour.",
       items: [
         { q: "How did the writer find the bookstore?", opts: ["A man on the street gave directions.", "Lulu told the writer where it was.", "The writer had been there before.", "The clerk called the writer."], ans: 0, tag: "找細節", why: "文章寫 A man on the street told me，接著給了轉彎的方向指示。" },
-        { q: "What did the writer get for buying that edition of the comic?", opts: ["A small poster.", "A discount.", "A free drink.", "A gift card."], ans: 0, tag: "找細節", why: "店員說 it comes with a small poster。" },
+        { q: "What did the writer get for buying that edition of the comic?", opts: ["A small poster.","A discount.","A flower from the flower shop.","A gift card."], ans: 0, tag: "找細節", why: "店員說 it comes with a small poster。花店只是用來找書店的地標。" },
         { q: "How did Lulu feel about the writer being late?", opts: ["She didn't mind.", "She was very angry.", "She didn't notice.", "She left before the writer arrived."], ans: 0, tag: "情緒判讀", why: "她很高興看見朋友，並說最重要的是朋友來了。這兩點都支持她並不介意遲到。" }
       ]
     }
@@ -324,7 +324,7 @@ module.exports.reading.push({
       "opts": [
         "Paper flowers.",
         "Pottery.",
-        "Print a bag.",
+        "Print a bag with Chen.",
         "All three."
       ],
       "ans": 0,
@@ -437,13 +437,13 @@ module.exports.reading.push({
       "q": "What does Lee offer to do?",
       "opts": [
         "Wait with Kai’s picture while Kai gets the card.",
-        "Get both name cards in Room 2.",
+        "Get Kai’s name card in Room 2 while Kai waits outside.",
         "Show visitors the picture at 9:00.",
         "Drive the picture back to Kai’s home."
       ],
       "ans": 0,
       "tag": "理解代辦任務",
-      "why": "Lee 提議帶著畫在 Room 4 外等。領名牌是 Kai 要做的，訊息沒說 Lee 會代領。"
+      "why": "Lee 提議帶著畫在 Room 4 外等，由 Kai 自己去 Room 2 領名牌，不是 Lee 代領、Kai 等。"
     }
   ]
 });
@@ -764,11 +764,11 @@ module.exports.reading.push({
         "To tell people the hours when the plants were outside.",
         "To mark which plants were inside the art room.",
         "To explain how to grow a new plant at home.",
-        "To stop guests from using the hall after 11:00."
+        "To tell guests that the hall was closed from 10:00 to 11:00."
       ],
       "ans": 0,
       "tag": "對話意圖",
-      "why": "第二張交代 10 至 11 點植物搬出去曬太陽。沒有標出教室植物、種植方法或停止入場的時間。"
+      "why": "第二張交代 10 至 11 點植物搬出去曬太陽。沒有標出教室植物、種植方法，也沒說大廳那段時間關閉。"
     },
     {
       "q": "What did the guest suggest changing?",
@@ -1170,7 +1170,7 @@ module.exports.reading.push({
       "q": "Which road goes past the bakery?",
       "opts": [
         "The yellow road.",
-        "The blue road.",
+        "The blue road under the bridge.",
         "Both roads.",
         "Neither road."
       ],

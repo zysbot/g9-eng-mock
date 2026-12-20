@@ -102,7 +102,7 @@ module.exports = {
       items: [
         { q: "What is Ted’s mother’s job?", opts: ["She is a nurse.","She is a cook.","She is a teacher.","She is a photographer."], ans: 0, tag: "定位人物與工作", why: "文中說媽媽是 nurse。穿黑上衣的爸爸才是 cook。" },
         { q: "How many people are there in the photo?", opts: ["Four.","Three.","Five.","Six."], ans: 0, tag: "計數", why: "照片裡有兩位家長和兩個姐妹。Ted 在拍照，自己說不在照片裡。" },
-        { q: "Where is Lisa in the photo?", opts: ["In front of her parents.","Next to the camera.","Behind her father.","Under a table."], ans: 0, tag: "代名詞指涉", why: "Mia 和 Lisa 是 in front of them 的兩個女孩。them 指前面出現的爸爸和媽媽。" }
+        { q: "Where is Lisa in the photo?", opts: ["In front of her parents.","Next to the camera.","Behind her father in the black shirt.","Under a table."], ans: 0, tag: "代名詞指涉", why: "Mia 和 Lisa 是 in front of them 的兩個女孩。them 指爸爸和媽媽，所以 Lisa 不在爸爸後面。" }
       ]
     },
     {
@@ -384,7 +384,7 @@ module.exports.reading.push({
       "opts": [
         "Her pencil case.",
         "The eraser.",
-        "The red box.",
+        "The red box with two pens.",
         "The board."
       ],
       "ans": 0,
@@ -1244,13 +1244,13 @@ module.exports.reading.push({
       "q": "Which day can Lynn go to the club?",
       "opts": [
         "Thursday.",
-        "Tuesday.",
+        "Tuesday, with her group.",
         "Friday.",
         "Monday."
       ],
       "ans": 0,
       "tag": "比對時間與星期",
-      "why": "她週二有家庭安排，能去週四。週五停課，表格也無週一。"
+      "why": "她週二要和家人在一起，只能去週四。週五停課，表格也沒有週一。"
     },
     {
       "q": "What should Lynn take when she goes?",
