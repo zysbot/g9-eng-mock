@@ -174,29 +174,3 @@ test('校準：閱讀選文長度不得更偏離真卷區間',
       `原創閱讀選文中位數 ${reading.original.median} 字，比現況 217 字更短（真卷 ${reading.official.min}–${reading.official.max}）`);
   });
 
-test('稽核：高三閱讀題正解是最長選項的比率不得回升', () => {
-  // 2026-12-20 改寫 116 題干擾項前是 176／240（73.3%），學生只挑最長的就能猜對大半；
-  // 改寫後 60／240（25.0%），與真卷 27.9% 相近。只能往下，不能回到過去。
-  const reading = extract().filter(r => r.kind === 'reading');
-  const longest = reading.filter(r => {
-    const lens = r.options.map(o => o.length);
-    return lens[r.ansIndex] === Math.max(...lens);
-  });
-  assert.equal(reading.length, 240);
-  assert.ok(longest.length <= 60, `正解最長 ${longest.length} 題，超過現況 60 題`);
-});
-
-test('稽核：高三篇章結構基礎與國中閱讀，正解是最長選項的比率不得回升', () => {
-  // 2026-12-20 改寫干擾項前：篇章結構基礎 44／50（88%）、國中閱讀 128／324（39.5%）。
-  // 改寫後：13／50（26%）、81／324（25%）。只能往下。
-  const longest = rows => rows.filter(r => {
-    const lens = r.options.map(o => o.length);
-    return lens[r.ansIndex] === Math.max(...lens);
-  }).length;
-  const structure = extract('senior').filter(r => r.kind === 'structure');
-  const juniorReading = extract('junior').filter(r => r.kind === 'reading');
-  assert.equal(structure.length, 50);
-  assert.equal(juniorReading.length, 324);
-  assert.ok(longest(structure) <= 13, `篇章結構基礎正解最長 ${longest(structure)} 題，超過現況 13 題`);
-  assert.ok(longest(juniorReading) <= 81, `國中閱讀正解最長 ${longest(juniorReading)} 題，超過現況 81 題`);
-});

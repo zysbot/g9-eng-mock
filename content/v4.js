@@ -99,7 +99,7 @@ module.exports = {
       passage: "A science club put a little sugar on three cards. The cards were the same size. The students put the cards near three different ants’ homes and watched for ten minutes.\n\nCard A: Under a tree. 18 ants came.\nCard B: Under a small roof. 16 ants came.\nCard C: In the open sun. 4 ants came.\n\nBo: Ants must like dark places better.\nIvy: We put the cards near different homes. What if there were fewer ants near Card C at the start?\nBo: Good point. Next time let’s use two cards near each home. One card can be in the sun and one can be under a roof.",
       items: [
         { q: "Where did the fewest ants come to the card?", opts: ["In full sunlight.","Under a small roof.","Under a tree.","The number was the same in all places."], ans: 0, tag: "比較觀察數字", why: "三個地方分別有 18、16、4 隻。4 隻的卡片在太陽下。" },
-        { q: "Why does Ivy mention the ants’ homes?", opts: ["The cards may have started out near different numbers of ants.","The ants near Card C moved to the home under the tree during the test.","The club did not find all three cards after the test.","The homes kept all of the cards out of the sun."], ans: 0, tag: "理解反問", why: "三張卡靠著不同蟻窩。若其中一個蟻窩原本螞蟻就少，四隻這個結果也可能來自起點不同，不能只歸因於日照。" },
+        { q: "Why does Ivy mention the ants’ homes?", opts: ["The cards may have started out near different numbers of ants.","The ants near Card C moved to the home under the tree during the test.","The club could not find Card C after the ten minutes.","The homes kept the three cards out of the sun."], ans: 0, tag: "理解反問", why: "三張卡靠著不同蟻窩。若其中一個蟻窩原本螞蟻就少，四隻這個結果也可能來自起點不同，不能只歸因於日照。" },
         { q: "What do they plan to change in the next test?", opts: ["Put one card in the sun and one in the shade near each home.","Use one card near each home and put all the cards in the sun.","Put two cards under a roof near the home with the most ants.","Use the same three places but put less sugar on the sunny card."], ans: 0, tag: "理解改良方案", why: "Bo 建議每個蟻窩旁都放兩張卡，一張日照、一張有遮蔽。這樣同一個蟻窩能比較兩種環境。其他做法沒有做到每個蟻窩同時有兩個條件。" }
       ]
     },
@@ -882,13 +882,13 @@ module.exports.reading.push({
       "q": "How did Ms. Liu’s question change the contest?",
       "opts": [
         "It made the landing place matter.",
-        "It let everyone move the circle closer.",
+        "It let the players move the circle closer.",
         "It gave shorter flights more points.",
-        "It made the distance the only thing to check."
+        "It made the distance matter more than the landing."
       ],
       "ans": 0,
       "tag": "理解改良方案",
-      "why": "假定要送訊息，落點變得重要，後來明訂圈內才算。沒有移動圈；同樣落在圈內仍以更遠者勝；距離不再是唯一條件。"
+      "why": "假定要送訊息，落點變得重要，後來明訂圈內才算。沒有移動圈；同樣落在圈內仍以更遠者勝；距離並沒有比落點更重要。"
     }
   ]
 });
@@ -1169,8 +1169,8 @@ module.exports.reading.push({
       "q": "Which new test best follows the teacher's idea?",
       "opts": [
         "In each group, give some people A and the rest B.",
-        "Have every student use both cards on the same trip.",
-        "Give all visitors A and all students B again.",
+        "Have the students use both cards on the same trip.",
+        "Give the visitors A and the students B again.",
         "Show the picture only to people who already got lost."
       ],
       "ans": 0,

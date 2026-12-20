@@ -126,7 +126,7 @@ module.exports = {
       gloss: "cram 臨時用功；mock test 模擬考",
       items: [
         { q: "What does the teacher say about sleep?", opts: ["It is as important as reviewing.", "It matters less than reviewing.", "Students should sleep less before the exam.", "Sleep has nothing to do with scores."], ans: 0, tag: "找細節", why: "老師說 Sleep is as important as reviewing。" },
-        { q: "Which student follows the teacher’s advice most closely?", opts: ["A student who reviews after dinner and goes to bed on time.","A student who reviews all night before the exam.","A student who skips breakfast to read an old test.","A student who studies only when feeling too tired to think."], ans: 0, tag: "把建議應用到新情境", why: "老師建議晚餐後趁有精神複習，並提醒睡眠也很重要。晚餐後複習並準時睡覺，兩項建議都有做到。" },
+        { q: "Which student follows the teacher’s advice most closely?", opts: ["A student who reviews after dinner and goes to bed on time.","A student who crams the night before the exam.","A student who skips breakfast to read an old test.","A student who reviews late at night when too tired to think."], ans: 0, tag: "把建議應用到新情境", why: "老師建議晚餐後趁有精神複習，並提醒睡眠也很重要。晚餐後複習並準時睡覺，兩項建議都有做到。" },
         { q: "How did the boy who cried during the mock test probably feel after the teacher's talk?", opts: ["Calmer than before.", "More nervous.", "Angry at the teacher.", "Confused about the exam date."], ans: 0, tag: "情緒推論", why: "文章說 Many students felt calmer after hearing this, including a boy who had cried，表示那位男孩聽完後也比較平靜了。" }
       ]
     }
@@ -260,7 +260,7 @@ module.exports.reading.push({
  items:[
  {q:"What did the writer change before Monday?",opts:["The words below the last picture were removed.","The paper boat in the girl's hand was changed into a letter.","A friend was added to the picture.","The last picture was taken out."],ans:0,tag:"區分畫面和解讀",why:"作者拿掉圖下的文字。紙船變成信、朋友入畫都只是弟弟的想像，作者沒有改圖。"},
  {q:"Why did the writer most likely ask for six more pages?",opts:["To give each child room for an ending.","To make six copies of the same picture.","To put the original sentence on every page.","To teach the children six color words."],ans:0,tag:"前後線索",why:"六個孩子想出六種結局，接著出現六頁紙和六枝筆。每個孩子都能畫出自己的版本。"},
- {q:"Which idea best explains the writer's last action?",opts:["A single picture can tell different stories.","Children need help choosing the right color.","A story must have one clear answer.","Writing is always easier than drawing."],ans:0,tag:"理解結尾",why:"作者把圖下的句子拿掉後，六位孩子各想出不同結局。老師問選哪一個，他卻拿出六枝筆，暗示六種解讀都可以畫下來。"}
+ {q:"Which idea best explains the writer's last action?",opts:["A single picture can tell different stories.","Children need help choosing the right color.","A story should have one clear ending.","Writing a story is easier than drawing."],ans:0,tag:"理解結尾",why:"作者把圖下的句子拿掉後，六位孩子各想出不同結局。老師問選哪一個，他卻拿出六枝筆，暗示六種解讀都可以畫下來。"}
  ]});
 
 module.exports.cloze.push({
@@ -418,9 +418,9 @@ module.exports.reading.push({
       "q": "What does “everyone” mean in the guide’s remark about Sunday?",
       "opts": [
         "The twenty people who came on Sunday.",
-        "All forty people who signed up online.",
+        "The forty people who signed up online.",
         "The twenty people who finished the second tour.",
-        "Everyone who visited the museum that week."
+        "The people who visited the museum that week."
       ],
       "ans": 0,
       "tag": "限定指涉對象",
@@ -958,13 +958,13 @@ module.exports.reading.push({
       "q": "How does the shop owner’s idea address the two concerns?",
       "opts": [
         "It offers a route suited to each of two starting places.",
-        "It makes every visitor use the longer path around the playground.",
+        "It makes bus riders use the longer path around the playground.",
         "It lets people avoid the road by closing the bus stop.",
-        "It directs all families to the shorter walk from the bus stop."
+        "It sends families near the playground along the bus stop route."
       ],
       "ans": 0,
       "tag": "比較觀點",
-      "why": "店主為公車站和遊樂場附近兩起點保留不同指引。未統一路線，也未關公車站，家庭不全從同一處出發。"
+      "why": "店主為公車站和遊樂場附近兩起點保留不同指引。沒讓公車族繞遠路，也未關公車站，遊樂場附近的家庭另有路線。"
     },
     {
       "q": "Why would the town ask where a visitor started?",
@@ -991,12 +991,12 @@ module.exports.reading.push({
       "opts": [
         "Having her story recorded for class practice.",
         "Having her whole interview played at the fair.",
-        "Giving the principal a copy of all the class notes.",
-        "Changing the names in every interview before recording."
+        "Giving the principal a copy of the class notes.",
+        "Changing the names in her story before recording it."
       ],
       "ans": 0,
       "tag": "過去的許可",
-      "why": "最初只供練筆記而錄音。校慶播放後來才提出，沒有同意交出筆記或所有訪談先改名。"
+      "why": "最初只供練筆記而錄音。校慶播放後來才提出；她沒同意交出筆記，也沒要求錄音前先改名，刪名字是後來為校慶提的。"
     },
     {
       "q": "Why did Lin stop Jun?",
@@ -1122,9 +1122,9 @@ module.exports.reading.push({
       "q": "What did Lee learn by checking the box on Monday?",
       "opts": [
         "The number of tape rolls differed from the list.",
-        "The box had lost every item put in on Friday.",
+        "The box had lost half of the brushes and cups.",
         "Somebody had replaced six of the twelve brushes.",
-        "The Friday list had already recorded only two rolls of tape."
+        "The Friday list had already recorded two rolls of tape."
       ],
       "ans": 0,
       "tag": "直接細節與相近數字",
@@ -1146,9 +1146,9 @@ module.exports.reading.push({
       "q": "Which message would fit the evidence if the teacher asked for a summary?",
       "opts": [
         "A part of the supply was missing when the box was checked.",
-        "The box was empty because someone had taken all the items.",
+        "The brushes and cups were gone when the box was checked.",
         "The person who opened it was known to the whole class.",
-        "The art room had never had more than two rolls of tape."
+        "The box held two rolls of tape on Friday, as on Monday."
       ],
       "ans": 0,
       "tag": "找出符合證據的摘要",

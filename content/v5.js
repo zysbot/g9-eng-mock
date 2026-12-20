@@ -149,7 +149,7 @@ module.exports = {
       passage: "At our school, there is a small room called the \"Uniform Bank.\" It was started three years ago by a group of graduating students who didn't want to throw away their old uniforms. Families can donate uniforms that are too small, and other families can take what they need for free. Mrs. Deng, the teacher who runs the room, says more than two hundred uniforms have been donated so far this year. \"Some families have saved thousands of dollars,\" she said. \"A new school uniform here costs almost two thousand dollars for a full set.\" The room is open every Wednesday after school. Students who want to help can also join the folding team, which sorts the clothes by size every month.",
       gloss: "donate 捐贈；sort 分類",
       items: [
-        { q: "Mrs. Deng says some families have saved thousands of dollars. Which fact in the text best supports this?", opts: ["A full set of new uniforms costs almost two thousand dollars.","The room was started three years ago by a group of graduating students.","The clothes are sorted by size every month.","The room opens every Wednesday after school."], ans: 0, tag: "評估證據", why: "要證明「省下數千元」，得知道原本要花多少。文中只有「一整套新制服將近兩千元」這個價格可以支持這句話。開了幾年、整理方式和開放時間都與省下多少錢無關。" },
+        { q: "Mrs. Deng says some families have saved thousands of dollars. Which fact in the text best supports this?", opts: ["A full set of new uniforms costs almost two thousand dollars.","The room was started three years ago by a group of graduating students.","The clothes are sorted by size once a month.","The room opens on Wednesdays after school."], ans: 0, tag: "評估證據", why: "要證明「省下數千元」，得知道原本要花多少。文中只有「一整套新制服將近兩千元」這個價格可以支持這句話。開了幾年、整理方式和開放時間都與省下多少錢無關。" },
         { q: "Ling is in the seventh grade, and her uniform is now too small. What does the text say she can do?", opts: ["Donate it and take a bigger one for free.", "Sell it to the Uniform Bank for a small price.", "Trade it only with students in her own class.", "Pay almost two thousand dollars for a new set."], ans: 0, tag: "綜合兩項線索", why: "文章有兩句要合起來讀：families can donate uniforms that are too small，以及 other families can take what they need for free。兩句合起來就是捐出太小的、免費拿需要的。文中沒有提到賣錢或限定同班交換。" },
         { q: "Why is the folding team's work useful to a family looking for a uniform?", opts: ["The clothes are sorted by size, so the right one is easier to find.","The team makes new uniforms for the school.","The team opens the room on Monday and Friday, so families can come more often.","The team gives each family two thousand dollars."], ans: 0, tag: "從事件推論行為目的", why: "文章說 folding team 每月依尺寸整理衣服。對要找制服的家庭來說，衣服先按尺寸分好就比較容易找到合身的。製作新制服、另外開放時間、發錢都不是文中提到的工作。" }
       ]
@@ -443,8 +443,8 @@ module.exports.reading.push({
       "q": "Which sessions can Jen choose if she finishes Chapter 2 on Tuesday night and can only listen?",
       "opts": [
         "A and C.",
-        "Only B.",
-        "Only C.",
+        "B and C.",
+        "A and B.",
         "All three."
       ],
       "ans": 0,
@@ -932,8 +932,8 @@ module.exports.reading.push({
       "q": "How did Jen solve the problem?",
       "opts": [
         "She compared the class and picture on two sets of information.",
-        "She changed the names to make every letter look different.",
-        "She kept one letter and put all of the others away.",
+        "She changed the names to make the letters look different.",
+        "She kept one letter and put the other five away.",
         "She sent all six letters to the same place for one person."
       ],
       "ans": 0,
