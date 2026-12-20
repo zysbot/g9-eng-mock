@@ -134,13 +134,15 @@ test('校準：正解不得更常是最長選項（真卷約 28%，隨機 25%）
 const VOCAB_LEVELS = process.env.CEEC_VOCAB_LEVELS || path.join(process.env.HOME || '', 'corpus', 'ceec-vocab-levels.json');
 const hasVocabLevels = hasCorpus && fs.existsSync(VOCAB_LEVELS);
 
-test('校準：原創題庫在官方第 4～6 級字表上的確認涵蓋率不得下降',
+test('校準：原創題庫在官方第 1～6 級字表上的確認涵蓋率不得下降',
   { skip: !hasVocabLevels && '找不到大考中心詞彙分級表，跳過（設 CEEC_VOCAB_LEVELS 指向解析後的 JSON）' }, () => {
     const { run } = require('../../tools/audit/vocab-scope');
     const res = run(VOCAB_LEVELS, CORPUS);
-    // 2026-12-20 量得：810／4263＝19.0%，真正值得人工看一眼（字長≥7 且只出現 1～2 次）190 個。
-    assert.ok(res.confirmedInLevels456 >= 810, `官方字表確認涵蓋從 810 退步到 ${res.confirmedInLevels456}`);
-    assert.ok(res.flaggedCount <= 190, `低頻候選字從 190 個增加到 ${res.flaggedCount}`);
+    // 2026-12-19 量得（只有第4~6級表）：810／4263＝19.0%，低頻候選字 190 個。
+    // 2026-12-20 補齊第1~3級後量得：3614／4279＝84.5%，低頻候選字降到 71 個。
+    // 只能往更好改，不能退步到只有 4-6 級時的水準。
+    assert.ok(res.confirmedInLevels456 >= 3614, `官方字表確認涵蓋從 3614 退步到 ${res.confirmedInLevels456}`);
+    assert.ok(res.flaggedCount <= 71, `低頻候選字從 71 個增加到 ${res.flaggedCount}`);
   });
 
 const ITEM_STATS = process.env.CEEC_ITEM_STATS || path.join(process.env.HOME || '', 'corpus', 'ceec-item-stats.json');

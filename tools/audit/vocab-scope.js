@@ -162,9 +162,9 @@ if (require.main === module) {
   const res = run(levelsFile, officialPath);
   console.log(`詞彙分級查核（來源：${res.source}）`);
   console.log(`原創題庫共用了 ${res.totalDistinctWords} 個不同字型`);
-  console.log(`其中 ${res.confirmedInLevels456} 個可在官方第 4～6 級表上確認（涵蓋率 ${(res.coverageRate * 100).toFixed(1)}%）`);
-  console.log(`  第4級 ${res.byLevel[4]}　第5級 ${res.byLevel[5]}　第6級 ${res.byLevel[6]}`);
-  console.log(`同時不在官方第 4～6 級表、也不在 12 份真卷語料，且字長 ≥7 的字：${res.flaggedCount + res.likelyCommonButUnmatchedCount} 個`);
+  console.log(`其中 ${res.confirmedInLevels456} 個可在官方第 1～6 級表上確認（涵蓋率 ${(res.coverageRate * 100).toFixed(1)}%）`);
+  console.log(`  第1級 ${res.byLevel[1] || 0}　第2級 ${res.byLevel[2] || 0}　第3級 ${res.byLevel[3] || 0}　第4級 ${res.byLevel[4]}　第5級 ${res.byLevel[5]}　第6級 ${res.byLevel[6]}`);
+  console.log(`同時不在官方第 1～6 級表、也不在 12 份真卷語料，且字長 ≥7 的字：${res.flaggedCount + res.likelyCommonButUnmatchedCount} 個`);
   console.log(`  其中出現 ≥5 次的有 ${res.likelyCommonButUnmatchedCount} 個——重複出現這麼多次幾乎可以肯定是常見字，只是沒被這兩份語料收錄，不是真的疑慮`);
   console.log(`  真正值得人工看一眼的（只出現 1～2 次）：${res.flaggedCount} 個`);
   console.log('  ' + res.flagged.slice(0, 40).map(x => `${x.word}(${x.uses})`).join('、'));

@@ -186,12 +186,18 @@ if (require.main === module) {
     const limit = +(arg('--limit') || 0);
     const kind = arg('--kind');
     const excludeFile = arg('--exclude-ids');
+    const onlyIdsFile = arg('--only-ids');
     const checkpointPath = arg('--checkpoint');
 
     let allRows = extract();
     if (excludeFile) {
       const skip = new Set(fs.readFileSync(excludeFile, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l).id));
       allRows = allRows.filter(r => !skip.has(r.id));
+    }
+    if (onlyIdsFile) {
+      const raw = fs.readFileSync(onlyIdsFile, 'utf8').trim();
+      const keep = new Set(raw.startsWith('[') ? JSON.parse(raw) : raw.split('\n').filter(Boolean));
+      allRows = allRows.filter(r => keep.has(r.id));
     }
     if (kind) allRows = allRows.filter(r => r.kind === kind);
     if (limit) allRows = allRows.slice(0, limit);
