@@ -98,8 +98,8 @@ module.exports = {
       gloss: "rescue 救援；shallow 淺的",
       items: [
         { q: "Which best describes Lin’s view of the video?", opts: ["The boy was not really in danger.", "The dog belongs to her.", "The video was made by a company.", "The water was very deep."], ans: 0, tag: "找觀點", why: "Lin 說水淺、爸爸在旁，又說狗平常會這樣玩。這些是支持 Lin 看法的線索。" },
-        { q: "What do Lin and Amy agree on?", opts: ["The event should not be called a rescue.", "The dog is a hero.", "The video should be deleted.", "The boy's father was wrong."], ans: 0, tag: "比較觀點", why: "Amy 最後說 I agree that we should not call it a rescue，這是兩人唯一的共識。這類題要找兩段裡重疊的部分。" },
-        { q: "Why did the editor write the note?", opts: ["Because the first title was not accurate.", "Because Lin asked for money.", "Because the video was deleted.", "Because the dog was taken home."], ans: 0, tag: "理解目的", why: "編輯為第一版標題「救人」道歉，並補上 Lin 的說法，表示承認原標題不準確。" }
+        { q: "What do Lin and Amy agree on?", opts: ["The event should not be called a rescue.","The dog was a hero because it pulled the boy out.","The video should be deleted.","The boy's father should have stayed closer to him."], ans: 0, tag: "比較觀點", why: "Amy 最後說 I agree that we should not call it a rescue，這是兩人唯一的共識。這類題要找兩段裡重疊的部分。" },
+        { q: "Why did the editor write the note?", opts: ["Because the first title was not accurate.","Because Lin wanted the dog to be called a hero.","Because the video was deleted.","Because the dog was taken home."], ans: 0, tag: "理解目的", why: "編輯為第一版標題「救人」道歉，並補上 Lin 的說法，表示承認原標題不準確。" }
       ]
     },
     {
@@ -116,8 +116,8 @@ module.exports = {
       passage: "To the person who will sit at this desk next year,\n\nI am leaving this note in the drawer because I have wanted to read one like it for three years. Nobody left me anything, so I am starting it.\n\nFirst, the window next to you will not close all the way in winter. Bring a thick jacket in December, or you will be too cold to write.\n\nSecond, the school library is quiet after four o'clock. I did most of my work there. Neither my house nor the classroom was quiet enough for me.\n\nThird, you will meet a teacher who talks very fast. Don't be afraid to raise your hand. I waited until the second semester to ask my first question, and I still think about how much time I wasted.\n\nLast, as long as you try, nobody here will laugh at you. I was wrong about that for a whole year.\n\nGood luck.\nA ninth grader, June",
       items: [
         { q: "Why did the writer leave this note?", opts: ["Because nobody left one for them.", "Because a teacher asked them to.", "Because they lost something in the drawer.", "Because they will come back next year."], ans: 0, tag: "理解原因", why: "Nobody left me anything, so I am starting it——他想開始一個自己當年沒收到的傳統。" },
-        { q: "Where did the writer usually study?", opts: ["In the school library.", "At home.", "In the classroom.", "At a cram school."], ans: 0, tag: "找細節", why: "I did most of my work there（指圖書館）。家裡和教室都被他說不夠安靜。" },
-        { q: "What does the writer regret?", opts: ["Waiting too long to ask questions.", "Not joining a club.", "Sitting next to the window.", "Leaving the note too late."], ans: 0, tag: "情感推論", why: "I still think about how much time I wasted 表達後悔太晚舉手發問。regret 類的題目要找表示遺憾的句子。" }
+        { q: "Where did the writer usually study?", opts: ["In the school library.","At home after four o'clock.","In the classroom near the window.","At a cram school."], ans: 0, tag: "找細節", why: "I did most of my work there（指圖書館）。家裡和教室都被他說不夠安靜。" },
+        { q: "What does the writer regret?", opts: ["Waiting too long to ask questions.","Not joining a club.","Sitting next to the window that will not close.","Leaving the note too late."], ans: 0, tag: "情感推論", why: "I still think about how much time I wasted 表達後悔太晚舉手發問。regret 類的題目要找表示遺憾的句子。" }
       ]
     },
     {
@@ -237,13 +237,13 @@ module.exports.reading.push(...[
       {
         "opts": [
           "On the same day, give every other borrower an umbrella with a reminder and compare the two groups.",
-          "Use reminders only on days with heavy rain and signs only on sunny days.",
+          "Ask the ninth graders from Week 2 whether they liked the reminders on the handles better than the sign by the gate.",
           "Compare the price of the signs with the price of the umbrellas.",
           "Ask only students who returned umbrellas on time."
         ],
         "ans": 0,
         "tag": "設計公平比較",
-        "why": "兩週的天氣或借傘人群可能不同。把兩種傘交錯發給同一天的借傘者，比較各組準時歸還的比例，可以減少這些差異。若只問準時歸還的人，會漏掉另一群。",
+        "why": "兩週的借傘人群不同。同一天交錯發兩種傘再比較各組準時歸還比例，才能排除差異。問學生喜好或只問準時歸還的人，都看不出提醒的效果。",
         "q": "What would help the team find out whether the reminders made a difference?"
       }
     ]
@@ -258,7 +258,7 @@ module.exports.reading.push({
  title:"沒有字的那一頁",
  passage:"On Friday, our class finished a picture book for the children next door. On the last page, a girl stood by a river with a paper boat in her hand. Under the picture I wrote, “She was sad to say goodbye.”\n\nWhen I read the book to my little brother, he covered the words with his hand. “She's not saying goodbye,” he said. “She's sending a letter to a friend.”\n\nI took the words off the page on Sunday and tried the book with six children on Monday. I came home with six endings. On Tuesday I asked our teacher for six more pages.\n\n“Which ending did you choose?” she asked.\n\nI handed her six colored pencils.",
  items:[
- {q:"What did the writer change before Monday?",opts:["The words below the last picture were removed.","The boat was changed into a letter.","A friend was added to the picture.","The last picture was taken out."],ans:0,tag:"區分畫面和解讀",why:"作者拿掉圖下的文字。寄信給朋友是弟弟的想像，作者沒有把朋友畫進去。"},
+ {q:"What did the writer change before Monday?",opts:["The words below the last picture were removed.","The paper boat in the girl's hand was changed into a letter.","A friend was added to the picture.","The last picture was taken out."],ans:0,tag:"區分畫面和解讀",why:"作者拿掉圖下的文字。紙船變成信、朋友入畫都只是弟弟的想像，作者沒有改圖。"},
  {q:"Why did the writer most likely ask for six more pages?",opts:["To give each child room for an ending.","To make six copies of the same picture.","To put the original sentence on every page.","To teach the children six color words."],ans:0,tag:"前後線索",why:"六個孩子想出六種結局，接著出現六頁紙和六枝筆。每個孩子都能畫出自己的版本。"},
  {q:"Which idea best explains the writer's last action?",opts:["A single picture can tell different stories.","Children need help choosing the right color.","A story must have one clear answer.","Writing is always easier than drawing."],ans:0,tag:"理解結尾",why:"作者把圖下的句子拿掉後，六位孩子各想出不同結局。老師問選哪一個，他卻拿出六枝筆，暗示六種解讀都可以畫下來。"}
  ]});
@@ -323,7 +323,7 @@ module.exports.reading.push({
       "q": "Why did the museum leave a space open at first?",
       "opts": [
         "To invite stories from people who missed the first notice.",
-        "To put all the oldest objects in that space later.",
+        "To put the toy truck, the train ticket, and the kitchen clock there later.",
         "To save room for visitors to sit down.",
         "To find out which object visitors liked most."
       ],
@@ -348,12 +348,12 @@ module.exports.reading.push({
       "opts": [
         "People can add to the display even if they no longer have the object.",
         "A story has value only when the museum knows its date.",
-        "Every visitor must give the museum a different object.",
+        "Visitors should bring in a different object if they no longer own the old one.",
         "A museum should display fewer stories than objects."
       ],
       "ans": 0,
       "tag": "以結尾推論主旨",
-      "why": "三家已無法帶來舊物，Min 仍把他們的故事放進展覽。這個行動說明人仍可透過故事參與。"
+      "why": "三家已無法帶來舊物，Min 沒要他們改帶別的東西，仍把故事放進展覽，說明人可透過故事參與。"
     }
   ]
 });
@@ -443,8 +443,8 @@ module.exports.reading.push({
       "opts": [
         "The different sign-up methods make the groups hard to compare.",
         "The museum did not count anyone on Sunday.",
-        "People who pay always stay longer.",
-        "The guide did not attend either tour."
+        "People who paid NT$50 stayed longer than people on the free tour.",
+        "The guide was not at the Sunday tour and heard about it from others."
       ],
       "ans": 0,
       "tag": "評估證據的限制",
@@ -485,13 +485,13 @@ module.exports.reading.push({
       "q": "Which title fits the final story best?",
       "opts": [
         "Less Tap Water in June, With the Reason Still Open",
-        "Why Our New Garden Always Saves Water",
+        "Our New Garden Saved 40 Liters of Water for the School in June",
         "The Month When No Rain Fell at School",
         "Why We Stopped Keeping Water Records"
       ],
       "ans": 0,
       "tag": "找出符合證據的摘要",
-      "why": "最終稿確認六月少用了 40 公升自來水，並打算記錄降雨以查明原因。合適的標題要同時交代用量變少、原因待查。其他標題宣稱花園總能省水、停止記用水量，或整個月沒下雨，都超出了最後一稿。"
+      "why": "最終稿確認六月少用 40 公升自來水，並打算記錄降雨查明原因。說花園省了水是 Nao 初稿的說法，已被改掉；說沒下雨或停止記錄也不符。"
     }
   ]
 });
@@ -693,7 +693,7 @@ module.exports.reading.push(...[
       },
       {
         "q": "What is Jun suggesting to the seventh grader?",
-        "opts": ["Asking about hours is less useful than asking about difficulties.", "Seventh graders should not come to the question hour.", "Six hours a week is not enough to stay in the club.", "Students who practice at home usually leave the club."],
+        "opts": ["Asking about hours is less useful than asking about difficulties.","Seventh graders should not come to the question hour.","Six hours a week is not enough to stay in the club.","Students who practice at home, like Mei, usually leave the club after one term."],
         "ans": 0,
         "tag": "推敲話中用意",
         "why": "Jun 對照兩群人問的問題，暗示先弄清楚練習哪裡難，比只問每週幾小時更有幫助。他只分享觀察，沒說問時數會使人退出，也沒談在家練習或六小時夠不夠。"
@@ -714,7 +714,7 @@ module.exports.reading.push(...[
     "items": [
       {
         "q": "Why does the writer mention that the mother oiled the chain every spring?",
-        "opts": ["To show the family kept the bike ready even when no one rode it.", "To explain why the wheels were still in good condition.", "To show that the mother wanted to ride the bike herself.", "To give the reason the bike broke down three winters ago."],
+        "opts": ["To show the family kept the bike ready even when no one rode it.","To explain why the shop owner said the wheels were still in good condition.","To show that the mother wanted to ride the bike herself.","To give the reason the bike broke down three winters ago."],
         "ans": 0,
         "tag": "讓步語氣",
         "why": "三年沒人騎，母親卻年年上油，這個 though 帶出的對比顯示家人一直在維持這台車。輪子後來是要花大錢換掉的部分，可見上油並沒有保住輪子。"

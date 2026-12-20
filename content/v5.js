@@ -113,7 +113,7 @@ module.exports = {
       gloss: "subtitles 字幕；cram school 補習班",
       items: [
         { q: "What is true about the survey?", opts: ["Watching shows with subtitles was the most common answer.","Apps were more common than shows with subtitles.","Over half of the students chose shows with subtitles.","Reading English stories was more common than going to a cram school."], ans: 0, tag: "讀圖表", why: "有字幕節目獲 41%，是最高的一項但沒有超過一半。App 是 27%，低於 41%；閱讀故事 9%，也低於補習的 19%。" },
-        { q: "Why does the boy in Class 9-3 never skip the app?", opts: ["Because it only takes five minutes.", "Because it is free.", "Because his teacher checks it.", "Because it teaches grammar."], ans: 0, tag: "理解原因", why: "It takes five minutes, so I never skip it，so 前面就是理由。" },
+        { q: "Why does the boy in Class 9-3 never skip the app?", opts: ["Because it only takes five minutes.","Because it is free.","Because his teacher checks it.","Because it teaches him ten grammar rules a day."], ans: 0, tag: "理解原因", why: "It takes five minutes, so I never skip it，so 前面就是理由。" },
         { q: "What has happened to the girl in Class 9-7 since September?", opts: ["She reads faster than before.", "She stopped going to the cram school.", "She started using an app.", "She got tired of English."], ans: 0, tag: "現在完成式理解", why: "my reading speed has gotten much faster since September。現在完成式表示「從九月到現在的變化」。" }
       ]
     },
@@ -139,7 +139,7 @@ module.exports = {
       title: "一則簡短的訊息",
       passage: "On Monday, Min wrote “OK” in a message to his new teammate, Lina. Lina did not send her part of the report that night. “I thought you were mad at me,” she said the next day. Min explained that he only wanted to say “I got your message.”\n\nOn Tuesday, their teacher gave the class the same short message with and without a smiling face. The students did not all read it in the same way. Some said the picture made it feel warmer. Others said it made no difference.\n\nOn Friday, Min needed to know whether Lina could come to a meeting. He started to send a small picture of a clock. Then he stopped. Instead, he wrote, “Can we meet at four? Please tell me if you need a different time.”",
       items: [
-        { q: "Why did Lina wait to send her part of the report?", opts: ["She read Min’s “OK” as a sign he was angry.","Her teacher told her to stop working.","She wanted a meeting earlier that day.","Min never got her first message."], ans: 0, tag: "區分意圖與理解", why: "Lina 說她以為 Min 生氣；Min 實際上只想表示收到訊息。" },
+        { q: "Why did Lina wait to send her part of the report?", opts: ["She read Min’s “OK” as a sign he was angry.","Her teacher told her to stop working.","She wanted to meet Min at four before sending it.","Min never got her first message."], ans: 0, tag: "區分意圖與理解", why: "Lina 說她以為 Min 生氣；Min 實際上只想表示收到訊息。" },
         { q: "What did the class activity show?", opts: ["A picture did not change the message for every reader.","Every student liked the text without the picture.","A smiling face always made the text feel warmer.","The students could not read the text without help."], ans: 0, tag: "統整不同反應", why: "有些人覺得加圖更親切，有些人覺得沒差。不能把其中一組的看法套在全班。" },
         { q: "Why does Min most likely use words at the end?", opts: ["He wants Lina to know exactly what he is asking.","He wants to show Lina how a clock works.","He hopes Lina will finish the report by four.","He forgot what a clock picture looked like."], ans: 0, tag: "從選擇推敲目的", why: "前一次 Lina 把簡短 OK 解讀成生氣。結尾 Min 捨棄時鐘圖，改寫成四點能否見面的明確問句，並要求她回覆，顯示他想把問題說清楚。" }
       ]
@@ -149,9 +149,9 @@ module.exports = {
       passage: "At our school, there is a small room called the \"Uniform Bank.\" It was started three years ago by a group of graduating students who didn't want to throw away their old uniforms. Families can donate uniforms that are too small, and other families can take what they need for free. Mrs. Deng, the teacher who runs the room, says more than two hundred uniforms have been donated so far this year. \"Some families have saved thousands of dollars,\" she said. \"A new school uniform here costs almost two thousand dollars for a full set.\" The room is open every Wednesday after school. Students who want to help can also join the folding team, which sorts the clothes by size every month.",
       gloss: "donate 捐贈；sort 分類",
       items: [
-        { q: "Mrs. Deng says some families have saved thousands of dollars. Which fact in the text best supports this?", opts: ["A full set of new uniforms costs almost two thousand dollars.", "The room has been open for three years.", "The clothes are sorted by size every month.", "The room opens every Wednesday after school."], ans: 0, tag: "評估證據", why: "要證明「省下數千元」，得知道原本要花多少。文中只有「一整套新制服將近兩千元」這個價格可以支持這句話。開了幾年、整理方式和開放時間都與省下多少錢無關。" },
+        { q: "Mrs. Deng says some families have saved thousands of dollars. Which fact in the text best supports this?", opts: ["A full set of new uniforms costs almost two thousand dollars.","The room was started three years ago by a group of graduating students.","The clothes are sorted by size every month.","The room opens every Wednesday after school."], ans: 0, tag: "評估證據", why: "要證明「省下數千元」，得知道原本要花多少。文中只有「一整套新制服將近兩千元」這個價格可以支持這句話。開了幾年、整理方式和開放時間都與省下多少錢無關。" },
         { q: "Ling is in the seventh grade, and her uniform is now too small. What does the text say she can do?", opts: ["Donate it and take a bigger one for free.", "Sell it to the Uniform Bank for a small price.", "Trade it only with students in her own class.", "Pay almost two thousand dollars for a new set."], ans: 0, tag: "綜合兩項線索", why: "文章有兩句要合起來讀：families can donate uniforms that are too small，以及 other families can take what they need for free。兩句合起來就是捐出太小的、免費拿需要的。文中沒有提到賣錢或限定同班交換。" },
-        { q: "Why is the folding team's work useful to a family looking for a uniform?", opts: ["The clothes are sorted by size, so the right one is easier to find.", "The team makes new uniforms for the school.", "The team opens the room on days other than Wednesday.", "The team gives each family two thousand dollars."], ans: 0, tag: "從事件推論行為目的", why: "文章說 folding team 每月依尺寸整理衣服。對要找制服的家庭來說，衣服先按尺寸分好就比較容易找到合身的。製作新制服、另外開放時間、發錢都不是文中提到的工作。" }
+        { q: "Why is the folding team's work useful to a family looking for a uniform?", opts: ["The clothes are sorted by size, so the right one is easier to find.","The team makes new uniforms for the school.","The team opens the room on Monday and Friday, so families can come more often.","The team gives each family two thousand dollars."], ans: 0, tag: "從事件推論行為目的", why: "文章說 folding team 每月依尺寸整理衣服。對要找制服的家庭來說，衣服先按尺寸分好就比較容易找到合身的。製作新制服、另外開放時間、發錢都不是文中提到的工作。" }
       ]
     }
   ]
@@ -270,7 +270,7 @@ module.exports.reading.push(...[
       {
         "opts": [
           "Ten More Student Bikes in April Than in February",
-          "New Parking Area Brings 40 New Riders",
+          "New Parking Area Brings 40 More Students to School by Bike",
           "Only Five Students Still Ride to School",
           "School Loses Half Its Bikes in Two Months"
         ],
@@ -373,8 +373,8 @@ module.exports.reading.push({
       "opts": [
         "A seat may open up if the person who booked it is late.",
         "All seats have to be booked before lunch.",
-        "Only two seats may be booked.",
-        "A booked seat is held until the end of lunch."
+        "Two seats may be booked, and six are left open.",
+        "A booked seat stays empty for its owner until the end of lunch."
       ],
       "ans": 0,
       "tag": "規則改變與判斷",
@@ -457,7 +457,7 @@ module.exports.reading.push({
         "The Monday session is the only session she can attend that week.",
         "She can switch to C on Tuesday night.",
         "She must join B if she reads Chapter 2.",
-        "She can join any two sessions in the same week."
+        "She can also join C on Wednesday because she will finish Chapter 2 on Tuesday."
       ],
       "ans": 0,
       "tag": "使用時限規則",
@@ -487,7 +487,7 @@ module.exports.reading.push({
       "q": "What happens if a student scans a poster in the gym on Wednesday?",
       "opts": [
         "It opens the page for an older play.",
-        "It books a seat at 3:00.",
+        "It books a seat for the 3:00 show on May 20.",
         "It shows only the 1:00 show.",
         "It sends an email to the office."
       ],
@@ -499,7 +499,7 @@ module.exports.reading.push({
       "q": "What should someone do if they booked the older play by mistake?",
       "opts": [
         "Write to the school with the email used to book.",
-        "Try to book the 1:00 show again.",
+        "Scan the new code by the office and book the 1:00 show.",
         "Take down the posters in the gym.",
         "Send a photo of their seats."
       ],
@@ -639,7 +639,7 @@ module.exports.reading.push(...[
       },
       {
         "q": "According to the teacher, why can't Mei be sure about her reason yet?",
-        "opts": ["The two plants were not watered at the same time of day.", "The two plants were kept in different places.", "The two plants were bought on different days.", "Mei did not write down the two heights clearly."],
+        "opts": ["The two plants were not watered at the same time of day.","The two plants were kept in different places.","The two plants were bought on different days.","Mei did not write down how tall the two plants were after two weeks."],
         "ans": 0,
         "tag": "評估證據",
         "why": "老師明講紀錄清楚、兩盆放在同一個地方，文章也寫同一天買、用同一種土，所以其他三個說法都被文章否定。她指出的問題只有一個：澆水的時間不同，水量不是唯一的差別。"
@@ -660,10 +660,10 @@ module.exports.reading.push(...[
     "items": [
       {
         "q": "Why is Ann pleased with this photo?",
-        "opts": ["It shows the faces of the students in the back row.", "It was taken from the front of the stage.", "It is brighter than the other photos.", "It shows every member of the choir."],
+        "opts": ["It shows the faces of the students in the back row.","It was taken from the front, so the back row is easy to see.","It is brighter than the other photos.","It shows Ben and the other students in the front row."],
         "ans": 0,
         "tag": "綜合兩項線索",
-        "why": "要合併 Ann 的兩句話：平常從正面拍，後排只看得到一排後腦勺；這一張才看得到臉。從正面拍正是她抱怨的拍法，亮度是 Cho 提的，而 Ben 說他不在照片裡，可見沒有全員入鏡。"
+        "why": "合併 Ann 的兩句話：平常從正面拍，後排只看到一排頭；這張才看得到臉。從正面拍是她抱怨的拍法，亮度是 Cho 提的，Ben 也說自己不在照片裡。"
       },
       {
         "q": "What does Ben's question show that he believes?",
@@ -695,10 +695,10 @@ module.exports.reading.push(...[
       },
       {
         "q": "What does the last paragraph show about the writer?",
-        "opts": ["The writer has started to care more about the band than the room.", "The writer has decided to leave the band next year.", "The writer is angry that the room was taken away.", "The writer wants to practice in Room 12 one more time."],
+        "opts": ["The writer has started to care more about the band than the room.","The writer has decided to leave the band next year.","The writer is angry that the room was taken away.","The writer is sad because the band will not practice in Room 12 again."],
         "ans": 0,
         "tag": "概括作者的新理解",
-        "why": "走路回家時他發現自己完全沒在想那個房間，想的是明年樂團會有誰，重心已經從場地移到人。文章沒有提到要退團，也沒有寫他生氣或想再借一次教室。"
+        "why": "走路回家時作者沒在想那個房間，想的是明年樂團會有誰，重心已從場地移到人。文章沒提退團，也沒寫作者為失去教室難過或生氣。"
       },
       {
         "q": "Which is the best title for this passage?",

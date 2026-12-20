@@ -120,7 +120,7 @@ module.exports = {
       passage: "My cousin Tony lives in Taichung. Last month, he came to Taipei by train for the first time. He usually takes a bus. The train ride was only forty minutes, and the bus ride is usually three hours.\n\nOn Saturday we tried stinky tofu at the night market. Tony did not like the smell at first, but he ate it all. On Sunday we rode bikes by the river. Tony often falls off his bike, but this time he did not fall. “Can I come back by train next month?” he asked.",
       gloss: "stinky tofu 臭豆腐",
       items: [
-        { q: "How did Tony come to Taipei last month?", opts: ["By train.","By bus.","By car.","By MRT."], ans: 0, tag: "比較平時與這次", why: "搭火車是上個月這次的事。巴士是 Tony 平常搭的交通工具。" },
+        { q: "How did Tony come to Taipei last month?", opts: ["By train.","By bus, for three hours.","By car.","By MRT."], ans: 0, tag: "比較平時與這次", why: "搭火車是上個月這次的事。巴士要坐三小時，是 Tony 平常搭的交通工具。" },
         { q: "What did Tony think about stinky tofu at first?", opts: ["He didn't like the smell.", "He loved it right away.", "He had never heard of it.", "He was afraid to try it."], ans: 0, tag: "理解原因", why: "文章寫 Tony did not like the smell at first, but he ate it all——一開始不喜歡味道，但後來整份吃完。at first 指的就是最初的反應。" },
         { q: "Why does Tony probably want to come back by train?", opts: ["The train ride is much shorter.","The bus is often late.","The train ticket is free.","There is no bus from Taichung."], ans: 0, tag: "用兩項資訊推論", why: "四十分鐘與三小時是文章提供的線索。票價和誤點都沒有提到。" }
       ]
@@ -320,19 +320,19 @@ module.exports.reading.push({
       "q": "Tina comes to Room 3 at 4:10. What is true then?",
       "opts": [
         "The room is open, but the film is not on yet.",
-        "The room is still closed.",
+        "The room is still closed. The door opens at 4:20 p.m.",
         "The film starts at that time.",
-        "The film is already on."
+        "The film is already on. It started at 4:00."
       ],
       "ans": 0,
       "tag": "區分開始時間",
-      "why": "門在 4:00 開，電影 4:20 才開始。4:10 介於這兩個時間之間。"
+      "why": "門在 4:00 開，4:20 是電影開始的時間，不是開門時間。4:10 時門已開、電影還沒開始。"
     },
     {
       "q": "What can Ben bring into Room 3?",
       "opts": [
         "A bottle of water.",
-        "A bag of bread.",
+        "A bag of bread from home.",
         "A box of rice.",
         "An apple."
       ],
@@ -828,13 +828,13 @@ module.exports.reading.push({
       "q": "Where should Ivy and her friend be at 9:05 if both are in Team Two?",
       "opts": [
         "In the garden.",
-        "In the hall.",
+        "In the hall with Team One.",
         "By the gym.",
         "By the gate."
       ],
       "ans": 0,
       "tag": "把公告規則用在情境",
-      "why": "9:05 在開始到換區之間，二隊先在花園。大廳這時屬一隊，體育館只是集合點，門口是最後集合垃圾袋處。"
+      "why": "9:05 在開始到換區之間，二隊先在花園。大廳這時是一隊在用，體育館只是集合點，門口是最後放垃圾袋處。"
     },
     {
       "q": "Why does Ivy ask the friend to wait ten minutes before going to the hall?",
@@ -985,11 +985,11 @@ module.exports.reading.push({
         "Her own painting.",
         "Her name card.",
         "The floor.",
-        "The boat."
+        "The picture with a boat."
       ],
       "ans": 0,
       "tag": "代名詞指涉",
-      "why": "Lia 接著描述圖裡最大的東西，所以 it 指她自己的畫。名牌、地板和船不包含這幅畫的主景。"
+      "why": "Lia 說自己的畫沒有船，再描述畫裡最大的東西，所以 it 指她自己的畫，不是有船的那幅。"
     }
   ]
 });

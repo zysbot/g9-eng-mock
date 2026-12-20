@@ -98,8 +98,8 @@ module.exports = {
       title: "三張卡片與螞蟻",
       passage: "A science club put a little sugar on three cards. The cards were the same size. The students put the cards near three different ants’ homes and watched for ten minutes.\n\nCard A: Under a tree. 18 ants came.\nCard B: Under a small roof. 16 ants came.\nCard C: In the open sun. 4 ants came.\n\nBo: Ants must like dark places better.\nIvy: We put the cards near different homes. What if there were fewer ants near Card C at the start?\nBo: Good point. Next time let’s use two cards near each home. One card can be in the sun and one can be under a roof.",
       items: [
-        { q: "Where did the fewest ants come to the card?", opts: ["In the open sun.","Under a small roof.","Under a tree.","The number was the same in all places."], ans: 0, tag: "比較觀察數字", why: "三個地方分別有 18、16、4 隻。4 隻的卡片在太陽下。" },
-        { q: "Why does Ivy mention the ants’ homes?", opts: ["The cards may have started out near different numbers of ants.","The ants moved their homes after the test.","The club did not find all three cards after the test.","The homes kept all of the cards out of the sun."], ans: 0, tag: "理解反問", why: "三張卡靠著不同蟻窩。若其中一個蟻窩原本螞蟻就少，四隻這個結果也可能來自起點不同，不能只歸因於日照。" },
+        { q: "Where did the fewest ants come to the card?", opts: ["In full sunlight.","Under a small roof.","Under a tree.","The number was the same in all places."], ans: 0, tag: "比較觀察數字", why: "三個地方分別有 18、16、4 隻。4 隻的卡片在太陽下。" },
+        { q: "Why does Ivy mention the ants’ homes?", opts: ["The cards may have started out near different numbers of ants.","The ants near Card C moved to the home under the tree during the test.","The club did not find all three cards after the test.","The homes kept all of the cards out of the sun."], ans: 0, tag: "理解反問", why: "三張卡靠著不同蟻窩。若其中一個蟻窩原本螞蟻就少，四隻這個結果也可能來自起點不同，不能只歸因於日照。" },
         { q: "What do they plan to change in the next test?", opts: ["Put one card in the sun and one in the shade near each home.","Use one card near each home and put all the cards in the sun.","Put two cards under a roof near the home with the most ants.","Use the same three places but put less sugar on the sunny card."], ans: 0, tag: "理解改良方案", why: "Bo 建議每個蟻窩旁都放兩張卡，一張日照、一張有遮蔽。這樣同一個蟻窩能比較兩種環境。其他做法沒有做到每個蟻窩同時有兩個條件。" }
       ]
     },
@@ -108,7 +108,7 @@ module.exports = {
       passage: "Dear Mr. Huang,\n\nI am writing to say sorry. Yesterday afternoon, my friends and I were playing baseball behind the school. I hit the ball too hard, and it broke the window of your car. I didn't tell you right away because I was afraid. My mother said that running away makes a small problem bigger, and she was right.\n\nI will pay for the window myself. I have three thousand dollars from Chinese New Year. If it is not enough, I will wash cars on weekends until I pay it all back.\n\nI am also sorry about playing so close to the parking lot. We will move to the far side of the playground from now on.\n\nYours truly,\nChen Wei",
       items: [
         { q: "Why didn't Chen Wei tell Mr. Huang at once?", opts: ["He was afraid.", "He didn't know whose car it was.", "His mother told him not to.", "He didn't see the window break."], ans: 0, tag: "理解原因", why: "信裡寫 I didn't tell you right away because I was afraid。媽媽其實是叫他不要逃避。" },
-        { q: "When will Chen Wei start washing cars?", opts: ["Only if his own three thousand dollars does not cover the window.", "Every weekend from now on, whatever the window costs.", "As soon as Mr. Huang asks him to pay for the window.", "After the games move to the far side of the playground."], ans: 0, tag: "if 條件句", why: "信裡是 If it is not enough, I will wash cars on weekends——洗車是「錢不夠才會發生」的備案，不是已經決定要做的事。黃先生沒有要求他，球賽改地點也和賠錢無關。" },
+        { q: "When will Chen Wei start washing cars?", opts: ["Only if his own three thousand dollars does not cover the window.","Every weekend from now on, whatever the window costs.","As soon as Mr. Huang asks him to pay for the window.","After he and his friends move their games to the far side of the playground."], ans: 0, tag: "if 條件句", why: "信裡是 If it is not enough, I will wash cars on weekends——洗車是「錢不夠才會發生」的備案，不是已經決定要做的事。黃先生沒有要求他，球賽改地點也和賠錢無關。" },
         { q: "What is Chen Wei's main purpose in this letter?", opts: ["To say sorry and offer to pay.", "To ask for money.", "To invite Mr. Huang to a game.", "To explain the rules of baseball."], ans: 0, tag: "主旨", why: "全信兩個重點：道歉與賠錢。問 main purpose 要看整體，不是只看某一句。" }
       ]
     },
@@ -118,7 +118,7 @@ module.exports = {
       gloss: "sandals 涼鞋；campsite 營地",
       items: [
         { q: "What happened to the little brother?", opts: ["He hurt himself on a rock.", "He got lost in the mountains.", "He fell into the river.", "He caught a cold."], ans: 0, tag: "找細節", why: "文章寫 my little brother hurt himself on a sharp rock。" },
-        { q: "What did the family learn from this trip?", opts: ["It's safer to wear shoes at the campsite.", "It's better to camp in summer.", "Sandals keep feet warmer.", "Tents are too heavy to carry."], ans: 0, tag: "理解原因", why: "文章說 it's smarter to wear shoes, not sandals, around the campsite。" },
+        { q: "What did the family learn from this trip?", opts: ["It's safer to wear shoes at the campsite.","It's better to camp in summer.","It's smarter to wear sandals around the campsite.","Tents are too heavy to carry."], ans: 0, tag: "理解原因", why: "文章說 it's smarter to wear shoes, not sandals, around the campsite，穿涼鞋的說法剛好相反。" },
         { q: "What does the brother's last sentence show?", opts: ["He still wants to camp, even after getting hurt.", "He has decided not to camp with his family again.", "He thinks his father should have helped him sooner.", "He will only camp when the weather is warmer."], ans: 0, tag: "情緒判讀", why: "他說 I will be more careful next time, but I still want to come camping again。but 前面是檢討，後面才是他真正的意思：受了傷仍想再來。文中沒有他怪爸爸或挑季節的內容。" }
       ]
     }
@@ -322,12 +322,12 @@ module.exports.reading.push({
       "opts": [
         "Opening the window alone did not cool the room much in ten minutes.",
         "The fan made the room hotter.",
-        "The temperature outside was the same on both days.",
+        "The room stayed warm on Wednesday because Jun forgot to open the window.",
         "The room cooled more quickly than on Tuesday."
       ],
       "ans": 0,
       "tag": "區分觀察與推論",
-      "why": "週三只開窗，十分鐘後幾乎沒有變化。文章沒有測量兩天的外面氣溫，也沒有說風扇使房間變熱。"
+      "why": "週三只開窗不開風扇，十分鐘後幾乎沒變涼。Jun 有開窗；文章沒說風扇使房間變熱，週三也沒有比週二更快變涼。"
     },
     {
       "q": "What does Mei want to test next?",
@@ -404,7 +404,7 @@ module.exports.reading.push({
       "q": "Which plan lets Jia reach home on time?",
       "opts": [
         "Helping at the library.",
-        "Helping at the gym.",
+        "Helping with the race at the gym.",
         "Both plans.",
         "Neither plan."
       ],
@@ -443,7 +443,7 @@ module.exports.reading.push({
       "opts": [
         "The two groups did not start in the same place.",
         "More students used sign B.",
-        "Sign A had different words from sign B.",
+        "The words on sign A were different from the words on sign B.",
         "No students with sign A found the gate."
       ],
       "ans": 0,
@@ -870,7 +870,7 @@ module.exports.reading.push({
       "q": "Why did Ray lose the second contest?",
       "opts": [
         "His plane did not reach the required landing area.",
-        "Another plane went farther than his.",
+        "Nia's plane flew farther than his in the second contest.",
         "He flew his first plane through the door.",
         "He had to carry a real message in the plane."
       ],

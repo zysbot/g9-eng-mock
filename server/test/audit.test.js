@@ -185,3 +185,18 @@ test('稽核：高三閱讀題正解是最長選項的比率不得回升', () =>
   assert.equal(reading.length, 240);
   assert.ok(longest.length <= 60, `正解最長 ${longest.length} 題，超過現況 60 題`);
 });
+
+test('稽核：高三篇章結構基礎與國中閱讀，正解是最長選項的比率不得回升', () => {
+  // 2026-12-20 改寫干擾項前：篇章結構基礎 44／50（88%）、國中閱讀 128／324（39.5%）。
+  // 改寫後：13／50（26%）、81／324（25%）。只能往下。
+  const longest = rows => rows.filter(r => {
+    const lens = r.options.map(o => o.length);
+    return lens[r.ansIndex] === Math.max(...lens);
+  }).length;
+  const structure = extract('senior').filter(r => r.kind === 'structure');
+  const juniorReading = extract('junior').filter(r => r.kind === 'reading');
+  assert.equal(structure.length, 50);
+  assert.equal(juniorReading.length, 324);
+  assert.ok(longest(structure) <= 13, `篇章結構基礎正解最長 ${longest(structure)} 題，超過現況 13 題`);
+  assert.ok(longest(juniorReading) <= 81, `國中閱讀正解最長 ${longest(juniorReading)} 題，超過現況 81 題`);
+});
