@@ -131,6 +131,36 @@ test('校準：正解不得更常是最長選項（真卷約 28%，隨機 25%）
     assert.ok(r.original <= 52, `原創題的正解最長比率 ${r.original}%，比現況 52% 還差`);
   });
 
+const VOCAB_LEVELS = process.env.CEEC_VOCAB_LEVELS || path.join(process.env.HOME || '', 'corpus', 'ceec-vocab-levels.json');
+const hasVocabLevels = hasCorpus && fs.existsSync(VOCAB_LEVELS);
+
+test('校準：原創題庫在官方第 4～6 級字表上的確認涵蓋率不得下降',
+  { skip: !hasVocabLevels && '找不到大考中心詞彙分級表，跳過（設 CEEC_VOCAB_LEVELS 指向解析後的 JSON）' }, () => {
+    const { run } = require('../../tools/audit/vocab-scope');
+    const res = run(VOCAB_LEVELS, CORPUS);
+    // 2026-12-20 量得：810／4263＝19.0%，真正值得人工看一眼（字長≥7 且只出現 1～2 次）190 個。
+    assert.ok(res.confirmedInLevels456 >= 810, `官方字表確認涵蓋從 810 退步到 ${res.confirmedInLevels456}`);
+    assert.ok(res.flaggedCount <= 190, `低頻候選字從 190 個增加到 ${res.flaggedCount}`);
+  });
+
+const ITEM_STATS = process.env.CEEC_ITEM_STATS || path.join(process.env.HOME || '', 'corpus', 'ceec-item-stats.json');
+const hasItemStats = hasCorpus && fs.existsSync(ITEM_STATS);
+
+test('真人作答統計：587 題真題必須逐題對得上官方答對率／選項分析',
+  { skip: !hasItemStats && '找不到大考中心逐題作答統計，跳過（設 CEEC_ITEM_STATS）' }, () => {
+    const { loadStats, join, baseline } = require('../../tools/audit/empirical');
+    const { loadAnswerKeys, buildOfficialRows } = require('../../tools/audit/review-official');
+    const official = JSON.parse(fs.readFileSync(CORPUS, 'utf8'));
+    const rows = buildOfficialRows(official, loadAnswerKeys(path.join(__dirname, '..', '..', 'assets', 'past-exams-senior.js')));
+    const { joined, missing } = join(rows, loadStats(ITEM_STATS));
+    // 對不上就代表題號對照或語料解析壞掉了，這是整個第六節分析的地基。
+    assert.equal(missing.length, 0, `有 ${missing.length} 題對不上官方統計：${missing.slice(0, 5)}`);
+    assert.equal(joined.length, 587, `對上的題數從 587 變成 ${joined.length}`);
+    // 真題整體答對率約 53%，偏離太多代表 join 錯位（接到別題的統計）。
+    const all = baseline(joined)._all.P.mean;
+    assert.ok(all > 50 && all < 56, `真題整體答對率 ${all}%，超出合理範圍，join 可能錯位`);
+  });
+
 test('校準：閱讀選文長度不得更偏離真卷區間',
   { skip: !hasCorpus && '找不到官方真卷語料，跳過' }, () => {
     const { main } = require('../../tools/audit/calibrate');
