@@ -28,7 +28,7 @@ module.exports = {
     { q: "My new phone is ___ than my old one.", opts: ["lighter", "light", "lightest", "more light"], ans: 0, tag: "比較級", why: "有 than 就要用比較級。light 是單音節字，直接加 -er 變 lighter，不加 more。" },
     { q: "This is ___ restaurant in our town.", opts: ["the most popular", "more popular", "popular", "most popularer"], ans: 0, tag: "最高級", why: "in our town 表示範圍，用最高級；popular 是三音節字，要用 the most popular。" },
     { q: "Your idea sounds ___ . Let's try it.", opts: ["great","greatly","to be great","greatness"], ans: 0, tag: "連綴動詞", why: "sound / look / taste / smell / feel 是連綴動詞，後面接形容詞，不接副詞。" },
-    { q: "The teacher had us ___ the classroom after the party.", opts: ["clean","to clean","cleans","cleaned"], ans: 0, tag: "使役動詞 have", why: "have someone + 原形動詞 表示「要某人做某事」。記 make / let / have 都接原形。" },
+    { q: "The teacher had us ___ the classroom after the party.", opts: ["clean","to clean","cleans","cleaned"], ans: 0, tag: "使役動詞 have", why: "have someone + 原形動詞 表示「要某人做某事」。記 make / let / have 都接原形。to clean、cleans、cleaned 都不符合 have 使役後接原形的規則。" },
     { q: "I saw him ___ into the convenience store a minute ago.", opts: ["go", "to go", "went", "goes"], ans: 0, tag: "感官動詞", why: "see someone + 原形動詞，表示看到整個動作發生。going 也可以，但 to go 和過去式都不行。" },
     { q: "Nina was alone in the kitchen when she hurt ___ while cutting onions.", opts: ["herself", "her", "hers", "she"], ans: 0, tag: "反身代名詞", why: "Nina 一個人在廚房，切洋蔥時傷到自己。同一個人既是動作的主詞，也是受詞，這裡用反身代名詞 herself。her 在這裡會指另一個人。" },
     { q: "___ of the students in my class likes the new seat plan.", opts: ["None", "No one of", "Any", "Both"], ans: 0, tag: "不定代名詞", why: "none of + 複數名詞 表示「沒有一個」，動詞可用單數 likes。no one 不能接 of。" },
@@ -36,7 +36,7 @@ module.exports = {
     { q: "I solved problem A in one minute. Problem B took me ten minutes, and I still needed help. For me, problem B was ___.", opts: ["more difficult than problem A","easier than problem A","just as easy as problem A","the only one I could solve alone"], ans: 0, tag: "比較級與語意", why: "兩題都由同一個人作答。A 一分鐘就解決，B 用了十分鐘還要人幫，因此 B 較難。選項若說他能獨立解出 B，就和 still needed help 衝突。" },
     { q: "If she ___ hard, she will pass the exam.", opts: ["studies", "study", "studied", "will study"], ans: 0, tag: "if 條件句", why: "if 子句用現在式，主詞 she 是第三人稱單數，動詞加 s → studies。" },
     { q: "The coffee smells ___ , but it tastes bitter.", opts: ["good", "well", "nicely", "badly"], ans: 0, tag: "連綴動詞", why: "smell 是連綴動詞，後面要接形容詞 good，不能接副詞 well。" },
-    { q: "Let the children ___ in the yard for a while.", opts: ["play", "to play", "playing", "played"], ans: 0, tag: "使役動詞 let", why: "let someone + 原形動詞，表示「讓某人做某事」。" },
+    { q: "Let the children ___ in the yard for a while.", opts: ["play", "to play", "playing", "played"], ans: 0, tag: "使役動詞 let", why: "let someone + 原形動詞，表示「讓某人做某事」。to play、playing、played 都不能接在 let someone 後面。" },
     { q: "This pen does not write well. Do you have a better ___ ?", opts: ["one", "it", "them", "ones"], ans: 0, tag: "one / it", why: "指「同類的另一支筆」用 one；it 專指前面提到的那一支，會變成要同一支筆。a better 後面接單數，所以不是 ones。" },
     { q: "I do not like these shoes. Can I try the black ___ ?", opts: ["ones", "one", "it", "them"], ans: 0, tag: "one / ones", why: "shoes 是複數，同類的另一雙用 ones。one 是單數；it 和 them 不能接在 the black 後面當名詞。" },
     { q: "___ it was raining hard, the game went on.", opts: ["Although", "Because", "If", "So"], ans: 0, tag: "副詞子句 although", why: "下大雨卻還是繼續比賽，前後語意相反，用 Although。選 Because 會變成因為下大雨所以比賽照常，邏輯不通。" },
@@ -226,7 +226,7 @@ module.exports.reading.push(...[
         ],
         "ans": 3,
         "tag": "交叉比對",
-        "why": "C 的字是 B 的兩倍大，但 B 多了三人讀對。注意題目是從 B 的角度比較。",
+        "why": "C 的字是 B 的兩倍大，但 B 多了三人讀對。注意題目是從 B 的角度比較。B 是黑字、C 是白字，不是都黑字；C 的字較大而非較小；多三人讀對的是 B，不是 C。",
         "q": "What can we learn from B and C?"
       },
       {

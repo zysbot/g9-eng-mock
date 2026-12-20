@@ -17,9 +17,12 @@ function load(file) {
   return fs.readFileSync(path.join(__dirname, file), 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
 }
 
-function scoreExplain() {
-  const gold = load('explain-gold.jsonl');
-  const rows = new Map(extract().map(r => [r.id, r]));
+// 國中題號 v1–v6 開頭，高三 s1–s5 開頭；兩邊的標註放在同一個檔，分開算也合起來算。
+const stageOf = id => (id.startsWith('s') ? 'senior' : 'junior');
+
+function scoreExplain(stage) {
+  const gold = load('explain-gold.jsonl').filter(g => !stage || stageOf(g.id) === stage);
+  const rows = new Map([...extract('junior'), ...extract('senior')].map(r => [r.id, r]));
   let tp = 0, fp = 0, tn = 0, fn = 0;
   const wrong = [];
   for (const g of gold) {
@@ -38,8 +41,12 @@ function scoreExplain() {
 }
 
 if (require.main === module) {
+  for (const [label, st] of [['國中', 'junior'], ['高三', 'senior']]) {
+    const x = scoreExplain(st);
+    console.log(`${label}（n=${x.n}）正確率 ${x.accuracy}｜precision ${x.precision}｜recall ${x.recall}｜TP ${x.tp} FP ${x.fp} TN ${x.tn} FN ${x.fn}`);
+  }
   const r = scoreExplain();
-  console.log(`解說偵測器 vs 人工標註（n=${r.n}）`);
+  console.log(`解說偵測器 vs 人工標註（合計 n=${r.n}）`);
   console.log(`  正確率 ${r.accuracy}｜precision ${r.precision}｜recall ${r.recall}｜F1 ${r.f1}`);
   console.log(`  TP ${r.tp} FP ${r.fp} TN ${r.tn} FN ${r.fn}`);
   if (r.wrong.length) {
@@ -48,4 +55,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { scoreExplain };
+module.exports = { scoreExplain, stageOf };

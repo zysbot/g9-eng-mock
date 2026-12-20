@@ -121,9 +121,9 @@ module.exports = {
       title: "燈怎麼提早熄了？",
       passage: "Our school’s Science Day is next week. A group of ninth graders made a board about people who solved small problems before they became big ones.\n\nOne story is about a girl named Lena. She made a program to turn off classroom lights after everyone left. Her brother held the door open during a test. The lights went off even though he was still in the room. “At school, people always close the door,” a friend said. Lena wrote down when the program failed.\n\nA month later the problem happened again during a class show. This time, the door was kept open so visitors could come in. Lena read her note and knew which part of the program to change.",
       items: [
-        { q: "Why did Lena write a note during the test?", opts: ["To remember when the lights went off too soon.","To tell people to leave the door open.","To remind her brother to turn off the lights.","To prepare a speech for Science Day."], ans: 0, tag: "從事件推論行為目的", why: "哥哥還在教室裡，燈卻熄了。她記下程式在哪種情況下失靈。" },
+        { q: "Why did Lena write a note during the test?", opts: ["To remember when the lights went off too soon.","To tell people to leave the door open.","To remind her brother to turn off the lights.","To prepare a speech for Science Day."], ans: 0, tag: "從事件推論行為目的", why: "哥哥還在教室裡，燈卻熄了。她記下程式在哪種情況下失靈。她沒有要人把門開著，也不是提醒哥哥關燈或準備科學日演講。" },
         { q: "What did Lena’s friend assume?", opts: ["People would close the door in real use.","No visitors would come to school.","The light could never be turned off.","Lena’s brother would write a new program."], ans: 0, tag: "辨識人物假設", why: "朋友說在學校大家總會關門，表示他不認為測試時的情形會出現在實際使用中。" },
-        { q: "Which would be the best title for Lena’s story?", opts: ["A Small Note That Helped Later","The Best Way to Plan a Class Show","Two Ways to Save Money on Lights","The Day Lena Lost Her Program"], ans: 0, tag: "用中心主旨選標題", why: "先記錄失靈條件，後來遇到同樣情況就知道要改哪裡。標題要能概括這兩個段落。" }
+        { q: "Which would be the best title for Lena’s story?", opts: ["A Small Note That Helped Later","The Best Way to Plan a Class Show","Two Ways to Save Money on Lights","The Day Lena Lost Her Program"], ans: 0, tag: "用中心主旨選標題", why: "先記錄失靈條件，後來遇到同樣情況就知道要改哪裡。標題要能概括這兩個段落。文中沒談怎麼規劃班級表演或省電費，Lena 也沒有弄丟程式。" }
       ]
     },
     {
@@ -429,7 +429,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "結尾主旨",
-      "why": "留言本身仍很短，但有照片號碼就可以對回是哪張。重要的是補了一項能辨認作品的資訊。"
+      "why": "留言本身仍很短，但有照片號碼就可以對回是哪張。重要的是補了一項能辨認作品的資訊。文中沒說訪客從此不寫留言、美術老師換了照片，或號碼讓畫裡的燈變亮。"
     }
   ]
 });
