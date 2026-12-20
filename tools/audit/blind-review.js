@@ -128,19 +128,33 @@ function concernsOf(v) {
   return Array.isArray(v.concerns) ? v.concerns.filter(Boolean) : [];
 }
 
-async function run(prompts, ask) {
-  const out = [];
+async function askBatch(ask, batch) {
+  const res = await ask({
+    instructions: REVIEWER,
+    input: { items: batch.map(b => b.prompt) },
+    schema: reviewSchema,
+    schemaName: 'blind_audit'
+  });
+  if (!Array.isArray(res?.items) || res.items.length !== batch.length) throw new Error('審題未回傳全部題目');
+  return batch.map((b, j) => ({ id: b.row.id, verdict: res.items[j] }));
+}
+
+// 一批（預設 5 題）失敗時不整批放棄：退化成逐題重試，單題仍失敗才記錄錯誤，
+// 並且每批都存一次進度檔，中途斷線也不會把已經花掉的呼叫費用全部丟掉。
+// resume：已經做完的判決（從舊進度檔讀來），prompts 應該已經排除這些 id。
+async function run(prompts, ask, { checkpoint, resume = [] } = {}) {
+  const out = [...resume];
   for (let i = 0; i < prompts.length; i += 5) {
     const batch = prompts.slice(i, i + 5);
-    const res = await ask({
-      instructions: REVIEWER,
-      input: { items: batch.map(b => b.prompt) },
-      schema: reviewSchema,
-      schemaName: 'blind_audit',
-      signal: { throwIfAborted() {} }
-    });
-    if (!Array.isArray(res?.items) || res.items.length !== batch.length) throw new Error('審題未回傳全部題目');
-    batch.forEach((b, j) => out.push({ id: b.row.id, verdict: res.items[j] }));
+    try {
+      out.push(...await askBatch(ask, batch));
+    } catch (e) {
+      for (const b of batch) {
+        try { out.push(...await askBatch(ask, [b])); }
+        catch (e2) { out.push({ id: b.row.id, verdict: null, error: String(e2.message || e2) }); }
+      }
+    }
+    if (checkpoint) fs.writeFileSync(checkpoint, out.map(x => JSON.stringify(x)).join('\n') + '\n');
   }
   return out;
 }
@@ -149,10 +163,11 @@ function report(rows, judgments) {
   const byId = new Map(rows.map(r => [r.id, r]));
   const bad = [], invalid = [], notes = [];
   let reviewed = 0;
-  for (const { id, verdict: v } of judgments) {
+  for (const { id, verdict: v, error } of judgments) {
     const row = byId.get(id);
     if (!row) continue;
     reviewed++;
+    if (!v) { invalid.push({ id, problems: [error || '模型未回傳判決'] }); continue; }
     const problems = validate(row, v);
     if (problems.length) invalid.push({ id, problems });
     const flags = classify(row, v);
@@ -170,10 +185,32 @@ if (require.main === module) {
     const officialPath = arg('--official') || path.join(process.env.HOME || '', 'corpus/official.json');
     const limit = +(arg('--limit') || 0);
     const kind = arg('--kind');
+    const excludeFile = arg('--exclude-ids');
+    const onlyIdsFile = arg('--only-ids');
+    const checkpointPath = arg('--checkpoint');
 
-    let rows = extract();
-    if (kind) rows = rows.filter(r => r.kind === kind);
-    if (limit) rows = rows.slice(0, limit);
+    let allRows = extract();
+    if (excludeFile) {
+      const skip = new Set(fs.readFileSync(excludeFile, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l).id));
+      allRows = allRows.filter(r => !skip.has(r.id));
+    }
+    if (onlyIdsFile) {
+      const raw = fs.readFileSync(onlyIdsFile, 'utf8').trim();
+      const keep = new Set(raw.startsWith('[') ? JSON.parse(raw) : raw.split('\n').filter(Boolean));
+      allRows = allRows.filter(r => keep.has(r.id));
+    }
+    if (kind) allRows = allRows.filter(r => r.kind === kind);
+    if (limit) allRows = allRows.slice(0, limit);
+    let rows = allRows;
+
+    // 接續：進度檔已經存在的話，跳過已經做完的題目，只送剩下的去審。
+    let resume = [];
+    if (checkpointPath && fs.existsSync(checkpointPath)) {
+      resume = fs.readFileSync(checkpointPath, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
+      const done = new Set(resume.map(r => r.id));
+      rows = rows.filter(r => !done.has(r.id));
+      console.error(`接續進度檔：已完成 ${resume.length} 題，剩下 ${rows.length} 題`);
+    }
 
     const { index } = load(officialPath);
     const prompts = buildPrompts(rows, index);
@@ -192,14 +229,14 @@ if (require.main === module) {
       if (!key) { console.error('缺 OPENAI_API_KEY'); process.exit(1); }
       const { makeModel } = require('../../server/model');
       const ask = makeModel({ key, name: process.env.OPENAI_MODEL || 'gpt-5.4-mini' });
-      judgments = await run(prompts, ask);
+      judgments = await run(prompts, ask, { checkpoint: checkpointPath, resume });
     } else if (reviewer.startsWith('file:')) {
       const file = reviewer.slice(5);
       if (!file || !fs.existsSync(file)) { console.error('請用 --reviewer file:<judgments.jsonl>'); process.exit(1); }
       judgments = fs.readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
     } else { console.error('--reviewer 只接受 openai 或 file:<path>'); process.exit(1); }
 
-    const res = report(rows, judgments);
+    const res = report(allRows, judgments);
     console.log(`審了 ${res.reviewed} 題，判決格式有問題 ${res.invalid.length} 筆，標記 ${res.flagged.length} 題`);
     for (const x of res.invalid.slice(0, 10)) console.log('  [格式]', x.id, x.problems.join('；'));
     for (const f of res.flagged) console.log('  [標記]', f.id, f.kind, '→', f.flags.join('；'));
@@ -212,4 +249,4 @@ if (require.main === module) {
   })().catch(e => { console.error(e.message); process.exit(1); });
 }
 
-module.exports = { REVIEWER, reviewSchema, buildPrompts, validate, classify, concernsOf, report, normalize };
+module.exports = { REVIEWER, reviewSchema, buildPrompts, validate, classify, concernsOf, report, normalize, SECTION_TO_OFFICIAL };
