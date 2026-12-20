@@ -174,3 +174,15 @@ test('校準：閱讀選文長度不得更偏離真卷區間',
       `原創閱讀選文中位數 ${reading.original.median} 字，比現況 217 字更短（真卷 ${reading.official.min}–${reading.official.max}）`);
   });
 
+
+test('eval：只證成正解、沒說明其他選項為何錯的解說不得增加（文意選填除外）', () => {
+  // 2026-12-20 補寫前：國中 141 題、高三 86 題。補寫後：國中 3、高三 1。
+  // 文意選填十選十共用選項，逐一排除不切實際，不列入。
+  const count = stage => extract(stage).filter(r => {
+    if (r.kind === 'wordfill') return false;
+    const g = grade(r);
+    return g.level === 'half' && g.justifies && !g.excludes;
+  }).length;
+  assert.ok(count('junior') <= 3, `國中 ${count('junior')} 題解說沒有排除其他選項`);
+  assert.ok(count('senior') <= 1, `高三 ${count('senior')} 題解說沒有排除其他選項`);
+});

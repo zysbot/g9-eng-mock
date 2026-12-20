@@ -3,13 +3,13 @@
 {"id":"s1-r0-2","addressesOthers":true,"note":"電鍋、麥克風與筆電三個干擾項都點名"}
 {"id":"s1-s0-0","addressesOthers":false,"note":"只說明這一格要承接什麼，未處理其他三句"}
 {"id":"s1-s0-1","addressesOthers":false,"note":"同上"}
-{"id":"s1-s0-2","addressesOthers":false,"note":"同上"}
+{"id":"s1-s0-2","addressesOthers":true,"note":"2026-12-20 補寫後已點名並排除其他選項（原標註：同上）"}
 {"id":"s1-w0-0","addressesOthers":true,"note":"「不是描述破損或交換數量」排除兩個方向"}
 {"id":"s1-w0-1","addressesOthers":false,"note":"只證成 problem"}
 {"id":"s1-w0-2","addressesOthers":false,"note":"只說詞性與搭配，未排除同詞性的其他字"}
-{"id":"s1-b0-0","addressesOthers":false,"note":"未提未用句"}
-{"id":"s1-b0-1","addressesOthers":false,"note":"未提未用句"}
-{"id":"s1-b0-2","addressesOthers":false,"note":"未提未用句"}
+{"id":"s1-b0-0","addressesOthers":true,"note":"2026-12-20 補寫後已點名並排除其他選項（原標註：未提未用句）"}
+{"id":"s1-b0-1","addressesOthers":true,"note":"2026-12-20 補寫後已點名並排除其他選項（原標註：未提未用句）"}
+{"id":"s1-b0-2","addressesOthers":true,"note":"2026-12-20 補寫後已點名並排除其他選項（原標註：未提未用句）"}
 {"id":"s1-b0-3","addressesOthers":true,"note":"明確處理未用選項與圖畫解說矛盾"}
 {"id":"s1-r3-1","addressesOthers":true,"note":"「其他各違反一項，故唯一」概括排除"}
 {"id":"s1-r3-2","addressesOthers":true,"note":"免費指南、示範、發芽三者都點名"}
@@ -29,7 +29,7 @@
 {"id":"s4-r9-0","addressesOthers":true,"note":"580 漏零件、480 漏附費、600 為 B，逐一對應"}
 {"id":"s4-r3-1","addressesOthers":true,"note":"指出檔名問題屬 B 信"}
 {"id":"s5-s1-2","addressesOthers":false,"note":"只說明承接關係"}
-{"id":"s5-s1-3","addressesOthers":false,"note":"只說明承接關係"}
-{"id":"s2-s0-1","addressesOthers":false,"note":"只說明這一格要點出調查發現"}
-{"id":"s4-c1-2","addressesOthers":false,"note":"只證成倒裝句型，未說其他三個助動詞為何不行"}
-{"id":"s4-c0-3","addressesOthers":false,"note":"只證成 When，未處理 Unless／Whether／Despite"}
+{"id":"s5-s1-3","addressesOthers":true,"note":"2026-12-20 補寫後已點名並排除其他選項（原標註：只說明承接關係）"}
+{"id":"s2-s0-1","addressesOthers":true,"note":"2026-12-20 補寫後已點名並排除其他選項（原標註：只說明這一格要點出調查發現）"}
+{"id":"s4-c1-2","addressesOthers":true,"note":"2026-12-20 補寫後已點名並排除其他選項（原標註：只證成倒裝句型，未說其他三個助動詞為何不行）"}
+{"id":"s4-c0-3","addressesOthers":true,"note":"2026-12-20 補寫後已點名並排除其他選項（原標註：只證成 When，未處理 Unless／Whether／Despite）"}

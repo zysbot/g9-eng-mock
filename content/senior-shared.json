@@ -242,17 +242,17 @@
         "items": [
           {
             "answer": "The teacher did not ask the students to memorize a long list of names.",
-            "why": "前文說有些名字陌生，後面 Instead 轉而採兩人活動，所以是先否定死背名單。",
+            "why": "前文說有些名字陌生，後面 Instead 轉而採兩人活動，所以是先否定死背名單。其他句子都不是被 Instead 取代的做法，例如 The two students…explained 描述的是分組畫圖後的步驟，屬第 2 格。",
             "tag": "篇章結構：銜接與推論"
           },
           {
             "answer": "The two students in each pair then explained their drawings to each other.",
-            "why": "前文每人畫自己的圖，後文 In this way 名字與故事連起來，須有互相解說的步驟。",
+            "why": "前文每人畫自己的圖，後文 In this way 名字與故事連起來，須有互相解說的步驟。多出的 The pictures were displayed without…explanation 正好相反，沒有解說就無法把名字和故事連起來。",
             "tag": "篇章結構：銜接與推論"
           },
           {
             "answer": "Many remembered the pictures even before they remembered the names.",
-            "why": "後句以畫吉他的女孩為例，說明先認得圖、才想起人名。",
+            "why": "後句以畫吉他的女孩為例，說明先認得圖、才想起人名。It was more useful to ask politely… 談的是忘記名字時的態度，接在第 4 格老師的提醒之後；本格後句舉的是靠圖認人的例子。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -307,7 +307,7 @@
           },
           {
             "answer": "The question would give him a reason to choose some details and leave others out.",
-            "why": "The question 回指先寫的每章問題，後例演示依問題挑選相關事件。",
+            "why": "The question 回指先寫的每章問題，後例演示依問題挑選相關事件。多出的 His teacher also asked him to copy every word… 與少抄、先提問的新方法相反；This helped him tell his own ideas apart… 則承接第 3 格的不同顏色筆記。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -317,7 +317,7 @@
           },
           {
             "answer": "Yet he finds it much more useful when he prepares for class discussions.",
-            "why": "Yet 對比字數較少與更有用，接結論筆記功能是思考。",
+            "why": "Yet 對比字數較少與更有用，接結論筆記功能是思考。However, he soon found… 是過去式，them 指當初抄下的句子，屬第 1 格；本格要用現在式說明筆記現在的用處。",
             "tag": "篇章結構：銜接與推論"
           }
         ],
@@ -332,22 +332,22 @@
         "items": [
           {
             "answer": "From there, they could follow one route to the school gate.",
-            "why": "there 回指共同集合的公園，後文十五分鐘描述由集合點到校。",
+            "why": "there 回指共同集合的公園，後文十五分鐘描述由集合點到校。多出的 They decided to stop meeting at the park… 與剛約好在公園集合矛盾，文中也沒有改集合點。",
             "tag": "篇章結構：銜接與推論"
           },
           {
             "answer": "Although this way saved time, they often had to wait for traffic.",
-            "why": "Although 對照最短路徑與等車，後文有時比走長路更晚到。",
+            "why": "Although 對照最短路徑與等車，後文有時比走長路更晚到。The new walk… 指第三段才出現的新路線，放在這裡沒有指涉對象；本格談的是最短路線。",
             "tag": "篇章結構：銜接與推論"
           },
           {
             "answer": "The new walk was slightly longer in distance but more regular in time.",
-            "why": "two extra turns 表距離增加、紅綠燈使時間穩定；後句能預測時間證實。",
+            "why": "two extra turns 表距離增加、紅綠燈使時間穩定；後句能預測時間證實。From there… 的 there 指第一段的公園集合點，屬第 1 格；本格要描述新路線的特性。",
             "tag": "篇章結構：銜接與推論"
           },
           {
             "answer": "They also wrote down the usual meeting and arrival times.",
-            "why": "also 補充地圖資訊；後句 others' schedules 明確承接集合與抵達時間。",
+            "why": "also 補充地圖資訊；後句 others' schedules 明確承接集合與抵達時間。The new walk… 描述路線本身，屬第 3 格，不是地圖上額外補充的資訊；多出的改集合點句在文中也沒有根據。",
             "tag": "篇章結構：銜接與推論"
           }
         ],
@@ -600,7 +600,7 @@
         "items": [
           {
             "answer": "One student pointed out that the two choices had not been described in the same way.",
-            "why": "前文問卷將一個選項寫成 wonderful、另一個 boring，後文 The wording 說明偏差。",
+            "why": "前文問卷將一個選項寫成 wonderful、另一個 boring，後文 The wording 說明偏差。多出的 The leader concluded…first survey alone were sufficient… 與班長隨後重寫問卷矛盾。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -610,7 +610,7 @@
           },
           {
             "answer": "The new details allowed students to judge the proposals on a similar basis.",
-            "why": "The new details 指成本、時間、參與條件；相同基準方便公平比較。",
+            "why": "The new details 指成本、時間、參與條件；相同基準方便公平比較。The survey had helped them… 是投票之後的總結，屬第 4 格；本格前句剛蒐集成本等資料，須由 The new details 承接。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -640,7 +640,7 @@
           },
           {
             "answer": "These features gave them further clues about what the speakers meant.",
-            "why": "These features 指聲音表驚訝或確認訊息，後句從詞彙轉向目的。",
+            "why": "These features 指聲音表驚訝或確認訊息，後句從詞彙轉向目的。They discovered…inferred… 由後面的公車站例子支撐，屬第 2 格；本格需要能回指語調變化的 These features。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -660,7 +660,7 @@
         "items": [
           {
             "answer": "However, most of the students started moving the pieces before reading the instructions.",
-            "why": "However 對照有紙本說明卻先操作；後句說期待形狀提示做法。",
+            "why": "However 對照有紙本說明卻先操作；後句說期待形狀提示做法。They stopped working and waited… 承接第 2 格「不確定能否移動中央大塊」，放這裡則與後句「期待形狀本身提示做法」不合。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -675,7 +675,7 @@
           },
           {
             "answer": "Instead, it added the brief message in the place where visitors needed it most.",
-            "why": "Instead 承接沒有移除說明的決定，改就地補短訊息，後句呈現兩種協助。",
+            "why": "Instead 承接沒有移除說明的決定，改就地補短訊息，後句呈現兩種協助。多出的 replace the wooden shapes with a video 與後文仍保留展品、兼顧兩種協助不合，文中也沒有影片。",
             "tag": "篇章結構：銜接與推論"
           }
         ],
@@ -705,7 +705,7 @@
           },
           {
             "answer": "This wider view allowed visitors to connect the small details with their original setting.",
-            "why": "第三張全景補位置脈絡，This wider view 明確承接 entire path。",
+            "why": "第三張全景補位置脈絡，This wider view 明確承接 entire path。Although both photographs… 比較的是兩張特寫，屬第 2 格；本格前句剛加入第三張全景照，須由 This wider view 承接。",
             "tag": "篇章結構：銜接與推論"
           }
         ],
@@ -958,7 +958,7 @@
         "items": [
           {
             "answer": "Their teacher asked whether the two plants had been equally healthy at the beginning.",
-            "why": "後句承認沒記錄測試前健康程度，接續老師對初始條件的追問。",
+            "why": "後句承認沒記錄測試前健康程度，接續老師對初始條件的追問。They then assigned the plants… 是第二次實驗測量拍照後的步驟，屬第 2 格；本格要引出「沒記錄初始狀態」的反省。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -1033,7 +1033,7 @@
           },
           {
             "answer": "Readers could therefore consider the effect of the interview method when interpreting her conclusions.",
-            "why": "報告說明修改原因，therefore 讀者可考量方法影響。",
+            "why": "報告說明修改原因，therefore 讀者可考量方法影響。She marked them separately… 的 them 指改題前的訪談，屬第 3 格；多出的 She removed every interview… 與她仍使用資料並公開說明的做法相反。",
             "tag": "篇章結構：銜接與推論"
           }
         ],
@@ -1053,7 +1053,7 @@
           },
           {
             "answer": "A long narrow piece, for instance, could become the side of a small bag instead of being cut into a square.",
-            "why": "for instance 舉觀察材料再設計之例，後句三角布料並列。",
+            "why": "for instance 舉觀察材料再設計之例，後句三角布料並列。They then discovered… 接在第一段畫好慣用版型之後，屬第 1 格；本格需要與後句三角形布料並列的例子。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -1063,7 +1063,7 @@
           },
           {
             "answer": "This display revealed a relationship between the starting materials and the completed designs.",
-            "why": "This display 指成品與原材料照片並排，呈現限制和創作關係。",
+            "why": "This display 指成品與原材料照片並排，呈現限制和創作關係。Both were able to… 的 Both 指第三段做水壺袋和筆記本袋的兩位學生，屬第 3 格；本格前句是成品與布料照片並排，要由 This display 承接。",
             "tag": "篇章結構：銜接與推論"
           }
         ],
@@ -1316,12 +1316,12 @@
         "items": [
           {
             "answer": "However, the length of a single line did not reveal the total amount of time passengers spent waiting.",
-            "why": "However 推翻前文「看起來短就是快」，後句說明分成多隊人數可相同。",
+            "why": "However 推翻前文「看起來短就是快」，後句說明分成多隊人數可相同。Her measurements… 的 Her 指第二段才出現的研究員，屬第 2 格；多出的 …reliably faster 與研究結果相反。",
             "tag": "篇章結構：銜接與推論"
           },
           {
             "answer": "Her measurements showed that the three-line system sometimes produced longer waits for individual passengers.",
-            "why": "前記錄到達與完成時間，後句舉某隊被特殊需求延誤的原因。",
+            "why": "前記錄到達與完成時間，後句舉某隊被特殊需求延誤的原因。多出的 The researcher therefore concluded…reliably faster… 與後句「整隊被拖慢」矛盾。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -1356,7 +1356,7 @@
           },
           {
             "answer": "The accounts from shop owners described activity that happened outside the time and place captured in the picture.",
-            "why": "地圖與個人敘述都是輔證，後句 Together 統整來源。",
+            "why": "地圖與個人敘述都是輔證，後句 Together 統整來源。Each photograph recorded… 總結不同角度照片的差異，屬第 2 格；本格要補上 personal accounts 這一項來源，後句 Together 才有得統整。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -1381,12 +1381,12 @@
           },
           {
             "answer": "He noticed that they paused at points he had considered completely obvious.",
-            "why": "he 指觀察新手的熟手，they 指新手；後句據此區分需要說明、提醒之處。",
+            "why": "he 指觀察新手的熟手，they 指新手；後句據此區分需要說明、提醒之處。Because he had used the machine… 與後句 no such experience 呼應，屬第 1 格；本格需要的是觀察新手時的發現。",
             "tag": "篇章結構：銜接與推論"
           },
           {
             "answer": "These pictures allowed workers to compare what they saw with what should be visible at that point.",
-            "why": "These pictures 回指各階段正確狀態照片，助比對實況。",
+            "why": "These pictures 回指各階段正確狀態照片，助比對實況。Their comments… 承接第 4 格新手在手冊上標註困難；本格前句講的是照片，只能由 These pictures 承接。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -1674,7 +1674,7 @@
         "items": [
           {
             "answer": "During the same year, the library network had opened two new branches.",
-            "why": "說明同年服務據點增加，下一句因此引入新據點可能解釋增幅。",
+            "why": "說明同年服務據點增加，下一句因此引入新據點可能解釋增幅。The team found… 中的 the team、the new branches 都還沒出現，要等第二段研究團隊檢視各分館後才接得上，屬第 2 格。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -1704,12 +1704,12 @@
         "items": [
           {
             "answer": "The agreement between the predictions, however, did not demonstrate that both models had identified the same cause.",
-            "why": "前兩模型都預測準，however 區分預測準與原因相同，後句指出晴天與體育課相關。",
+            "why": "前兩模型都預測準，however 區分預測準與原因相同，後句指出晴天與體育課相關。A link…could thus have arisen… 的 thus 要以第二段「花園在通往運動場的路旁」為前提，屬第 2 格。",
             "tag": "篇章結構：銜接與推論"
           },
           {
             "answer": "A link between fine weather and garden visits could thus have arisen from the schedule of school activities.",
-            "why": "花園旁是前往運動場路徑，因此晴天與造訪的相關可能來自課程安排；In other words 重述間接機制。",
+            "why": "花園旁是前往運動場路徑，因此晴天與造訪的相關可能來自課程安排；In other words 重述間接機制。The agreement between the predictions, however… 要緊接第一段「兩個模型都準」，屬第 1 格。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -1744,7 +1744,7 @@
           },
           {
             "answer": "The manager replied that the samples were a form of information, not just spare materials.",
-            "why": "回應前句對額外採購成本的疑問，後句說明樣本提供證據、避免全面更換。",
+            "why": "回應前句對額外採購成本的疑問，後句說明樣本提供證據、避免全面更換。These samples would be stored… 是第二段說明新規定的細節，屬第 2 格，也沒有回應工人對成本的質疑。",
             "tag": "篇章結構：銜接與推論"
           },
           {
@@ -1764,7 +1764,7 @@
         "items": [
           {
             "answer": "Visitors could walk through the rooms and see how lettering, colors, and printing methods had changed over time.",
-            "why": "時序排列讓訪客觀察設計隨時間改變；後句明說便於追蹤歷史。",
+            "why": "時序排列讓訪客觀察設計隨時間改變；後句明說便於追蹤歷史。Under the chronological arrangement, those posters… 的 those posters 指第二段兩張節水海報，屬第 2 格。",
             "tag": "篇章結構：銜接與推論"
           },
           {
