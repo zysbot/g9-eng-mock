@@ -1,35 +1,80 @@
-{"id":"s1-r0-0","addressesOthers":true,"note":"以中文意譯點名申請電力與押金兩個干擾項"}
-{"id":"s1-r0-1","addressesOthers":false,"note":"只引第 2 條證成正解，三個干擾項完全沒處理"}
-{"id":"s1-r0-2","addressesOthers":true,"note":"電鍋、麥克風與筆電三個干擾項都點名"}
-{"id":"s1-s0-0","addressesOthers":false,"note":"只說明這一格要承接什麼，未處理其他三句"}
-{"id":"s1-s0-1","addressesOthers":false,"note":"同上"}
-{"id":"s1-s0-2","addressesOthers":false,"note":"同上"}
-{"id":"s1-w0-0","addressesOthers":true,"note":"「不是描述破損或交換數量」排除兩個方向"}
-{"id":"s1-w0-1","addressesOthers":false,"note":"只證成 problem"}
-{"id":"s1-w0-2","addressesOthers":false,"note":"只說詞性與搭配，未排除同詞性的其他字"}
-{"id":"s1-b0-0","addressesOthers":false,"note":"未提未用句"}
-{"id":"s1-b0-1","addressesOthers":false,"note":"未提未用句"}
-{"id":"s1-b0-2","addressesOthers":false,"note":"未提未用句"}
-{"id":"s1-b0-3","addressesOthers":true,"note":"明確處理未用選項與圖畫解說矛盾"}
-{"id":"s1-r3-1","addressesOthers":true,"note":"「其他各違反一項，故唯一」概括排除"}
-{"id":"s1-r3-2","addressesOthers":true,"note":"免費指南、示範、發芽三者都點名"}
-{"id":"s1-r5-2","addressesOthers":true,"note":"指出其他資訊可由圖面判讀"}
-{"id":"s1-r5-3","addressesOthers":true,"note":"「非否定先前成果或要溫度相同」"}
-{"id":"s1-p2","addressesOthers":true,"note":"turn off、go off 逐一說明"}
-{"id":"s1-p7","addressesOthers":true,"note":"「只跟 take 連用」是排他性宣稱"}
-{"id":"s1-p16","addressesOthers":true,"note":"照顧、參與、取代都不適用"}
-{"id":"s1-p17","addressesOthers":true,"note":"其他選項只指熟悉、滿意或有興趣"}
-{"id":"s1-w1-5","addressesOthers":false,"note":"只證成 advantages"}
-{"id":"s1-w1-7","addressesOthers":false,"note":"只證成 symbols"}
-{"id":"s2-w0-1","addressesOthers":false,"note":"只說明句法，未排除其他字"}
-{"id":"s2-w0-3","addressesOthers":false,"note":"只說明主詞補語，未排除其他字"}
-{"id":"s1-r8-0","addressesOthers":true,"note":"以抵達時間逐一否定三個干擾項，但全程沒有否定字眼"}
-{"id":"s1-r10-3","addressesOthers":true,"note":"「均已明述」把三個干擾項一起排除"}
-{"id":"s3-r9-0","addressesOthers":true,"note":"三類比例都算出來，以數字排除"}
-{"id":"s4-r9-0","addressesOthers":true,"note":"580 漏零件、480 漏附費、600 為 B，逐一對應"}
-{"id":"s4-r3-1","addressesOthers":true,"note":"指出檔名問題屬 B 信"}
-{"id":"s5-s1-2","addressesOthers":false,"note":"只說明承接關係"}
-{"id":"s5-s1-3","addressesOthers":false,"note":"只說明承接關係"}
-{"id":"s2-s0-1","addressesOthers":false,"note":"只說明這一格要點出調查發現"}
-{"id":"s4-c1-2","addressesOthers":false,"note":"只證成倒裝句型，未說其他三個助動詞為何不行"}
-{"id":"s4-c0-3","addressesOthers":false,"note":"只證成 When，未處理 Unless／Whether／Despite"}
+{"id": "s1-r0-0", "addressesOthers": true, "note": "以中文意譯點名申請電力與押金兩個干擾項"}
+{"id": "s1-r0-1", "addressesOthers": false, "note": "只引第 2 條證成正解，三個干擾項完全沒處理"}
+{"id": "s1-r0-2", "addressesOthers": true, "note": "電鍋、麥克風與筆電三個干擾項都點名"}
+{"id": "s1-s0-0", "addressesOthers": true, "note": "2026-12-20 補寫後已點名並排除其他選項（原標註：只說明這一格要承接什麼，未處理其他三句）"}
+{"id": "s1-s0-1", "addressesOthers": false, "note": "同上"}
+{"id": "s1-s0-2", "addressesOthers": true, "note": "2026-12-20 補寫後已點名並排除其他選項（原標註：同上）"}
+{"id": "s1-w0-0", "addressesOthers": true, "note": "「不是描述破損或交換數量」排除兩個方向"}
+{"id": "s1-w0-1", "addressesOthers": false, "note": "只證成 problem"}
+{"id": "s1-w0-2", "addressesOthers": false, "note": "只說詞性與搭配，未排除同詞性的其他字"}
+{"id": "s1-b0-0", "addressesOthers": true, "note": "2026-12-20 補寫後已點名並排除其他選項（原標註：未提未用句）"}
+{"id": "s1-b0-1", "addressesOthers": true, "note": "2026-12-20 補寫後已點名並排除其他選項（原標註：未提未用句）"}
+{"id": "s1-b0-2", "addressesOthers": true, "note": "2026-12-20 補寫後已點名並排除其他選項（原標註：未提未用句）"}
+{"id": "s1-b0-3", "addressesOthers": true, "note": "明確處理未用選項與圖畫解說矛盾"}
+{"id": "s1-r3-1", "addressesOthers": true, "note": "「其他各違反一項，故唯一」概括排除"}
+{"id": "s1-r3-2", "addressesOthers": true, "note": "免費指南、示範、發芽三者都點名"}
+{"id": "s1-r5-2", "addressesOthers": true, "note": "指出其他資訊可由圖面判讀"}
+{"id": "s1-r5-3", "addressesOthers": true, "note": "「非否定先前成果或要溫度相同」"}
+{"id": "s1-p2", "addressesOthers": true, "note": "turn off、go off 逐一說明"}
+{"id": "s1-p7", "addressesOthers": true, "note": "「只跟 take 連用」是排他性宣稱"}
+{"id": "s1-p16", "addressesOthers": true, "note": "照顧、參與、取代都不適用"}
+{"id": "s1-p17", "addressesOthers": true, "note": "其他選項只指熟悉、滿意或有興趣"}
+{"id": "s1-w1-5", "addressesOthers": false, "note": "只證成 advantages"}
+{"id": "s1-w1-7", "addressesOthers": false, "note": "只證成 symbols"}
+{"id": "s2-w0-1", "addressesOthers": false, "note": "只說明句法，未排除其他字"}
+{"id": "s2-w0-3", "addressesOthers": false, "note": "只說明主詞補語，未排除其他字"}
+{"id": "s1-r8-0", "addressesOthers": true, "note": "以抵達時間逐一否定三個干擾項，但全程沒有否定字眼"}
+{"id": "s1-r10-3", "addressesOthers": true, "note": "「均已明述」把三個干擾項一起排除"}
+{"id": "s3-r9-0", "addressesOthers": true, "note": "三類比例都算出來，以數字排除"}
+{"id": "s4-r9-0", "addressesOthers": true, "note": "580 漏零件、480 漏附費、600 為 B，逐一對應"}
+{"id": "s4-r3-1", "addressesOthers": true, "note": "指出檔名問題屬 B 信"}
+{"id": "s5-s1-2", "addressesOthers": false, "note": "只說明承接關係"}
+{"id": "s5-s1-3", "addressesOthers": true, "note": "2026-12-20 補寫後已點名並排除其他選項（原標註：只說明承接關係）"}
+{"id": "s2-s0-1", "addressesOthers": true, "note": "2026-12-20 補寫後已點名並排除其他選項（原標註：只說明這一格要點出調查發現）"}
+{"id": "s4-c1-2", "addressesOthers": true, "note": "2026-12-20 補寫後已點名並排除其他選項（原標註：只證成倒裝句型，未說其他三個助動詞為何不行）"}
+{"id": "s4-c0-3", "addressesOthers": true, "note": "2026-12-20 補寫後已點名並排除其他選項（原標註：只證成 When，未處理 Unless／Whether／Despite）"}
+{"id": "v1-g19", "addressesOthers": true, "note": "十點二十多加一次、九點二十是倒扣，以算式排除"}
+{"id": "v1-r12-2", "addressesOthers": true, "note": "「沒有開學日、例行關門時間或館內活動」一次排除三項"}
+{"id": "v2-c6-2", "addressesOthers": true, "note": "補寫後說明梨、葡萄、空袋為何不成立"}
+{"id": "v3-p15", "addressesOthers": true, "note": "補寫後點名 to play、play、plays"}
+{"id": "v3-c8-3", "addressesOthers": true, "note": "分號逐一否定三個干擾項"}
+{"id": "v3-r16-1", "addressesOthers": true, "note": "「沒有約五點見人、開窗或交代到件延誤」"}
+{"id": "v4-g11", "addressesOthers": true, "note": "補寫後點名三個錯誤形式"}
+{"id": "v4-r9-2", "addressesOthers": true, "note": "逐一否定移圈、短距加分、距離更重要"}
+{"id": "v4-r16-0", "addressesOthers": true, "note": "以「同牆、同距離、都是深色字」隱含排除，偵測器看不出"}
+{"id": "v5-c11-3", "addressesOthers": true, "note": "原牌保留、沒翻新或搬展品、紙片仍供參與"}
+{"id": "v2-c10-3", "addressesOthers": true, "note": "未要阻止加入或減量；沒水果也做不出"}
+{"id": "v3-c9-3", "addressesOthers": true, "note": "延後發、只做一人份或帶走都無法應付"}
+{"id": "v4-p27", "addressesOthers": true, "note": "逐一解釋 more than、less than、far from"}
+{"id": "v4-r1-2", "addressesOthers": true, "note": "「其他做法沒有做到」概括排除"}
+{"id": "v4-r16-2", "addressesOthers": true, "note": "沒測小淺字；兩張大字成效不同；距離相同"}
+{"id": "v5-r11-0", "addressesOthers": true, "note": "相機、雜物、Mr. Ko 三項逐一否定"}
+{"id": "v6-c10-2", "addressesOthers": true, "note": "沒有找到遺漏數值、不知道全程哪桶較暖"}
+{"id": "v1-r11-0", "addressesOthers": true, "note": "說明 701 的規定與「都做／都不做」為何不成立"}
+{"id": "v2-r7-2", "addressesOthers": true, "note": "B 價格、C 尺寸與預算"}
+{"id": "v3-r11-0", "addressesOthers": true, "note": "三、四、一張各自是什麼數目"}
+{"id": "v5-c10-2", "addressesOthers": true, "note": "早上看得見車、沒分時段、她勾 yes"}
+{"id": "v1-p0", "addressesOthers": true, "note": "into、on、from 都不和 good 搭配"}
+{"id": "v1-r17-1", "addressesOthers": true, "note": "沒有人代念、沒找椅子或讀紙條"}
+{"id": "v2-r14-2", "addressesOthers": true, "note": "蘋果吐司、全部口味、托盤"}
+{"id": "v3-r17-0", "addressesOthers": true, "note": "沒有逾時、跨班或退出"}
+{"id": "v4-r8-2", "addressesOthers": true, "note": "只有 B 當場可取；條件不同；3:30 只限 A"}
+{"id": "v5-r8-0", "addressesOthers": true, "note": "逐一說明新劇場次與寄信為何不是掃碼結果"}
+{"id": "v6-r1-0", "addressesOthers": true, "note": "八個是總數，其中兩個用了別的零件"}
+{"id": "v1-r15-0", "addressesOthers": true, "note": "週二有事、週五停課、表格沒有週一"}
+{"id": "v6-r17-2", "addressesOthers": true, "note": "其他物品仍在、開啟者不明、週五記三捲"}
+{"id": "v1-p20", "addressesOthers": false, "note": "只講 across from，under、from 沒處理"}
+{"id": "v1-p2", "addressesOthers": false, "note": "只說 a lot of 固定用 of，未說 in、for、with 為何不行"}
+{"id": "v6-c2-0", "addressesOthers": false, "note": "只說先行詞是人、缺主詞，未處理 which、whose、what"}
+{"id": "v2-c3-1", "addressesOthers": false, "note": "「不加冠詞」講的是正解用法，on、with、in 沒處理"}
+{"id": "v3-c5-2", "addressesOthers": false, "note": "只解釋反差，because、if、before 沒處理"}
+{"id": "v3-c4-2", "addressesOthers": false, "note": "「只有車聲」是情節，or、so、if 沒處理"}
+{"id": "v6-p9", "addressesOthers": false, "note": "「of 不能省略」講正解，for、with、in 沒處理"}
+{"id": "v6-g12", "addressesOthers": false, "note": "「不能開車」是句意，so、very、such 沒處理"}
+{"id": "v5-g5", "addressesOthers": false, "note": "只說缺主詞用 who，which、whose、whom 沒處理"}
+{"id": "v6-c2-3", "addressesOthers": false, "note": "「只要」是句意翻譯，As soon as、So that、Even 沒處理"}
+{"id": "v3-r3-2", "addressesOthers": false, "note": "「並不介意」是正解本身，生氣、沒注意、先走沒處理"}
+{"id": "v5-r1-1", "addressesOthers": false, "note": "「不認為」是轉述朋友想法，三個干擾項沒處理"}
+{"id": "v4-r5-0", "addressesOthers": false, "note": "只說星期三不開風扇，關窗、對窗吹、開別的門沒處理"}
+{"id": "v1-p22", "addressesOthers": false, "note": "只排除 off，from、to 沒處理"}
+{"id": "v3-c4-3", "addressesOthers": false, "note": "只說 so 為何不行，until、although 沒處理"}

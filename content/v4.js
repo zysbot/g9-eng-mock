@@ -20,7 +20,7 @@ module.exports = {
     { practiceKind: "grammar", q: "Tim practiced every day before the race. Of the three brothers, he worked the ___.", opts: ["hardest","harder","hard","more hard"], ans: 0, tag: "副詞最高級", why: "the 加上 hard 的最高級 hardest，表示三人中練得最努力。" },
     { practiceKind: "grammar", q: "Our room was cold. Dad wanted to keep it ___, so he closed the window.", opts: ["warm","warmly","warmth","warming"], ans: 0, tag: "keep + 受詞 + 形容詞", why: "keep it warm 是讓房間保持溫暖。warm 在這裡描述 it 的狀態。" },
     { q: "My grandfather is ___ able to climb stairs easily.", opts: ["no longer", "no more", "not longer", "any more"], ans: 0, tag: "no longer", why: "no longer 表示「不再」。這裡放在 is 後面。也可以寫 My grandfather isn’t able to climb stairs easily anymore." },
-    { q: "This phone case is ___ to mine, but the color is different.", opts: ["similar", "same", "alike", "like"], ans: 0, tag: "be similar to", why: "be similar to 是「和…相似」的固定用法。" },
+    { q: "This phone case is ___ to mine, but the color is different.", opts: ["similar", "same", "alike", "like"], ans: 0, tag: "be similar to", why: "be similar to 是「和…相似」的固定用法。same 要說 the same as；alike 不接 to，常放句尾如 They are alike；like 本身是介系詞，不能再加 to。" },
     { q: "This new desk costs $1,000. I have only $800. I need ___ $200 more.", opts: ["at least","no more of","in least","by most"], ans: 0, tag: "at least", why: "還差 200 元才付得出桌子的價格。at least 就是至少，200 元是下限。" },
     { q: "The cup slipped out of Bo’s hand. “It was an accident. I didn’t do it ___,” he said.", opts: ["on purpose","at first","for a living","from then on"], ans: 0, tag: "on purpose", why: "杯子從手裡滑落，是意外，所以說他並非故意。at first 說的是先後，無法表達有沒有故意。" }
   ],
@@ -28,7 +28,7 @@ module.exports = {
     { q: "My new phone is ___ than my old one.", opts: ["lighter", "light", "lightest", "more light"], ans: 0, tag: "比較級", why: "有 than 就要用比較級。light 是單音節字，直接加 -er 變 lighter，不加 more。" },
     { q: "This is ___ restaurant in our town.", opts: ["the most popular", "more popular", "popular", "most popularer"], ans: 0, tag: "最高級", why: "in our town 表示範圍，用最高級；popular 是三音節字，要用 the most popular。" },
     { q: "Your idea sounds ___ . Let's try it.", opts: ["great","greatly","to be great","greatness"], ans: 0, tag: "連綴動詞", why: "sound / look / taste / smell / feel 是連綴動詞，後面接形容詞，不接副詞。" },
-    { q: "The teacher had us ___ the classroom after the party.", opts: ["clean","to clean","cleans","cleaned"], ans: 0, tag: "使役動詞 have", why: "have someone + 原形動詞 表示「要某人做某事」。記 make / let / have 都接原形。" },
+    { q: "The teacher had us ___ the classroom after the party.", opts: ["clean","to clean","cleans","cleaned"], ans: 0, tag: "使役動詞 have", why: "have someone + 原形動詞 表示「要某人做某事」。記 make / let / have 都接原形。to clean、cleans、cleaned 都不符合 have 使役後接原形的規則。" },
     { q: "I saw him ___ into the convenience store a minute ago.", opts: ["go", "to go", "went", "goes"], ans: 0, tag: "感官動詞", why: "see someone + 原形動詞，表示看到整個動作發生。going 也可以，但 to go 和過去式都不行。" },
     { q: "Nina was alone in the kitchen when she hurt ___ while cutting onions.", opts: ["herself", "her", "hers", "she"], ans: 0, tag: "反身代名詞", why: "Nina 一個人在廚房，切洋蔥時傷到自己。同一個人既是動作的主詞，也是受詞，這裡用反身代名詞 herself。her 在這裡會指另一個人。" },
     { q: "___ of the students in my class likes the new seat plan.", opts: ["None", "No one of", "Any", "Both"], ans: 0, tag: "不定代名詞", why: "none of + 複數名詞 表示「沒有一個」，動詞可用單數 likes。no one 不能接 of。" },
@@ -36,7 +36,7 @@ module.exports = {
     { q: "I solved problem A in one minute. Problem B took me ten minutes, and I still needed help. For me, problem B was ___.", opts: ["more difficult than problem A","easier than problem A","just as easy as problem A","the only one I could solve alone"], ans: 0, tag: "比較級與語意", why: "兩題都由同一個人作答。A 一分鐘就解決，B 用了十分鐘還要人幫，因此 B 較難。選項若說他能獨立解出 B，就和 still needed help 衝突。" },
     { q: "If she ___ hard, she will pass the exam.", opts: ["studies", "study", "studied", "will study"], ans: 0, tag: "if 條件句", why: "if 子句用現在式，主詞 she 是第三人稱單數，動詞加 s → studies。" },
     { q: "The coffee smells ___ , but it tastes bitter.", opts: ["good", "well", "nicely", "badly"], ans: 0, tag: "連綴動詞", why: "smell 是連綴動詞，後面要接形容詞 good，不能接副詞 well。" },
-    { q: "Let the children ___ in the yard for a while.", opts: ["play", "to play", "playing", "played"], ans: 0, tag: "使役動詞 let", why: "let someone + 原形動詞，表示「讓某人做某事」。" },
+    { q: "Let the children ___ in the yard for a while.", opts: ["play", "to play", "playing", "played"], ans: 0, tag: "使役動詞 let", why: "let someone + 原形動詞，表示「讓某人做某事」。to play、playing、played 都不能接在 let someone 後面。" },
     { q: "This pen does not write well. Do you have a better ___ ?", opts: ["one", "it", "them", "ones"], ans: 0, tag: "one / it", why: "指「同類的另一支筆」用 one；it 專指前面提到的那一支，會變成要同一支筆。a better 後面接單數，所以不是 ones。" },
     { q: "I do not like these shoes. Can I try the black ___ ?", opts: ["ones", "one", "it", "them"], ans: 0, tag: "one / ones", why: "shoes 是複數，同類的另一雙用 ones。one 是單數；it 和 them 不能接在 the black 後面當名詞。" },
     { q: "___ it was raining hard, the game went on.", opts: ["Although", "Because", "If", "So"], ans: 0, tag: "副詞子句 although", why: "下大雨卻還是繼續比賽，前後語意相反，用 Although。選 Because 會變成因為下大雨所以比賽照常，邏輯不通。" },
@@ -69,15 +69,15 @@ module.exports = {
         { opts: ["both kinds","only paper cups","only big cups","neither kind"], ans: 0, tag: "連結前文", why: "攤位準備兩種杯子，下一句才指出紙杯成本。沒有只限其中一種或限定尺寸。" },
         { opts: ["continue","will continue","continued","continuing"], ans: 0, tag: "未來條件", why: "主句說未來可能漲價。if 子句用現在式 continue 提出條件。" },
         { opts: ["less","least","little","the most"], ans: 0, tag: "比較級", why: "than last year 表示比較，標示請自帶杯子是為了少花錢。比較不可數金額用 less。" },
-        { opts: ["Many people probably brought their own cups","The stand did not sell many drinks that day","Almost every buyer used a new paper cup","The sign asked students to buy extra cups"], ans: 0, tag: "結果與證據", why: "賣了一百杯，使用過的紙杯卻很少。對照自帶杯的告示，最合理的推論是許多人自備杯子。probably 保留這是推論。" }
+        { opts: ["Many people probably brought their own cups","The stand did not sell many drinks that day","Almost every buyer used a new paper cup","The sign asked students to buy extra cups"], ans: 0, tag: "結果與證據", why: "賣了一百杯，使用過的紙杯卻很少。對照自帶杯的告示，最合理的推論是許多人自備杯子。probably 保留這是推論。did not sell many drinks 和賣出一百杯矛盾；Almost every buyer used a new paper cup 不符紙杯袋幾乎是空的；buy extra cups 不符告示請人自帶杯。" }
       ]
     },
     {
       title: "選社團",
       passage: "Our school has two new clubs this year: the Robot Club and the Baking Club. The Robot Club meets twice a week, and it is __1__ popular than the Baking Club among boys. If you __2__ good with your hands, the Baking Club might suit you better. My friend Amy joined both at first, but she __3__ it hard to do everything, so she chose baking in the end. \"If I __4__ more free time next semester, I will join the Robot Club too,\" she told me, \"but one club is enough for now.\"",
       items: [
-        { opts: ["more", "most", "as", "so"], ans: 0, tag: "比較級", why: "後面有 than，用比較級；popular 是多音節字，比較級要加 more。" },
-        { opts: ["are","is","be","will be"], ans: 0, tag: "if 條件句", why: "if 子句描述現在的事實，用現在式；主詞 you 用 are。" },
+        { opts: ["more", "most", "as", "so"], ans: 0, tag: "比較級", why: "後面有 than，用比較級；popular 是多音節字，比較級要加 more。most 是最高級，不和 than 連用；as、so 後面也不能接 than。" },
+        { opts: ["are","is","be","will be"], ans: 0, tag: "if 條件句", why: "if 子句描述現在的事實，用現在式；主詞 you 用 are。is 不搭配 you；be 是原形，不能直接當動詞；if 條件句講未來也用現在式，不用 will be。" },
         { opts: ["found", "finds", "was found", "finding"], ans: 0, tag: "過去式不規則", why: "整段在講過去的事，find 的過去式是不規則變化 found。" },
         { opts: ["have", "has", "had", "having"], ans: 0, tag: "if 條件句", why: "if 子句用現在式，主詞 I 用原形 have；主句 will join 才用未來式 will。" }
       ]
@@ -89,16 +89,16 @@ module.exports = {
       passage: "Winter Sale — Three Coats\n\nA. Snow Light — $1,200. Weight: 400 g. Warm enough for Taipei winter. Not for rain.\nB. City Walker — $1,800. Weight: 650 g. Waterproof. Two big pockets.\nC. Mountain Pro — $3,500. Weight: 900 g. Waterproof and the warmest of the three. Good for high mountains.\n\nCustomer notes:\n\"B is heavier than A, but I don't mind. The pockets are useful.\" — Ming\n\"C is the most expensive one, but I hike every month, so it is worth the price.\" — Ruby\n\"A looks the best, and it is also the cheapest. I only walk to the MRT.\" — Jack",
       gloss: "waterproof 防水的；hike 健行",
       items: [
-        { q: "Which coat is the lightest?", opts: ["Snow Light.", "City Walker.", "Mountain Pro.", "They are the same."], ans: 0, tag: "比較資訊", why: "Snow Light 400 g，比 650 g 和 900 g 都輕。lightest 就是最輕。" },
+        { q: "Which coat is the lightest?", opts: ["Snow Light.", "City Walker.", "Mountain Pro.", "They are the same."], ans: 0, tag: "比較資訊", why: "Snow Light 400 g，比 650 g 和 900 g 都輕。lightest 就是最輕。City Walker、Mountain Pro 都比較重，三件重量各不相同，They are the same 也不對。" },
         { q: "Mia wants a coat for rainy days, but she doesn't want to pay more than $2,000. Which should she buy?", opts: ["City Walker.", "Snow Light.", "Mountain Pro.", "None of them."], ans: 0, tag: "條件篩選", why: "City Walker 防水，售價 1,800 元，符合下雨天和 2,000 元預算這兩個條件。Snow Light 不防水，Mountain Pro 要 3,500 元。" },
-        { q: "Why does Ruby think Mountain Pro is worth the price?", opts: ["Because she hikes every month.", "Because it is the lightest.", "Because it is on sale.", "Because it has two pockets."], ans: 0, tag: "理解原因", why: "Ruby 說自己每個月都健行，所以覺得適合登山的 Mountain Pro 值這個價。兩個大口袋是 City Walker 的特色。" }
+        { q: "Why does Ruby think Mountain Pro is worth the price?", opts: ["Because she hikes every month.", "Because it is the lightest.", "Because it is on sale.", "Because it has two pockets."], ans: 0, tag: "理解原因", why: "Ruby 說自己每個月都健行，所以覺得適合登山的 Mountain Pro 值這個價。兩個大口袋是 City Walker 的特色。Mountain Pro 900 g 是三件中最重的，不是最輕；Ruby 也沒有用特價當理由。" }
       ]
     },
     {
       title: "三張卡片與螞蟻",
       passage: "A science club put a little sugar on three cards. The cards were the same size. The students put the cards near three different ants’ homes and watched for ten minutes.\n\nCard A: Under a tree. 18 ants came.\nCard B: Under a small roof. 16 ants came.\nCard C: In the open sun. 4 ants came.\n\nBo: Ants must like dark places better.\nIvy: We put the cards near different homes. What if there were fewer ants near Card C at the start?\nBo: Good point. Next time let’s use two cards near each home. One card can be in the sun and one can be under a roof.",
       items: [
-        { q: "Where did the fewest ants come to the card?", opts: ["In full sunlight.","Under a small roof.","Under a tree.","The number was the same in all places."], ans: 0, tag: "比較觀察數字", why: "三個地方分別有 18、16、4 隻。4 隻的卡片在太陽下。" },
+        { q: "Where did the fewest ants come to the card?", opts: ["In full sunlight.","Under a small roof.","Under a tree.","The number was the same in all places."], ans: 0, tag: "比較觀察數字", why: "三個地方分別有 18、16、4 隻。4 隻的卡片在太陽下。Under a small roof 有 16 隻、Under a tree 有 18 隻，三處數量都不同，所以也不是 The number was the same。" },
         { q: "Why does Ivy mention the ants’ homes?", opts: ["The cards may have started out near different numbers of ants.","The ants near Card C moved to the home under the tree during the test.","The club could not find Card C after the ten minutes.","The homes kept the three cards out of the sun."], ans: 0, tag: "理解反問", why: "三張卡靠著不同蟻窩。若其中一個蟻窩原本螞蟻就少，四隻這個結果也可能來自起點不同，不能只歸因於日照。" },
         { q: "What do they plan to change in the next test?", opts: ["Put one card in the sun and one in the shade near each home.","Use one card near each home and put all the cards in the sun.","Put two cards under a roof near the home with the most ants.","Use the same three places but put less sugar on the sunny card."], ans: 0, tag: "理解改良方案", why: "Bo 建議每個蟻窩旁都放兩張卡，一張日照、一張有遮蔽。這樣同一個蟻窩能比較兩種環境。其他做法沒有做到每個蟻窩同時有兩個條件。" }
       ]
@@ -117,7 +117,7 @@ module.exports = {
       passage: "Last month, our family went camping in the mountains. It was much colder than our last camping trip. While my father was setting up the tent, my little brother hurt himself on a sharp rock. He cried loudly, and my mother ran over at once. Luckily, the cut was not deep. My father said we could go back to the car. Dad helped him walk there. We also learned that it's smarter to wear shoes, not sandals, around the campsite. The next morning, my brother looked much happier than the night before. He told everyone, \"I will be more careful next time, but I still want to come camping again!\"",
       gloss: "sandals 涼鞋；campsite 營地",
       items: [
-        { q: "What happened to the little brother?", opts: ["He hurt himself on a rock.", "He got lost in the mountains.", "He fell into the river.", "He caught a cold."], ans: 0, tag: "找細節", why: "文章寫 my little brother hurt himself on a sharp rock。" },
+        { q: "What happened to the little brother?", opts: ["He hurt himself on a rock.", "He got lost in the mountains.", "He fell into the river.", "He caught a cold."], ans: 0, tag: "找細節", why: "文章寫 my little brother hurt himself on a sharp rock。got lost、fell into the river 文中都沒提；天氣雖然比較冷，但沒說他 caught a cold。" },
         { q: "What did the family learn from this trip?", opts: ["It's safer to wear shoes at the campsite.","It's better to camp in summer.","It's smarter to wear sandals around the campsite.","Tents are too heavy to carry."], ans: 0, tag: "理解原因", why: "文章說 it's smarter to wear shoes, not sandals, around the campsite，穿涼鞋的說法剛好相反。" },
         { q: "What does the brother's last sentence show?", opts: ["He still wants to camp, even after getting hurt.", "He has decided not to camp with his family again.", "He thinks his father should have helped him sooner.", "He will only camp when the weather is warmer."], ans: 0, tag: "情緒判讀", why: "他說 I will be more careful next time, but I still want to come camping again。but 前面是檢討，後面才是他真正的意思：受了傷仍想再來。文中沒有他怪爸爸或挑季節的內容。" }
       ]
@@ -142,7 +142,7 @@ module.exports.phrase.push(...[
     ],
     "ans": 1,
     "tag": "run out of",
-    "why": "改用舊報紙是因為紙用完了。run out of 後面接用光的東西。",
+    "why": "改用舊報紙是因為紙用完了。run out of 後面接用光的東西。by、at、to 都不和 run out 搭配表示「用完」。",
     "q": "We ran out ___ paper halfway through art class, so we used old newspapers."
   }
 ]);
@@ -194,7 +194,7 @@ module.exports.cloze.push(...[
         ],
         "ans": 0,
         "tag": "連綴動詞",
-        "why": "最後一句說交到朋友，作者很開心。felt 後面描述心情要用形容詞 happy。"
+        "why": "最後一句說交到朋友，作者很開心。felt 後面描述心情要用形容詞 happy。happily、more happily 是副詞，不能當 felt 的補語；happiness 是名詞，這裡要的是描述心情的形容詞。"
       }
     ]
   }
@@ -214,7 +214,7 @@ module.exports.reading.push(...[
         ],
         "ans": 2,
         "tag": "讀表",
-        "why": "看讀對的人數，27 比 24 和 8 都多。字最大的是 C，讀對人數最多的是 B。",
+        "why": "看讀對的人數，27 比 24 和 8 都多。字最大的是 C，讀對人數最多的是 B。A 只有 8 人、C 有 24 人，三張人數不同，All three had the same score 也不成立。",
         "q": "Which poster did the most students read correctly?"
       },
       {
@@ -226,7 +226,7 @@ module.exports.reading.push(...[
         ],
         "ans": 3,
         "tag": "交叉比對",
-        "why": "C 的字是 B 的兩倍大，但 B 多了三人讀對。注意題目是從 B 的角度比較。",
+        "why": "C 的字是 B 的兩倍大，但 B 多了三人讀對。注意題目是從 B 的角度比較。B 是黑字、C 是白字，不是都黑字；C 的字較大而非較小；多三人讀對的是 B，不是 C。",
         "q": "What can we learn from B and C?"
       },
       {
@@ -245,8 +245,8 @@ module.exports.reading.push(...[
   }
 ]);
 
-module.exports.phrase.push({"q": "Take your wet shoes ___ before you walk on the clean floor.", "opts": ["off", "over", "after", "alongside"], "ans": 0, "tag": "take off", "why": "要保護乾淨地板，先把濕鞋脫掉。take your shoes off 也可以說 take off your shoes。"});
-module.exports.phrase.push({"q": "The two pictures look almost the same. This one is very similar ___ that one.", "opts": ["to", "for", "into", "with"], "ans": 0, "tag": "similar to", "why": "similar to 表示跟某物相似。若用 the same，搭配的是 as。"});
+module.exports.phrase.push({"q": "Take your wet shoes ___ before you walk on the clean floor.", "opts": ["off", "over", "after", "alongside"], "ans": 0, "tag": "take off", "why": "要保護乾淨地板，先把濕鞋脫掉。take your shoes off 也可以說 take off your shoes。over、after、alongside 和 take 搭配都沒有「脫下」的意思（take after 是長得像長輩）。"});
+module.exports.phrase.push({"q": "The two pictures look almost the same. This one is very similar ___ that one.", "opts": ["to", "for", "into", "with"], "ans": 0, "tag": "similar to", "why": "similar to 表示跟某物相似。若用 the same，搭配的是 as。for、into、with 都不和 similar 搭配表示相似。"});
 module.exports.grammar.push({"q": "Of the three bags, the blue one is the ___. It is only 100 grams, and the others are over 200 grams.", "opts": ["lightest", "lighter", "light", "most lightest"], "ans": 0, "tag": "最高級", "why": "三個一起比，藍袋是唯一只有 100 公克的。light 加 est，組成最高級 lightest。"});
 module.exports.grammar.push({"q": "The soup smells ___. Can I have some?", "opts": ["wonderful", "wonderfully", "wonder", "wondering"], "ans": 0, "tag": "連綴動詞", "why": "這裡描述湯聞起來如何。用形容詞 wonderful 描述湯的特質。"});
 
@@ -285,7 +285,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "前後句對照",
-      "why": "前一句說八人能讀較大張，Only four 接著補較小張的結果。十人都站在同一處，第二次測試也沒有把海報放在校門口。"
+      "why": "前一句說八人能讀較大張，Only four 接著補較小張的結果。十人都站在同一處，第二次測試也沒有把海報放在校門口。stood in the same place 是十人都做的事；came to school、saw the school gate 和讀海報無關。"
     },
     {
       "opts": [
@@ -410,7 +410,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "計算符合時限的安排",
-      "why": "圖書館 11:30 結束再走五分鐘，11:35 到家。體育館 11:20 可走，再走二十分鐘是 11:40，已過時限。"
+      "why": "圖書館 11:30 結束再走五分鐘，11:35 到家。體育館 11:20 可走，再走二十分鐘是 11:40，已過時限。所以 Helping with the race at the gym 和 Both plans 都會超過時限；圖書館來得及，Neither plan 也不對。"
     },
     {
       "q": "Why did Jia first want to help at the gym?",
@@ -429,7 +429,7 @@ module.exports.reading.push({
       "opts": ["She can leave the gym by 11:15.","She leaves the gym at 11:25.","The gym is a twenty-five-minute walk from home.","She must be home five minutes earlier."],
       "ans": 0,
       "tag": "用資訊支持推論",
-      "why": "體育館到家需要二十分鐘，從 11:35 倒推，最遲要在 11:15 離開。晚離開、走更久或提早到家，都會讓原本的時間限制更難達成。"
+      "why": "體育館到家需要二十分鐘，從 11:35 倒推，最遲要在 11:15 離開。晚離開、走更久或提早到家，都會讓原本的時間限制更難達成。11:25 離開要 11:45 到家；走二十五分鐘也是 11:45；提早五分鐘則得 11:30 到，更來不及。"
     }
   ]
 });
@@ -975,7 +975,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "交叉比對",
-      "why": "Zoe 把大家的需求帶到他可到的一樓，讓 Max 有資訊可以做決定。會議確實移到樓上；他先收到需求；書也沒有全部搬出建物。"
+      "why": "Zoe 把大家的需求帶到他可到的一樓，讓 Max 有資訊可以做決定。會議確實移到樓上；他先收到需求；書也沒有全部搬出建物。Keeping the meeting in Room 101 和移到 301 矛盾；without the group’s input 忽略了 Zoe 先收集的書名。"
     }
   ]
 });

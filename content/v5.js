@@ -4,39 +4,39 @@ module.exports = {
   label: "第五冊（九上）",
   focus: "現在完成式、分詞當形容詞、被動語態、間接問句、關係代名詞",
   phrase: [
-    { practiceKind: "grammar", q: "Have you ever ___ to a live concert?", opts: ["been","went","go","being"], ans: 0, tag: "have been to", why: "問到目前為止的造訪經驗，可以說 Have you ever been to…?。been 是 be 的過去分詞。" },
+    { practiceKind: "grammar", q: "Have you ever ___ to a live concert?", opts: ["been","went","go","being"], ans: 0, tag: "have been to", why: "問到目前為止的造訪經驗，可以說 Have you ever been to…?。been 是 be 的過去分詞。went 是過去式，go 是原形，being 是現在分詞，都不能接在 Have you ever 後面。" },
     { practiceKind: "grammar", q: "I ___ my homework yet. Give me ten more minutes.", opts: ["haven't finished","haven't finishing","don't finish","haven't finish"], ans: 0, tag: "現在完成式 yet", why: "yet 用在現在完成式的否定與疑問句，表示「還沒」。完成式是 have + 過去分詞 finished。" },
-    { q: "Are you interested ___ joining the volunteer club?", opts: ["in", "on", "at", "to"], ans: 0, tag: "be interested in", why: "be interested in + 名詞或動名詞。注意 in 是介系詞，後面動詞要變 V-ing。" },
+    { q: "Are you interested ___ joining the volunteer club?", opts: ["in", "on", "at", "to"], ans: 0, tag: "be interested in", why: "be interested in + 名詞或動名詞。注意 in 是介系詞，後面動詞要變 V-ing。on、at、to 都不和 interested 搭配。" },
     { practiceKind: "grammar", q: "At the end, we learned that the two characters were really the same person. That last scene was ___. Everyone in the room looked shocked.", opts: ["surprising","surprised","surprise","to surprise"], ans: 0, tag: "分詞形容詞", why: "Everyone in the room looked shocked 表示觀眾很震驚。scene 是使人驚訝的原因，用 surprising。說觀眾感到驚訝才用 surprised。" },
     { practiceKind: "grammar", q: "Many people were ___ in the accident, but no one died.", opts: ["injured", "injuring", "injure", "injury"], ans: 0, tag: "被動語態", why: "人「被弄傷」用被動 were injured。injury 是名詞，injuring 是主動的進行。" },
     { q: "This song is well known ___ young people in Taiwan.", opts: ["to","in","for","with"], ans: 0, tag: "be known to", why: "be well known to + 人，表示某事物受到這群人熟知。be known for 後面會接出名的原因。" },
     { q: "He has worked here ___ 2020.", opts: ["since","for","from","at"], ans: 0, tag: "since / for", why: "since + 時間點（2020），for + 一段時間（three years）。兩者都搭現在完成式。" },
-    { practiceKind: "grammar", q: "The woman ___ is talking to my mother is our new neighbor.", opts: ["who", "which", "whom", "whose"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（the woman），在關係子句裡當主詞（is talking），所以用主格 who。" },
+    { practiceKind: "grammar", q: "The woman ___ is talking to my mother is our new neighbor.", opts: ["who", "which", "whom", "whose"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（the woman），在關係子句裡當主詞（is talking），所以用主格 who。which 指物；whom 是受格，不能當主詞；whose 表所有格，後面要接名詞。" },
     { practiceKind: "grammar", q: "Do you know ___ the meeting will start?", opts: ["when", "when will", "will when", "that when will"], ans: 0, tag: "間接問句", why: "間接問句的語序是「疑問詞 + 主詞 + 動詞」，不能再倒裝，所以是 when the meeting will start。" },
     { practiceKind: "grammar", q: "I can’t remember ___ we ate last weekend. Was it near the station?", opts: ["where","where did","which did","that where"], ans: 0, tag: "間接問句", why: "Was it near the station? 問的是地點，所以選 where。整個問句放在 remember 後面，用 where we ate 的陳述語序。" },
     { q: "I have never heard ___ this band. Is it new?", opts: ["of","to","at","for"], ans: 0, tag: "hear of", why: "hear of 指聽說過。listen to 才是主動去聽音樂。" },
     { practiceKind: "grammar", q: "The old bridge ___ down last year.", opts: ["was taken", "took", "has taken", "takes"], ans: 0, tag: "被動語態", why: "橋是被拆的，而且 last year 是過去，所以用過去式被動 was taken down。" },
-    { practiceKind: "grammar", q: "I have known Peter ___ we were in kindergarten.", opts: ["since", "for", "when", "until"], ans: 0, tag: "since 子句", why: "since 也可以接一個過去式子句，表示「自從…以來」，主句用現在完成式。" },
+    { practiceKind: "grammar", q: "I have known Peter ___ we were in kindergarten.", opts: ["since", "for", "when", "until"], ans: 0, tag: "since 子句", why: "since 也可以接一個過去式子句，表示「自從…以來」，主句用現在完成式。for 表時間長度時接一段時間（如 for ten years），不接子句；when 只指一個時間點，不配現在完成式表持續；until 是「直到」，意思不合。" },
     { q: "She is used ___ early because she walks her dog before school.", opts: ["to getting up", "to get up", "getting up", "get up"], ans: 0, tag: "be used to V-ing", why: "be used to + V-ing 是「習慣於」。used to + 原形 才是「過去曾經」，兩者別混。" },
     { practiceKind: "grammar", q: "The book ___ cover is red belongs to Jenny.", opts: ["whose", "which", "who", "that"], ans: 0, tag: "關係代名詞所有格", why: "cover 是書的封面，表示所屬關係，用 whose。whose 也能用在「物」的先行詞。" },
     { practiceKind: "grammar", q: "The rice for our school lunches ___ by farmers in eastern Taiwan.", opts: ["is grown", "grows", "is growing", "has grown"], ans: 0, tag: "被動語態", why: "farmers 是種稻的人，rice 是被種的。by farmers 標出動作者，所以用 is grown。" },
     { practiceKind: "grammar", q: "I ___ just finished my dinner. I'm not hungry.", opts: ["have", "has", "am", "was"], ans: 0, tag: "現在完成式 just", why: "剛吃完晚餐，所以現在不餓。這句用 have + 過去分詞 finished 連結剛發生的事和現在的狀態。主詞 I 搭 have，has 用於 he、she、it。" },
     { practiceKind: "grammar", q: "The mountain top is ___ with snow in winter.", opts: ["covered", "covering", "cover", "covers"], ans: 0, tag: "be covered with 被動", why: "山頂「被雪覆蓋」用被動語態 be covered with。" },
-    { q: "I was surprised ___ the news that our team won.", opts: ["at", "in", "to", "with"], ans: 0, tag: "be surprised at", why: "be surprised at 是「對…感到驚訝」，at 後面接讓人驚訝的事。" },
-    { q: "___ the weather report, it will rain this weekend.", opts: ["According to","Based on what","Based at","Relying to"], ans: 0, tag: "according to", why: "according to 是「根據」，常用來說明資訊的來源。" },
+    { q: "I was surprised ___ the news that our team won.", opts: ["at", "in", "to", "with"], ans: 0, tag: "be surprised at", why: "be surprised at 是「對…感到驚訝」，at 後面接讓人驚訝的事。to 後面要接原形動詞（如 surprised to hear），不能直接接 the news；in 不和 surprised 搭配；with 多指「被（禮物等）驚喜」，不是對消息感到驚訝。" },
+    { q: "___ the weather report, it will rain this weekend.", opts: ["According to","Based on what","Based at","Relying to"], ans: 0, tag: "according to", why: "according to 是「根據」，常用來說明資訊的來源。Based on what 後面還缺子句，句子不完整；based at 是「以某地為據點」；rely 要接 on，沒有 relying to 的說法。" },
     { q: "He didn't study at all; ___ , he failed every subject.", opts: ["as a result", "as a reason", "by result", "in reason"], ans: 0, tag: "as a result", why: "as a result 是「因此、結果」，用來連接前面的原因和後面的結果。" },
-    { q: "The school fair will ___ place next Friday afternoon.", opts: ["take", "have", "do", "make"], ans: 0, tag: "take place", why: "take place 是「舉行、發生」的固定說法。" },
+    { q: "The school fair will ___ place next Friday afternoon.", opts: ["take", "have", "do", "make"], ans: 0, tag: "take place", why: "take place 是「舉行、發生」的固定說法。have、do、make 和 place 都組不成「舉行」的說法。" },
     { q: "My aunt ___ a small bookstore near the station.", opts: ["runs", "goes", "drives", "makes"], ans: 0, tag: "一字多義 run", why: "run 除了「跑」，也有「經營」的意思，run a bookstore 就是開一家書店。go、drive、make 都不能這樣接 a bookstore。" },
-    { q: "The medicine didn't ___ , so the doctor gave me another one.", opts: ["work", "play", "run", "do"], ans: 0, tag: "一字多義 work", why: "work 除了「工作」，也有「有效、見效」的意思，didn't work 就是沒效。這是會考常考的一字多義。" },
+    { q: "The medicine didn't ___ , so the doctor gave me another one.", opts: ["work", "play", "run", "do"], ans: 0, tag: "一字多義 work", why: "work 除了「工作」，也有「有效、見效」的意思，didn't work 就是沒效。這是會考常考的一字多義。play、run、do 都沒有「藥物見效」的意思。" },
   ],
   grammar: [
     { q: "I ___ this movie three times. It's still my favorite.", opts: ["have seen","have saw","see","am seeing"], ans: 0, tag: "現在完成式經驗", why: "three times 和後面 It’s still my favorite 把過去的觀影經驗和現在連起來。have seen 是 have 加過去分詞。" },
     { q: "The window ___ by the strong wind last night.", opts: ["was broken", "broke", "has broken", "is broken"], ans: 0, tag: "過去式被動", why: "last night 說明時間在過去，by the strong wind 指出是風吹破窗戶。窗戶是受到動作的一方，用 was broken。" },
     { q: "The movie was ___ . I almost fell asleep.", opts: ["boring", "bored", "bore", "to bore"], ans: 0, tag: "分詞當形容詞", why: "電影令人無聊，用現在分詞 boring。I was bored 才是人感到無聊。" },
-    { q: "The boy ___ won the race is my cousin.", opts: ["who","whom","whose","what"], ans: 0, tag: "關係代名詞", why: "贏得比賽的是男孩。空格在 won 前面當主詞，指人用 who。" },
+    { q: "The boy ___ won the race is my cousin.", opts: ["who","whom","whose","what"], ans: 0, tag: "關係代名詞", why: "贏得比賽的是男孩。空格在 won 前面當主詞，指人用 who。whom 是受格，不能當主詞；whose 後面要接名詞；what 本身含先行詞，不能接在 The boy 後面。" },
     { q: "Can you tell me ___ ?", opts: ["where the restroom is", "where is the restroom", "the restroom where is", "where is restroom"], ans: 0, tag: "間接問句", why: "問句被放進句子裡當受詞時要改成陳述語序：where + 主詞 + 動詞。" },
     { q: "Students ___ come late will not be allowed in.", opts: ["who", "which", "whose", "whom"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（Students），關係子句裡缺主詞，所以用 who。" },
-    { q: "This is the phone ___ I bought last month.", opts: ["that", "who", "whose", "where"], ans: 0, tag: "關係代名詞受格", why: "先行詞是物，在子句裡當 bought 的受詞，用 that 或 which（受格可省略）。" },
+    { q: "This is the phone ___ I bought last month.", opts: ["that", "who", "whose", "where"], ans: 0, tag: "關係代名詞受格", why: "先行詞是物，在子句裡當 bought 的受詞，用 that 或 which（受格可省略）。who 指人；whose 後面要接名詞；where 指地點，但 bought 缺的是受詞。" },
     { q: "He has lived in Taichung ___ five years.", opts: ["for", "since", "from", "in"], ans: 0, tag: "for / since", why: "five years 是一段時間長度，用 for。since 要接 2021 之類的時間點。" },
     { q: "Nobody knows the reason. Can you tell me ___ the old man lives alone?", opts: ["why", "why does", "that why", "for why does"], ans: 0, tag: "名詞子句", why: "第一句提到 reason，第二句要問原因，所以用 why。Can you tell me 後面接 why the old man lives alone，保留主詞在動詞前。" },
     { q: "These photos ___ by my sister two years ago.", opts: ["were taken", "took", "are taken", "have taken"], ans: 0, tag: "被動語態", why: "照片是被拍的，複數主詞 + 過去時間，所以是 were taken。" },
@@ -82,7 +82,7 @@ module.exports = {
         { opts: ["was shared", "shared", "has shared", "shares"], ans: 0, tag: "被動語態", why: "照片是被分享的，過去時間，所以用 was shared。" },
         { opts: ["worried", "worrying", "worry", "to worry"], ans: 0, tag: "分詞當形容詞", why: "人感到擔心用過去分詞 worried。worrying 是「令人擔心的」，用來形容事情。" },
         { opts: ["how", "how do", "that how", "what"], ans: 0, tag: "間接問句", why: "間接問句用「疑問詞 + 主詞 + 動詞」：how you can check。不能再加助動詞 do。" },
-        { opts: ["that", "who", "whose", "what"], ans: 0, tag: "關係代名詞主格", why: "先行詞 Information 是物，在子句裡當主詞（comes），所以用 that 或 which。" }
+        { opts: ["that", "who", "whose", "what"], ans: 0, tag: "關係代名詞主格", why: "先行詞 Information 是物，在子句裡當主詞（comes），所以用 that 或 which。who 指人；whose 後面要接名詞；what 不能接在先行詞 Information 後面。" }
       ]
     },
     {
@@ -91,7 +91,7 @@ module.exports = {
       items: [
         { opts: ["for","since","at","by"], ans: 0, tag: "for + 期間", why: "three years 是一段時間，前面用 for。since 後面才是起點。" },
         { opts: ["has helped","have helped","help","is helped"], ans: 0, tag: "現在完成式", why: "問到目前為止誰幫助最多，用現在完成式 has helped。主詞 Which teacher 視為單數。" },
-        { opts: ["who", "which", "whose", "whom"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（Ms. Lin），在子句裡當主詞（taught），所以用 who。" },
+        { opts: ["who", "which", "whose", "whom"], ans: 0, tag: "關係代名詞主格", why: "先行詞是人（Ms. Lin），在子句裡當主詞（taught），所以用 who。which 指物；whose 後面要接名詞；whom 是受格，不能當 taught 的主詞。" },
         { opts: ["lost", "losing", "lose", "loss"], ans: 0, tag: "分詞當形容詞", why: "feel / be lost 是「感到茫然」，人用過去分詞 lost。" }
       ]
     },
@@ -99,7 +99,7 @@ module.exports = {
       title: "社區清掃志工",
       passage: "Last Saturday, I joined a street clean-up. It __1__ by a shop owner named Mr. Tsai. Thirty students brought bags and worked all morning. At noon, we put twenty bags of trash by the shop. Then we saw an old woman coming out of her house. We expected her to complain about the bags. __2__.\n\n“Thank you,” she said. “I have lived here __3__ forty years. Now I can walk to the bus stop without stepping over trash.” She invited us to have hot tea outside her house. I used to think the clean-up was just about making the street look nicer. __4__.",
       items: [
-        { opts: ["was organized","organized","has organized","organizes"], ans: 0, tag: "過去式被動", why: "Last Saturday 指過去。by a shop owner 說明誰辦的，活動是被舉辦的。" },
+        { opts: ["was organized","organized","has organized","organizes"], ans: 0, tag: "過去式被動", why: "Last Saturday 指過去。by a shop owner 說明誰辦的，活動是被舉辦的。organized、has organized、organizes 都是主動語態，但活動不會自己辦活動；後兩者的時態也不合 Last Saturday。" },
         { opts: ["Instead, she smiled at us","However, she told us to leave","Then she moved the bags into the shop","Luckily, she did not see anyone"], ans: 0, tag: "用下文判斷反應", why: "前面說我們以為她會抱怨；下一段她卻說謝謝，還邀請喝茶。Instead, she smiled at us 表達相反的反應。told us to leave 和邀請喝茶不相容。" },
         { opts: ["for","since","during","from"], ans: 0, tag: "完成式與期間", why: "她說自己住在這裡已經四十年。forty years 是持續了多久，用 for。since 必須接起點，例如搬進來的那一年，不能直接接 forty years。" },
         { opts: ["Now I know it can also help people get around","Next time I will only clean the area by the shop","Now I know the woman does not like hot tea","Next time we can leave the trash at the bus stop"], ans: 0, tag: "概括作者的新理解", why: "作者原以為只要讓街道好看一點。居民說現在去站牌不用跨過垃圾，顯示清理也方便通行，正是作者新增的理解。" }
@@ -113,7 +113,7 @@ module.exports = {
       gloss: "subtitles 字幕；cram school 補習班",
       items: [
         { q: "What is true about the survey?", opts: ["Watching shows with subtitles was the most common answer.","Apps were more common than shows with subtitles.","Over half of the students chose shows with subtitles.","Reading English stories was more common than going to a cram school."], ans: 0, tag: "讀圖表", why: "有字幕節目獲 41%，是最高的一項但沒有超過一半。App 是 27%，低於 41%；閱讀故事 9%，也低於補習的 19%。" },
-        { q: "Why does the boy in Class 9-3 never skip the app?", opts: ["Because it only takes five minutes.","Because it is free.","Because his teacher checks it.","Because it teaches him ten grammar rules a day."], ans: 0, tag: "理解原因", why: "It takes five minutes, so I never skip it，so 前面就是理由。" },
+        { q: "Why does the boy in Class 9-3 never skip the app?", opts: ["Because it only takes five minutes.","Because it is free.","Because his teacher checks it.","Because it teaches him ten grammar rules a day."], ans: 0, tag: "理解原因", why: "It takes five minutes, so I never skip it，so 前面就是理由。free、his teacher checks it 文中都沒提；ten grammar rules 也不對，app 每天考的是十個單字。" },
         { q: "What has happened to the girl in Class 9-7 since September?", opts: ["She reads faster than before.", "She stopped going to the cram school.", "She started using an app.", "She got tired of English."], ans: 0, tag: "現在完成式理解", why: "my reading speed has gotten much faster since September。現在完成式表示「從九月到現在的變化」。" }
       ]
     },
@@ -121,9 +121,9 @@ module.exports = {
       title: "燈怎麼提早熄了？",
       passage: "Our school’s Science Day is next week. A group of ninth graders made a board about people who solved small problems before they became big ones.\n\nOne story is about a girl named Lena. She made a program to turn off classroom lights after everyone left. Her brother held the door open during a test. The lights went off even though he was still in the room. “At school, people always close the door,” a friend said. Lena wrote down when the program failed.\n\nA month later the problem happened again during a class show. This time, the door was kept open so visitors could come in. Lena read her note and knew which part of the program to change.",
       items: [
-        { q: "Why did Lena write a note during the test?", opts: ["To remember when the lights went off too soon.","To tell people to leave the door open.","To remind her brother to turn off the lights.","To prepare a speech for Science Day."], ans: 0, tag: "從事件推論行為目的", why: "哥哥還在教室裡，燈卻熄了。她記下程式在哪種情況下失靈。" },
+        { q: "Why did Lena write a note during the test?", opts: ["To remember when the lights went off too soon.","To tell people to leave the door open.","To remind her brother to turn off the lights.","To prepare a speech for Science Day."], ans: 0, tag: "從事件推論行為目的", why: "哥哥還在教室裡，燈卻熄了。她記下程式在哪種情況下失靈。她沒有要人把門開著，也不是提醒哥哥關燈或準備科學日演講。" },
         { q: "What did Lena’s friend assume?", opts: ["People would close the door in real use.","No visitors would come to school.","The light could never be turned off.","Lena’s brother would write a new program."], ans: 0, tag: "辨識人物假設", why: "朋友說在學校大家總會關門，表示他不認為測試時的情形會出現在實際使用中。" },
-        { q: "Which would be the best title for Lena’s story?", opts: ["A Small Note That Helped Later","The Best Way to Plan a Class Show","Two Ways to Save Money on Lights","The Day Lena Lost Her Program"], ans: 0, tag: "用中心主旨選標題", why: "先記錄失靈條件，後來遇到同樣情況就知道要改哪裡。標題要能概括這兩個段落。" }
+        { q: "Which would be the best title for Lena’s story?", opts: ["A Small Note That Helped Later","The Best Way to Plan a Class Show","Two Ways to Save Money on Lights","The Day Lena Lost Her Program"], ans: 0, tag: "用中心主旨選標題", why: "先記錄失靈條件，後來遇到同樣情況就知道要改哪裡。標題要能概括這兩個段落。文中沒談怎麼規劃班級表演或省電費，Lena 也沒有弄丟程式。" }
       ]
     },
     {
@@ -167,7 +167,7 @@ module.exports.phrase.push(...[
     ],
     "ans": 0,
     "tag": "put off",
-    "why": "原定行程延到星期五，put off 是延期。這裡用被動語態 was put off。",
+    "why": "原定行程延到星期五，put off 是延期。這裡用被動語態 was put off。put on 是穿上或上演，put up 是張貼或搭建，put out 是熄滅，都不是延期。",
     "q": "The school trip was put ___ until Friday because of the heavy rain."
   },
   {
@@ -179,7 +179,7 @@ module.exports.phrase.push(...[
     ],
     "ans": 1,
     "tag": "keep in touch with",
-    "why": "搬走後仍有聯絡，說 keep in touch with。in 放在 touch 前面，with 後面才接人。",
+    "why": "搬走後仍有聯絡，說 keep in touch with。in 放在 touch 前面，with 後面才接人。by、at、on 都不和 keep…touch 搭配。",
     "q": "I have kept ___ touch with my old classmates since I moved away."
   }
 ]);
@@ -209,7 +209,7 @@ module.exports.cloze.push(...[
         ],
         "ans": 0,
         "tag": "關係代名詞",
-        "why": "住在船上的是男孩。空格要代替男孩當 lives 的主詞，所以選 who。"
+        "why": "住在船上的是男孩。空格要代替男孩當 lives 的主詞，所以選 who。what 不能接在先行詞後面；whose 後面要接名詞；which 指物，不用來指 a boy。"
       },
       {
         "opts": [
@@ -283,7 +283,7 @@ module.exports.reading.push(...[
   }
 ]);
 
-module.exports.phrase.push({"q": "The walls of the room were covered ___ photos of old Taipei.", "opts": ["with", "into", "for", "along"], "ans": 0, "tag": "be covered with", "why": "牆上貼滿照片，用 covered with。with 後面是覆蓋在表面的東西。"});
+module.exports.phrase.push({"q": "The walls of the room were covered ___ photos of old Taipei.", "opts": ["with", "into", "for", "along"], "ans": 0, "tag": "be covered with", "why": "牆上貼滿照片，用 covered with。with 後面是覆蓋在表面的東西。into、for、along 都不和 be covered 搭配表示覆蓋。"});
 module.exports.phrase.push({"q": "I've been a member of the team ___ last September.", "opts": ["since", "for", "during", "until"], "ans": 0, "tag": "since", "why": "去年九月是起點。從那時一直到現在用 since，若寫一段時間才用 for。"});
 module.exports.grammar.push({"q": "Do you know where ___ after school every Friday?", "opts": ["Tom goes", "does Tom go", "Tom go", "goes Tom"], "ans": 0, "tag": "間接問句", "why": "把問題放進 Do you know 後，裡面排成 Tom goes。不要再倒裝一次。"});
 module.exports.grammar.push({"q": "The letters ___ yesterday, so you should get them soon.", "opts": ["were sent", "was sent", "are sending", "sent"], "ans": 0, "tag": "被動語態", "why": "信是被寄出的。昨天用過去式，letters 是複數，所以用 were sent。"});
@@ -418,7 +418,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "跨段比較",
-      "why": "這張短紙條有照片編號 12，攝影師可以把留言對回自己的照片。第一天的紙條雖有姓名和留言，但沒有照片編號。"
+      "why": "這張短紙條有照片編號 12，攝影師可以把留言對回自己的照片。第一天的紙條雖有姓名和留言，但沒有照片編號。guess who wrote the words 和 Unlike 帶出的改善相反；all three shadows 不符紙條只寫 I like the light；紙條仍標 12，編號沒被拿掉。"
     },
     {
       "opts": [
@@ -429,7 +429,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "結尾主旨",
-      "why": "留言本身仍很短，但有照片號碼就可以對回是哪張。重要的是補了一項能辨認作品的資訊。"
+      "why": "留言本身仍很短，但有照片號碼就可以對回是哪張。重要的是補了一項能辨認作品的資訊。文中沒說訪客從此不寫留言、美術老師換了照片，或號碼讓畫裡的燈變亮。"
     }
   ]
 });
@@ -493,7 +493,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "追蹤更新影響範圍",
-      "why": "週三說辦公室旁已換碼，但體育館還留著週一的碼。週二說明該碼會通往較舊的劇場頁面。"
+      "why": "週三說辦公室旁已換碼，但體育館還留著週一的碼。週二說明該碼會通往較舊的劇場頁面。books a seat for the 3:00 show、shows only the 1:00 show 都是新劇的場次，舊碼連不到；sends an email 是訂錯的人自己寫信，不是掃碼的結果。"
     },
     {
       "q": "What should someone do if they booked the older play by mistake?",
@@ -505,7 +505,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "把公告規則用在個案",
-      "why": "最後一段明說寫信給校方，並附上訂位時用的電郵。沒有要求照片或重新訂滿場的場次。"
+      "why": "最後一段明說寫信給校方，並附上訂位時用的電郵。沒有要求照片或重新訂滿場的場次。1:00 場已滿，改訂 1:00 行不通；Take down the posters、Send a photo 都不是校方的指示。"
     },
     {
       "q": "Which statement is supported by the messages?",
@@ -698,7 +698,7 @@ module.exports.reading.push(...[
         "opts": ["The writer has started to care more about the band than the room.","The writer has decided to leave the band next year.","The writer is angry that the room was taken away.","The writer is sad because the band will not practice in Room 12 again."],
         "ans": 0,
         "tag": "概括作者的新理解",
-        "why": "走路回家時作者沒在想那個房間，想的是明年樂團會有誰，重心已從場地移到人。文章沒提退團，也沒寫作者為失去教室難過或生氣。"
+        "why": "走路回家時作者沒在想那個房間，想的是明年樂團會有誰，重心已從場地移到人。文章沒提退團，也沒寫作者為失去教室難過或生氣。The writer has decided to leave the band 沒有根據；angry、sad 兩項也和作者「根本沒在想那個房間」相反。"
       },
       {
         "q": "Which is the best title for this passage?",
@@ -747,7 +747,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "用下文判斷反應",
-      "why": "屋簷集中落水，音量可能受錄音位置影響，因此 Eva 要重看手機周圍。兩台錄同一分鐘，沒證明全校雨變大，也沒有手機故障的證據。"
+      "why": "屋簷集中落水，音量可能受錄音位置影響，因此 Eva 要重看手機周圍。兩台錄同一分鐘，沒證明全校雨變大，也沒有手機故障的證據。stopped at different times 和兩台錄同一分鐘矛盾；rained harder all over the school、the second phone was broken 都不是影片拍到的。"
     },
     {
       "opts": [
@@ -1167,7 +1167,7 @@ module.exports.grammar.push({
   ],
   "ans": 0,
   "tag": "間接問句",
-  "why": "她已知道名字漏了，後句明說用了舊清單，回答的是原因。是否已知，沒有回答哪張清單在桌上或要把清單放何處。"
+  "why": "她已知道名字漏了，後句明說用了舊清單，回答的是原因。是否已知，沒有回答哪張清單在桌上或要把清單放何處。whether her name was missing 她早已知道；which list、where she should put the list 都不是對方回答的內容。"
 });
 
 module.exports.grammar.push({

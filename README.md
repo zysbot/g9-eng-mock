@@ -130,7 +130,7 @@ node tools/pilot-stats.js 匿名作答.csv --stage senior   # 算實測通過率
 
 ## 原創題的稽核與命題校準
 
-[稽核與校準紀錄](docs/audit-and-calibration.md)把 1020 道高三原創題放在四個面向上檢查：唯一正解、解說品質、考點追溯、與歷屆學測／指考的命題分布比較。工具在 `tools/audit/`，品質門檻接在 `server/test/audit.test.js`；整庫統計才看得出的猜題線索（正解最長、絕對字眼、照抄原文、答案位置）由 `node tools/audit/cue-check.js` 量測，門檻在 `server/test/cue-check.test.js`，跟著 `npm test` 跑；校準類測試需要官方真卷語料，沒有時自動跳過。
+[稽核與校準紀錄](docs/audit-and-calibration.md)把 1020 道高三原創題放在四個面向上檢查：唯一正解、解說品質、考點追溯、與歷屆學測／指考的命題分布比較。工具在 `tools/audit/`，品質門檻接在 `server/test/audit.test.js`；整庫統計才看得出的猜題線索（正解最長、絕對字眼、照抄原文、答案位置）由 `node tools/audit/cue-check.js` 量測，門檻在 `server/test/cue-check.test.js`，跟著 `npm test` 跑；校準類測試需要官方真卷語料，沒有時自動跳過。國中題用 `node tools/audit/blind-review.js --stage junior` 盲答審題；跑全庫前先用 `node tools/audit/calibrate-reviewer.js` 以 100 題量審題者的誤報與漏報，步驟見稽核紀錄 7.9。
 
 已知的主要缺口：共用選項題型（文意選填、五選四篇章結構）的唯一性無法用規則證明，必須靠盲答審題，目前只完成 2.4%；閱讀選文中位數 217 字、真卷為 273–374 字；原創題正解是最長選項的比率 51.9%、真卷 27.9%；字義推敲題佔 0.4%、真卷 14.5%。
 

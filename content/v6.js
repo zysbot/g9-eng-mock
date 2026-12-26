@@ -20,12 +20,12 @@ module.exports = {
     { q: "She grew ___ in Tainan and moved to Taipei after college.", opts: ["up", "on", "out", "into"], ans: 0, tag: "grow up", why: "grow up 是「長大」。注意跟 grow 單獨用（種植、成長）意思不同。" },
     { q: "Please ___ off your shoes before you come in.", opts: ["take", "call", "put", "turn"], ans: 0, tag: "take off", why: "take off 是「脫掉」。call off 是取消，put off 是延期，turn off 是關掉，都不能用在鞋子。" },
     { practiceKind: "grammar", q: "___ I was waiting for the bus, I read two chapters of my book.", opts: ["While","As soon as","During","Until"], ans: 0, tag: "while", why: "while 引導一段持續的時間，搭配進行式 was waiting。as soon as 是瞬間，意思不合。" },
-    { q: "He wanted to be a doctor, but he ___ up becoming a teacher.", opts: ["ended", "finished", "stopped", "turned"], ans: 0, tag: "end up V-ing", why: "end up + V-ing 是「最後演變成…」的固定說法。" },
-    { q: "I finally figured ___ how to fix the bike.", opts: ["out", "up", "off", "into"], ans: 0, tag: "figure out", why: "figure out 是「想通、弄清楚」。" },
-    { q: "The teacher pointed ___ three mistakes in my writing.", opts: ["out","up","away","off"], ans: 0, tag: "point out", why: "point out 是「指出」。" },
-    { q: "Only half of the class showed ___ for the extra class on Saturday.", opts: ["up", "off", "out", "over"], ans: 0, tag: "show up", why: "show up 是「出現、現身」。" },
-    { q: "My computer broke ___ right before the deadline.", opts: ["down", "off", "out", "up"], ans: 0, tag: "break down", why: "break down 是「（機器）故障」。" },
-    { q: "Study hard this week so you can catch ___ with the class.", opts: ["up", "on", "off", "out"], ans: 0, tag: "catch up with", why: "catch up with 是「趕上」。" },
+    { q: "He wanted to be a doctor, but he ___ up becoming a teacher.", opts: ["ended", "finished", "stopped", "turned"], ans: 0, tag: "end up V-ing", why: "end up + V-ing 是「最後演變成…」的固定說法。stop up 是塞住、turn up 是出現，都不合語意；finished 也不是這個固定說法用的動詞。" },
+    { q: "I finally figured ___ how to fix the bike.", opts: ["out", "up", "off", "into"], ans: 0, tag: "figure out", why: "figure out 是「想通、弄清楚」。up、off、into 和 figure 搭配都沒有「想通、弄清楚」的意思。" },
+    { q: "The teacher pointed ___ three mistakes in my writing.", opts: ["out","up","away","off"], ans: 0, tag: "point out", why: "point out 是「指出」。up、away、off 和 point 搭配都不是「指出（錯誤）」。" },
+    { q: "Only half of the class showed ___ for the extra class on Saturday.", opts: ["up", "off", "out", "over"], ans: 0, tag: "show up", why: "show up 是「出現、現身」。show off 是炫耀；out、over 和 show 搭配也沒有「出席」的意思。" },
+    { q: "My computer broke ___ right before the deadline.", opts: ["down", "off", "out", "up"], ans: 0, tag: "break down", why: "break down 是「（機器）故障」。break off 是折斷或中斷，break out 是爆發，break up 是分手或打碎，都不是機器故障。" },
+    { q: "Study hard this week so you can catch ___ with the class.", opts: ["up", "on", "off", "out"], ans: 0, tag: "catch up with", why: "catch up with 是「趕上」。catch on 是流行或聽懂，catch out 是抓到別人的錯，off 也組不成「趕上」的意思。" },
     { q: "I don't ___ waiting a few more minutes; we're not in a hurry.", opts: ["mind", "mean", "miss", "matter"], ans: 0, tag: "一字多義 mind", why: "mind 在這裡是「介意」，don't mind + V-ing 是不介意做某事。mean 是意思或打算，miss 是錯過或想念，matter 當動詞的主詞要是事情（It doesn't matter）。" },
   ],
   grammar: [
@@ -35,7 +35,7 @@ module.exports = {
     { q: "A: Your sister can play the piano, right? B: Yes, she can, and ___.", opts: ["so can I","so do I","neither can I","so am I"], ans: 0, tag: "肯定附和", why: "B 先肯定姊妹會彈，and 後面補充自己也會。前句的助動詞是 can，所以用 so can I。neither 用在否定附和。" },
     { q: "He is a famous writer, ___ he?", opts: ["isn't", "doesn't", "is", "wasn't"], ans: 0, tag: "附加問句", why: "前句用 be 動詞 is 的肯定，附加問句用 isn't he。助動詞要跟著前句的動詞類型。" },
     { q: "My sister and I have been in the same club ___ three years.", opts: ["for","since","in","from"], ans: 0, tag: "for + 期間", why: "three years 是時間長度，用 for。若是起點才用 since，例如 since last April。" },
-    { q: "Either you or your brother ___ to help Mom tonight.", opts: ["has", "have", "having", "are"], ans: 0, tag: "either...or 的動詞", why: "either A or B 當主詞時，動詞跟著較近的 B（your brother，單數），所以用 has。" },
+    { q: "Either you or your brother ___ to help Mom tonight.", opts: ["has", "have", "having", "are"], ans: 0, tag: "either...or 的動詞", why: "either A or B 當主詞時，動詞跟著較近的 B（your brother，單數），所以用 has。have、are 是跟著 you 或複數的形式，不合較近的 your brother；having 不能單獨當句子的動詞。" },
     { q: "One answer says the meeting is on Friday, and the other says it is on Sunday. The meeting is on Saturday. ___ answer is correct.", opts: ["Neither","Either","Both","Each"], ans: 0, tag: "neither 表兩者皆否", why: "兩個答案分別是週五、週日，和真正的週六都不同，所以 Neither。Either 指兩者可擇一，這裡兩個都不合。" },
     { q: "The lights will go out as soon as the movie ___.", opts: ["starts","will start","starting","start"], ans: 0, tag: "時間子句", why: "電影還沒開始，但 as soon as 引導的時間子句用現在式表示未來。movie 是單數，所以用 starts。" },
     { q: "The homework ___ in before Friday, or you will lose points.", opts: ["must be handed", "must hand", "must handing", "must to hand"], ans: 0, tag: "助動詞 + 被動", why: "作業是被交的，助動詞 must 後面接 be + 過去分詞。" },
@@ -55,7 +55,7 @@ module.exports = {
       gloss: "ferry 渡輪",
       items: [
         { opts: ["was called", "called", "has called", "is calling"], ans: 0, tag: "被動 + 片語動詞", why: "旅行是被取消的，過去時間，所以是 was called off。片語動詞變被動時，介副詞 off 留在後面。" },
-        { opts: ["as soon as","so that","while","though"], ans: 0, tag: "as soon as", why: "「海一安全就去」用 as soon as 表示一…就…。" },
+        { opts: ["as soon as","so that","while","though"], ans: 0, tag: "as soon as", why: "「海一安全就去」用 as soon as 表示一…就…。so that 表目的，while 表同時進行，though 表讓步，都接不上「海安全了就去」。" },
         { opts: ["too", "so", "very", "such"], ans: 0, tag: "too...to", why: "too + 形容詞 + to V：太危險以致不能搭。so 要配 that 子句。" },
         { opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "Neither A nor B 是固定搭配，表示兩者都不同意。" }
       ]
@@ -65,9 +65,9 @@ module.exports = {
       passage: "Many students say they can focus __1__ in the morning nor at night. If that sounds like you, try this. Put your phone in another room __2__ you sit down. Then work for twenty-five minutes and rest for five. The method is __3__ simple that anyone can try it today. My friend Ray has used it since September, and he now finishes his homework earlier. “I used to spend the whole evening on it. __4__,” he says. I have tried it too, and so has my sister.",
       items: [
         { opts: ["neither", "either", "both", "not only"], ans: 0, tag: "neither...nor", why: "後面有 nor，前面就要用 neither，組成 neither A nor B（兩者都不）。either 要配 or，both 要配 and。" },
-        { opts: ["as soon as", "as long as", "because", "so that"], ans: 0, tag: "as soon as", why: "「一坐下來就把手機放到別的房間」用 as soon as 表示緊接的時間。" },
+        { opts: ["as soon as", "as long as", "because", "so that"], ans: 0, tag: "as soon as", why: "「一坐下來就把手機放到別的房間」用 as soon as 表示緊接的時間。as long as 表條件「只要」，because 表原因，so that 表目的，都說明不了放手機和坐下的先後。" },
         { opts: ["so", "too", "very", "such"], ans: 0, tag: "so...that", why: "so + 形容詞 + that + 子句。such 後面需要名詞。" },
-        { opts: ["Now I have time to read before bed","Now my homework takes even longer","Now I only work when my phone is near me","Now I never get any rest between tasks"], ans: 0, tag: "從比較選句", why: "前文說他現在較早完成作業，且練習有五分鐘休息。多出睡前閱讀時間符合這個改變。" }
+        { opts: ["Now I have time to read before bed","Now my homework takes even longer","Now I only work when my phone is near me","Now I never get any rest between tasks"], ans: 0, tag: "從比較選句", why: "前文說他現在較早完成作業，且練習有五分鐘休息。多出睡前閱讀時間符合這個改變。takes even longer 和較早寫完矛盾；phone is near me 違反把手機放別間；never get any rest 不符休息五分鐘。" }
       ]
     },
     {
@@ -75,7 +75,7 @@ module.exports = {
       passage: "Last month, our school started a project called \"Thank You Notes.\" Each student wrote to someone __1__ helped them that year. I wrote to Mr. Chang, the guard at the back gate. He has stood there every morning __2__ I was in the seventh grade. When it rains, he lends umbrellas to students who forget theirs, and he never asks for them __3__ . My note was short, but he read it twice and smiled. \"__4__ the note is from a student, it means a lot to me,\" he said.",
       items: [
         { opts: ["who", "which", "whose", "what"], ans: 0, tag: "關係代名詞主格", why: "先行詞 someone 是人，子句裡缺主詞，用 who。" },
-        { opts: ["since", "for", "while", "until"], ans: 0, tag: "since 子句", why: "主句是現在完成式 has stood，後面接「自從我七年級以來」，用 since。" },
+        { opts: ["since", "for", "while", "until"], ans: 0, tag: "since 子句", why: "主句是現在完成式 has stood，後面接「自從我七年級以來」，用 since。for 後面接一段時間，不接子句；while 表同時進行，until 表「直到」，都不能配現在完成式說明起點。" },
         { opts: ["back", "up", "off", "over"], ans: 0, tag: "ask back", why: "ask for them back 是「要回來」。這裡強調他從不催還傘。" },
         { opts: ["As long as", "As soon as", "So that", "Even"], ans: 0, tag: "as long as", why: "「只要是學生寫的，就很有意義」用 As long as 表示條件。" }
       ]
@@ -85,7 +85,7 @@ module.exports = {
       passage: "My parents decided we __1__ not use our phones before dinner because that was the new rule at home. At first I was upset, but after a week, I found I had more time to read. My little brother was __2__ angry that he refused to eat dinner with us. \"__3__ I finish my homework early, I don't want any rules,\" he said. My mother told him, \"Neither you __4__ your brother will get a new game this month if you keep talking like that.\"",
       items: [
         { opts: ["could","might","must to","were"], ans: 0, tag: "過去的許可", why: "父母訂下吃飯前不能用手機的家規。could not 指過去的限制。might not 只說可能不做，與家規不合。" },
-        { opts: ["so", "too", "such", "very"], ans: 0, tag: "so...that", why: "so + 形容詞 + that + 子句：so angry that he refused to eat dinner with us。" },
+        { opts: ["so", "too", "such", "very"], ans: 0, tag: "so...that", why: "so + 形容詞 + that + 子句：so angry that he refused to eat dinner with us。too 要用 too…to，不接 that 子句；such 後面要接名詞；very 不能和 that 子句構成結果句。" },
         { opts: ["Even if","As long as","So that","In spite of"], ans: 0, tag: "even if", why: "「就算我提早寫完功課，我也不想要有規定」是一種讓步語氣，用 Even if 表示「就算」。" },
         { opts: ["nor", "or", "and", "but"], ans: 0, tag: "neither...nor", why: "Neither A nor B 是固定搭配。這句是 Neither you nor your brother will get...，表示兩個人都拿不到。either 才配 or。" }
       ]
@@ -97,7 +97,7 @@ module.exports = {
       passage: "Fictional school news: A video of a stray dog \"saving\" a child at a beach in Yilan has been shared more than two hundred thousand times this week. In the video, a dog runs into the water and pulls a boy's shirt. The boy walks back to the beach. Many people called the dog a hero.\n\nComment 1 (Lin): I was there that day. The water was shallow, and the boy's father was only three meters away. The dog often plays like that with everyone. That’s why I don’t think the dog rescued him.\n\nComment 2 (Amy): Even if the boy was not in danger, the video made thousands of people smile. Is that not enough? But I agree that we should not call it a rescue.\n\nEditor's note: We have added Lin's information to the article. We are sorry that our first title said \"Dog Saves Boy from Drowning.\"",
       gloss: "rescue 救援；shallow 淺的",
       items: [
-        { q: "Which best describes Lin’s view of the video?", opts: ["The boy was not really in danger.", "The dog belongs to her.", "The video was made by a company.", "The water was very deep."], ans: 0, tag: "找觀點", why: "Lin 說水淺、爸爸在旁，又說狗平常會這樣玩。這些是支持 Lin 看法的線索。" },
+        { q: "Which best describes Lin’s view of the video?", opts: ["The boy was not really in danger.", "The dog belongs to her.", "The video was made by a company.", "The water was very deep."], ans: 0, tag: "找觀點", why: "Lin 說水淺、爸爸在旁，又說狗平常會這樣玩。這些是支持 Lin 看法的線索。狗是流浪狗，belongs to her 沒有根據；made by a company 文中沒提；Lin 明說水淺，The water was very deep 正好相反。" },
         { q: "What do Lin and Amy agree on?", opts: ["The event should not be called a rescue.","The dog was a hero because it pulled the boy out.","The video should be deleted.","The boy's father should have stayed closer to him."], ans: 0, tag: "比較觀點", why: "Amy 最後說 I agree that we should not call it a rescue，這是兩人唯一的共識。這類題要找兩段裡重疊的部分。" },
         { q: "Why did the editor write the note?", opts: ["Because the first title was not accurate.","Because Lin wanted the dog to be called a hero.","Because the video was deleted.","Because the dog was taken home."], ans: 0, tag: "理解目的", why: "編輯為第一版標題「救人」道歉，並補上 Lin 的說法，表示承認原標題不準確。" }
       ]
@@ -108,16 +108,16 @@ module.exports = {
       items: [
         { q: "How many clocks were made to work without getting parts from another clock?", opts: ["Six.","Two.","Eight.","Ten."], ans: 0, tag: "區分子集合與總數", why: "六個只換新電池。八個是總修好數，其中兩個用了其他鐘的零件。" },
         { q: "Why were the two clocks that could not be fixed useful?", opts: ["They provided parts for two other clocks.","They showed students how to make new batteries.","They helped the team find the missing clocks.","They could still show the correct time."], ans: 0, tag: "連結指涉與因果", why: "第二段先說拆到好零件，再說另外兩個正需要 those very parts。兩句一起讀即可得知用途。" },
-        { q: "What does Ivy most likely mean by “Look again”?", opts: ["Even broken things can help us repair other things.","The clocks on the table all show the wrong time.","Those clocks should go into the trash can now.","The visitor did not bring enough clocks."], ans: 0, tag: "推敲話中用意", why: "Ivy 指著修好的鐘，提醒訪客想起其中兩個受益於拆下的零件。" }
+        { q: "What does Ivy most likely mean by “Look again”?", opts: ["Even broken things can help us repair other things.","The clocks on the table all show the wrong time.","Those clocks should go into the trash can now.","The visitor did not bring enough clocks."], ans: 0, tag: "推敲話中用意", why: "Ivy 指著修好的鐘，提醒訪客想起其中兩個受益於拆下的零件。should go into the trash can now 正是 Ivy 想阻止的；show the wrong time、did not bring enough clocks 文中都沒提到。" }
       ]
     },
     {
       title: "畢業前的信",
       passage: "To the person who will sit at this desk next year,\n\nI am leaving this note in the drawer because I have wanted to read one like it for three years. Nobody left me anything, so I am starting it.\n\nFirst, the window next to you will not close all the way in winter. Bring a thick jacket in December, or you will be too cold to write.\n\nSecond, the school library is quiet after four o'clock. I did most of my work there. Neither my house nor the classroom was quiet enough for me.\n\nThird, you will meet a teacher who talks very fast. Don't be afraid to raise your hand. I waited until the second semester to ask my first question, and I still think about how much time I wasted.\n\nLast, as long as you try, nobody here will laugh at you. I was wrong about that for a whole year.\n\nGood luck.\nA ninth grader, June",
       items: [
-        { q: "Why did the writer leave this note?", opts: ["Because nobody left one for them.", "Because a teacher asked them to.", "Because they lost something in the drawer.", "Because they will come back next year."], ans: 0, tag: "理解原因", why: "Nobody left me anything, so I am starting it——他想開始一個自己當年沒收到的傳統。" },
+        { q: "Why did the writer leave this note?", opts: ["Because nobody left one for them.", "Because a teacher asked them to.", "Because they lost something in the drawer.", "Because they will come back next year."], ans: 0, tag: "理解原因", why: "Nobody left me anything, so I am starting it——他想開始一個自己當年沒收到的傳統。a teacher asked them、lost something in the drawer 文中都沒提；寫信人是要畢業的九年級生，不是 will come back next year。" },
         { q: "Where did the writer usually study?", opts: ["In the school library.","At home after four o'clock.","In the classroom near the window.","At a cram school."], ans: 0, tag: "找細節", why: "I did most of my work there（指圖書館）。家裡和教室都被他說不夠安靜。" },
-        { q: "What does the writer regret?", opts: ["Waiting too long to ask questions.","Not joining a club.","Sitting next to the window that will not close.","Leaving the note too late."], ans: 0, tag: "情感推論", why: "I still think about how much time I wasted 表達後悔太晚舉手發問。regret 類的題目要找表示遺憾的句子。" }
+        { q: "What does the writer regret?", opts: ["Waiting too long to ask questions.","Not joining a club.","Sitting next to the window that will not close.","Leaving the note too late."], ans: 0, tag: "情感推論", why: "I still think about how much time I wasted 表達後悔太晚舉手發問。regret 類的題目要找表示遺憾的句子。Not joining a club 文中沒提；Sitting next to the window 只是提醒帶外套，不是後悔；也沒說 Leaving the note too late。" }
       ]
     },
     {
@@ -126,8 +126,8 @@ module.exports = {
       gloss: "cram 臨時用功；mock test 模擬考",
       items: [
         { q: "What does the teacher say about sleep?", opts: ["It is as important as reviewing.", "It matters less than reviewing.", "Students should sleep less before the exam.", "Sleep has nothing to do with scores."], ans: 0, tag: "找細節", why: "老師說 Sleep is as important as reviewing。" },
-        { q: "Which student follows the teacher’s advice most closely?", opts: ["A student who reviews after dinner and goes to bed on time.","A student who crams the night before the exam.","A student who skips breakfast to read an old test.","A student who reviews late at night when too tired to think."], ans: 0, tag: "把建議應用到新情境", why: "老師建議晚餐後趁有精神複習，並提醒睡眠也很重要。晚餐後複習並準時睡覺，兩項建議都有做到。" },
-        { q: "How did the boy who cried during the mock test probably feel after the teacher's talk?", opts: ["Calmer than before.", "More nervous.", "Angry at the teacher.", "Confused about the exam date."], ans: 0, tag: "情緒推論", why: "文章說 Many students felt calmer after hearing this, including a boy who had cried，表示那位男孩聽完後也比較平靜了。" }
+        { q: "Which student follows the teacher’s advice most closely?", opts: ["A student who reviews after dinner and goes to bed on time.","A student who crams the night before the exam.","A student who skips breakfast to read an old test.","A student who reviews late at night when too tired to think."], ans: 0, tag: "把建議應用到新情境", why: "老師建議晚餐後趁有精神複習，並提醒睡眠也很重要。晚餐後複習並準時睡覺，兩項建議都有做到。考前一晚猛讀、不吃早餐趕著讀舊考卷、太累還熬夜讀，都是老師說沒有幫助或要避免的做法。" },
+        { q: "How did the boy who cried during the mock test probably feel after the teacher's talk?", opts: ["Calmer than before.", "More nervous.", "Angry at the teacher.", "Confused about the exam date."], ans: 0, tag: "情緒推論", why: "文章說 Many students felt calmer after hearing this, including a boy who cried，表示那位男孩聽完後也比較平靜了。More nervous 與 calmer 相反；Angry at the teacher、Confused about the exam date 文中都沒寫。" }
       ]
     }
   ]
@@ -143,7 +143,7 @@ module.exports.phrase.push(...[
     ],
     "ans": 1,
     "tag": "tell apart",
-    "why": "連聲音都一樣，所以很難分辨兩人。tell A and B apart 就是分清誰是誰。",
+    "why": "連聲音都一樣，所以很難分辨兩人。tell A and B apart 就是分清誰是誰。away、around、along 接在 tell…後面都沒有「分辨」的意思。",
     "q": "I can't tell these twins ___. Even their voices sound the same."
   },
   {
@@ -250,7 +250,7 @@ module.exports.reading.push(...[
   }
 ]);
 
-module.exports.phrase.push({"q": "We need to find ___ why the clock stops at noon every day.", "opts": ["out", "off", "up", "over"], "ans": 0, "tag": "find out", "why": "後面接一個待解的問題，find out 是查明原因。"});
+module.exports.phrase.push({"q": "We need to find ___ why the clock stops at noon every day.", "opts": ["out", "off", "up", "over"], "ans": 0, "tag": "find out", "why": "後面接一個待解的問題，find out 是查明原因。off、up、over 和 find 搭配都不是「查明」的片語。"});
 module.exports.phrase.push({"q": "I missed two classes. Can you help me catch ___ with the others?", "opts": ["up", "off", "away", "through"], "ans": 0, "tag": "catch up with", "why": "漏掉兩堂課，需要追上其他人的進度。把 catch up with 一起記。"});
 module.exports.grammar.push({"q": "I don't like loud music, and ___ does my sister.", "opts": ["neither", "so", "either", "too"], "ans": 0, "tag": "否定附和", "why": "前面說不喜歡，妹妹也不喜歡，用 neither does my sister。用 either 要說 my sister doesn't either。"});
 module.exports.grammar.push({"q": "The box was ___ heavy for one person to carry, so we lifted it together.", "opts": ["too", "enough", "such", "many"], "ans": 0, "tag": "too…to", "why": "一個人搬不動，才要合力搬。too heavy for one person to carry 表示重到一個人搬不了。"});
@@ -259,7 +259,7 @@ module.exports.reading.push({
  passage:"On Friday, our class finished a picture book for the children next door. On the last page, a girl stood by a river with a paper boat in her hand. Under the picture I wrote, “She was sad to say goodbye.”\n\nWhen I read the book to my little brother, he covered the words with his hand. “She's not saying goodbye,” he said. “She's sending a letter to a friend.”\n\nI took the words off the page on Sunday and tried the book with six children on Monday. I came home with six endings. On Tuesday I asked our teacher for six more pages.\n\n“Which ending did you choose?” she asked.\n\nI handed her six colored pencils.",
  items:[
  {q:"What did the writer change before Monday?",opts:["The words below the last picture were removed.","The paper boat in the girl's hand was changed into a letter.","A friend was added to the picture.","The last picture was taken out."],ans:0,tag:"區分畫面和解讀",why:"作者拿掉圖下的文字。紙船變成信、朋友入畫都只是弟弟的想像，作者沒有改圖。"},
- {q:"Why did the writer most likely ask for six more pages?",opts:["To give each child room for an ending.","To make six copies of the same picture.","To put the original sentence on every page.","To teach the children six color words."],ans:0,tag:"前後線索",why:"六個孩子想出六種結局，接著出現六頁紙和六枝筆。每個孩子都能畫出自己的版本。"},
+ {q:"Why did the writer most likely ask for six more pages?",opts:["To give each child room for an ending.","To make six copies of the same picture.","To put the original sentence on every page.","To teach the children six color words."],ans:0,tag:"前後線索",why:"六個孩子想出六種結局，接著出現六頁紙和六枝筆。每個孩子都能畫出自己的版本。六頁不是為了印同一張圖、在每頁放原本那句話，或教六個顏色單字。"},
  {q:"Which idea best explains the writer's last action?",opts:["A single picture can tell different stories.","Children need help choosing the right color.","A story should have one clear ending.","Writing a story is easier than drawing."],ans:0,tag:"理解結尾",why:"作者把圖下的句子拿掉後，六位孩子各想出不同結局。老師問選哪一個，他卻拿出六枝筆，暗示六種解讀都可以畫下來。"}
  ]});
 
@@ -276,7 +276,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "段落因果",
-      "why": "前面說有同學午餐就開始寫，but 帶出問題。下一段要求延長時間，所以他們遇到的是關箱前沒寫完。"
+      "why": "前面說有同學午餐就開始寫，but 帶出問題。下一段要求延長時間，所以他們遇到的是關箱前沒寫完。gave… on Monday 和 read every issue… 文中沒提到，也解釋不了為何要延長時間；wrote a sign 也不對，告示是編輯後來放的。"
     },
     {
       "opts": [
@@ -287,7 +287,7 @@ module.exports.cloze.push({
       ],
       "ans": 0,
       "tag": "條件與可檢驗結果",
-      "why": "她說假如唯一障礙是時間，那多給十分鐘就應該能幫忙。後面正是試一次看成果。"
+      "why": "她說假如唯一障礙是時間，那多給十分鐘就應該能幫忙。後面正是試一次看成果。她沒有要編輯停收意見或改在課堂上寫，多十分鐘也不會讓箱子更難找。"
     },
     {
       "opts": [
@@ -436,7 +436,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "統一比較指標",
-      "why": "免費場 20 人到並都留到最後；付費場有 24 人報名、20 人留到最後。兩場的最終人數一樣。"
+      "why": "免費場 20 人到並都留到最後；付費場有 24 人報名、20 人留到最後。兩場的最終人數一樣。付費場報名 24 人、免費場更少，不是都 40 人；完成付費場的是 20 人而非 24 人；免費場留下的人也沒有比較多。"
     },
     {
       "q": "Why does the manager question the guide’s idea?",
@@ -467,7 +467,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "分離觀察與解釋",
-      "why": "Ken 要保留數字，表示他接受測得的用量差。反對的是把差距直接歸功於新花園。"
+      "why": "Ken 要保留數字，表示他接受測得的用量差。反對的是把差距直接歸功於新花園。The idea that the garden design caused the difference 正是他反對的；五月幾乎沒下雨，rained more in May 不對；他也明說數字不能說明原因。"
     },
     {
       "q": "Why did the final story mention recording rain next month?",
@@ -479,7 +479,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "理解新增資料的目的",
-      "why": "文中說五月幾乎沒下雨，六月有六個照顧花園的日子下雨。降雨可能減少自來水用量。下個月把下雨情形和用水量一起記下來，就能多一項線索。"
+      "why": "文中說五月幾乎沒下雨，六月有六個照顧花園的日子下雨。降雨可能減少自來水用量。下個月把下雨情形和用水量一起記下來，就能多一項線索。stop caring for the garden、use more tap water on rainy days 文中都沒提；May comes before June 本來就不需要查證。"
     },
     {
       "q": "Which title fits the final story best?",
@@ -506,7 +506,7 @@ module.exports.phrase.push({
   ],
   "ans": 0,
   "tag": "come up with",
-  "why": "原本的交通安排失敗，因此得想出另一個方法。come up with 後可接 a plan 或 another way。"
+  "why": "原本的交通安排失敗，因此得想出另一個方法。come up with 後可接 a plan 或 another way。get away from 是逃離，look up to 是尊敬，run out of 是用完，都接不上「找另一個辦法」。"
 });
 
 module.exports.grammar.push({
@@ -717,7 +717,7 @@ module.exports.reading.push(...[
         "opts": ["To show the family kept the bike ready even when no one rode it.","To explain why the shop owner said the wheels were still in good condition.","To show that the mother wanted to ride the bike herself.","To give the reason the bike broke down three winters ago."],
         "ans": 0,
         "tag": "讓步語氣",
-        "why": "三年沒人騎，母親卻年年上油，這個 though 帶出的對比顯示家人一直在維持這台車。輪子後來是要花大錢換掉的部分，可見上油並沒有保住輪子。"
+        "why": "三年沒人騎，母親卻年年上油，這個 though 帶出的對比顯示家人一直在維持這台車。輪子後來是要花大錢換掉的部分，可見上油並沒有保住輪子。wanted to ride the bike herself 文中沒提；上油是車壞之後每年春天做的事，不是 the reason the bike broke down。"
       },
       {
         "q": "What does the shop owner's question show?",
@@ -731,7 +731,7 @@ module.exports.reading.push(...[
         "opts": ["Seeing someone ride the bike matters to her.", "She is disappointed that the bike is slower than it was.", "She thinks the writer paid too much for the repair.", "She wants to ride the bike around the block next."],
         "ans": 0,
         "tag": "全文收束",
-        "why": "她在門口看，還請孩子再騎一圈，好從另一邊看。這些動作顯示她想多看一會兒有人騎這輛車的樣子。文章沒有寫她嫌車慢、嫌修太貴，也沒有說她想自己騎。"
+        "why": "她在門口看，還請孩子再騎一圈，好從另一邊看。這些動作顯示她想多看一會兒有人騎這輛車的樣子。文章沒有寫她嫌車慢、嫌修太貴，也沒有說她想自己騎。覺得車又重又慢的是作者，母親對車沒說什麼，所以 disappointed 一項不成立。"
       }
     ]
   }
@@ -932,7 +932,7 @@ module.exports.reading.push({
       ],
       "ans": 0,
       "tag": "把建議應用到新情境",
-      "why": "第一次跨 12 公分，她問跨 20 是檢驗結論能否延伸。第一次的數字仍標著，兩座也都是紙橋。"
+      "why": "第一次跨 12 公分，她問跨 20 是檢驗結論能否延伸。第一次的數字仍標著，兩座也都是紙橋。She wanted readers to forget… 與她標示 Across 12 cm 相反；第一次跨的是 12 公分，不是 20；兩座都是紙橋，不必查哪座是紙做的。"
     }
   ]
 });
@@ -1245,5 +1245,5 @@ module.exports.grammar.push({
   ],
   "ans": 0,
   "tag": "附加問句",
-  "why": "nothing 本身就帶否定意味，整句視為否定句，所以附加問句要用肯定的 is。There is 句型的附加問句主詞仍然用 there。"
+  "why": "nothing 本身就帶否定意味，整句視為否定句，所以附加問句要用肯定的 is。There is 句型的附加問句主詞仍然用 there。isn't 會變成否定句配否定問句；does、has 對不上主句的 be 動詞 is。"
 });

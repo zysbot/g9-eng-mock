@@ -18,8 +18,10 @@ const { extract } = require('./extract-bank');
 // 而不是中文寫法沒被規則涵蓋。點名干擾項的比率另外單獨統計。
 const EXCLUDE = new RegExp([
   '其他(?!初期|早期|因素(?!$))', '其餘', '各選項', '三者', '另外兩', '另二', '前三', '後三',
-  '不(?!代表|信任)[^，。；]', '非', '無', '未', '缺', '僅', '只', '矛盾', '排除', '錯', '違'
+  '不(?!代表|信任)[^，。；]', '非', '無', '未', '缺', '僅', '只', '沒', '矛盾', '排除', '錯', '違'
 ].join('|'));
+// 一次排除全部干擾項的總括說法。
+const GROUP = /其他|其餘|另外(兩|三)|三者|三個|三項|三樣|均不|都不|皆不|均非|都非|均已|都已/;
 // 指向原文證據的語氣。
 const EVIDENCE = new RegExp([
   '前(句|文|段)', '後(句|文|段)', '上下文', '文中', '原文', '同一句', '句首', '句尾',
@@ -64,7 +66,14 @@ function grade(r) {
     ? tokens(why).some(t => String(r.passage).toLowerCase().includes(t))
     : false;
   const justifies = mentions(why, r.answer) || EVIDENCE.test(why) || quotesSource;
-  const excludes = named > 0 || EXCLUDE.test(why);
+  // 單字或短片語選項（文法、片語、轉折詞）的解說常寫「後面一定接原形」「of 不能省略」，
+  // 句裡的否定詞講的是正解本身，不是在排除別的選項。這類題干擾項就是幾個英文字，
+  // 真有處理一定會寫出來，所以改成要點名至少兩個，或用「其他三個」這類總括說法。
+  // 2026-12-20 國中標註 45 題：舊規則對國中 15 個沒排除的解說全判成有排除。
+  const shortOptions = r.options.every(o => String(o).trim().split(/\s+/).length <= 3);
+  const excludes = shortOptions
+    ? named >= Math.min(2, distractors.length) || GROUP.test(why)
+    : named > 0 || EXCLUDE.test(why);
   return {
     id: r.id, vol: r.vol, kind: r.kind, tag: r.tag,
     chars: why.length, named, distractors: distractors.length,

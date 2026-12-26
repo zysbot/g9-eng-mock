@@ -1,6 +1,6 @@
 'use strict';
 
-function makeModel({ key, name, fetchResponse = fetch }) {
+function makeModel({ key, name, fetchResponse = fetch, effort = 'low', maxTokens = 5500 }) {
   return async function ask({ instructions, input, schema, schemaName, signal }) {
     const response = await fetchResponse('https://api.openai.com/v1/responses', {
       method: 'POST',
@@ -10,8 +10,8 @@ function makeModel({ key, name, fetchResponse = fetch }) {
         store: false,
         instructions,
         input: JSON.stringify(input),
-        reasoning: { effort: 'low' },
-        max_output_tokens: 5500,
+        reasoning: { effort },
+        max_output_tokens: maxTokens,
         text: { format: { type: 'json_schema', name: schemaName, schema, strict: true } }
       }),
       signal

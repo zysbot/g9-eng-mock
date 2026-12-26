@@ -1,0 +1,97 @@
+# 題庫盲答審題：在 GitHub 的機器上跑，不需要自己的電腦。
+# 只有按下「Run workflow」才會執行；每次執行都會用到 repo secret 裡那把 OpenAI 金鑰的額度。
+# 步驟見 docs/audit-and-calibration.md 7.9。
+name: 題庫審題（會用 OpenAI 額度）
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 要跑哪一項
+        type: choice
+        options:
+          - 校準 100 題
+          - 國中全庫 983 題
+        default: 校準 100 題
+      resume_run_id:
+        description: 接續之前中斷的執行（填那次執行網址最後的數字；第一次跑留空）
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: audit-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 確認已存金鑰
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::還沒存金鑰：到 Settings → Secrets and variables → Actions 新增 OPENAI_API_KEY"
+            exit 1
+          fi
+
+      - name: 取回上次的進度
+        if: ${{ inputs.resume_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: audit-review
+          path: out
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: 審題
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          JOB: ${{ inputs.job }}
+        run: |
+          mkdir -p out
+          set -o pipefail
+          case "$JOB" in
+            "校準 100 題")
+              node tools/audit/calibrate-reviewer.js --reviewer openai \
+                --checkpoint out/cal-judgments.jsonl --json out/cal-report.json | tee out/summary.txt ;;
+            "國中全庫 983 題")
+              node tools/audit/blind-review.js --stage junior --reviewer openai \
+                --checkpoint out/junior-judgments.jsonl --json out/junior-report.json | tee out/summary.txt ;;
+            *) echo "::error::未知的項目"; exit 1 ;;
+          esac
+
+      - name: 結果摘要（手機上直接看）
+        if: always()
+        env:
+          JOB: ${{ inputs.job }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          {
+            echo "## $JOB"
+            echo
+            echo '```'
+            if [ -f out/summary.txt ]; then head -c 60000 out/summary.txt; else echo "沒有產生結果，請看上面的錯誤訊息"; fi
+            echo '```'
+            echo
+            echo "完整結果在下方 Artifacts 的 audit-review。中途失敗的話，再跑一次並在「接續」欄填這次執行的編號 $RUN_ID。"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 保存結果與進度
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-review
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 30
