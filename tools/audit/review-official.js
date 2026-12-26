@@ -25,6 +25,7 @@ function loadAnswerKeys(file) {
 function idx(letter) { return letter.toUpperCase().charCodeAt(0) - 65; }
 
 // 建列：每一題（或共用池的每一格）一列，answerIdx 是已知官方正解在 options 裡的索引，
+// blankNo 用原題號，因為真卷文章裡的空格就印著題號（例如 21），不是「第 1 格」。
 // docId 對回 retrieve.js 的 officialDocs id，供 RAG 檢索時排除「拿自己當範例」。
 function buildOfficialRows(official, answerKeys) {
   const rows = [];
@@ -50,7 +51,7 @@ function buildOfficialRows(official, answerKeys) {
       if (qn > ans.length) continue;
       rows.push({
         id: `${examKey}-c${qn}`, kind: 'cloze', vol: null, passage: g.passage, gloss: '',
-        stem: it.stem || '', options: it.options, shared: false, blankNo: null,
+        stem: it.stem || '', options: it.options, shared: false, blankNo: qn,
         qn, answerIdx: idx(ans[qn - 1]), docId: `${examKey}-c${qn}`, examKey
       });
     }
@@ -61,7 +62,7 @@ function buildOfficialRows(official, answerKeys) {
         if (qn > ans.length) continue;
         rows.push({
           id: `${examKey}-wf${qn}`, kind: 'wordfill', vol: null, passage: g.passage, gloss: '',
-          stem: '', options: g.pool, shared: true, blankNo: qn - start + 1,
+          stem: '', options: g.pool, shared: true, blankNo: qn,
           qn, answerIdx: idx(ans[qn - 1]), docId: `${examKey}-wordfill`, examKey
         });
       }
@@ -73,7 +74,7 @@ function buildOfficialRows(official, answerKeys) {
         if (qn > ans.length) continue;
         rows.push({
           id: `${examKey}-st${qn}`, kind: 'sentencebank', vol: null, passage: g.passage, gloss: '',
-          stem: '', options: g.pool, shared: true, blankNo: qn - start + 1,
+          stem: '', options: g.pool, shared: true, blankNo: qn,
           qn, answerIdx: idx(ans[qn - 1]), docId: `${examKey}-structure`, examKey
         });
       }

@@ -20,6 +20,7 @@ const fs = require('fs');
 const path = require('path');
 const { extract } = require('./extract-bank');
 const { load } = require('./retrieve');
+const { permutation } = require('./shuffle');
 
 const str = { type: 'string' };
 const int = { type: 'integer' };
@@ -96,7 +97,8 @@ function normalize(text) {
 }
 
 // 送審的輸入：刻意不含 ans / why / tag。
-function toPrompt(r, index, refs, stage = 'senior') {
+// 選項一定要先打亂：題庫原始檔的正解幾乎都在第一個（見 shuffle.js）。
+function toPrompt(r, index, refs, stage = 'senior', order = r.options.map((_, i) => i)) {
   return {
     index,
     section: r.kind,
@@ -106,7 +108,7 @@ function toPrompt(r, index, refs, stage = 'senior') {
     gloss: r.gloss || '',
     sharedPool: r.shared,
     blankNo: r.blankNo ?? null,
-    options: r.options,
+    options: order.map(i => r.options[i]),
     officialExamples: refs.map(h => ({
       id: h.doc.id, stem: h.doc.stem || '', options: h.doc.options.slice(0, 12)
     }))
@@ -124,8 +126,17 @@ function buildPrompts(rows, index, k = 3, stage = 'senior') {
     const section = SECTION_TO_OFFICIAL[r.kind];
     const query = [r.stem || '', r.passage || '', ...r.options].join(' ').slice(0, 1500);
     const refs = index ? index.search(query, { k, filter: d => d.section === section }) : [];
-    return { row: r, prompt: toPrompt(r, i, refs, stage) };
+    // 共用選項池同一組用同一個順序，跟考卷一樣。
+    const order = permutation(r.options.length, r.shared ? r.group || r.passage : r.id);
+    return { row: r, order, prompt: toPrompt(r, i, refs, stage, order) };
   });
+}
+
+// 模型看到的是打亂後的索引，寫進進度檔之前換回題庫原本的索引。
+function restore(v, order) {
+  if (!v || !order) return v;
+  const back = i => (Number.isInteger(i) && i >= 0 && i < order.length ? order[i] : i);
+  return { ...v, answer: back(v.answer), defenses: (v.defenses || []).map(d => ({ ...d, option: back(d.option) })) };
 }
 
 // 驗證一筆判決。沿用 generate.js 的做法：evidence 必須在原文裡找得到。
@@ -139,7 +150,7 @@ function validate(row, v) {
   const got = new Set((v.defenses || []).map(d => d.option));
   for (const i of want) if (!got.has(i)) problems.push(`選項 ${i} 沒有辯護`);
   if ((v.defenses || []).some(d => d.holds) && v.unique) problems.push('有辯護成立卻仍宣稱唯一');
-  // 2026-12-20：78 題優先清單人工複核發現的一類自我矛盾——宣稱不唯一，
+  // 2026-12-20：78 題優先清單 AI 複核發現的一類自我矛盾——宣稱不唯一，
   // 卻列出的每一個 defenses[].holds 都是 false，沒有任何真正站得住腳的另解。
   if (!v.unique && !(v.defenses || []).some(d => d.holds)) problems.push('宣稱不唯一卻沒有任何辯護成立（自我矛盾）');
   return problems;
@@ -168,7 +179,7 @@ async function askBatch(ask, batch, stage = 'senior') {
     schemaName: 'blind_audit'
   });
   if (!Array.isArray(res?.items) || res.items.length !== batch.length) throw new Error('審題未回傳全部題目');
-  return batch.map((b, j) => ({ id: b.row.id, verdict: res.items[j] }));
+  return batch.map((b, j) => ({ id: b.row.id, verdict: restore(res.items[j], b.order) }));
 }
 
 // 一批（預設 5 題）失敗時不整批放棄：退化成逐題重試，單題仍失敗才記錄錯誤，
@@ -193,7 +204,7 @@ async function run(prompts, ask, { checkpoint, resume = [], stage = 'senior' } =
 
 // unique 與 defenses[].holds 彼此矛盾時，兩個欄位至少有一個是錯的，卻看不出是哪一個。
 // 7.2 的 177 筆「有辯護成立卻仍宣稱唯一」幾乎就是 191 題「干擾項可辯護」清單的全部，
-// 而 7.4 人工複核 78 題的結果是 0 題成立。所以這類判決的唯一性旗標不能再當成題目異常：
+// 而 7.4 AI 複核 78 題的結果是 0 題成立。所以這類判決的唯一性旗標不能再當成題目異常：
 // 只留下與 unique／holds 無關的旗標（盲答不同、超出範圍），整筆另列 selfContradicted，
 // 要覆核的是模型輸出本身。
 const SELF_CONTRADICTION = ['有辯護成立卻仍宣稱唯一', '宣稱不唯一卻沒有任何辯護成立（自我矛盾）'];
@@ -268,7 +279,7 @@ if (require.main === module) {
 
     const dump = arg('--dump-prompts');
     if (dump) {
-      fs.writeFileSync(dump, prompts.map(p => JSON.stringify({ id: p.row.id, prompt: p.prompt })).join('\n') + '\n');
+      fs.writeFileSync(dump, prompts.map(p => JSON.stringify({ id: p.row.id, order: p.order, prompt: p.prompt })).join('\n') + '\n');
       console.log(`已寫出 ${prompts.length} 筆送審輸入到 ${dump}（不含 ans／why／tag）`);
       return;
     }
@@ -303,4 +314,4 @@ if (require.main === module) {
   })().catch(e => { console.error(e.message); process.exit(1); });
 }
 
-module.exports = { REVIEWER, reviewerFor, STAGE, run, reviewSchema, buildPrompts, validate, classify, concernsOf, report, normalize, SECTION_TO_OFFICIAL };
+module.exports = { restore, REVIEWER, reviewerFor, STAGE, run, reviewSchema, buildPrompts, validate, classify, concernsOf, report, normalize, SECTION_TO_OFFICIAL };

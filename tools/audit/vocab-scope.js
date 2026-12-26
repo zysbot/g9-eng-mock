@@ -75,6 +75,24 @@ function lookup(levelOf, w) {
   return null;
 }
 
+// 字表不收、但由表內單字直接組成的字：加字首（un-readable）、加字尾、或兩字合成（smart-phone）。
+// 只用來縮小「可能超綱」的候選名單，不計入字表涵蓋率。
+const PREFIXES = ['un', 'in', 'im', 'ir', 'dis', 'mis', 're', 'inter', 'multi', 'non', 'over', 'under'];
+function derivable(levelOf, w) {
+  const known = x => x.length >= 3 && [x, ...baseForms(x)].some(f => f.length >= 3 && levelOf.has(f));
+  const stems = new Set([w]);
+  for (const f of baseForms(w)) for (const g of baseForms(f)) stems.add(g);
+  if (/iest$/.test(w)) stems.add(w.replace(/iest$/, 'y'));
+  if (/ier$/.test(w)) stems.add(w.replace(/ier$/, 'y'));
+  if (/est$/.test(w)) { stems.add(w.replace(/est$/, '')); stems.add(w.replace(/est$/, 'e')); }
+  for (const s of stems) {
+    if (s !== w && s.length >= 4 && known(s)) return true;
+    for (const p of PREFIXES) if (s.startsWith(p) && s.length - p.length >= 4 && known(s.slice(p.length))) return true;
+    for (let i = 3; i <= s.length - 3; i++) if (levelOf.has(s.slice(0, i)) && levelOf.has(s.slice(i))) return true;
+  }
+  return false;
+}
+
 function buildRefCorpus(official) {
   const ref = new Set();
   for (const p of official.papers) {
@@ -134,7 +152,8 @@ function run(levelsFile, officialPath) {
   // （真正罕見／超綱的字不會反覆出現），只是沒被我們手上這兩份有限語料收錄，不是真的疑慮。
   // 只有「字長≥7 且只出現 1～2 次」才是真正值得人工看一眼的候選。
   const likelyCommon = candidates.filter(x => x.uses >= 5);
-  const flagged = candidates.filter(x => x.uses <= 2);
+  const rare = candidates.filter(x => x.uses <= 2);
+  const flagged = rare.filter(x => !derivable(levelOf, x.word));
 
   return {
     source: meta.source,
@@ -146,13 +165,14 @@ function run(levelsFile, officialPath) {
     likelyCommonButUnmatchedCount: likelyCommon.length,
     // 「不在 4-6 級表、也不在真卷語料」、字長 ≥7 且只出現 1～2 次的字——最可能需要
     // 人工確認的候選，但仍可能只是沒收進這份表的第 1-3 級變化形或專有名詞，不是定論。
+    derivedCount: rare.length - flagged.length,
     flaggedCount: flagged.length,
     flagged,
     level6Sample: matched.filter(x => x.level === 6).slice(0, 30)
   };
 }
 
-module.exports = { loadLevels, expandEntry, lookup, baseForms, buildRefCorpus, run };
+module.exports = { loadLevels, expandEntry, lookup, baseForms, derivable, buildRefCorpus, run };
 
 if (require.main === module) {
   const argv = process.argv.slice(2);
@@ -166,7 +186,8 @@ if (require.main === module) {
   console.log(`  第1級 ${res.byLevel[1] || 0}　第2級 ${res.byLevel[2] || 0}　第3級 ${res.byLevel[3] || 0}　第4級 ${res.byLevel[4]}　第5級 ${res.byLevel[5]}　第6級 ${res.byLevel[6]}`);
   console.log(`同時不在官方第 1～6 級表、也不在 12 份真卷語料，且字長 ≥7 的字：${res.flaggedCount + res.likelyCommonButUnmatchedCount} 個`);
   console.log(`  其中出現 ≥5 次的有 ${res.likelyCommonButUnmatchedCount} 個——重複出現這麼多次幾乎可以肯定是常見字，只是沒被這兩份語料收錄，不是真的疑慮`);
-  console.log(`  真正值得人工看一眼的（只出現 1～2 次）：${res.flaggedCount} 個`);
+  console.log(`  只出現 1～2 次、但由表內單字衍生或合成的有 ${res.derivedCount} 個，不列入候選`);
+  console.log(`  可能超出字表的候選（只出現 1～2 次）：${res.flaggedCount} 個`);
   console.log('  ' + res.flagged.slice(0, 40).map(x => `${x.word}(${x.uses})`).join('、'));
   const out = arg('--json');
   if (out) fs.writeFileSync(out, JSON.stringify(res, null, 1));

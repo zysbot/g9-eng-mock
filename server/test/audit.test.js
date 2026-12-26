@@ -148,7 +148,8 @@ test('校準：原創題庫在官方第 1～6 級字表上的確認涵蓋率不�
     // 2026-12-20 補齊第1~3級後量得：3614／4279＝84.5%，低頻候選字降到 71 個。
     // 只能往更好改，不能退步到只有 4-6 級時的水準。
     assert.ok(res.confirmedInLevels456 >= 3614, `官方字表確認涵蓋從 3614 退步到 ${res.confirmedInLevels456}`);
-    assert.ok(res.flaggedCount <= 71, `低頻候選字從 71 個增加到 ${res.flaggedCount}`);
+    // 2026-12-26 起不計入由表內單字衍生或合成的字：72 → 24 個。
+    assert.ok(res.flaggedCount <= 24, `低頻候選字從 24 個增加到 ${res.flaggedCount}`);
   });
 
 const ITEM_STATS = process.env.CEEC_ITEM_STATS || path.join(process.env.HOME || '', 'corpus', 'ceec-item-stats.json');

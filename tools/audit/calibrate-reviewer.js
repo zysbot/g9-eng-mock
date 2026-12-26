@@ -2,11 +2,11 @@
 /*
  * 盲答審題工具的校準：在花錢跑全庫之前，先用約 100 題量它會不會亂報、會不會漏報。
  *
- * 為什麼要這一步：2026-12-20 高三全量審題標了一大串，人工複核 78 題的結果是 0 題成立。
+ * 為什麼要這一步：2026-12-20 高三全量審題標了一大串，AI 複核 78 題的結果是 0 題成立。
  * 國中 983 題從來沒審過；直接全跑，若誤報率跟高三一樣高，結果清單沒法用，錢也白花。
  * 這支先用一小批「答案已知」的題目量出三個數字，再決定要不要跑全庫：
  *
- *   clean       題庫原題。高三取上一輪被模型標記、人工複核後全部判定沒問題的題
+ *   clean       題庫原題。高三取上一輪被模型標記、AI 複核後全部判定沒問題的題
  *               （對模型最難的乾淨題）；國中取各題型平均抽樣、目前沒有已知問題的題。
  *               → 誤報率：被標記的比率。越低越好。
  *   wrong-key   把答案鍵故意改成某個干擾項。審題者看不到答案鍵，
@@ -62,13 +62,13 @@ function buildSet() {
   const cases = [];
   const add = c => { used.add(c.id); cases.push(c); };
 
-  // 高三乾淨題：上一輪模型標記、人工複核 0 題成立的兩份清單，各取 20 題。
+  // 高三乾淨題：上一輪模型標記、AI 複核 0 題成立的兩份清單，各取 20 題。
   const pr = JSON.parse(fs.readFileSync(PRIORITY, 'utf8'));
   const hard = [
     ...spread(pr['盲答與庫內答案不同_模型自認唯一'].map(x => x.id), 20),
     ...spread(pr['審題者認為不唯一'].map(x => x.id), 20)
   ];
-  for (const id of hard) if (rows.has(id) && !used.has(id)) add({ id, type: 'clean', origin: '上一輪誤報、人工複核無誤' });
+  for (const id of hard) if (rows.has(id) && !used.has(id)) add({ id, type: 'clean', origin: '上一輪誤報、AI 複核無誤' });
 
   // 國中乾淨題：各題型等距抽樣。這些沒有逐題人工複核過，被標記的仍要人看。
   const quota = { phrase: 7, grammar: 6, cloze: 8, reading: 9 };
@@ -229,7 +229,7 @@ if (require.main === module) {
     const byStage = ['junior', 'senior'].map(stage => ({ stage, rows: rows.filter(r => stageOf(r.source) === stage) }));
     if (dump) {
       const lines = byStage.flatMap(({ stage, rows: rs }) => buildPrompts(rs, null, 3, stage)
-        .map(p => JSON.stringify({ id: p.row.id, stage, prompt: p.prompt })));
+        .map(p => JSON.stringify({ id: p.row.id, stage, order: p.order, prompt: p.prompt })));
       fs.writeFileSync(dump, lines.join('\n') + '\n');
       console.log(`已寫出 ${lines.length} 筆送審輸入到 ${dump}（不含答案、解說、原題號）`);
       return;

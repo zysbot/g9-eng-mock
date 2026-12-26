@@ -1,43 +1,43 @@
-{"case":"cal-001","stage":"senior","id":"s1-p1","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-002","stage":"senior","id":"s1-c5-1","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-003","stage":"senior","id":"s2-p6","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-004","stage":"senior","id":"s2-c1-0","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-005","stage":"senior","id":"s2-c6-2","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-006","stage":"senior","id":"s2-r11-0","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-007","stage":"senior","id":"s2-w2-0","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-008","stage":"senior","id":"s2-b0-3","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-009","stage":"senior","id":"s2-b2-1","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-010","stage":"senior","id":"s3-p13","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-011","stage":"senior","id":"s3-s1-3","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-012","stage":"senior","id":"s3-w0-5","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-013","stage":"senior","id":"s3-w3-2","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-014","stage":"senior","id":"s3-b2-0","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-015","stage":"senior","id":"s4-c5-3","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-016","stage":"senior","id":"s4-r4-1","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-017","stage":"senior","id":"s4-w1-2","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-018","stage":"senior","id":"s4-b1-2","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-019","stage":"senior","id":"s4-b3-0","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-020","stage":"senior","id":"s5-r4-0","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-021","stage":"senior","id":"s1-b0-1","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-022","stage":"senior","id":"s1-b3-3","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-023","stage":"senior","id":"s2-r3-3","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-024","stage":"senior","id":"s2-r4-1","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-025","stage":"senior","id":"s2-r4-3","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-026","stage":"senior","id":"s3-b0-3","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-027","stage":"senior","id":"s4-c7-1","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-028","stage":"senior","id":"s4-c7-3","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-029","stage":"senior","id":"s4-r9-2","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-030","stage":"senior","id":"s4-w3-1","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-031","stage":"senior","id":"s4-w3-3","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-032","stage":"senior","id":"s4-w3-4","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-033","stage":"senior","id":"s4-b2-2","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-034","stage":"senior","id":"s4-b3-1","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-035","stage":"senior","id":"s5-c1-1","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-036","stage":"senior","id":"s5-w1-3","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-037","stage":"senior","id":"s5-w1-5","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-038","stage":"senior","id":"s5-w1-7","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-039","stage":"senior","id":"s5-b2-1","type":"clean","origin":"上一輪誤報、人工複核無誤"}
-{"case":"cal-040","stage":"senior","id":"s5-b2-3","type":"clean","origin":"上一輪誤報、人工複核無誤"}
+{"case":"cal-001","stage":"senior","id":"s1-p1","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-002","stage":"senior","id":"s1-c5-1","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-003","stage":"senior","id":"s2-p6","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-004","stage":"senior","id":"s2-c1-0","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-005","stage":"senior","id":"s2-c6-2","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-006","stage":"senior","id":"s2-r11-0","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-007","stage":"senior","id":"s2-w2-0","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-008","stage":"senior","id":"s2-b0-3","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-009","stage":"senior","id":"s2-b2-1","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-010","stage":"senior","id":"s3-p13","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-011","stage":"senior","id":"s3-s1-3","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-012","stage":"senior","id":"s3-w0-5","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-013","stage":"senior","id":"s3-w3-2","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-014","stage":"senior","id":"s3-b2-0","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-015","stage":"senior","id":"s4-c5-3","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-016","stage":"senior","id":"s4-r4-1","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-017","stage":"senior","id":"s4-w1-2","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-018","stage":"senior","id":"s4-b1-2","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-019","stage":"senior","id":"s4-b3-0","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-020","stage":"senior","id":"s5-r4-0","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-021","stage":"senior","id":"s1-b0-1","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-022","stage":"senior","id":"s1-b3-3","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-023","stage":"senior","id":"s2-r3-3","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-024","stage":"senior","id":"s2-r4-1","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-025","stage":"senior","id":"s2-r4-3","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-026","stage":"senior","id":"s3-b0-3","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-027","stage":"senior","id":"s4-c7-1","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-028","stage":"senior","id":"s4-c7-3","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-029","stage":"senior","id":"s4-r9-2","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-030","stage":"senior","id":"s4-w3-1","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-031","stage":"senior","id":"s4-w3-3","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-032","stage":"senior","id":"s4-w3-4","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-033","stage":"senior","id":"s4-b2-2","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-034","stage":"senior","id":"s4-b3-1","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-035","stage":"senior","id":"s5-c1-1","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-036","stage":"senior","id":"s5-w1-3","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-037","stage":"senior","id":"s5-w1-5","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-038","stage":"senior","id":"s5-w1-7","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-039","stage":"senior","id":"s5-b2-1","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
+{"case":"cal-040","stage":"senior","id":"s5-b2-3","type":"clean","origin":"上一輪誤報、AI 複核無誤"}
 {"case":"cal-041","stage":"junior","id":"v1-p0","type":"clean","origin":"國中抽樣，尚未人工複核"}
 {"case":"cal-042","stage":"junior","id":"v1-p31","type":"clean","origin":"國中抽樣，尚未人工複核"}
 {"case":"cal-043","stage":"junior","id":"v2-p29","type":"clean","origin":"國中抽樣，尚未人工複核"}
